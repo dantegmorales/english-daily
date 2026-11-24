@@ -1,0 +1,190 @@
+# English Daily
+
+Tu rutina guiada de inglés: **40 minutos por la noche, de lunes a sábado, durante 13 semanas (78 sesiones)**. Está pensada para un desarrollador fullstack (React, NestJS, PostgreSQL) que quiere inglés técnico, entrevistas en inglés y más fluidez en conversaciones normales.
+
+La app te dice qué hacer, en qué orden y por cuánto tiempo, como una app de ejercicio. Tú solo presionas **Enter**.
+
+---
+
+## Cómo abrirla
+
+1. Haz doble clic en **`English Daily.html`** (o en `start.command`). Ábrela con **Google Chrome**.
+2. Puedes abrirla y estudiar sin servidor ni instalación. La voz neuronal descarga sus recursos la primera vez que la usas. ChatGPT requiere conexión.
+3. Tu progreso se guarda en el almacenamiento local de Chrome **en esta Mac**. Si borras los datos de navegación de Chrome, se pierde.
+4. **Cada sábado descarga un respaldo**: Settings → *Download backup*. Para restaurarlo: Settings → *Restore from backup*.
+
+> Si `start.command` no abre la primera vez, haz clic derecho → *Abrir* (macOS pide confirmar archivos descargados).
+
+---
+
+## La rutina
+
+**Lunes a viernes (40 min)**
+
+| Bloque | Min | Qué haces |
+|---|---|---|
+| Recall | 4 | Repaso espaciado de palabras y de tus propios errores |
+| New words | 3 | 6 palabras nuevas: escuchar y repetir en voz alta |
+| Listen & read | 9 | Escuchar el texto, leerlo y contestar preguntas |
+| Language focus | 7 | Gramática de la semana: detectar errores, llenar huecos, dictado |
+| Retell | 5 | Fluidez: contar el texto 3 veces (2:00 → 1:30 → 1:00) |
+| Speak | 9 | Rol o conversación con ChatGPT en modo voz |
+| Write | 3 | Escribir, comparar con un modelo y pedir corrección |
+
+**Sábado (40 min):** Recall (8) · Mixed practice (10) · Retell de la semana (6) · Mock interview (13) · Reflect (3).
+
+**Domingo:** descanso.
+
+Cuando una actividad necesita una lectura o un ejemplo, el bloque muestra **Reference material**. La sesión 2 incluye **Taskly README.md** dentro de *Listen & read*, *Retell* y *Write*.
+
+**New words** muestra una palabra a la vez para que digas qué significa antes de consultar el ejemplo. **Listen & read** divide el texto en párrafos, intercala una pregunta breve de memoria y muestra una sola pregunta de comprensión por pantalla. Puedes volver a la lectura completa desde cualquier paso. La sección *Method* enlaza a la investigación que inspiró estos cambios.
+
+**Racha.** Cuenta un día al terminar una sesión del curso o una pausa con ejercicios respondidos. Varias prácticas el mismo día cuentan una vez. Puedes descansar el domingo y continuar la racha el lunes. En respaldos antiguos, la app reconoce las pausas que alcanzaron su duración prevista y registraron respuestas.
+
+**Sesiones especiales**
+- **S1** — diagnóstico: prueba de ubicación de 24 preguntas, muestra de escritura, entrevista de evaluación y configuración del coach de ChatGPT.
+- **S24 y S54** — checkpoints mensuales con evaluación oral (nivel CEFR estimado).
+- **S78** — evaluación final: repite la prueba del día 1 para comparar.
+
+Si faltas un día no pasa nada: el plan avanza **por sesión, no por fecha**. Continúas con la siguiente.
+
+---
+
+## Atajos de teclado
+
+| Tecla | Acción |
+|---|---|
+| `Enter` | Acción principal (empezar, siguiente bloque, comprobar) |
+| `⌥ P` | *Park a thought*: anota una idea que te distrae y decide cuándo atenderla |
+| `1` `2` `3` | Elegir opción en preguntas / calificar tarjeta (Again, Good, Easy) |
+| `Espacio` | Revelar la respuesta de una tarjeta de corrección |
+| `Esc` | Cerrar la ventana de *Park a thought* |
+| `1` `2` `3` (en Breaks) | Empezar una pausa de 3, 5 o 10 minutos (`Enter` = 5 min) |
+| `Enter` (en Interview prep) | Empezar / terminar el temporizador de 2:00 y pasar a la siguiente pregunta |
+
+El temporizador (arriba a la derecha) se pausa con un clic. Cuando se acaba el tiempo suena una campana, pero no te saca del bloque.
+
+---
+
+## Funciones extra (fuera de los 40 minutos)
+
+Son opcionales y **no mueven tu plan de 78 sesiones**.
+
+- **Breaks** — pausas de 3, 5 o 10 minutos con lo que ya estudiaste: tarjetas pendientes, ejercicios mezclados (primero los que fallaste), un dictado y, en la de 10, palabras para decir en voz alta. Úsalas entre tareas del trabajo o en un rato libre. Los minutos aparecen como extra en Progress.
+- **Interview prep** — 50 preguntas reales de entrevista (comportamiento, React, NestJS, PostgreSQL, diseño de sistemas, cierre), tus historias STAR y práctica en voz alta con temporizador de 2 minutos. Pega una vacante real y copia el prompt para que ChatGPT te prepare para ese puesto. Ideal para fines de semana.
+- **Phrases** — 150 frases hechas en 10 grupos (daily standup, juntas, no estar de acuerdo, explicar trade-offs, pedir aclaraciones, entrevistas, ganar tiempo, small talk, correos). Hay una frase del día en Today y las frases que agregues regresan como tarjetas en Recall.
+- **Pronunciation** — palabras técnicas que casi todos pronuncian mal, pares mínimos (ship/sheep), consejos de sonidos difíciles para hispanohablantes y shadowing. Chrome transcribe lo que dices y marca lo que no reconoció. Necesita **permiso de micrófono** (al abrir la app como archivo local, Chrome puede pedirlo en cada visita) y puede descargar una vez un modelo de inglés para reconocer la voz en tu Mac.
+- **Journal** — un párrafo diario en inglés sobre cómo te sentiste y cómo estuvo tu día, con tu ánimo del 1 al 5. Para la noche, después de la sesión o antes de dormir. La corrección con ChatGPT es opcional.
+- **Recordatorio en Calendario** — en Settings eliges la hora y descargas un `.ics`; con doble clic queda en Calendario de lunes a sábado, con alerta y sin domingos.
+
+**Privacidad:** todo vive en Chrome en esta Mac. Tu diario solo sale de aquí si tú lo pegas en ChatGPT.
+
+---
+
+## El coach de ChatGPT (sin API)
+
+Con ChatGPT Plus no tienes API, así que la corrección de lo que hablas y escribes la hace un **Proyecto de ChatGPT** llamado **English Coach**.
+
+Configúralo una vez desde la página **ChatGPT coach** de la app (también aparece en la sesión 1): ahí copias las instrucciones del proyecto y descargas tres archivos (`learner-profile.md`, `rubrics.md`, `syllabus.md`).
+
+1. En *Speak*, *Mock interview* o *Write*, copia el prompt y abre tu proyecto de English Coach con el botón del bloque.
+2. Pégalo en un chat del proyecto. Para hablar, cambia a modo voz y di **"feedback"** al terminar.
+3. Pega la respuesta completa en el campo **Feedback from English Coach**. La app guarda la nota y convierte las correcciones en tarjetas. Para importar después de cerrar la sesión, abre **English Coach feedback** desde *Plan*.
+
+## Voz y sonidos
+
+En **Settings → Voice**, el modo automático prefiere Google US English si Chrome la ofrece. Bella usa [KittenTTS Nano INT8](https://huggingface.co/KittenML/kitten-tts-nano-0.8-int8) para generar audio en el navegador. La app descarga los archivos de la voz al primer uso y recurre a una voz del sistema si la descarga falla. **System voice (offline only)** usa las voces locales de tu dispositivo.
+
+Las campanas del temporizador y los sonidos para iniciar, avanzar, responder, guardar y completar se controlan desde **Settings → Timer and exercise sounds**.
+
+---
+
+## Por qué está ordenada así
+
+- **Cuatro hebras de Nation**: cada sesión equilibra input (leer/escuchar), práctica del idioma, fluidez y producción (hablar/escribir).
+- **Repetición espaciada**: las tarjetas vuelven en 1, 3, 7, 14, 30 y 60 días; recordar con esfuerzo fija la memoria.
+- **Práctica intercalada**: los sábados se mezclan tipos de ejercicio y temas de la semana (y algunos anteriores), empezando por lo que fallaste.
+- **Técnica 4/3/2 (adaptada a 2/1.5/1)**: contar lo mismo tres veces con menos tiempo desarrolla la fluidez.
+- **Ciclo de aprendizaje por tareas (Willis)**: preparar (palabras y lectura) → tarea (rol con ChatGPT) → enfoque en la forma (correcciones).
+- **Intenciones de implementación + "Park a thought"**: un plan "cuando X, entonces Y" crea el hábito, y anotar las ideas que distraen (con cuándo atenderlas) libera la atención.
+
+Las fuentes están en la página **Method** de la app.
+
+---
+
+## Editar o agregar contenido
+
+El contenido vive en `src/content/week01.ts` … `week13.ts` (y `diagnostic.ts`) en un formato de líneas sencillo:
+
+```
+## S2 | Título | tech|general|soft|review|checkpoint|final
+READ:
+Párrafos del texto (línea en blanco = nuevo párrafo)
+Q: Pregunta | *opción correcta | opción | opción
+OPEN: Pregunta abierta => respuesta modelo
+V: término | español | definición | ejemplo
+ERR: Oración con {incorrecto|correcto} // explicación en español
+GAP: Oración con ___ = respuesta1, respuesta2 | pista
+SPEAK: roleplay|conversation|interview|explain | rol de ChatGPT | tu rol | situación | objetivo
+WRITE: Instrucción => respuesta modelo
+```
+
+Los sábados usan `TALK: tema` y `MOCK: tipo | entrevistador | pregunta1 ;; pregunta2 ;; …`.
+
+`REFERENCE: Título` permite incluir un ejemplo, seguido de sus párrafos. Usa `SPEAK-READ:` o `WRITE-READ:` para que el bloque correspondiente muestre la lectura de esa sesión y la incluya en el prompt del coach.
+
+`READ-CHECK: número de párrafo | pregunta | respuesta` crea una pregunta breve de memoria entre dos párrafos.
+
+Reglas: no uses comillas invertidas (`` ` ``) ni `${` dentro del texto; cada día entre semana lleva 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` y 4 `GAP`; los términos de vocabulario no se repiten en todo el curso.
+
+Después de editar, valida:
+
+```bash
+npm run validate
+```
+
+---
+
+## Reconstruir la app
+
+Requiere **Node 18 o superior**.
+
+```bash
+npm install        # solo la primera vez
+npm run build      # genera "English Daily.html"
+npm run dev        # reconstruye en cada cambio; recarga la pestaña
+npm run typecheck  # opcional
+```
+
+El build genera un único archivo autocontenido, `English Daily.html`, en la raíz del proyecto (reemplaza al anterior; tus datos no se pierden porque viven en Chrome).
+
+Las animaciones usan [Motion](https://motion.dev) (`motion/react`). El lenguaje de movimiento compartido (duraciones, curvas y reglas) está en `src/lib/motion.tsx`: el movimiento solo explica cambios (entrar, acertar, fallar, abrir), nunca se repite en bucle mientras practicas, y respeta la opción de macOS "Reducir movimiento".
+
+---
+
+## Estructura
+
+```
+English Daily.html     ← la app lista para usar
+start.command          ← doble clic en Mac: abre la app (y la construye si hace falta)
+build.mjs              ← build con esbuild a un solo HTML
+index.html             ← plantilla del HTML
+scripts/validate.ts    ← validador del contenido
+src/
+  content/             ← semanas, gramática, diagnóstico (formato de líneas)
+    interview.ts       ← banco de 50 preguntas de entrevista
+    chunks.ts          ← 150 frases hechas por situación
+    pronunciation.ts   ← palabras técnicas, pares mínimos y sonidos difíciles
+  lib/                 ← almacenamiento, repetición espaciada, voz, prompts, plan
+    breaks.ts          ← arma las pausas con material de sesiones terminadas
+    ics.ts             ← genera el recordatorio .ics para Calendario
+    interviewPrompts.ts← prompts de entrevista y vacantes para ChatGPT
+    journal.ts         ← lógica del diario
+    chunks.ts          ← frase del día y tarjetas de frases
+    asr.ts             ← reconocimiento de voz de Chrome (en el dispositivo si está disponible)
+  components/          ← track de la sesión, gráficas, UI
+  screens/             ← Today, Plan, Progress, Notebook, ChatGPT coach, Method, Settings
+    Breaks.tsx, Interview.tsx, Phrases.tsx, Pronounce.tsx, Journal.tsx
+  screens/blocks/      ← cada bloque de la sesión
+  styles.css           ← tema "Dusk desk" (oscuro y claro)
+```

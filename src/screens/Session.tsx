@@ -1,0 +1,328 @@
+import { resumePoint } from '../lib/resume';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
+import { slide, reveal, fadeUp, stagger, ease } from '../lib/motion';
+import { getState, setState, useStore, type ActiveSession, type SessionRecord, type ScoreKey } from '../lib/storage';
+import { blocksFor, sessionOf, sessionLabel, STRAND_LABEL, type BlockId } from '../lib/plan';
+import { chime, stopSpeaking } from '../lib/speech';
+import { TOTAL_SESSIONS, SESSIONS } from '../content';
+import { Track } from '../components/Track';
+import { ParkSheet } from '../components/ParkSheet';
+import { Icon, Scale, useKey, isTyping, onControl, CountUp, MotionButton } from '../components/ui';
+import type { BlockProps } from './blocks/types';
+import { Recall, Focus, Retell, Speak, Write, Mixed, Reflect } from './blocks/Blocks';
+import { Read, Words } from './blocks/Study';
+import { Intro, Placement, Setup, Celebrate } from './blocks/Special';
+
+const COMPONENTS: Record<BlockId, ComponentType<BlockProps>> = {
+  intro: Intro,
+  placement: Placement,
+  setup: Setup,
+  recall: Recall,
+  words: Words,
+  read: Read,
+  focus: Focus,
+  retell: Retell,
+  speak: Speak,
+  write: Write,
+  mixed: Mixed,
+  mock: Speak,
+  reflect: Reflect,
+  celebrate: Celebrate,
+};
+
+const EMPTY: ActiveSession = { n: 1, practice: false, step: 0, startedAt: '', elapsed: [], rec: { n: 1, startedAt: '', seconds: 0, score: {}, wrong: [] }, scratch: {} };
+
+const fmt = (sec: number) => {
+  const s = Math.abs(Math.round(sec));
+  return `${sec < 0 ? '+' : ''}${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
+
+export function Session({ onExit }: { onExit: () => void }) {
+  const activeMaybe = useStore((s) => s.active);
+  const active = activeMaybe ?? EMPTY;
+  const n = active.n;
+  const s = sessionOf(n);
+  const blocks = blocksFor(n);
+  const step = active.step;
+  const block = blocks[step];
+  const [paused, setPaused] = useState(false);
+  const [park, setPark] = useState(false);
+  const parkOpener = useRef<HTMLElement | null>(null);
+  const [secs, setSecs] = useState(active.elapsed[step] ?? 0);
+  const chimed = useRef(false);
+  const prevStep = useRef(step);
+  const dir = step >= prevStep.current ? 1 : -1;
+  useEffect(() => {
+    prevStep.current = step;
+  }, [step]);
+  const [timerScope, runTimer] = useAnimate();
+  const reduce = useReducedMotion();
+  const blockId = block?.id;
+
+  useEffect(() => {
+    chimed.current = false;
+    stopSpeaking();
+    window.scrollTo({ top: 0 });
+  }, [step]);
+
+  useEffect(() => {
+    if (paused || park || !blockId) return;
+    const t = setInterval(() => setSecs((x) => x + 1), 1000);
+    return () => clearInterval(t);
+  }, [paused, park, step, blockId]);
+
+  // persist elapsed time every 5 s
+  useEffect(() => {
+    if (secs % 5 !== 0) return;
+    setState((st) => {
+      if (!st.active) return st;
+      const elapsed = [...st.active.elapsed];
+      elapsed[step] = secs;
+      return { ...st, active: { ...st.active, elapsed } };
+    });
+  }, [secs, step]);
+
+  const planned = (block?.minutes ?? 0) * 60;
+  const remaining = planned - secs;
+  useEffect(() => {
+    if (blockId && remaining <= 0 && !chimed.current) {
+      chimed.current = true;
+      chime('end');
+      // one gentle pulse, never a loop
+      if (!reduce && remaining === 0 && timerScope.current) runTimer(timerScope.current, { scale: [1, 1.08, 1] }, { duration: 0.5, ease });
+    }
+  }, [remaining, blockId, reduce, runTimer, timerScope]);
+
+  const openPark = () => {
+    parkOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPark(true);
+  };
+  const closePark = () => {
+    setPark(false);
+    requestAnimationFrame(() => parkOpener.current?.focus());
+  };
+
+  useKey((e) => {
+    if (e.altKey && e.code === 'KeyP') {
+      e.preventDefault();
+      openPark();
+    }
+  }, []);
+
+  const goTo = (i: number) => {
+    if (i !== step) {
+      setSecs(getState().active?.elapsed[i] ?? 0);
+      chime('advance');
+    }
+    setState((st) => {
+      if (!st.active) return st;
+      const elapsed = [...st.active.elapsed];
+      elapsed[st.active.step] = secs;
+      return { ...st, active: { ...st.active, step: i, elapsed } };
+    });
+  };
+
+  const update = (fn: (r: SessionRecord) => SessionRecord) =>
+    setState((st) => (st.active ? { ...st, active: { ...st.active, rec: fn(st.active.rec) } } : st));
+
+  const Comp = block ? COMPONENTS[block.id] : null;
+  if (!activeMaybe) return null;
+  const totalPlanned = blocks.reduce((a, b) => a + b.minutes, 0);
+
+  return (
+    <div className="focus">
+      <header className="topbar" inert={park}>
+        <button
+          className="btn ghost sm"
+          onClick={() => {
+            goTo(step);
+            onExit();
+          }}
+          title="Your progress is saved. You can continue later."
+        >
+          <Icon name="close" /> Pause and exit
+        </button>
+        <div className="session-track">
+          <span className="session-track-title small muted">Session {n} · {s.title}</span>
+          <Track blocks={blocks} current={block ? step : blocks.length} progress={planned ? Math.min(1, secs / planned) : 0} onJump={goTo} />
+        </div>
+        <div className="top-actions">
+          {block && (
+            <button ref={timerScope} className={`timer ${remaining < 0 ? 'over' : ''} ${paused ? 'paused' : ''}`} onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Resume timer' : 'Pause timer'}>
+              <span className="num">{fmt(remaining)}</span>
+              <span className="small faint">{paused ? 'paused' : remaining < 0 ? 'over' : 'left'}</span>
+            </button>
+          )}
+          <button className="btn sm" onClick={openPark} title="Park a thought (⌥P)">
+            <Icon name="park" /> Park <span className="kbd">⌥P</span>
+          </button>
+        </div>
+      </header>
+
+      <main className="stage" inert={park}>
+        {active.practice && <div className="timeup">Practice mode: this repeat does not change your plan or your scores.</div>}
+        <AnimatePresence mode="wait" custom={dir} initial={false}>
+          {block && Comp ? (
+            <motion.div key={`${n}-${step}`} custom={dir} variants={slide} initial="enter" animate="center" exit="exit">
+              <div className="block-head" style={{ ['--block-color' as string]: `var(--${block.strand})` }}>
+                <div className="step">
+                  <span className="dot" style={{ background: `var(--${block.strand})` }} />
+                  <span>
+                    Block {step + 1} of {blocks.length}, {block.minutes} min, {STRAND_LABEL[block.strand].toLowerCase()}
+                  </span>
+                </div>
+                <h1>{block.title}</h1>
+                <p className="es">{resumePoint(active).cue}</p>
+              </div>
+              <AnimatePresence initial={false}>
+                {remaining < 0 && (
+                  <motion.div key="timeup" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
+                    <div className="timeup">
+                      <Icon name="today" /> Time is up for this block. Finish the item you are on and continue; you can always come back later.
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <Comp key={`${n}-${step}`} n={n} s={s} block={block} step={step} practice={active.practice} rec={active.rec} update={update} done={() => goTo(step + 1)} />
+            </motion.div>
+          ) : (
+            <motion.div key="close" custom={dir} variants={slide} initial="enter" animate="center" exit="exit">
+              <Close totalPlanned={totalPlanned} onFinish={onExit} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+      <AnimatePresence>{park && <ParkSheet key="park" session={n} onClose={closePark} />}</AnimatePresence>
+    </div>
+  );
+}
+
+/* ======================= Close ======================= */
+const SCORE_LABEL: Record<ScoreKey, string> = {
+  recall: 'Recall',
+  mc: 'Reading questions',
+  errors: 'Spot the error',
+  gaps: 'Fill the gap',
+  dictation: 'Dictation',
+  mixed: 'Mixed practice',
+  placement: 'Placement test',
+};
+const formatCoachScore = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format;
+
+function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () => void }) {
+  const active = useStore((s) => s.active) ?? EMPTY;
+  const parked = useStore((s) => s.parked);
+  const rec = active.rec;
+  const n = active.n;
+  const [rating, setRating] = useState<number | undefined>(rec.selfRating);
+  const minutes = Math.round(active.elapsed.reduce((a, b) => a + (b || 0), 0) / 60);
+  const open = parked.filter((p) => !p.done);
+  const nextN = n + 1;
+
+  const finish = () => {
+    chime('complete');
+    setState((st) => {
+      if (!st.active) return st;
+      const seconds = st.active.elapsed.reduce((a, b) => a + (b || 0), 0);
+      const record: SessionRecord = { ...st.active.rec, selfRating: rating, seconds, finishedAt: new Date().toISOString() };
+      return {
+        ...st,
+        records: st.active.practice ? st.records : { ...st.records, [n]: record },
+        active: undefined,
+      };
+    });
+    onFinish();
+  };
+  useKey((e) => {
+    if (e.key === 'Enter' && !isTyping(e) && !onControl(e)) finish();
+  }, [rating]);
+
+  const scores = (Object.keys(SCORE_LABEL) as ScoreKey[]).filter((k) => rec.score[k]);
+
+  return (
+    <motion.div className="stack-lg" variants={stagger(0.08, 0.05)} initial="hidden" animate="show">
+      <motion.div className="block-head" style={{ marginBottom: 0 }} variants={fadeUp}>
+        <div className="step">Session {n} complete</div>
+        <h1>{minutes > 0 ? `Nice work. That's ${minutes} minute${minutes === 1 ? '' : 's'} of English.` : 'Nice work.'}</h1>
+        <p className="es">Plan: {totalPlanned} min. Lo importante no es la perfección, es volver mañana.</p>
+      </motion.div>
+
+      {(scores.length > 0 || rec.speakScore || rec.writeScore) ? (
+        <motion.table className="data" variants={fadeUp}>
+          <motion.tbody variants={stagger(0.06, 0.1)} initial="hidden" animate="show">
+            {scores.map((k) => {
+              const [c, t] = rec.score[k]!;
+              return (
+                <motion.tr key={k} variants={rowIn}>
+                  <td className="muted">{SCORE_LABEL[k]}</td>
+                  <td className="num">
+                    {k === 'dictation' ? (
+                      <CountUp to={Math.round((c / Math.max(1, t)) * 100)} format={(v) => `${Math.round(v)}%`} />
+                    ) : (
+                      <>
+                        <CountUp to={c} /> / {t}
+                      </>
+                    )}
+                  </td>
+                </motion.tr>
+              );
+            })}
+            {rec.speakScore && (
+              <motion.tr variants={rowIn}>
+                <td className="muted">Speaking (ChatGPT)</td>
+                <td className="num">
+                  <CountUp to={rec.speakScore} format={formatCoachScore} /> / 5
+                </td>
+              </motion.tr>
+            )}
+            {rec.writeScore && (
+              <motion.tr variants={rowIn}>
+                <td className="muted">Writing (ChatGPT)</td>
+                <td className="num">
+                  <CountUp to={rec.writeScore} format={formatCoachScore} /> / 5
+                </td>
+              </motion.tr>
+            )}
+          </motion.tbody>
+        </motion.table>
+      ) : null}
+
+      <motion.div className="spread" variants={fadeUp}>
+        <span>How did today's session feel?</span>
+        <Scale label="Session rating" value={rating} onChange={setRating} />
+      </motion.div>
+
+      {open.length > 0 && (
+        <motion.div className="panel stack" variants={fadeUp}>
+          <h3>Parked thoughts</h3>
+          <p className="es">Ahora sí: decide qué hacer con cada idea que estacionaste.</p>
+          <div className="list">
+            {open.map((p) => (
+              <div className="list-row" key={p.id}>
+                <span className="grow">{p.text}</span>
+                <span className="small faint">{p.when.toLowerCase()}</span>
+                <button className="btn sm" onClick={() => setState((st) => ({ ...st, parked: st.parked.map((x) => (x.id === p.id ? { ...x, done: true } : x)) }))}>
+                  <Icon name="check" /> Done
+                </button>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+
+      {nextN <= TOTAL_SESSIONS && !active.practice && (
+        <motion.p className="muted" variants={fadeUp}>
+          Next time: Session {nextN}, {SESSIONS[nextN]?.title} <span className="faint">({sessionLabel(nextN)})</span>
+        </motion.p>
+      )}
+      <motion.div className="block-foot" variants={fadeUp}>
+        <MotionButton className="btn primary big" onClick={finish}>
+          Finish <span className="kbd">⏎</span>
+        </MotionButton>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+const rowIn = { hidden: { opacity: 0, x: -8 }, show: { opacity: 1, x: 0, transition: { duration: 0.3, ease } } };

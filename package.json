@@ -1,0 +1,25 @@
+{
+  "name": "english-daily",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 13-week guided English routine (40 min/day) for a fullstack developer. Runs locally in Chrome.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "validate": "tsx scripts/validate.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "motion": "^14.14.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

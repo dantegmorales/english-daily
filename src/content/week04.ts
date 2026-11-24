@@ -1,0 +1,160 @@
+export default String.raw`
+## S19 | What happens when you open a web page | tech
+READ:
+You type an address in the browser and press Enter. Less than a second later, the page appears. But what happens in between?
+
+First, the domain name is translated into an IP address. This is done by DNS, a system that works like a phone book for the internet. Then a connection is opened between your browser and the server, and because most sites use HTTPS, the connection is encrypted with TLS.
+
+Next, an HTTP request is sent to the server. On the server, the request is received by a web server or a load balancer, and it is passed to the application. In a NestJS app, for example, the request is processed by middleware, it is checked by guards, and finally it is handled by the controller method that matches the route.
+
+The application usually needs data, so a query is sent to the database. The results are returned to the controller, they are converted to JSON or HTML, and the response is sent back to the browser.
+
+Finally, the response is read by the browser. The HTML is parsed, the CSS and JavaScript files are downloaded, and the page is rendered on the screen. All of this is repeated many times every day, and most of the time nobody notices it.
+Q: What is the role of DNS? | It encrypts the connection | *It translates the domain name into an IP address | It renders the page
+Q: In a NestJS app, what finally handles the request? | The DNS server | *A controller method | The browser
+OPEN: Explain in two or three sentences what happens on the server after the request arrives. => The request is received by a web server and passed to the application. It is processed by middleware, checked by guards and handled by a controller. Then the data is read from the database and the response is sent back as JSON or HTML.
+V: domain name | nombre de dominio | the text address of a website, like example.com | The domain name is translated into an IP address.
+V: encrypted | cifrado, encriptado | changed into a secret code so others can't read it | HTTPS connections are encrypted.
+V: load balancer | balanceador de carga | a service that distributes requests between several servers | The load balancer sends each request to a free server.
+V: route | ruta | a URL pattern that is connected to a piece of code | The /orders route is handled by the OrdersController.
+V: to parse | analizar, interpretar (código o texto) | to read a text and understand its structure | The browser parses the HTML.
+V: to notice | notar, darse cuenta | to see or become aware of something | Most users never notice these steps.
+ERR: The domain name {is translate|is translated} into an IP address. // pasiva: be + participio (translated)
+ERR: The request {is handle|is handled} by a controller method. // pasiva: be + participio
+ERR: The page {renders by|is rendered by} the browser. // si dices "by" (quién lo hace), usa pasiva
+ERR: Most of the time nobody {notice|notices} it. // nobody → 3ª persona singular
+GAP: The connection ___ with TLS. = is encrypted | encrypt (passive)
+GAP: A query ___ to the database. = is sent | send (passive)
+GAP: The results ___ to JSON before they are sent. = are converted | convert (passive)
+GAP: The CSS and JavaScript files ___ by the browser. = are downloaded | download (passive)
+SPEAK: explain | Mrs. Patel, the owner of a small bakery who hired you to build her online shop | the developer of her website | Mrs. Patel asks: "Why is my website sometimes slow? What happens when a customer opens it?" Explain the journey of a request in simple words, without heavy technical terms. | Explain the steps in order using the passive voice (the request is sent…, the data is read…) and simple comparisons.
+WRITE: Explain in 4–5 sentences what happens when a user submits a login form in an app you know. Use at least three passive forms. => When the user clicks "Log in", the form data is sent to the /auth/login endpoint. The request is checked by a validation pipe. Then the password is compared with the hash that is stored in the database. If the password is correct, a token is generated and returned to the browser.
+
+## S20 | Authentication with JWT | tech
+READ:
+Authentication answers the question "Who are you?", and authorization answers "What are you allowed to do?". Many modern APIs handle authentication with JSON Web Tokens, or JWTs.
+
+The flow is simple. The user sends an email and a password to a login endpoint. The password is checked against a hash that is stored in the database; the real password is never stored. If the credentials are correct, a token is created and signed with a secret key. Then the token is returned to the client.
+
+A JWT has three parts: a header, a payload and a signature. The payload contains claims, such as the user ID and the expiration time. It is encoded, not encrypted, so anyone can read it. That is why sensitive data should never be put in a token.
+
+On every request after that, the token is sent in the Authorization header. The server verifies the signature, and if the token has been changed or has expired, the request is rejected with a 401 error.
+
+Tokens are usually given a short lifetime, for example fifteen minutes, and a refresh token is used to get a new one. If a token is stolen, the damage is limited, because it expires soon.
+Q: What is the difference between authentication and authorization? | There is no difference | *Authentication is about who you are; authorization is about what you can do | Authorization happens before authentication
+Q: Why should sensitive data never be put in a JWT payload? | Because the payload is deleted after login | *Because the payload is encoded, not encrypted, so anyone can read it | Because it makes the token too long
+OPEN: Why are tokens usually given a short lifetime? => Tokens are given a short lifetime because, if a token is stolen, the damage is limited: it expires soon. A refresh token is used to get a new one.
+V: credentials | credenciales | the information that proves who you are, like an email and a password | Please enter your credentials.
+V: hash | hash (resumen criptográfico) | a fixed value calculated from a password that can't be reversed | Only the hash is stored in the database.
+V: to sign | firmar | to add a signature that proves who created something | The token is signed with a secret key.
+V: claim | dato, atributo (del token) | a piece of information inside a token, like the user ID | The "exp" claim is the expiration time.
+V: to expire | expirar, caducar | to stop being valid after a time | The token expires in fifteen minutes.
+V: stolen | robado | taken without permission | A stolen token can be used by an attacker.
+ERR: The real password {is never store|is never stored}. // pasiva: be + participio
+ERR: The token {is send|is sent} in the Authorization header. // participio irregular: sent
+ERR: A JWT {is consisted of|consists of} three parts: a header, a payload and a signature. // "consist of" no se usa en voz pasiva
+ERR: Sensitive data should never {put|be put} in a token. // pasiva con modal: should be + participio
+GAP: The token ___ with a secret key. = is signed | sign (passive)
+GAP: The request ___ with a 401 error. = is rejected | reject (passive)
+GAP: A refresh token ___ to get a new access token. = is used | use (passive)
+GAP: Passwords should ___ in plain text. = never be stored, not be stored, never be saved, not be saved | store (passive)
+SPEAK: roleplay | Nadia, a security engineer doing a review of your login feature | the developer who built the authentication | Nadia asks how your login works: how passwords are stored, how tokens are created and sent, how long they last and what happens if one is stolen. | Describe the process with the passive voice and answer her security questions with confidence.
+WRITE: Write a short note for your team's documentation (4–5 sentences) explaining how users are authenticated in an app. => Users are authenticated with JWTs. When a user logs in, the password is compared with a bcrypt hash. If it is correct, an access token is generated and signed with our secret key. The token is sent in the Authorization header and it expires after fifteen minutes. A refresh token is used to get a new one.
+
+## S21 | NestJS modules, controllers and providers | tech
+READ:
+NestJS is a framework for building server-side applications with Node.js and TypeScript. Its architecture is inspired by Angular, and it is organized around three main building blocks: modules, controllers and providers.
+
+A module groups related features. For example, all the code about users is placed in a UsersModule. Every application has at least one module, the root module, which is usually called AppModule.
+
+Controllers are responsible for handling incoming requests. Each controller is decorated with @Controller(), and each method is connected to a route with decorators such as @Get() or @Post(). Controllers should stay thin: they receive the request, call a service and return the result.
+
+The business logic is written in providers, usually called services. A service is marked with @Injectable(), and it is injected into the controller through the constructor. This is called dependency injection: the controller doesn't create the service; it is created and provided by NestJS.
+
+Because of this structure, code is easier to test. In unit tests, a real service can be replaced by a mock. It is also easier to understand, because every file has a clear job.
+Q: What is the main job of a controller in NestJS? | To store data in the database | *To handle incoming requests and return the result | To group related features
+Q: What does "dependency injection" mean in the text? | The controller creates its own services | *The service is created and provided by NestJS, not by the controller | Services are written inside modules
+OPEN: Why is a NestJS app easier to test, according to the text? => Because of dependency injection, a real service can be replaced by a mock in unit tests. Also, every file has a clear job, so the code is easier to understand.
+V: architecture | arquitectura | the general structure of a system and how its parts work together | The architecture of NestJS is inspired by Angular.
+V: building block | componente básico, pieza | one of the basic parts that something is made of | Modules are the main building blocks of a Nest app.
+V: decorator | decorador | a special function that adds metadata or behavior to a class or method | @Get() is a decorator.
+V: thin | delgado, ligero | with very little code or logic | Keep your controllers thin.
+V: business logic | lógica de negocio | the rules of what the app does for the business | Business logic belongs in services.
+V: to inject | inyectar | to give an object to a class from outside | The service is injected into the controller.
+ERR: All the user code {is place|is placed} in the UsersModule. // pasiva: be + participio
+ERR: The business logic {written|is written} in services. // falta el verbo "be" en la pasiva
+ERR: The service {is create|is created} by NestJS. // participio: created
+ERR: Controllers should {staying|stay} thin. // should + verbo base
+GAP: Each method ___ to a route with a decorator. = is connected, is mapped, is linked, is bound | connect (passive)
+GAP: The service ___ into the controller through the constructor. = is injected | inject (passive)
+GAP: In unit tests, the real service can ___ by a mock. = be replaced | replace (passive)
+GAP: NestJS ___ by Angular. = is inspired, was inspired | inspire (passive)
+SPEAK: roleplay | Alex, a teammate pair programming with you on a call | a developer designing a new endpoint with Alex | You need to add a GET /orders/:id endpoint to an existing NestJS app. Discuss with Alex where each piece of code should go (module, controller, service), how the data is fetched and how errors are handled. | Think out loud, explain your decisions with the passive voice and ask Alex for his opinion.
+WRITE: Describe the structure of a NestJS feature you know (4–5 sentences). Mention the module, controller and service. => The products feature is organized in a ProductsModule. Requests to /products are handled by the ProductsController. The controller calls the ProductsService, where the business logic is written. The service is injected through the constructor, and the data is read from PostgreSQL with TypeORM.
+
+## S22 | How a package travels to your door | general
+READ:
+You click "Buy now" and, two days later, a box is left at your door. Behind that simple experience, a complex process is carried out by thousands of people and machines.
+
+First, your order is received by the online store and the payment is confirmed. Then the order is sent to a warehouse, where the products are picked from the shelves, often with the help of robots. The items are packed in a box, and a label with your address and a tracking number is printed and attached.
+
+Next, the package is loaded onto a truck and taken to a sorting center. There, thousands of packages are scanned and sorted by destination every hour. Your package is moved from one center to another until it reaches the local delivery station in your city.
+
+On the last day, the package is given to a driver. This part is called "the last mile", and it is the most expensive part of the whole process. When the package is delivered, a photo is often taken as proof.
+
+Sometimes things go wrong: a package is damaged, sent to the wrong address or lost. In that case, a claim must be opened with customer service, and a refund or a replacement is usually offered.
+Q: Why is "the last mile" important, according to the text? | It is the shortest part | *It is the most expensive part of the process | It is done by robots
+Q: What usually happens if a package is lost? | Nothing can be done | *A claim is opened and a refund or replacement is offered | The store closes the account
+OPEN: Choose three steps of the process and describe them with the passive voice. => First, the order is received and the payment is confirmed. Then the products are picked and packed in a warehouse. Finally, the package is delivered by a driver and a photo is taken as proof.
+V: warehouse | almacén, bodega | a large building where products are stored | The order was packed in a warehouse in Querétaro.
+V: tracking number | número de rastreo | a code to follow where a package is | Can you send me the tracking number?
+V: to sort | clasificar, ordenar | to put things into groups | Packages are sorted by destination.
+V: proof | prueba, comprobante | something that shows that a thing is true | A photo is taken as proof of delivery.
+V: damaged | dañado | broken or in bad condition | The box arrived damaged.
+V: refund | reembolso | money that is returned to you | I asked for a refund.
+ERR: My package {was deliver|was delivered} to the wrong address. // pasiva: participio delivered
+ERR: The items {packed|are packed} in a box. // las cosas no se empacan solas: pasiva
+ERR: The package {was lose|was lost} during the trip. // participio irregular: lose → lost
+ERR: The box {was arrived|arrived} damaged. // "arrive" no tiene pasiva
+GAP: Your order ___ by the online store. = is received | receive (passive)
+GAP: A label ___ and attached to the box. = is printed | print (passive)
+GAP: My package ___ yesterday, but nobody was at home. = was delivered | deliver (passive)
+GAP: Thousands of packages ___ every hour. = are scanned, are sorted, are processed | scan (passive)
+SPEAK: roleplay | an agent from an online store's customer service, on the phone | a customer whose package was marked as delivered but never arrived | Your package with a new keyboard was marked as "delivered" two days ago, but you never received it. Your neighbors don't have it either. Explain the situation and ask for a solution. | Explain what happened with the passive voice (it was marked as delivered, it was left…), stay polite and get a refund or a replacement.
+WRITE: Write a short complaint email (4–5 sentences) about a package that arrived damaged. => Hello, I am writing about order #48213. The package was delivered yesterday, but the box was damaged and the keyboard inside was broken. A photo of the box is attached. Could you please send a replacement or give me a refund? Thank you, Dante.
+
+## S23 | Database indexes in PostgreSQL | tech
+READ:
+Imagine a book with 1,000 pages and no index. If you want to find the word "transaction", every page must be read. A database table without an index works the same way: when you search for a row, the whole table is scanned. This is called a sequential scan, and it gets slower as the table grows.
+
+An index is a separate data structure that is used to find rows quickly. In PostgreSQL, the default type is a B-tree, which is very good for equality and range queries. An index is created with a simple command: CREATE INDEX idx_orders_customer_id ON orders (customer_id).
+
+Indexes are not free, though. Each index is stored on disk, and it must be updated every time a row is inserted, updated or deleted. Too many indexes can make writes slower.
+
+So which columns should be indexed? Usually, the columns that are used in WHERE clauses, in joins and in ORDER BY. Foreign keys are a common example.
+
+To check if an index is really used, the query can be run with EXPLAIN ANALYZE in front of it. It shows the plan that is chosen by PostgreSQL and the real execution time. If you see "Seq Scan" on a big table, an index might be missing.
+Q: What happens when you search a table without an index? | The index is created automatically | *The whole table is scanned | The query fails
+Q: Why can too many indexes be a problem? | They make reads slower | *Each index must be updated on every write, so writes become slower | PostgreSQL only allows one index per table
+OPEN: How can you check if PostgreSQL is using an index for a query? => You can run the query with EXPLAIN ANALYZE in front of it. It shows the plan that is chosen by PostgreSQL and the execution time. If you see a sequential scan on a big table, an index might be missing.
+V: index | índice | a data structure that helps a database find rows quickly | We added an index on the email column.
+V: to scan | recorrer, escanear | to read all the items one by one | Without an index, the whole table is scanned.
+V: to grow | crecer | to become bigger | The table grows by 10,000 rows a day.
+V: though | aunque, sin embargo (al final de frase) | however (used in informal speech, often at the end) | Indexes are not free, though.
+V: foreign key | clave foránea | a column that points to a row in another table | customer_id is a foreign key.
+V: execution time | tiempo de ejecución | how long it takes to run something | The execution time dropped to 5 ms.
+ERR: An index {is create|is created} with the CREATE INDEX command. // pasiva: participio created
+ERR: Every page {must read|must be read}. // pasiva con modal: must be + participio
+ERR: The query {was took|took} three seconds. // "take" aquí es activo: the query took
+ERR: The table {grow|grows} by 10,000 rows every day. // 3ª persona singular: grows
+GAP: Each index ___ on disk. = is stored, is saved, is kept | store (passive)
+GAP: The plan ___ by PostgreSQL is shown by EXPLAIN. = chosen, selected, picked | choose (participle)
+GAP: Foreign keys are often ___. = indexed | index (participle)
+GAP: An index must ___ every time a row is inserted. = be updated | update (passive)
+SPEAK: roleplay | Grace, an experienced DBA (database administrator) | a developer whose query is slow | The query that loads a customer's orders takes 3 seconds in production. Grace asks questions: what the query does, how big the table is, which columns are used in the WHERE clause, and if any indexes have been created. Together you decide what to do. | Describe the problem with the passive voice and technical vocabulary, and agree on a solution with Grace.
+WRITE: Write a short pull request description (4–5 sentences) for a migration that adds an index. => This migration adds an index on orders.customer_id. The orders page was slow because the whole table was scanned on every request. With the index, the query time dropped from 3 seconds to 15 ms in staging. The index is created concurrently, so writes to the table are not blocked during the migration.
+
+## S24 | Checkpoint 1: month one review | checkpoint
+TALK: Month one: what you have learned, which activities helped you most, and what is still difficult for you in English.
+MOCK: Month 1 speaking checkpoint | an experienced English examiner who also knows software development | Tell me about yourself and your current job. ;; Explain what happens when a user logs in to an app you have built. ;; Tell me about a bug you fixed: what happened and what you did. ;; How do you set up a new project? Give me the steps. ;; What have you learned this month, and what do you want to improve?
+`;

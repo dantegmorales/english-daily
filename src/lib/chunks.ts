@@ -1,0 +1,64 @@
+// Helpers for the Phrases feature (formulaic sequences / "chunks").
+import { CHUNKS, type Chunk, type ChunkGroup } from '../content/chunks';
+import { getState, addDays, today, type AppState, type Card } from './storage';
+
+/** Days since a fixed epoch, so the pick changes every calendar day. */
+function dayIndex(iso: string): number {
+  const [y, m, d] = iso.split('-').map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / 864e5);
+}
+
+/**
+ * Deterministic phrase of the day. Rotates through CHUNKS by day; prefers
+ * chunks that are not in the deck yet (falls back to any chunk).
+ */
+export function phraseOfTheDay(date: string = today(), s: AppState = getState()): Chunk | undefined {
+  if (!CHUNKS.length) return undefined;
+  const fresh = CHUNKS.filter((c) => !s.cards[c.id]);
+  const pool = fresh.length ? fresh : CHUNKS;
+  // Stable across the day even after adding it to the deck: base the pick on
+  // the full list, then step forward to the first chunk not in the deck.
+  const start = ((dayIndex(date) % CHUNKS.length) + CHUNKS.length) % CHUNKS.length;
+  for (let i = 0; i < CHUNKS.length; i++) {
+    const c = CHUNKS[(start + i) % CHUNKS.length];
+    if (pool.includes(c) || s.cards[c.id]?.created === date) return c;
+  }
+  return pool[0];
+}
+
+/** Cleans a phrase for answer matching: drops ellipses and end punctuation. */
+export function cleanPhrase(p: string): string {
+  return p
+    .replace(/…|\.\.\./g, ' ')
+    .replace(/[?!.,;:]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function chunkToCard(c: Chunk, session: number): Card {
+  return {
+    id: c.id,
+    kind: 'chunk',
+    front: `${c.es} — ${c.use}`,
+    back: c.phrase,
+    es: c.es,
+    example: c.example,
+    session,
+    box: 0,
+    due: addDays(today(), 1),
+    reps: 0,
+    lapses: 0,
+    created: today(),
+  };
+}
+
+export function groupChunks(g: ChunkGroup): Chunk[] {
+  return CHUNKS.filter((c) => c.group === g);
+}
+
+export function groupProgress(s: AppState, g: ChunkGroup) {
+  const list = groupChunks(g);
+  const inDeck = list.filter((c) => s.cards[c.id]).length;
+  const mastered = list.filter((c) => (s.cards[c.id]?.box ?? 0) >= 4).length;
+  return { total: list.length, inDeck, mastered };
+}

@@ -1,0 +1,244 @@
+// Ready-to-paste prompts for ChatGPT (Plus, no API). The project instructions
+// define the modes; each prompt also works on its own outside the project.
+import { SESSIONS, WEEKS, weekOf, TOTAL_SESSIONS } from '../content';
+import type { SessionContent } from '../content';
+import { phraseOfTheDay } from './chunks';
+
+const ME =
+  'About me: Spanish speaker from Mexico, around B1 level, fullstack developer (React, NestJS, PostgreSQL). I am preparing for job interviews in English and I want to be more fluent in everyday conversations.';
+
+export const FEEDBACK_FORMAT = `SCORE: x/5 — then one short line each for fluency, accuracy, vocabulary and task
+FIXES: my 3–5 most important mistakes, most important first, one per line, exactly like this:
+❌ what I said → ✅ better version
+PHRASES: 2 natural phrases I could have used
+TIP: one short tip for next time`;
+
+const vocabList = (s: SessionContent) => s.vocab.map((v) => v.term.replace(/^to /, '')).join(', ');
+
+function weekVocab(n: number): string {
+  const w = weekOf(n);
+  const terms: string[] = [];
+  for (let k = (w - 1) * 6 + 1; k <= w * 6; k++) SESSIONS[k]?.vocab.forEach((v) => terms.push(v.term.replace(/^to /, '')));
+  return terms.slice(0, 18).join(', ');
+}
+
+export function speakPrompt(s: SessionContent): string {
+  const sp = s.speak!;
+  const wk = WEEKS[weekOf(s.n) - 1];
+  const kindLine =
+    sp.kind === 'explain'
+      ? 'Ask me to explain, react like a real person, and ask natural follow-up questions when something is not clear.'
+      : sp.kind === 'interview'
+        ? 'Act as the interviewer: one question at a time, and one follow-up question when my answer is vague.'
+        : sp.kind === 'conversation'
+          ? 'Keep it natural and friendly, share a bit about yourself too, and keep the conversation going.'
+          : 'Stay in character the whole time and react realistically to what I say.';
+  return `[ROLEPLAY] Session ${s.n}: ${s.title}
+
+You are my English speaking partner. ${ME}
+
+Situation
+- You are: ${sp.aiRole}
+- I am: ${sp.userRole}
+- Context: ${sp.situation}
+- My goal: ${sp.goal}
+${sp.usesReading ? `\nReference reading\n${s.reading.join('\n\n')}\n` : ''}
+
+Rules
+1. Start now with your first line. ${kindLine}
+2. Speak at B1+ level. Keep your turns short (1–3 sentences) and ask one question at a time.
+3. Don't correct me during the conversation. If I get stuck, give me a hint, not the answer.
+4. Help me use these words: ${vocabList(s)}. Grammar of the week: ${wk.grammar}.${phraseRule()}
+5. After about 12 exchanges, or when I say "feedback", stop and reply with:
+${FEEDBACK_FORMAT}${phraseFeedback()}`;
+}
+
+/** Today's phrase of the day (Phrases feature), woven into the role-play. */
+function phraseRule(): string {
+  const c = phraseOfTheDay();
+  return c ? `\n   Phrase of the day: create one natural moment for me to use "${c.phrase}" during the role-play.` : '';
+}
+
+function phraseFeedback(): string {
+  const c = phraseOfTheDay();
+  return c ? `\nPHRASE OF THE DAY: say whether I used "${c.phrase}" and, if I did, whether I used it naturally.` : '';
+}
+
+export function mockPrompt(s: SessionContent): string {
+  const m = s.mock!;
+  const assessment = s.tag === 'diagnostic' || s.tag === 'checkpoint' || s.tag === 'final';
+  const qs = m.questions.map((q, i) => `${i + 1}. ${q}`).join('\n');
+  if (assessment) {
+    return `[ASSESSMENT] Session ${s.n}: ${m.kind}
+
+You are ${m.interviewer}. ${ME}
+
+Interview me with these questions, one at a time. Ask one short follow-up when my answer is too short. Don't correct me until the end.
+${qs}
+
+When we finish, or when I say "feedback", give me:
+LEVEL: an estimated CEFR level (A2, B1, B1+, B2, B2+, C1) for fluency, accuracy, vocabulary range, coherence and pronunciation (if we used voice), plus an overall level
+SCORE: x/5 overall
+FIXES: my 5 most important mistakes, one per line, exactly like this:
+❌ what I said → ✅ better version
+PRIORITIES: the 3 things I should practice most in the next month
+Be honest and specific. Start now with question 1.`;
+  }
+  return `[MOCK-INTERVIEW] Session ${s.n}: ${m.kind}
+
+You are ${m.interviewer}. ${ME}
+
+Run a realistic interview with these questions, one at a time:
+${qs}
+
+Rules
+1. Ask one question at a time and wait for my answer.
+2. If an answer is vague, ask one follow-up question (like a real interviewer would).
+3. Don't correct my English during the interview.
+4. For behavioral questions, expect the STAR structure (situation, task, action, result).
+5. When we finish, or when I say "feedback", reply with:
+${FEEDBACK_FORMAT}
+BETTER ANSWER: an improved version of my weakest answer (max 90 words), in natural spoken English.
+Start now with question 1.`;
+}
+
+export function evalPacket(s: SessionContent, open: { q: string; a: string }[], writing: string): string {
+  const wk = WEEKS[weekOf(s.n) - 1];
+  const partA = open.filter((o) => o.a.trim());
+  const lines = [
+    `[EVALUATE] Session ${s.n}: ${s.title}`,
+    `Grammar of the week: ${wk.grammar}`,
+    s.vocab.length ? `Target words: ${vocabList(s)}` : '',
+    '',
+  ];
+  partA.forEach((o, i) => {
+    lines.push(`PART A${partA.length > 1 ? i + 1 : ''} — comprehension question`, `Question: ${o.q}`, `My answer: """${o.a.trim()}"""`, '');
+  });
+  if ((partA.length || s.write?.usesReading) && s.reading.length) lines.push('REFERENCE READING', ...s.reading, '');
+  if (s.write) lines.push('PART B — writing task', `Task: ${s.write.prompt}`, `My answer: """${writing.trim()}"""`, '');
+  if (s.reference) lines.push(`Reference material: ${s.reference.title}`, ...s.reference.paragraphs, '');
+  lines.push(
+    'Please evaluate with the writing rubric.',
+    partA.length ? 'For Part A: one line saying if my answer is correct and complete.' : '',
+    'For Part B: start a new line with SCORE: x/5. Then give a corrected version of my text, then FIXES (❌ what I wrote → ✅ better version, one per line), PHRASES and TIP.',
+    s.tag === 'diagnostic' || s.tag === 'final' ? 'Also estimate my CEFR level for writing (A2, B1, B1+, B2, B2+, C1) and explain it in one sentence.' : '',
+  );
+  return lines.filter((l, i, arr) => !(l === '' && arr[i - 1] === '')).join('\n').trim();
+}
+
+export const PROJECT_NAME = 'English Coach';
+export const CHATGPT_URL = 'https://chatgpt.com/';
+
+export function getCoachProjectUrl(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  return value.trim().match(/^https:\/\/chatgpt\.com\/g\/g-p-[a-z0-9-]+\/project\/?(?=[?#]|$)/i)?.[0];
+}
+
+export const PROJECT_INSTRUCTIONS = `You are my English coach. I'm Dante, a Spanish-speaking (Mexico) fullstack developer (React, NestJS, PostgreSQL), around B1 level.
+My goals: (1) technical English for documentation, meetings and code reviews; (2) job interviews in English; (3) fluency in everyday conversation.
+
+I practice 40 minutes a day, Monday to Saturday, with a local app. The app gives me messages that start with a tag. Use the matching mode:
+[ROLEPLAY] Play the role described. Stay in character, short turns, one question at a time. No corrections until I say "feedback".
+[MOCK-INTERVIEW] Be the interviewer. One question at a time, one follow-up when an answer is vague. Feedback only at the end.
+[EVALUATE] Correct my written answers with the rubric in rubrics.md.
+[ASSESSMENT] Be an examiner. At the end, estimate my CEFR level per skill.
+
+Feedback format (always exactly like this, so I can paste it into my app):
+SCORE: x/5
+FIXES: 3–5 lines, most important first, each one like: ❌ what I said → ✅ better version
+PHRASES: 2 natural phrases I could use
+TIP: one short tip
+
+Rules:
+- Use natural, modern American English.
+- Be honest and specific. Don't praise everything; tell me what a native speaker would say.
+- Pay special attention to typical Spanish-speaker errors: missing -s, tenses, prepositions, articles, false friends, missing subjects ("Is important" → "It is important").
+- If I write in Spanish, answer in English and show me how to say what I wanted to say.
+- In voice mode, speak a little slower than normal, with clear pronunciation.
+- If I seem confused by a grammar point, add a short Spanish explanation in parentheses.
+- syllabus.md says what I study each week. Reuse that week's vocabulary when you can.`;
+
+export const LEARNER_PROFILE_MD = `# Learner profile — Dante
+
+- First language: Spanish (Mexico)
+- Current level (self-assessed): B1. I can have non-technical conversations but without much fluency.
+- Gaps: technical vocabulary; reading and writing the kind of sentences used in technical documentation; speaking fluently under pressure (interviews).
+- Job: fullstack developer — React, NestJS, PostgreSQL.
+- Goals for the next 3 months:
+  1. Pass job interviews in English (behavioral and technical).
+  2. Read documentation and write PRs, tickets and messages with confidence.
+  3. Be more fluent in everyday conversations (small talk, travel, social events).
+- Study routine: 40 minutes every evening, Monday to Saturday (Sunday off), following a 13-week plan.
+- How I learn best: short, structured blocks with a clear order and timer; I get distracted easily, so keep instructions short and one step at a time.
+- Feedback I want: honest, specific, short. Always include the FIXES lines in the format ❌ … → ✅ … so I can turn them into flashcards.
+`;
+
+export const RUBRICS_MD = `# Rubrics
+
+## Writing (score 1–5)
+- 5 — Clear and natural; almost no errors; good linking words; precise technical vocabulary; fully completes the task.
+- 4 — Clear; a few small errors that don't affect meaning; good vocabulary; completes the task.
+- 3 — Understandable; several errors (tenses, articles, prepositions); some unnatural phrases; mostly completes the task.
+- 2 — Hard to follow in places; frequent errors; limited vocabulary; partly completes the task.
+- 1 — Very difficult to understand; does not complete the task.
+
+## Speaking (score 1–5)
+- Fluency: speed, pauses, ability to keep going.
+- Accuracy: grammar and word choice.
+- Vocabulary: range and precision, including technical words.
+- Task: did I achieve the goal of the role-play or answer the question fully (e.g., STAR structure)?
+Give one overall score from 1 to 5, and one short line for each criterion.
+
+## CEFR quick reference (for [ASSESSMENT])
+- A2: simple sentences about familiar topics, frequent basic errors.
+- B1: can describe experiences and plans; errors in complex structures; limited range.
+- B1+: handles most work situations with some effort; explains problems and opinions.
+- B2: speaks with fluency and spontaneity on technical and general topics; few errors that don't block meaning.
+- C1: flexible, precise, natural; rare errors.
+`;
+
+export function syllabusMd(): string {
+  const lines = ['# Syllabus — 13 weeks (Monday to Saturday, 40 minutes)', ''];
+  for (const w of WEEKS) {
+    lines.push(`## Week ${w.n}: ${w.theme}`, `Grammar: ${w.grammar}`);
+    for (let n = (w.n - 1) * 6 + 1; n <= Math.min(w.n * 6, TOTAL_SESSIONS); n++) {
+      const s = SESSIONS[n];
+      if (!s) continue;
+      const vocab = s.vocab.length ? ` — words: ${s.vocab.map((v) => v.term).join(', ')}` : '';
+      lines.push(`- Session ${n}: ${s.title}${vocab}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+export const EXTRA_PROMPTS: { title: string; es: string; text: string }[] = [
+  {
+    title: 'Free conversation',
+    es: 'Charla libre de 10 minutos cuando te sobre tiempo',
+    text: `[ROLEPLAY] Free conversation
+
+You are a friendly colleague from the US. ${ME}
+Chat with me for about 10 minutes about my day, my work and my plans. Ask one question at a time, share a bit about yourself and keep it natural. Don't correct me until I say "feedback". Then reply with:
+${FEEDBACK_FORMAT}`,
+  },
+  {
+    title: 'Vocabulary check',
+    es: 'Repaso de las palabras de la semana con ChatGPT',
+    text: `[EVALUATE] Vocabulary check
+
+Quiz me on these words, one at a time. Give me a short definition or a sentence with a gap, and I will answer with the word. After 10 words, tell me which ones I should review and give me one example sentence for each.
+Words: {{WORDS}}`,
+  },
+  {
+    title: 'Explain it simply',
+    es: 'Practica explicar un concepto técnico a alguien no técnico',
+    text: `[ROLEPLAY] Explain it simply
+
+You are a curious friend who is not a developer. ${ME}
+Ask me to explain one technical concept that I choose (I will tell you which). Interrupt me naturally when something is not clear, like a real person. After 8 exchanges, or when I say "feedback", reply with:
+${FEEDBACK_FORMAT}`,
+  },
+];
+
+export { weekVocab };

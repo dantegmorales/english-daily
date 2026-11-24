@@ -1,0 +1,166 @@
+export default String.raw`
+## S67 | The STAR method | soft
+READ:
+"Tell me about a time when…" Behavioral questions are a big part of most interviews, especially at international companies. Interviewers believe that the way you acted in the past is the best predictor of how you will act in the future. The STAR method helps you answer these questions with a clear structure.
+
+S is for Situation. Give a little context: where you were working, what the project was and what was happening. For example: "Last year I was working at a fintech startup, and we were preparing a big release."
+
+T is for Task. Explain your responsibility: "I was responsible for the payments integration, which had to be ready in two weeks."
+
+A is for Action, and it is the most important part. Describe what you did, step by step, and use "I", not only "we". The interviewer wants to know your contribution. "First, I listed the risks. Then I proposed splitting the integration into two phases, and I organized daily check-ins with the bank's team."
+
+R is for Result. Finish with a concrete outcome, ideally with numbers, and what you learned. "As a result, we launched on time, and payment errors dropped by 30%. I learned that early communication with external teams saves a lot of time."
+
+A good STAR answer takes about two minutes. Prepare five or six stories before the interview: a conflict, a mistake, a success, a tight deadline and a time you helped someone. With small changes, they can answer most questions.
+Q: Why do interviewers ask behavioral questions? | To test your grammar | *Because past behavior is a good predictor of future behavior | To know your salary expectations
+Q: Which part of STAR is the most important, according to the text? | Situation | Task | *Action
+OPEN: Why should you use "I" and not only "we" in the Action part? => Because the interviewer wants to know your personal contribution. If you only say "we", they don't know what you did yourself.
+V: behavioral question | pregunta de comportamiento | an interview question about how you acted in a real situation | "Tell me about a conflict" is a behavioral question.
+V: predictor | indicador, predictor | something that helps you guess what will happen | Past behavior is a good predictor.
+V: responsible for | responsable de | having the duty to do or take care of something | I was responsible for the payments module.
+V: contribution | aportación, contribución | what you personally added to a result | What was your contribution?
+V: outcome | resultado | the final result of something | The outcome was a faster release.
+V: tight deadline | fecha límite muy ajustada | a deadline with very little time | We had a tight deadline.
+ERR: Last year I {was work|was working} at a fintech startup. // pasado continuo: was + -ing
+ERR: {As result|As a result}, we launched on time. // la expresión es "as a result"
+ERR: I was responsible {of|for} the payments integration. // responsible for
+ERR: We were preparing a release; {however we|however, we} didn't have enough testers. // however va seguido de coma
+GAP: While we ___ preparing the release, the bank changed its API. = were | be
+GAP: ___, I listed all the risks. Then I proposed two phases. = first, firstly, first of all | first / then / finally
+GAP: ___ a result, payment errors dropped by 30%. = as | as
+GAP: ___ the deadline was tight, we delivered on time. = although, even though, though, while | although / however
+SPEAK: interview | Megan, a recruiter at a US software company, in a behavioral interview | a candidate practicing STAR answers | Megan asks one behavioral question at a time: a time you had a tight deadline, a time you made a mistake, and a time you disagreed with a decision. After each answer, she asks one follow-up question. | Answer with the STAR structure, use narrative tenses (was working, had already…, then I…) and linkers (first, then, however, as a result).
+WRITE: Write a STAR answer (5–6 sentences) to "Tell me about a time you had a tight deadline." => Situation: last year I was working on an e-commerce app, and we were two weeks away from Black Friday. Task: I was responsible for the new checkout. Action: first, I listed the risks with the team. Then I proposed releasing the most important part first and moving the coupons feature to a later version. Result: as a result, we launched on time, and sales were 20% higher than the previous year.
+
+## S68 | A production outage | tech
+READ:
+On a Tuesday afternoon, about thirty minutes after a routine deployment, our support team started receiving messages: customers couldn't log in. Within ten minutes, the error rate on the authentication service had gone from almost zero to 40%.
+
+The on-call engineer, Daniela, rolled back the deployment immediately, but the errors didn't stop. That was the first surprise: the problem wasn't the new code. While she was checking the logs, she noticed that the database connection pool was full. Many requests were waiting for a connection, and eventually they timed out.
+
+After some investigation, the team found the root cause. The day before, a teammate had added a reporting job that ran a heavy query every hour. On Tuesday, the job ran at the same time as a marketing email campaign, so traffic was three times higher than usual. The heavy query kept connections busy, and the pool ran out of connections.
+
+Daniela stopped the reporting job, and the service recovered in two minutes. In total, the outage lasted 38 minutes.
+
+In the postmortem, the team didn't blame anyone. Instead, they agreed on three actions: move reporting queries to a read replica, add an alert when the pool is 80% full, and check the marketing calendar before scheduling heavy jobs. As Daniela said, "We hadn't imagined that two normal things could break the system together."
+Q: Why didn't the rollback fix the problem? | Because the rollback failed | *Because the problem wasn't the new code | Because Daniela rolled back the wrong service
+Q: What was the root cause of the outage? | A bug in the login page | *A heavy reporting job running during high traffic, which filled the connection pool | A marketing email with wrong links
+OPEN: What three actions did the team agree on in the postmortem? => They agreed to move reporting queries to a read replica, add an alert when the connection pool is 80% full, and check the marketing calendar before scheduling heavy jobs.
+V: outage | caída del servicio, interrupción | a period when a service is not working | The outage lasted 38 minutes.
+V: routine | rutinario | normal and regular | It was a routine deployment.
+V: to time out | agotar el tiempo de espera | to fail because something takes too long | The requests timed out after 30 seconds.
+V: root cause | causa raíz | the main, original cause of a problem | We found the root cause.
+V: to run out of | quedarse sin | to use all of something | The pool ran out of connections.
+V: to blame | culpar | to say that someone is responsible for something bad | A good postmortem doesn't blame anyone.
+ERR: While Daniela {checking|was checking} the logs, she noticed the problem. // pasado continuo completo: was + -ing (no omitas "was")
+ERR: The day before, a teammate {has added|had added} a reporting job. // algo anterior a otro pasado → pasado perfecto
+ERR: The service {was recovered|recovered} in two minutes. // recover aquí es intransitivo: sin pasiva
+ERR: The rollback didn't fix the errors, {although|so} the team looked for another cause. // consecuencia → so ("although" expresa contraste, no resultado)
+GAP: The pool ___ out of connections. = ran | run
+GAP: While she was checking the logs, she ___ that the pool was full. = noticed, saw, found, realized, discovered | notice
+GAP: A teammate ___ added a heavy job the day before. = had | have
+GAP: The team didn't blame anyone. ___, they agreed on three actions. = instead | instead
+SPEAK-READ: roleplay | the engineering team and a director, in a postmortem meeting | the engineer presenting the postmortem | Present the outage from the session reading (or a real one) to the team: timeline, impact, root cause and actions. The director asks follow-up questions, like "Why didn't the rollback work?" and "How will we prevent this?". | Tell the story in order with narrative tenses and linkers, stay blameless and finish with clear action items.
+WRITE-READ: Write the "Summary" of the postmortem from the reading below (4–5 sentences). Include what happened, why, how the service recovered and one action to prevent it. => Summary: on Tuesday afternoon, users couldn't log in for 38 minutes. A reporting job had started a heavy query while traffic was three times higher than usual because of an email campaign. As a result, the database connection pool ran out of connections. We stopped the job, and the service recovered within two minutes. We are moving reports to a read replica and adding a pool alert.
+
+## S69 | Writing good PR descriptions and tickets | tech
+READ:
+Developers often spend hours on the code and two minutes on the description. However, a pull request description is the first thing a reviewer reads, and a clear one can save the whole team a lot of time.
+
+A good description answers four questions. What does this change do? Why is it needed? How did you implement it? How can the reviewer test it? It also links to the ticket and includes screenshots when the change affects the UI.
+
+Compare these two descriptions. The first says only "Fix bug". The second says: "Fixes the duplicate orders problem (#482). When users double-clicked the Pay button, two requests were sent, so two orders were created. I disabled the button while the request is pending and added an idempotency key on the backend, so even if two requests arrive, only one order is saved. To test it, double-click Pay on staging and check that only one order appears." The second one takes three minutes to write, but the reviewer doesn't need to guess anything.
+
+Tickets follow similar principles. A good bug ticket includes the steps to reproduce, the expected result, the actual result and the environment. A good feature ticket explains the user problem, not only the solution, and lists clear acceptance criteria.
+
+Writing clearly is a skill that becomes even more important in remote teams, where your text often speaks for you before you do.
+Q: What four questions should a good PR description answer? | Who, where, when and how much | *What it does, why it is needed, how it was implemented and how to test it | Only what changed
+Q: How did the developer fix the duplicate orders problem? | By deleting duplicate orders every night | *By disabling the button while the request is pending and adding an idempotency key | By asking users not to double-click
+OPEN: What should a good bug ticket include? => A good bug ticket includes the steps to reproduce, the expected result, the actual result and the environment, for example the browser and the version.
+V: description | descripción | a text that explains what something is or does | Please add a description to your PR.
+V: to guess | adivinar | to try to give an answer without being sure | The reviewer shouldn't need to guess.
+V: pending | pendiente, en curso | waiting to be finished | The button is disabled while the request is pending.
+V: idempotency key | clave de idempotencia | a unique key that makes repeated requests have only one effect | We added an idempotency key to the payments API.
+V: acceptance criteria | criterios de aceptación | conditions a feature must meet to be considered done | The ticket has three acceptance criteria.
+V: actual result | resultado real | what really happens (not what you expected) | Actual result: the page shows a 500 error.
+ERR: The description is short; {however it|however, it} explains everything. // "however" + coma
+ERR: When users double-clicked, two orders {was|were} created. // "two orders" es plural → were
+ERR: The {actual|current} version of the app is 2.3. // actual = real/verdadero; actual (español) = current
+ERR: I disabled the button {for prevent|to prevent} duplicate requests. // propósito: to + verbo
+GAP: Two requests were sent, ___ two orders were created. = so, and | so / because
+GAP: ___ two requests arrive, only one order is saved. = even if, if, even when, when | even if
+GAP: Expected result: one order. ___ result: two orders. = actual | actual
+GAP: I added screenshots ___ the change affects the UI. = because, since, as | because / so
+SPEAK: roleplay | Grace, a reviewer who is reading your pull request on a call | the author explaining the PR | Your PR fixes the duplicate orders problem. Grace asks: what caused the bug, why you chose an idempotency key, how you tested it, and what would happen if the network failed after the order was saved. | Explain the change clearly with linkers (because, so, however, as a result) and tell the "story" of the bug in order.
+WRITE: Write a complete PR description (5–6 sentences) for a bug fix you made or can imagine. => Fixes the missing emails problem (#215). Users didn't receive the confirmation email when the email provider was slow, because the request timed out after five seconds. I moved the email to a background queue, so the checkout no longer waits for it. I also added three retries with a delay. To test it, create an order on staging and check the queue dashboard.
+
+## S70 | A memorable experience | general
+READ:
+Everyone has a story they love telling at dinners. Here is my favorite one.
+
+A few years ago, I was working at my first job, and my boss asked me to present our new app to a group of investors from Canada. It was my first presentation in English, and I was terrified. I had practiced for a whole week, and I had memorized every word.
+
+On the day of the presentation, everything started well. I was showing the login screen when, suddenly, the Wi-Fi in the meeting room stopped working. The app showed a big error message: "Network request failed." Everybody was looking at me. For a moment I couldn't remember a single word of English.
+
+Then something unexpected happened. One of the investors laughed and said, "Don't worry, this happens to us every week." Everybody laughed, and I relaxed. While my colleague was trying to fix the Wi-Fi, I stopped following my script and simply talked about the problem the app solved, why we had built it and what users had told us.
+
+Although the demo never worked that day, the investors liked the conversation, and they asked for a second meeting. Two months later, they invested in the company.
+
+I learned two lessons. First, always have a backup video of your demo. Second, people remember stories, not slides.
+Q: Why was the author terrified before the presentation? | Because the app didn't work | *Because it was their first presentation in English | Because the investors were angry
+Q: What happened after the Wi-Fi stopped working? | The meeting was cancelled | *An investor made a joke, and the author talked about the problem the app solved | The author showed a backup video
+OPEN: What two lessons did the author learn, and do you agree with them? => The author learned to always have a backup video of the demo and that people remember stories, not slides. I agree, because stories are easier to remember and they connect with people.
+V: terrified | aterrado, muy asustado | extremely afraid | I was terrified before my first talk.
+V: to memorize | memorizar | to learn something so you can remember it exactly | I had memorized every word.
+V: suddenly | de repente | quickly and unexpectedly | Suddenly, the Wi-Fi stopped working.
+V: unexpected | inesperado | not expected; surprising | Something unexpected happened.
+V: script | guion | the written text of what someone will say | I stopped following my script.
+V: to invest | invertir | to put money into something to get a profit | They invested in the company.
+ERR: I {was show|was showing} the login screen when the Wi-Fi stopped. // pasado continuo: was + -ing
+ERR: I had practiced for a week, {but|so} I knew every word. // resultado → so
+ERR: {Despite|Although} the demo never worked, they liked the conversation. // although + frase; despite + sustantivo/-ing
+ERR: Two months later, they invested {on|in} the company. // invest in
+GAP: I ___ practiced for a whole week before the presentation. = had | have
+GAP: While my colleague was fixing the Wi-Fi, I ___ about the problem. = talked, spoke, was talking, was speaking | talk
+GAP: ___ the demo didn't work, the investors liked the meeting. = although, even though, though | although / despite
+GAP: I was showing the login screen when, ___, the Wi-Fi stopped working. = suddenly, all of a sudden, unfortunately | suddenly / although
+SPEAK: conversation | Liam and Sophie, two international friends you meet at a conference dinner | yourself, telling a story | At dinner, everybody tells a funny or memorable story. Tell yours (real or invented): a trip, a first day at work, a presentation that went wrong… Then listen to theirs and react. | Tell your story with narrative tenses (was doing, had done, did) and linkers (suddenly, then, although, in the end), and react naturally to their stories (No way! That's hilarious!).
+WRITE: Write a short story (5–6 sentences) about a memorable day in your life. Use the past continuous, the past perfect and at least two linkers. => It was my first day at my first job, and I was very nervous. I had prepared my clothes the night before, but I had forgotten to charge my phone. While I was looking for the office, my phone died. I was completely lost, so I asked a woman for directions, and luckily she was going to the same building. In the end, she was my new manager, and we laughed about it for years.
+
+## S71 | Case study: a slow dashboard | tech
+READ:
+"Tell me about a performance problem you solved" is a very common interview question. Here is a real-style case study you can use as a model.
+
+Situation: our analytics dashboard, built with React and a NestJS API on PostgreSQL, was taking twelve seconds to load for large customers. Customers were complaining, and one of them had threatened to cancel their contract.
+
+First, I measured instead of guessing. The browser's network tab showed that the main API call took nine seconds, so the backend was the biggest problem. However, the React Profiler also showed that the charts re-rendered six times during the first load.
+
+On the backend, I ran EXPLAIN ANALYZE on the main query. It was scanning a table with 40 million events, because the filter on customer_id and date had no index. I added a composite index on those two columns, and the query went from eight seconds to 300 milliseconds. Then, since the dashboard showed data for the last 30 days and old data never changed, I created a daily summary table, which made the most common query even faster.
+
+On the frontend, I moved the date filter state into the filter component and memoized the chart data. As a result, the charts rendered only once.
+
+In the end, the dashboard loaded in under two seconds. The customer renewed their contract, and the summary-table approach became a pattern that we later reused in three other reports.
+Q: What did the author do first? | Added an index | *Measured instead of guessing | Rewrote the frontend
+Q: Why did the author create a daily summary table? | Because the index didn't work | *Because the dashboard showed the last 30 days and old data never changed | Because the customer asked for it
+OPEN: Summarize the result of the case study in two sentences, with numbers. => The dashboard went from twelve seconds to under two seconds. The main query went from eight seconds to 300 milliseconds, and the customer renewed their contract.
+V: case study | caso de estudio | a detailed description of a real situation | This case study is a good model for interviews.
+V: to complain | quejarse | to say that you are not happy with something | Customers were complaining about speed.
+V: to threaten | amenazar | to say you will do something bad if something doesn't change | They threatened to cancel the contract.
+V: composite index | índice compuesto | an index on two or more columns | We added a composite index on customer_id and date.
+V: summary table | tabla de resumen | a table that stores pre-calculated results | The summary table is updated every night.
+V: to renew | renovar | to continue a contract for another period | The customer renewed their contract.
+ERR: The main API call {take|took} nine seconds. // pasado simple irregular: took
+ERR: First, I measured {instead to guess|instead of guessing}. // instead of + -ing
+ERR: One customer {has threatened|had threatened} to cancel before I started. // anterior a otro pasado → had + participio
+ERR: The customer {renovated|renewed} their contract. // renovar un contrato = renew (renovate = remodelar)
+GAP: Customers ___ complaining about the dashboard. = were, had been | be
+GAP: The backend was the biggest problem; ___, the charts also re-rendered too often. = however | however / therefore
+GAP: ___ a result, the charts rendered only once. = as | as
+GAP: ___ the end, the dashboard loaded in under two seconds. = in | in
+SPEAK: interview | Daniel, a senior engineer in a technical-behavioral interview | a candidate telling a performance story | Daniel asks: "Tell me about a performance problem you solved." Then he asks follow-ups: How did you find the cause? What alternatives did you consider? How did you measure the result? What would you do differently? | Tell a clear STAR story with numbers, narrative tenses and linkers (first, then, however, as a result, in the end).
+WRITE: Write your own performance story (5–6 sentences), real or realistic, following STAR. => Situation: our product list took five seconds to load on mobile. Task: I was responsible for improving it before a sales campaign. Action: first, I measured with the Profiler and found that we were loading 2,000 products at once. Then I added pagination on the API and virtualization in the list. Result: as a result, the page loaded in under one second, and the conversion rate increased by 8%.
+
+## S72 | Review & mock: Full interview | review
+TALK: Tell the story of your best project as a STAR answer: situation, task, action and result.
+MOCK: Full interview (technical + behavioral) | Rachel, an engineering manager, in a final-round interview | Tell me about yourself in two minutes. ;; Tell me about a time something went wrong in production. ;; How would you design the backend for a simple booking app? ;; Tell me about a performance problem you solved. ;; Why should we hire you? ;; Do you have any questions for me?
+`;

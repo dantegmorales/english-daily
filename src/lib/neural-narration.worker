@@ -1,0 +1,94 @@
+// KittenTTS Nano INT8 from KittenML (Apache-2.0).
+const modelBase = 'https://huggingface.co/KittenML/kitten-tts-nano-0.8-int8/resolve/84781d74e29ee25217551556398b42f80593a813/';
+const ortBase = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
+const symbols = '$;:,.!?¡¿—…"«»"" ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz' +
+  "ɑɐɒæɓʙβɔɕçɗɖðʤəɘɚɛɜɝɞɟʄɡɠɢʛɦɧħɥʜɨɪʝɭɬɫɮʟɱɯɰŋɳɲɴøɵɸθœɶʘɹɺɾɻʀʁɽʂʃʈʧʉʊʋⱱʌɣɤʍχʎʏʑʐʒʔʡʕʢǀǁǂǃˈˌːˑʼʴʰʱʲʷˠˤ˞↓↑→↗↘'̩'ᵻ";
+const ids = new Map(Array.from(symbols, (symbol, i) => [symbol, i]));
+
+const cache = new Promise((resolve) => {
+  try {
+    const request = indexedDB.open('english-daily-voices', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('assets');
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = request.onblocked = () => resolve(null);
+  } catch {
+    resolve(null);
+  }
+});
+
+async function modelAsset(filename) {
+  const url = modelBase + filename;
+  const db = await cache;
+  const cached = db && await new Promise((resolve) => {
+    const read = db.transaction('assets').objectStore('assets').get(url);
+    read.onsuccess = () => resolve(read.result);
+    read.onerror = () => resolve(null);
+  }).catch(() => null);
+  if (cached instanceof ArrayBuffer) return cached;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Voice asset unavailable');
+  const data = await response.arrayBuffer();
+  try {
+    db?.transaction('assets', 'readwrite').objectStore('assets').put(data, url);
+  } catch {
+    // The current tab can still use the downloaded model.
+  }
+  return data;
+}
+
+async function loadVoice() {
+  const [ort, { phonemize }, { unzipSync }, model, voices] = await Promise.all([
+    import(ortBase + 'ort.wasm.min.mjs'),
+    import('https://cdn.jsdelivr.net/npm/phonemizer@1.2.1/+esm'),
+    import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/+esm'),
+    modelAsset('kitten_tts_nano_v0_8.onnx'),
+    modelAsset('voices.npz'),
+  ]);
+  ort.env.wasm.numThreads = 1;
+  ort.env.wasm.wasmPaths = ortBase;
+  const session = await ort.InferenceSession.create(model, { executionProviders: ['wasm'] });
+  const name = 'expr-voice-2-f.npy';
+  const voice = unzipSync(new Uint8Array(voices), { filter: (file) => file.name === name })[name];
+  const header = new DataView(voice.buffer, voice.byteOffset, voice.byteLength);
+  const offset = 10 + header.getUint16(8, true); // NumPy v1 header
+  const styles = new Float32Array(voice.slice(offset).buffer);
+  return { session, Tensor: ort.Tensor, phonemize, styles };
+}
+
+async function render(text, engine) {
+  const { session, Tensor, phonemize, styles } = engine;
+  const pronunciation = text.replace(/README\.md/gi, 'read me dot M D')
+    .replace(/\bREADME\b/gi, 'read me')
+    .replace(/\bnpm\b/gi, 'N P M')
+    .replace(/\bNestJS\b/g, 'Nest J S')
+    .replace(/\bDATABASE_URL\b/g, 'database U R L');
+  const parts = pronunciation.split(/(\s*[;:,.!?—…"()\[\]]+\s*)/u);
+  const sounds = await Promise.all(parts.map(async (part, i) =>
+    i % 2 || !part.trim() ? part : (await phonemize(part, 'en-us')).join(' ')));
+  const phonemes = (sounds.join('').match(/[\p{L}\p{N}_]+|[^\p{L}\p{N}_\s]/gu) ?? []).join(' ');
+  const tokens = [0, ...Array.from(phonemes, (symbol) => ids.get(symbol)).filter((id) => id !== undefined), 10, 0];
+  const width = 256;
+  const offset = Math.min(pronunciation.length, styles.length / width - 1) * width;
+  const outputs = await session.run({
+    input_ids: new Tensor('int64', BigInt64Array.from(tokens, BigInt), [1, tokens.length]),
+    style: new Tensor('float32', styles.slice(offset, offset + width), [1, width]),
+    speed: new Tensor('float32', Float32Array.of(0.8), [1]),
+  });
+  const samples = outputs[session.outputNames[0]].data;
+  if (!samples.length || !Number.isFinite(samples[0])) throw new Error('The voice returned invalid audio');
+  return samples.length > 24000 ? samples.slice(0, -5000) : samples;
+}
+
+let engine;
+let queue = Promise.resolve();
+self.onmessage = ({ data: { id, text } }) => {
+  queue = queue.then(async () => {
+    try {
+      engine ??= await loadVoice();
+      const samples = await render(text, engine);
+      self.postMessage({ id, samples }, [samples.buffer]);
+    } catch {
+      self.postMessage({ id });
+    }
+  });
+};

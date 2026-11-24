@@ -1,0 +1,170 @@
+export default String.raw`
+## S73 | Researching a company before an interview | soft
+READ:
+One of the easiest ways to stand out in an interview is to show that you have done your homework. Recruiters often say that many candidates can't explain what the company actually does.
+
+Start with the basics: the product, the customers and the business model. Who pays, and for what? Then look at the company's engineering blog, if it has one, and its public repositories on GitHub. They tell you a lot about the tech stack and the culture. Glassdoor reviews and LinkedIn profiles of people on the team can also help, but remember that reviews are often written by very happy or very unhappy people.
+
+Next, read the job description again, slowly. Underline the skills they mention more than once, and prepare one example from your experience for each of them.
+
+Finally, prepare your own questions. At the end of almost every interview, the interviewer asks, "Do you have any questions for us?" Saying "No, I think everything is clear" is a missed opportunity. Good questions show interest and help you decide if you really want the job: "What does a typical week look like for this role?", "How do you measure success in the first three months?", "What is the biggest technical challenge the team is facing right now?"
+
+A recruiter once told me that the best candidate she had interviewed that year had asked her what the team had learned from its last failed project. "That question told me more about him than his whole CV," she said.
+Q: According to the text, why should you be careful with Glassdoor reviews? | Because they are always fake | *Because they are often written by very happy or very unhappy people | Because they are only about salaries
+Q: Why is "No, I think everything is clear" a bad answer at the end of an interview? | Because it is rude | *Because it is a missed opportunity to show interest and learn about the job | Because interviewers want you to talk about salary
+OPEN: Write two questions you would like to ask an interviewer, and explain why. => I would ask, "What does a typical week look like for this role?", because I want to understand my daily work. I would also ask, "What is the biggest technical challenge the team is facing right now?", because it shows interest and tells me what I would work on.
+V: to stand out | destacar, sobresalir | to be easy to notice because you are better or different | Good questions help you stand out.
+V: to do your homework | hacer la tarea, prepararse | to prepare by finding information before something | Do your homework before the interview.
+V: business model | modelo de negocio | the way a company makes money | What is their business model?
+V: to underline | subrayar | to draw a line under words to mark them | Underline the skills they mention.
+V: missed opportunity | oportunidad perdida | a chance that you didn't use | Not asking questions is a missed opportunity.
+V: to face | enfrentar | to deal with a difficult situation | What challenges is the team facing?
+ERR: Last year the recruiter said that she {can't|couldn't} find good candidates, but now her team is complete. // estilo indirecto: can → could (la situación ya cambió, así que hay que retroceder el tiempo)
+ERR: She told {to me|me} that he was the best candidate. // told + persona (sin "to")
+ERR: She said the team {will|would} grow the following year. // estilo indirecto: will → would (y next year → the following year)
+ERR: She asked me {what was my experience|what my experience was} with NestJS. // en preguntas indirectas no se invierte el orden
+GAP: The recruiter ___ me that the team was growing. = told, informed | tell / say
+GAP: She ___ that the role was fully remote. = said, mentioned, explained, confirmed | tell / say
+GAP: He asked me if I ___ experience with Docker. = had | have
+GAP: They asked what my salary expectations ___. = were | be
+SPEAK: interview | Nina, an engineering manager at the end of an interview | a candidate asking questions | Nina says: "We have ten minutes left. Do you have any questions for me?" Ask at least four good questions about the role, the team, the technology and how success is measured. React to her answers with follow-up questions. | Ask well-formed direct and indirect questions (Could you tell me how…? I was wondering if…), listen and follow up.
+WRITE: Write a short note (4–5 sentences) reporting what a recruiter told you about a job, using reported speech. => The recruiter told me that the role was for a fullstack developer with React and NestJS. She said that the team had eight developers and worked with US clients. She also said they were looking for someone who could start in January. Finally, she asked me if I had experience with Docker, and I said yes.
+
+## S74 | Salary and benefits | soft
+READ:
+For many developers, talking about money is the most uncomfortable part of the hiring process, especially in a second language. But a little preparation makes a big difference.
+
+First, know your number. Research salaries for your role, level and stack, and decide on a range before the first call. If you are applying to international companies, find out whether they pay in dollars, whether you would be an employee or a contractor, and who pays taxes.
+
+When a recruiter asks, "What are your salary expectations?", you have two options. You can give a range, for example "Based on my research and experience, I'm looking for something between 3,500 and 4,200 dollars a month." Or you can politely ask them first: "Could you share the budget for this role?" Both are acceptable. What you should avoid is a number that is much lower than the market, because it is very hard to go up later.
+
+Remember that salary is only part of the offer. Benefits can include health insurance, paid vacation, a budget for courses or equipment, bonuses and flexible hours.
+
+When you receive an offer, you don't have to answer immediately. "Thank you, I'm very excited about the offer. Could I have until Friday to review it?" is a completely normal answer. If you want to negotiate, be specific and positive: "I'm very interested. Would there be any flexibility on the base salary? Based on my experience with NestJS and PostgreSQL, I was expecting something closer to 4,000."
+Q: What should you do before the first call with a recruiter? | Accept any number | *Research salaries and decide on a range | Ask for the highest salary in the market
+Q: Why should you avoid giving a number that is much lower than the market? | Because it is illegal | *Because it is very hard to go up later | Because recruiters don't like ranges
+OPEN: Answer the question "What are your salary expectations?" politely, with a range and a reason. => Based on my research and my experience with React, NestJS and PostgreSQL, I'm looking for something between 3,500 and 4,200 dollars a month. Of course, I'm also interested in hearing about the benefits.
+V: salary expectations | expectativas salariales | the salary you hope to receive | What are your salary expectations?
+V: range | rango | the amounts between a minimum and a maximum | I'm looking for a range of 3,500 to 4,200.
+V: contractor | contratista (independiente) | a person who works for a company but is not an employee | I would work as a contractor.
+V: benefits | prestaciones, beneficios | extra things you receive from a job besides salary | The benefits include health insurance.
+V: to negotiate | negociar | to discuss to reach an agreement | It's normal to negotiate an offer.
+V: flexibility | flexibilidad | the ability to change or adapt | Is there any flexibility on the salary?
+ERR: The recruiter asked me what {were my salary expectations|my salary expectations were}. // pregunta indirecta: sin invertir
+ERR: Yesterday the recruiter told me she {is|was} too busy to talk, so we moved the call to today. // estilo indirecto: is → was (ya no es verdad, así que el tiempo retrocede)
+ERR: The offer includes {a health insurance|health insurance}. // insurance es incontable
+ERR: I'm looking {something|for something} between 3,500 and 4,200 dollars a month. // buscar = look for
+GAP: The recruiter asked if I ___ work as a contractor. = would, could, can, wanted to | will / would
+GAP: She told me that the salary ___ paid in dollars. = was, is, would be | be
+GAP: Could I have until Friday ___ review the offer? = to | to
+GAP: Would there be any ___ on the base salary? = flexibility | flexible (noun)
+SPEAK: roleplay | Karen, a recruiter at a US company, calling to make you a job offer | a candidate who received an offer | Karen offers you a senior developer role: 3,600 dollars a month as a contractor, ten days of paid vacation and a 500-dollar course budget. You expected around 4,000. Thank her, ask questions about the offer and negotiate politely. | Ask clarifying questions, negotiate with polite language (Would there be any flexibility…? Based on my experience…, I was expecting…) and agree on next steps.
+WRITE: Write a polite email (4–5 sentences) negotiating a job offer. => Hi Karen, thank you very much for the offer; I'm really excited about joining the team. Before I accept, I would like to discuss the base salary. Based on my experience with React, NestJS and PostgreSQL, I was expecting something closer to 4,000 dollars a month. Would there be any flexibility on this? I'm happy to talk this week. Best regards, Dante.
+
+## S75 | Reporting what was said in a meeting | soft
+READ:
+After a meeting with a client, someone always has to tell the rest of the team what happened. In English, this means using reported speech: telling other people what someone said, asked or decided.
+
+The basic idea is simple. When the reporting verb is in the past, the tenses usually go one step back. If the client said, "We need the report by Friday," you tell your team, "The client said they needed the report by Friday." "We have changed our priorities" becomes "They said they had changed their priorities," and "We will send the designs" becomes "They said they would send the designs."
+
+Questions change their structure. "When can you deliver it?" becomes "She asked when we could deliver it." Notice that there is no question mark and no inversion. Yes/no questions use if or whether: "Do you use TypeScript?" becomes "He asked if we used TypeScript."
+
+You don't always need to change the tense, though. If the information is still true, many speakers keep the present: "The client said they need the report by Friday" is also correct, especially if Friday hasn't come yet.
+
+Reporting verbs help you be precise. Instead of repeating "said", you can use explained, mentioned, suggested, promised, confirmed or complained. For example: "The client confirmed the budget, but she complained that the last release had too many bugs." A short, accurate summary like this is one of the most useful things a developer can write after a meeting.
+REFERENCE: Acme client call notes
+"We're happy with the new dashboard."
+
+"We found two bugs in the PDF reports. Can you fix them this week?"
+
+"We'll increase the budget for Q2."
+
+"Can you deliver the mobile app by March?"
+Q: What happens to "will" in reported speech when the reporting verb is in the past? | It doesn't change | *It usually becomes "would" | It becomes "had"
+Q: How do yes/no questions work in reported speech? | They keep the question mark | *They use "if" or "whether" | They use "that"
+OPEN: Report this sentence from a client: "We have changed our priorities and we will send the new designs next week." => The client said that they had changed their priorities and that they would send the new designs the following week.
+V: reported speech | estilo indirecto | telling what someone said without using their exact words | Reported speech is useful for meeting notes.
+V: priority | prioridad | something that is more important than other things | The client changed their priorities.
+V: whether | si (en preguntas indirectas) | used like "if" to introduce a yes/no question | She asked whether we used TypeScript.
+V: to mention | mencionar | to say something briefly | He mentioned a problem with the invoices.
+V: to confirm | confirmar | to say that something is true or definite | The client confirmed the budget.
+V: summary | resumen | a short description of the main points | I'll send a summary after the meeting.
+ERR: The client asked us {don't change|not to change} the design. // peticiones en estilo indirecto: ask/tell + (not) to + verbo
+ERR: She asked when {could we|we could} deliver it. // pregunta indirecta: sin invertir
+ERR: He asked {that|if} we used TypeScript. // pregunta sí/no → if / whether
+ERR: The client {said me|told me} that the budget was approved. // told me (no "said me")
+GAP: She ___ us that the designs were ready. = told, informed | tell / say
+GAP: The client said they ___ send the designs the following week. = would, could | will (reported)
+GAP: He asked ___ we could start in January. = if, whether | if / whether
+GAP: She ___ that the last release had too many bugs. = complained, said, mentioned, explained, felt, thought | complain
+SPEAK: roleplay | your team (played by the AI as Laura, the team lead) in a short meeting | the developer who attended the client meeting | You just had a call with an important client. They said they wanted a dark mode, that they had found two bugs in the reports, that they would increase the budget, and they asked if the team could deliver by March. Report all this to Laura and answer her questions. | Use reported speech correctly (They said that…, She asked if…, They told me…) and a variety of reporting verbs.
+WRITE: Use the Acme call notes below. Write a short meeting summary (4–5 sentences) for your team using reported speech. => Summary of today's call with Acme: the client said they were happy with the new dashboard. However, they mentioned two bugs in the PDF reports and asked if we could fix them this week. They also confirmed that they would increase the budget for Q2. Finally, they asked whether we could deliver the mobile app by March.
+
+## S76 | Small talk at a tech conference | general
+READ:
+Networking events can be scary, especially when you are not a native speaker. But small talk follows patterns, and patterns can be learned.
+
+The easiest way to start a conversation is to comment on the shared situation: "How did you like the last talk?", "Is this your first time at this conference?" or "Do you know if the next session is in this room?" These questions are safe, friendly and easy to answer.
+
+Once the conversation starts, keep it going with open questions, the ones that can't be answered with yes or no: "What are you working on these days?", "How did you get into machine learning?" Listen carefully and connect your next question to their answer. People feel interesting when you remember what they said.
+
+Share something about yourself too, so it doesn't feel like an interview. Short stories work better than lists: instead of "I'm a fullstack developer," try "I'm a fullstack developer. Right now I'm building a booking app for gyms, which has been really fun."
+
+It is also important to know how to finish a conversation politely: "It was great talking to you. I'm going to grab a coffee before the next talk. Are you on LinkedIn?" Then connect the same day and mention something you talked about.
+
+Finally, remember that most people at these events feel a little nervous, too. If you ask the first question, you are doing them a favor.
+Q: What is the easiest way to start a conversation, according to the text? | Talk about your salary | *Comment on the shared situation | Give your business card immediately
+Q: Why should you share short stories instead of lists? | Because lists are rude | *Because stories are more interesting and it doesn't feel like an interview | Because people don't like questions
+OPEN: Write an opening question, a follow-up question and a polite way to end a conversation at a conference. => Opening: "Is this your first time at this conference?" Follow-up: "Oh, nice! What are you working on these days?" Ending: "It was great talking to you. I'm going to grab a coffee before the next talk. Are you on LinkedIn?"
+V: networking | hacer contactos, networking | meeting people to build professional relationships | Networking helped me find my last job.
+V: native speaker | hablante nativo | a person who learned a language as a child | I'm not a native speaker, but I speak well.
+V: shared | compartido | experienced or used by more than one person | Comment on the shared situation.
+V: open question | pregunta abierta | a question that can't be answered with yes or no | Ask open questions.
+V: to grab (a coffee) | ir por (un café) | to get something quickly | Let's grab a coffee after the talk.
+V: to do (someone) a favor | hacerle un favor (a alguien) | to help someone | If you start the conversation, you do them a favor.
+ERR: It was great {to talking|talking} to you. // "It was great talking…" (o "great to talk")
+ERR: Hi, I'm Dante. Nice to {know you|meet you}! // al conocer a alguien: "Nice to meet you" (know = conocer bien a alguien)
+ERR: She asked me {where did I work|where I worked}. // pregunta indirecta: sin invertir
+ERR: Most people {feels|feel} a little nervous at these events. // "people" es plural → feel
+GAP: Is this your first time ___ this conference? = at, attending | at / in / on
+GAP: What are you working ___ these days? = on | on
+GAP: It was great ___ to you. = talking, to talk, speaking, to speak | talk
+GAP: I'm going to ___ a coffee before the next talk. = grab, get, have, buy | grab
+SPEAK: conversation | Priya, a developer from India you meet during a coffee break at a big tech conference in Austin | yourself, a fullstack developer from Mexico | It's the coffee break after a talk about AI and web development. Start the conversation, find out what Priya does, share something interesting about your work, and end the conversation politely, asking to connect on LinkedIn. | Use safe openers, open questions and short stories, then finish the conversation naturally.
+WRITE: Write a LinkedIn connection message (3–4 sentences) to someone you met at a conference. => Hi Priya! It was great talking to you at the coffee break after the AI talk. I really liked your idea of using Playwright for visual tests, and I'm going to try it in my project. Let's stay in touch!
+
+## S77 | Walk me through your CV | soft
+READ:
+"Walk me through your CV" is often the first question in an interview, and it sets the tone for everything that follows. The goal is not to read your CV aloud. It is to tell the story of your career in about two minutes, so the interviewer understands who you are and why you are a good fit.
+
+A simple structure works well: past, present, future. Start with a short line about how you started: "I studied computer systems in Puebla, and I got my first job as a frontend developer in 2019." Then move quickly to your most relevant experience, with one or two achievements per job. Use numbers when you can: "I led the migration from a PHP monolith to NestJS, which reduced response times by 60%."
+
+Next, describe your present: what you are doing now and what you are good at. Finally, connect your story to the job: "Now I'm looking for a role in an international team where I can work on bigger products, and that's why this position caught my attention."
+
+Practice the story out loud several times, but don't memorize it word by word, or it will sound like a robot. Keep a few key phrases in mind and let the rest flow.
+
+Your portfolio and your GitHub can support the story. Choose two or three projects you can explain in depth: the problem, your decisions, the trade-offs and what you would do differently. A small project that you can explain well is worth more than ten tutorials you copied.
+Q: What is the goal of "Walk me through your CV"? | To read your CV aloud | *To tell the story of your career in about two minutes | To list every technology you know
+Q: Why shouldn't you memorize the story word by word? | Because you will forget it | *Because it will sound like a robot | Because the interviewer will interrupt you
+OPEN: Write the "future" part of your story: why are you looking for a new role, and why this kind of company? => Now I'm looking for a role in an international team where I can work on bigger products and grow as a fullstack developer. I want to keep working with React and NestJS, and I'd like to improve my system design skills.
+V: to walk (someone) through | explicar paso a paso | to explain something step by step | Can you walk me through your CV?
+V: to set the tone | marcar la pauta | to establish the general feeling for what comes next | The first answer sets the tone.
+V: good fit | buen candidato, encajar bien | a person who matches the role and the team | Explain why you are a good fit.
+V: achievement | logro | something good you did with effort | Mention one achievement per job.
+V: to catch (someone's) attention | llamar la atención | to make someone notice something | This position caught my attention.
+V: in depth | a fondo | in detail | Choose projects you can explain in depth.
+ERR: I {have studied|studied} computer systems from 2014 to 2018. // periodo terminado → pasado simple
+ERR: I'm looking for a role {where I can to work|where I can work} on bigger products. // can + verbo base
+ERR: I {work|have been working} with React since 2019. // algo que empezó en el pasado y sigue (since/for) → present perfect (continuous), no presente simple
+ERR: This position {called my attention|caught my attention}. // "llamar la atención" = catch someone's attention
+GAP: I ___ my first job as a frontend developer in 2019. = got, started, found, landed, began | get
+GAP: Since then, I ___ worked with React, NestJS and PostgreSQL. = have | have
+GAP: I led the migration, ___ reduced response times by 60%. = which | which / that
+GAP: Now I'm looking for a role ___ I can grow. = where, in which | where / which
+SPEAK: interview | Rachel, an engineering manager at a US company, starting a final interview | a candidate | Rachel starts with "Walk me through your CV." After your story, she asks about one achievement in depth, why you want to leave your current job, and which project on your GitHub you are most proud of. | Tell your career story (past → present → future) in about two minutes with numbers, then answer the follow-ups with confidence.
+WRITE: Write your full "Walk me through your CV" answer (6–8 sentences): past, present and future. => I studied computer systems in Puebla, and I got my first job as a frontend developer in 2019. In that job I built dashboards with React and learned a lot about performance. In 2021 I moved to a fullstack role, where I started working with NestJS and PostgreSQL. I led the migration of our reports module, which reduced response times by 60%. Now I work on a booking platform and I mentor two junior developers. I'm looking for an international team where I can work on bigger products, and that's why this position caught my attention.
+
+## S78 | Final assessment & celebration | final
+TALK: Your three months: where you started, what you have learned, what changed in your English, and what you are going to do next.
+MOCK: Final speaking assessment | an experienced English examiner who also knows software development | Walk me through your CV. ;; Explain how an app you built works, from the request to the database. ;; Tell me about a time something went wrong and what you did (STAR). ;; What would you do if your API suddenly received ten times more traffic? ;; Tell me what a client or manager said to you recently and how you responded. ;; What are your goals for the next year?
+`;

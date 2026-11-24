@@ -1,0 +1,138 @@
+export default String.raw`
+## S2 | Reading a README | tech
+READ:
+Most projects on GitHub have a file called README.md. It is the first thing a new developer reads, so a good README answers three questions: what does this project do, how do I install it, and how do I use it?
+
+A typical README starts with a short description, for example: "Taskly is a small web app that helps teams track daily tasks." Then it lists the prerequisites, such as Node.js 20 or a running PostgreSQL database. After that, the installation section shows the commands you need to run, usually inside a code block.
+
+The usage section explains the main features, often with examples and screenshots. Many READMEs also have a section about environment variables, because the app does not work without them.
+
+Good READMEs are short and clear. They use the present simple to describe how things work: "The script creates a test user" or "The server listens on port 3000." If something is changing, the authors may add a note: "We are currently rewriting the API, so some endpoints are deprecated."
+
+Right now, our team is updating the README of our main project, and I am writing the troubleshooting section.
+REFERENCE: Taskly README.md
+Overview — Taskly is a small web app that helps teams track daily tasks. It uses React, NestJS and PostgreSQL.
+
+Prerequisites — Install Node.js 20 and start a local PostgreSQL database.
+
+Setup — Run npm install. Copy .env.example to .env and set DATABASE_URL to your local database. Run npm run dev to start the app.
+
+Usage — Open http://localhost:5173. Create a task, assign it to a teammate and mark it as done.
+
+Troubleshooting — If the API does not start, check that PostgreSQL is running and that DATABASE_URL points to the correct database.
+READ-CHECK: 2 | What three things should a README tell a new developer? | What the project does, how to install it, and how to use it.
+Q: According to the text, what is the main purpose of a README? | *To explain what the project does, how to install it and how to use it | To store the source code of the app | To list all the bugs in the project
+Q: Why are some endpoints "deprecated"? | They are the newest endpoints | *The API is being rewritten, so they will stop being supported | They only work with PostgreSQL
+OPEN: Which section of a README would you read first if the app does not start? Why? => I would read the troubleshooting section first, because it explains common problems and how to fix them. I would also check the environment variables section.
+V: prerequisite | requisito previo | something you need before you can install or use something | Node.js 20 is a prerequisite for this project.
+V: usage | uso, modo de uso | the way something is used; a README section with examples | The usage section shows how to run the main commands.
+V: environment variable | variable de entorno | a value outside the code, like a password or a URL, that configures the app | Set the DATABASE_URL environment variable before you start.
+V: to listen on | escuchar en (un puerto) | to wait for requests on a network port | The server listens on port 3000.
+V: deprecated | obsoleto, en desuso | still available but not recommended, because it will be removed | This endpoint is deprecated; use /v2/users instead.
+V: troubleshooting | solución de problemas | finding and fixing the cause of a problem | The troubleshooting section saved me an hour.
+ERR: The server {listen|listens} on port 3000 by default. // 3ª persona singular: listens
+ERR: Right now I {write|am writing} the installation section. // "right now" pide presente continuo
+ERR: This project {is depending|depends} on Node.js 20. // depend es verbo de estado: no se usa en continuo
+ERR: {Is|It is} important to read the prerequisites first. // en inglés el sujeto "it" es obligatorio
+GAP: The README ___ how to install the app. = explains, shows, describes | explain
+GAP: Please be quiet. I ___ the docs at the moment. = am reading | read
+GAP: This script ___ a test user every time you run it. = creates | create
+GAP: We ___ the API this month, so some endpoints are deprecated. = are rewriting | rewrite
+SPEAK: conversation | a friendly developer you meet at a local tech meetup | yourself, a fullstack developer | You meet at a tech meetup. You introduce yourselves and talk about what you do, the technologies you use and what you are working on these days. | Introduce yourself clearly, describe your current work with the present continuous, and ask at least three questions back.
+TALK: Read Taskly README.md out loud once. Then tell a new teammate what the project does, how to run it and what to try if it fails.
+WRITE: Use the Taskly README below as a reference. Write 3–4 sentences introducing a project you have built or an imaginary one. Include what it does, the stack and one prerequisite. => TaskFlow is a web app that helps small teams organize their daily tasks. The frontend uses React and the backend uses NestJS with a PostgreSQL database. To run it locally, you need Node.js 20 and Docker. The app listens on port 5173 by default.
+
+## S3 | What is an API? | tech
+READ:
+An API (Application Programming Interface) is a contract between two programs. One program, the client, sends a request, and the other program, the server, sends back a response. When you open a weather app, the app does not calculate the weather; it asks a weather API for the data.
+
+Most web APIs today follow REST principles. A REST API organizes data into resources, such as users, orders or products. Each resource has a URL, called an endpoint, for example /users or /orders/42. The client uses HTTP methods to say what it wants to do: GET reads data, POST creates data, PUT or PATCH updates it, and DELETE removes it.
+
+The server answers with a status code and, usually, a body in JSON format. A 200 code means that everything is OK, 201 means that a resource was created, 404 means that the resource does not exist, and 500 means that something failed on the server.
+
+Many developers use tools like Postman or curl to test an API before they connect it to the frontend. Right now, I am using Postman to check the endpoints of a NestJS project.
+READ-CHECK: 1 | In the weather app example, which program sends the request? | The weather app is the client. It sends the request to the weather API.
+Q: In the weather app example, what calculates the weather? | The app on your phone | *The server behind the weather API | The user
+Q: Which HTTP method creates a new order? | GET | *POST | DELETE
+OPEN: What does a 404 status code mean, and when could you get one? => A 404 means that the resource does not exist. For example, you can get one if you request /users/99 and there is no user with that ID.
+V: contract | contrato, acuerdo | a clear agreement about what each side sends and receives | The API is a contract between the frontend and the backend.
+V: request | petición, solicitud | a message that a client sends to a server | The browser sends a request every time you open the page.
+V: resource | recurso | a type of data that an API exposes, like users or orders | In this API, orders are a resource.
+V: endpoint | endpoint (ruta de la API) | a URL where a client can access a resource | The /users endpoint returns all the users.
+V: status code | código de estado | a number in the response that says if the request worked | The status code 201 means "created".
+V: body | cuerpo (de la petición o respuesta) | the main content of a request or response, often JSON | The response body contains the new user.
+ERR: The client {send|sends} a request to the server. // 3ª persona singular: sends
+ERR: The server {is answering|answers} with a status code and a body. // hecho general → presente simple
+ERR: Can you {explain me|explain to me} how this endpoint works? // explain + to + persona
+ERR: A REST API {organize|organizes} data into resources. // 3ª persona singular: organizes
+GAP: GET ___ data, and POST creates data. = reads, gets, retrieves, fetches | read
+GAP: Look! The frontend ___ the endpoint right now, and it works. = is calling | call
+GAP: A 500 code ___ that something failed on the server. = means | mean
+GAP: What ___ this endpoint return? = does | do
+SPEAK: explain | a curious friend who works in marketing and knows nothing about programming | yourself, a developer | Your friend asks: "So what is an API, and what exactly do you do at work?" Use simple words and everyday examples, like a waiter taking orders in a restaurant. | Explain what an API is with an analogy, and describe one project you work on without technical jargon.
+WRITE: Explain what an endpoint is to a junior developer in 3–4 sentences. Include an example. => An endpoint is a URL where a client can access a resource of an API. For example, GET /users returns a list of users and POST /users creates a new user. Each request uses an HTTP method that says what the client wants to do. The server answers with a status code, like 200 or 404.
+
+## S4 | Git, branches and pull requests | tech
+READ:
+Git is a version control system: it saves the history of your code, so you can see what changed, who changed it and why. Each saved change is called a commit, and every commit has a message that describes it.
+
+Most teams do not work directly on the main branch. Instead, a developer creates a new branch, for example feature/login-form, and makes commits there. When the work is ready, the developer pushes the branch to GitHub and opens a pull request (PR). A pull request asks the team to review the changes and merge them into main.
+
+During the review, teammates read the code and leave comments. They may ask for changes, approve the PR or suggest a better solution. Many teams also run automatic checks, such as tests and a linter, on every pull request.
+
+Sometimes two people edit the same lines in different branches. Then Git cannot merge them automatically, and you get a merge conflict. You need to open the file, choose the correct version and commit the result.
+
+This week our team is trying a new rule: every pull request needs two approvals before we merge it.
+Q: Why do most teams create a new branch instead of working on main? | Because main is only for documentation | *So the changes can be reviewed before they are merged | Because Git cannot save commits on main
+Q: What causes a merge conflict? | *Two people edit the same lines in different branches | A teammate approves a pull request | The tests fail on a pull request
+OPEN: Describe the steps from creating a branch to merging a pull request. => First, I create a new branch from main. Then I make commits and push the branch to GitHub. After that, I open a pull request and my teammates review it. When they approve it and the checks pass, I merge it into main.
+V: version control | control de versiones | a system that saves the history of changes in your code | Git is the most popular version control system.
+V: branch | rama | an independent line of work in a repository | I created a new branch for the login form.
+V: to merge | fusionar, integrar | to combine the changes of one branch into another | We merge the PR when it has two approvals.
+V: pull request | solicitud de integración (PR) | a request to review changes and merge them into another branch | I opened a pull request this morning.
+V: merge conflict | conflicto de fusión | when Git cannot combine two changes to the same lines | I spent an hour fixing a merge conflict.
+V: approval | aprobación | when a reviewer says the changes are OK | The PR needs one more approval.
+ERR: Every commit {have|has} a message that describes it. // every + singular → has
+ERR: This week we {try|are trying} a new rule for pull requests. // "this week" (situación temporal) → continuo
+ERR: I {made|asked} a question in the pull request. // en inglés se dice "ask a question", no "make a question"
+ERR: Git {don't|doesn't} merge the branches when there is a conflict. // 3ª persona: doesn't
+GAP: My teammate ___ my pull request right now. = is reviewing | review
+GAP: Git ___ the history of your code. = saves, stores, keeps, tracks, records | save
+GAP: We usually ___ two approvals before we merge. = need, require, get | need
+GAP: Why ___ the pipeline fail every time I push? = does | do
+SPEAK: roleplay | Laura, the team lead, running a quick daily standup on a video call | a fullstack developer on the team | It is the daily standup. Laura asks each person what they are working on, what they finished and if they have any blockers. You are working on a login form and you have a merge conflict. | Give a clear update (now / next / blockers) and ask Laura for help with the merge conflict.
+WRITE: Write a commit message and a short pull request description (3–4 sentences) for a login form you added. => Commit: "Add login form with email validation". This pull request adds a login form to the home page. The form validates the email and shows an error message when the password is too short. It uses the existing /auth/login endpoint. Please check the error messages on mobile.
+
+## S5 | A day in the life of a remote developer | general
+READ:
+Marco is a backend developer from Monterrey, and he works remotely for a company in Austin, Texas. His day usually starts at 8:30. He makes coffee, checks Slack and reads his emails before the daily meeting at 9:00.
+
+The meeting is in English, and it only takes fifteen minutes. Each person explains what they did yesterday, what they plan to do today and if they have any blockers. At first, Marco felt nervous because he did not understand all the accents, but now he feels much more comfortable.
+
+After the meeting, Marco focuses on his tasks. He turns off notifications and works in blocks of fifty minutes. At lunchtime he goes for a short walk, because he spends many hours sitting at his desk.
+
+These days Marco is learning a lot, because his team is building a new payment service. He is also taking an online English course on Tuesday and Thursday evenings. He says that the hardest part of remote work is not the code; it is communication. "You need to write clearly and ask questions early," he explains.
+Q: Why did Marco feel nervous at first? | Because the meeting was very long | *Because he did not understand all the accents | Because he worked in an office
+Q: According to Marco, what is the hardest part of remote work? | Writing code | *Communication | Working in blocks of fifty minutes
+OPEN: Describe one habit from Marco's routine that you also have, or that you want to try. => Like Marco, I turn off notifications when I need to focus. I want to try his habit of taking a short walk at lunchtime, because I also spend many hours sitting at my desk.
+V: remotely | de forma remota | from home or another place, not from the office | Marco works remotely for a US company.
+V: blocker | impedimento, bloqueo | a problem that stops you from continuing your work | My blocker is that I don't have access to the database.
+V: accent | acento | the way people from a place pronounce a language | Some accents are hard to understand at first.
+V: to focus on | concentrarse en | to give all your attention to one thing | I focus on one task at a time.
+V: to turn off | apagar, desactivar | to stop a device or a function | I turn off notifications when I code.
+V: these days | estos días, últimamente | in the present period, not forever | These days I'm learning NestJS.
+ERR: Marco {work|works} remotely for a company in Texas. // 3ª persona: works
+ERR: The meeting {is taking|takes} fifteen minutes every day. // rutina → presente simple
+ERR: People in the meeting {is|are} very friendly. // "people" es plural
+ERR: He {is agree|agrees} with his manager about the new process. // "agree" es verbo: I agree (no "I am agree")
+GAP: Marco usually ___ coffee before the meeting. = makes | make
+GAP: These days his team ___ a new payment service. = is building | build
+GAP: What time ___ your workday usually start? = does | do
+GAP: I can't talk now. I ___ my English class. = am taking, am having, am attending | take
+SPEAK: conversation | Sam, a friendly coworker from the US, chatting before a meeting starts | yourself | It is Friday. Before the meeting starts, Sam asks about your week, your plans for the weekend and your hobbies. Keep it light and natural, like real small talk. | Keep the conversation going: answer with details, ask follow-up questions and use expressions like "These days I'm…" or "I usually…".
+WRITE: Describe your typical workday in 4–5 sentences. Use the present simple for routines and the present continuous for something that is happening these days. => I usually start work at nine and I check my messages first. Then I have a short meeting with my team. In the afternoon I focus on coding and I turn off notifications. These days I am learning NestJS, and I am also practicing English every evening.
+
+## S6 | Review & mock: Tell me about yourself | review
+TALK: Your week: what you learned about READMEs, APIs and Git, and what your daily routine looks like.
+MOCK: First interview with HR | Ana, a friendly HR recruiter at a software company that works with US clients | Tell me about yourself. ;; What technologies do you work with? ;; What are you working on at the moment? ;; Why do you want to work with an international team? ;; How do you usually organize your workday?
+`;
