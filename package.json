@@ -8,6 +8,7 @@
     "build": "node build.mjs",
     "dev": "pnpm run build && concurrently --kill-others --names web,api \"node build.mjs --watch\" \"tsx watch --env-file-if-exists=.env server/main.ts\"",
     "validate": "node --import tsx scripts/validate.ts",
+    "test": "node --import tsx --test scripts/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

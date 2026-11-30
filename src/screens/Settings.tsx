@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ease, dur } from '../lib/motion';
-import { setState, useStore, exportBackup, importBackup, resetAll, type Settings as SettingsT } from '../lib/storage';
+import { setState, useStore, exportBackup, importBackup, previousBackup, resetAll, type Settings as SettingsT } from '../lib/storage';
+import { downloadText } from '../lib/clipboard';
 import { englishVoices, selectEnglishVoice, prefersNeural, LOCAL_VOICE, speak, chime } from '../lib/speech';
 import { NEURAL_VOICE } from '../lib/neuralVoice';
 import { Icon, toast } from '../components/ui';
@@ -13,6 +14,8 @@ export function Settings() {
   const reminderExported = useStore((s) => s.reminderExported);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [restoreError, setRestoreError] = useState<string | null>(null);
+  const [restoring, setRestoring] = useState(false);
+  const [hasPrevious, setHasPrevious] = useState(() => previousBackup() !== null);
 
   useEffect(() => {
     if (!('speechSynthesis' in window)) return;
@@ -219,22 +222,35 @@ export function Settings() {
         </div>
         <div className="row">
           <label className="btn" style={{ cursor: 'pointer' }}>
-            <Icon name="upload" /> Restore from backup
+            <Icon name="upload" /> {restoring ? 'Restoring…' : 'Restore from backup'}
             <input
               type="file"
               accept="application/json,.json"
+              disabled={restoring}
               style={{ display: 'none' }}
               onChange={async (e) => {
                 const f = e.target.files?.[0];
                 e.target.value = '';
                 if (!f) return;
+                setRestoring(true);
+                setRestoreError(null);
                 const err = await importBackup(f);
+                setRestoring(false);
+                setHasPrevious(previousBackup() !== null);
                 setRestoreError(err);
                 if (!err) toast('Backup restored');
               }}
             />
           </label>
-          {restoreError && <span className="small" style={{ color: 'var(--bad)' }}>{restoreError}</span>}
+          {hasPrevious && (
+            <button className="btn" onClick={() => {
+              const previous = previousBackup();
+              if (previous) downloadText('english-daily-before-restore.json', previous, 'application/json');
+            }}>
+              <Icon name="download" /> Download data from before restore
+            </button>
+          )}
+          {restoreError && <span role="alert" className="small" style={{ color: 'var(--bad)' }}>{restoreError}</span>}
         </div>
       </div>
 
@@ -247,8 +263,9 @@ export function Settings() {
             onClick={() => {
               if (!confirm('Reset all progress? This deletes your sessions, cards and notes.')) return;
               if (!confirm('Are you sure? This cannot be undone.')) return;
-              resetAll();
-              toast('Progress reset');
+              const reset = resetAll();
+              setHasPrevious(previousBackup() !== null);
+              toast(reset ? 'Progress reset' : 'Could not completely reset progress. Check browser storage and try again.');
             }}
           >
             Reset all progress

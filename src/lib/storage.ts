@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react';
+import { isBackup, type Backup } from './backup';
+import { downloadText } from './clipboard';
 
 export type ScoreKey = 'mc' | 'errors' | 'gaps' | 'dictation' | 'recall' | 'placement' | 'mixed';
 export type CoachFeedbackKind = 'speaking' | 'writing';
@@ -144,6 +146,7 @@ export interface AppState {
   parked: Parked[];
   reflections: Record<number, Reflection>;
   active?: ActiveSession;
+  pausedSession?: ActiveSession; // draft in the other mode, while the course or practice is open
   coachReady?: boolean;
   lastBackup?: string;
   breaks: BreakLog[];
@@ -157,6 +160,7 @@ export interface AppState {
 }
 
 const KEY = 'english-daily:v1';
+const PREVIOUS_BACKUP_KEY = 'english-daily:before-restore';
 
 export const today = (d = new Date()) => {
   const y = d.getFullYear();
@@ -196,27 +200,37 @@ const fresh = (): AppState => ({
   pronounce: {},
 });
 
+function withDefaults(backup: Backup): AppState {
+  const base = fresh();
+  const restored = { ...base, ...backup, settings: { ...base.settings, ...backup.settings } };
+  for (const draft of [restored.active, restored.pausedSession]) {
+    if (draft) draft.elapsed = draft.elapsed.map((seconds) => seconds ?? 0);
+  }
+  return restored;
+}
+
 function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return fresh();
-    const parsed = JSON.parse(raw) as AppState;
-    if (parsed?.v !== 1) return fresh();
-    const base = fresh();
-    return { ...base, ...parsed, settings: { ...base.settings, ...parsed.settings } };
+    const parsed: unknown = JSON.parse(raw);
+    return isBackup(parsed) ? withDefaults(parsed) : fresh();
   } catch {
     return fresh();
   }
 }
 
 let state: AppState = load();
+let saveFailed = false;
 const listeners = new Set<() => void>();
 
-function persist() {
+function persist(next: AppState): boolean {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(KEY, JSON.stringify(next));
+    return true;
   } catch (err) {
     console.warn('Could not save progress', err);
+    return false;
   }
 }
 
@@ -224,48 +238,85 @@ export function getState() {
   return state;
 }
 
-export function setState(fn: (s: AppState) => AppState) {
-  state = fn(state);
-  persist();
+function publish(next: AppState, saved: boolean) {
+  state = next;
+  saveFailed = !saved;
   listeners.forEach((l) => l());
 }
 
+export function setState(fn: (s: AppState) => AppState) {
+  const next = fn(state);
+  const saved = persist(next);
+  publish(next, saved);
+  return saved;
+}
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+
 export function useStore<T>(select: (s: AppState) => T): T {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
-    () => select(state),
-  );
+  return useSyncExternalStore(subscribe, () => select(state));
+}
+
+export function useSaveFailure() {
+  return useSyncExternalStore(subscribe, () => saveFailed);
 }
 
 export function exportBackup() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `english-daily-backup-${today()}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  downloadText(`english-daily-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json');
   setState((s) => ({ ...s, lastBackup: new Date().toISOString() }));
 }
 
-export async function importBackup(file: File): Promise<string | null> {
+export function previousBackup(): string | null {
   try {
-    const parsed = JSON.parse(await file.text()) as AppState;
-    if (parsed?.v !== 1 || typeof parsed.records !== 'object') return 'This file is not an English Daily backup.';
-    const base = fresh();
-    setState(() => ({ ...base, ...parsed, settings: { ...base.settings, ...parsed.settings } }));
-    return null;
+    return localStorage.getItem(PREVIOUS_BACKUP_KEY);
   } catch {
-    return 'The file could not be read. Choose a .json backup exported from this app.';
+    return null;
   }
 }
 
+export async function importBackup(file: File): Promise<string | null> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch {
+    return 'The file could not be read. Choose a .json backup exported from this app.';
+  }
+  if (!isBackup(parsed)) return 'This English Daily backup is invalid or incompatible.';
+
+  const restored = withDefaults(parsed);
+  const priorCopy = previousBackup();
+  try {
+    localStorage.setItem(PREVIOUS_BACKUP_KEY, JSON.stringify(state));
+  } catch {
+    return 'Could not keep a copy of your current progress. Free up browser storage and try again.';
+  }
+  if (!persist(restored)) {
+    try {
+      if (priorCopy === null) localStorage.removeItem(PREVIOUS_BACKUP_KEY);
+      else localStorage.setItem(PREVIOUS_BACKUP_KEY, priorCopy);
+    } catch (error) {
+      console.warn('Could not restore the previous recovery copy', error);
+    }
+    return 'Could not save the restored backup. Check browser storage and try again.';
+  }
+
+  publish(restored, true);
+  return null;
+}
+
 export function resetAll() {
-  setState(() => fresh());
+  const next = fresh();
+  if (!persist(next)) return false;
+  publish(next, true);
+  try {
+    localStorage.removeItem(PREVIOUS_BACKUP_KEY);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export const uid = () => Math.random().toString(36).slice(2, 10);

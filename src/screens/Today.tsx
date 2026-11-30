@@ -5,7 +5,7 @@ import { PhraseOfTheDay } from './Phrases';
 import { useStore, exportBackup, setState } from '../lib/storage';
 import { exportReminder, formatTime } from '../lib/ics';
 import { blocksFor, nextSession, doneToday, doneCount, kindLabel, type BlockId } from '../lib/plan';
-import { startSession, discardActive } from '../lib/session';
+import { startSession, discardDraft, sessionDraft } from '../lib/session';
 import { go, openQuickBreak } from '../lib/route';
 import { resumePoint } from '../lib/resume';
 import { deckStats } from '../lib/srs';
@@ -31,8 +31,9 @@ export function Today() {
   const st = useStore((s) => s);
   const n = nextSession(st);
   const finishedAll = n > TOTAL_SESSIONS;
-  const active = st.active;
-  const resumingThis = active && active.n === n && !active.practice;
+  const active = sessionDraft(st);
+  const practice = sessionDraft(st, true);
+  const resumingThis = active && active.n === n;
   const resume = active ? resumePoint(active) : undefined;
   const otherActive = active && !resumingThis ? active : undefined;
   const sunday = new Date().getDay() === 0;
@@ -57,6 +58,16 @@ export function Today() {
     }
   }, [n, relaxed, finishedAll, otherActive]);
 
+  const pendingPractice = practice && (
+    <motion.div className="panel tight spread" variants={fadeUp} initial="hidden" animate="show">
+      <span>Practice session {practice.n}, {SESSIONS[practice.n]?.title}.</span>
+      <span className="row">
+        <button className="btn sm" onClick={() => startSession(practice.n, true)}>Retomar práctica · {resumePoint(practice).label}</button>
+        <button className="btn sm ghost" onClick={() => discardDraft(practice)}>Discard practice</button>
+      </span>
+    </motion.div>
+  );
+
   if (finishedAll) {
     return (
       <motion.div className="stack-lg" variants={fadeUp} initial="hidden" animate="show">
@@ -64,6 +75,7 @@ export function Today() {
           <h1>You finished all 78 sessions.</h1>
           <p className="es">Terminaste el programa. Sigue repasando tu mazo unos minutos al día y repite las entrevistas simuladas cuando quieras.</p>
         </div>
+        {pendingPractice}
         <div className="progress-streak"><StreakCard celebrate /></div>
         <PedagogyReview />
         <div className="row">
@@ -80,14 +92,15 @@ export function Today() {
       {otherActive && (
         <motion.div className="panel tight spread" variants={fadeUp} initial="hidden" animate="show">
           <span>
-            You have an unfinished {otherActive.practice ? 'practice of' : ''} session {otherActive.n}, {SESSIONS[otherActive.n]?.title}.
+            You have an unfinished session {otherActive.n}, {SESSIONS[otherActive.n]?.title}.
           </span>
           <span className="row">
-            <button className="btn sm" onClick={() => startSession(otherActive.n, otherActive.practice)}>Retomar · {resume?.label}</button>
-            <button className="btn sm ghost" onClick={discardActive}>Discard</button>
+            <button className="btn sm" onClick={() => startSession(otherActive.n)}>Retomar · {resume?.label}</button>
+            <button className="btn sm ghost" onClick={() => discardDraft(otherActive)}>Discard</button>
           </span>
         </motion.div>
       )}
+      {pendingPractice}
 
       <header className="today-header">
         <p className="today-kicker">{greeting()}, {st.settings.name}.</p>
