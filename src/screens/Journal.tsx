@@ -11,6 +11,7 @@ import { TOTAL_SESSIONS } from '../content';
 import { fadeUp, stagger, reveal, dur, ease } from '../lib/motion';
 import { CopyButton, CountUp, Icon, MotionButton, toast } from '../components/ui';
 import { LineChart } from '../components/LineChart';
+import { ClaudeReview } from '../components/ClaudeReview';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -32,6 +33,7 @@ function saveEntry(date: string, patch: Partial<JournalEntry>) {
 function Editor({ date }: { date: string }) {
   const entry = useStore((s) => s.journal[date]);
   const [text, setText] = useState(entry?.text ?? '');
+  const [selectedText, setSelectedText] = useState('');
   const [saved, setSaved] = useState<'idle' | 'saved' | 'done'>('idle');
   const [fixes, setFixes] = useState('');
   const [showFix, setShowFix] = useState(!!entry?.corrected);
@@ -47,6 +49,7 @@ function Editor({ date }: { date: string }) {
   };
   const onText = (v: string) => {
     setText(v);
+    setSelectedText('');
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       saveEntry(date, { text: v });
@@ -165,6 +168,10 @@ function Editor({ date }: { date: string }) {
           ref={area}
           value={text}
           onChange={(e) => onText(e.target.value)}
+          onSelect={(e) => {
+            const { value, selectionStart, selectionEnd } = e.currentTarget;
+            setSelectedText(value.slice(selectionStart, selectionEnd).trim());
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
               e.preventDefault();
@@ -184,6 +191,11 @@ function Editor({ date }: { date: string }) {
           </MotionButton>
         </div>
         <p id="journal-hint" className="es">Escribe como te salga; equivocarte es parte. 4–6 oraciones bastan.</p>
+        <ClaudeReview
+          request={{ kind: 'journal', text: selectedText || text }}
+          session={Math.min(nextSession(getState()), TOTAL_SESSIONS)}
+          selection={!!selectedText}
+        />
         <div className="row" role="group" aria-label="Tags">
           {TAGS.map((t) => {
             const on = tags.includes(t);
@@ -204,7 +216,7 @@ function Editor({ date }: { date: string }) {
 
       <motion.div className="stack" variants={fadeUp}>
         <div className="spread">
-          <h3>Get it corrected (optional)</h3>
+          <h3>Manual corrections</h3>
           {!showFix && (
             <button className="btn ghost sm" onClick={() => setShowFix(true)}>
               Show
@@ -216,7 +228,7 @@ function Editor({ date }: { date: string }) {
             <motion.div key="fix" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
               <div className="stack" style={{ paddingTop: 4 }}>
                 <p className="es">
-                  Tu diario se queda solo en este navegador. Si lo pegas en ChatGPT, lo compartes con ChatGPT: omite lo que sea demasiado personal.
+                  Puedes copiar tu borrador para pedir una corrección en ChatGPT.
                 </p>
                 <div className="row">
                   {text.trim() ? (

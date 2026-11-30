@@ -1,0 +1,140 @@
+import { useEffect, useRef, useState } from 'react';
+import { MAX_REVIEW_TEXT, type ReviewCorrection, type ReviewRequest, type ReviewResult } from '../lib/claudeReview';
+import { fixToCard } from '../lib/srs';
+import { setState, useStore } from '../lib/storage';
+import { speak } from '../lib/speech';
+import { PracticeButton, PracticeCard, PracticeInput } from './practice-ui';
+import { SpeechAnswerField } from './SpeechAnswerField';
+import { Icon, toast } from './ui';
+
+function Correction({ item, session, speaking }: { item: ReviewCorrection; session: number; speaking: boolean }) {
+  const [revealed, setRevealed] = useState(false);
+  const [retry, setRetry] = useState('');
+  const [spoken, setSpoken] = useState(false);
+  const card = fixToCard(item.original, item.correction, session);
+  const saved = useStore((state) => Boolean(state.cards[card.id]));
+
+  const save = () => {
+    setState((state) => state.cards[card.id] ? state : { ...state, cards: { ...state.cards, [card.id]: card } });
+    toast('Added to Recall');
+  };
+
+  return (
+    <PracticeCard className="inset stack coach-correction" aria-label="Coach feedback">
+      <p><strong>{speaking ? 'Your first try' : 'You wrote'}</strong> · {item.original}</p>
+      <p className="coach-hint"><Icon name="info" size={17} /><span><strong>Hint</strong> · {item.hint}</span></p>
+      {speaking ? (
+        <SpeechAnswerField label="Rephrase this part" value={retry} onChange={setRetry} maxLength={MAX_REVIEW_TEXT}
+          placeholder="Say it again or type your new version…" />
+      ) : (
+        <label className="field">
+          <span>Try writing it again</span>
+          <PracticeInput value={retry} onChange={(event) => setRetry(event.target.value)} placeholder="Rewrite this part…" />
+        </label>
+      )}
+      {revealed ? (
+        <div className="stack" aria-live="polite">
+          <p><strong>{speaking ? 'Model phrasing' : 'Correction'}</strong> · {item.correction}</p>
+          <div className="row">
+            {speaking && <PracticeButton className="sm" onClick={() => speak(item.correction)}><Icon name="speaker" /> Listen to model</PracticeButton>}
+            <PracticeButton className="sm" disabled={saved} onClick={save}>
+              {saved ? 'Saved to Recall' : 'Save to Recall'}
+            </PracticeButton>
+          </div>
+        </div>
+      ) : (
+        <div className="row">
+          <PracticeButton className="sm" disabled={speaking && !retry.trim() && !spoken} onClick={() => setRevealed(true)}>
+            {speaking ? 'Show model phrasing' : 'Show correction'}
+          </PracticeButton>
+          {speaking && !retry.trim() && !spoken && (
+            <PracticeButton className="ghost sm" onClick={() => setSpoken(true)}>I retried aloud</PracticeButton>
+          )}
+        </div>
+      )}
+    </PracticeCard>
+  );
+}
+
+export function ClaudeReview({ request, session, selection = false }: {
+  request: ReviewRequest;
+  session: number;
+  selection?: boolean;
+}) {
+  const [result, setResult] = useState<{ draft: string; review: ReviewResult }>();
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const speaking = request.kind === 'speaking';
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => () => pending.current?.abort(), []);
+
+  if (window.location.protocol === 'file:') {
+    return request.kind === 'journal' || speaking ? (
+      <p className="small muted">
+        To review with Claude, run <code>pnpm run dev</code> and open <a href="http://localhost:3000">English Daily on localhost</a>.
+      </p>
+    ) : null;
+  }
+
+  const draft = request.text.trim();
+  const tooLong = draft.length > MAX_REVIEW_TEXT;
+  const review = async () => {
+    if (pending.current || !draft || tooLong) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setLoading(true);
+    setError('');
+    setResult(undefined);
+    try {
+      const response = await fetch('/api/coach/review', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...request, text: draft }),
+        signal: controller.signal,
+      });
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('The Claude review server is unavailable.');
+      }
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(typeof data.message === 'string' ? data.message : 'Could not review your draft. Try again.');
+      }
+      setResult({ draft, review: data as ReviewResult });
+    } catch (failure) {
+      if (!controller.signal.aborted) {
+        setError(failure instanceof Error && !(failure instanceof TypeError) ? failure.message : 'Could not reach the local review server.');
+      }
+    } finally {
+      pending.current = null;
+      if (!controller.signal.aborted) setLoading(false);
+    }
+  };
+
+  const alreadyReviewed = result?.draft === draft;
+
+  return (
+    <div className="stack">
+      <div className="row">
+        <PracticeButton className="primary" disabled={!draft || tooLong || loading || alreadyReviewed} onClick={() => void review()}>
+          {speaking ? 'Get a speaking hint' : 'Review with Claude'}
+        </PracticeButton>
+        <span className="small muted">
+          {request.kind === 'journal'
+            ? selection ? 'Sends the selected text to Claude.' : 'Select a passage to review just that part. Otherwise, this sends the whole entry.'
+            : speaking ? 'Sends your answer and the task to Claude.' : 'Sends your draft and the writing task to Claude.'}
+        </span>
+      </div>
+      {tooLong && <p className="small muted">Choose up to 3,000 characters to review.</p>}
+      {loading && <p className="small muted" role="status">{speaking ? 'Reviewing your answer…' : 'Reviewing your writing…'}</p>}
+      {error && <p className="feedback no" role="alert">{error}</p>}
+      {result && (
+        <div className="stack" aria-label="Claude review">
+          {!alreadyReviewed && <p className="small muted">These hints are for the text you sent.</p>}
+          {result.review.corrections.length === 0
+            ? <p className="feedback ok" role="status">{speaking ? 'Claude found no clear issue in your answer.' : 'Claude didn’t flag any errors in the text you sent.'}</p>
+            : result.review.corrections.map((item) => <Correction key={item.original} item={item} session={session} speaking={speaking} />)}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -21,7 +21,12 @@ export function dueCards(s: AppState, limit: number): Card[] {
   const now = today();
   return Object.values(s.cards)
     .filter((c) => c.due <= now)
-    .sort((a, b) => (a.due === b.due ? a.box - b.box : a.due < b.due ? -1 : 1))
+    .sort((a, b) => {
+      if (a.due !== b.due) return a.due < b.due ? -1 : 1;
+      const aMisses = a.kind === 'fix' ? a.lapses : 0;
+      const bMisses = b.kind === 'fix' ? b.lapses : 0;
+      return bMisses - aMisses || a.box - b.box;
+    })
     .slice(0, limit);
 }
 
@@ -33,6 +38,21 @@ export function vocabToCard(v: VocabItem, session: number): Card {
     back: v.term,
     es: v.es,
     example: v.example,
+    session,
+    box: 0,
+    due: addDays(today(), 1),
+    reps: 0,
+    lapses: 0,
+    created: today(),
+  };
+}
+
+export function fixToCard(wrong: string, right: string, session: number): Card {
+  return {
+    id: `fix:${right.toLowerCase().slice(0, 60)}`,
+    kind: 'fix',
+    front: wrong,
+    back: right,
     session,
     box: 0,
     due: addDays(today(), 1),
@@ -55,18 +75,7 @@ export function parseFixes(text: string, session: number): Card[] {
       return { wrong: clean(w || ''), right: clean(r || '') };
     })
     .filter((f) => f.wrong && f.right && f.wrong.toLowerCase() !== f.right.toLowerCase())
-    .map((f) => ({
-      id: `fix:${f.right.toLowerCase().slice(0, 60)}`,
-      kind: 'fix' as const,
-      front: f.wrong,
-      back: f.right,
-      session,
-      box: 0,
-      due: addDays(today(), 1),
-      reps: 0,
-      lapses: 0,
-      created: today(),
-    }));
+    .map((f) => fixToCard(f.wrong, f.right, session));
 }
 
 export function deckStats(s: AppState) {

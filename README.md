@@ -23,12 +23,12 @@ La app te dice qué hacer, en qué orden y por cuánto tiempo, como una app de e
 
 | Bloque | Min | Qué haces |
 |---|---|---|
-| Recall | 4 | Repaso espaciado de palabras y de tus propios errores |
+| Recall | 4 | Di o escribe la respuesta, voltea la tarjeta y califica cuánto recordaste |
 | New words | 3 | 6 palabras nuevas: escuchar y repetir en voz alta |
 | Listen & read | 9 | Escuchar el texto, leerlo y contestar preguntas |
 | Language focus | 7 | Gramática de la semana: detectar errores, llenar huecos, dictado |
 | Retell | 5 | Fluidez: contar el texto 3 veces (2:00 → 1:30 → 1:00) |
-| Speak | 9 | Rol o conversación con ChatGPT en modo voz |
+| Speak | 9 | Responde a una situación en inglés, recibe una pista y vuelve a intentarlo |
 | Write | 3 | Escribir, comparar con un modelo y pedir corrección |
 
 **Sábado (40 min):** Recall (8) · Mixed practice (10) · Retell de la semana (6) · Mock interview (13) · Reflect (3).
@@ -37,7 +37,7 @@ La app te dice qué hacer, en qué orden y por cuánto tiempo, como una app de e
 
 Cuando una actividad necesita una lectura o un ejemplo, el bloque muestra **Reference material**. La sesión 2 incluye **Taskly README.md** dentro de *Listen & read*, *Retell* y *Write*.
 
-**New words** muestra una palabra a la vez para que digas qué significa antes de consultar el ejemplo. **Listen & read** divide el texto en párrafos, intercala una pregunta breve de memoria y muestra una sola pregunta de comprensión por pantalla. Puedes volver a la lectura completa desde cualquier paso. La sección *Method* enlaza a la investigación que inspiró estos cambios.
+**Listen & read** divide el texto en párrafos e intercala una pregunta breve de memoria. Al llegar al final, intenta reconstruir la idea principal en una frase antes de volver al texto y compararla. **Mixed practice** alterna ejercicios de repaso con situaciones como aclarar un requisito, comunicar un retraso y elegir el tiempo verbal que pide el contexto.
 
 **Racha.** Cuenta un día al terminar una sesión del curso o una pausa con ejercicios respondidos. Varias prácticas el mismo día cuentan una vez. Puedes descansar el domingo y continuar la racha el lunes. En respaldos antiguos, la app reconoce las pausas que alcanzaron su duración prevista y registraron respuestas.
 
@@ -57,7 +57,7 @@ Si faltas un día no pasa nada: el plan avanza **por sesión, no por fecha**. Co
 | `Enter` | Acción principal (empezar, siguiente bloque, comprobar) |
 | `⌥ P` | *Park a thought*: anota una idea que te distrae y decide cuándo atenderla |
 | `1` `2` `3` | Elegir opción en preguntas / calificar tarjeta (Again, Good, Easy) |
-| `Espacio` | Revelar la respuesta de una tarjeta de corrección |
+| `Espacio` | Voltear una tarjeta después de escribir una respuesta, cuando el foco está fuera del campo |
 | `Esc` | Cerrar la ventana de *Park a thought* |
 | `1` `2` `3` (en Breaks) | Empezar una pausa de 3, 5 o 10 minutos (`Enter` = 5 min) |
 | `Enter` (en Interview prep) | Empezar / terminar el temporizador de 2:00 y pasar a la siguiente pregunta |
@@ -77,17 +77,33 @@ Son opcionales y **no mueven tu plan de 78 sesiones**.
 - **Journal** — un párrafo diario en inglés sobre cómo te sentiste y cómo estuvo tu día, con tu ánimo del 1 al 5. Para la noche, después de la sesión o antes de dormir. La corrección con ChatGPT es opcional.
 - **Recordatorio en Calendario** — en Settings eliges la hora y descargas un `.ics`; con doble clic queda en Calendario de lunes a sábado, con alerta y sin domingos.
 
-**Privacidad:** todo vive en Chrome en esta Mac. Tu diario solo sale de aquí si tú lo pegas en ChatGPT.
+**Privacidad:** el progreso y el diario se guardan en Chrome. Al pedir una revisión en Journal, Claude recibe el texto de la entrada o el fragmento seleccionado. Los campos de ánimo, energía y etiquetas se quedan en el navegador.
 
 ---
 
-## El coach de ChatGPT (sin API)
+## Practicar con Claude
 
-Con ChatGPT Plus no tienes API, así que la corrección de lo que hablas y escribes la hace un **Proyecto de ChatGPT** llamado **English Coach**.
+Con Node 22.9 o superior y pnpm, puedes levantar la interfaz y el backend de NestJS con un solo comando. Crea `.env` a partir del ejemplo e introduce tu clave de Claude Console en `ANTHROPIC_API_KEY`.
+
+```bash
+pnpm install
+cp .env.example .env
+pnpm run dev
+```
+
+Abre [http://localhost:3000](http://localhost:3000). Si ya estudiaste abriendo el archivo HTML, descarga un respaldo en **Settings → Download backup** desde esa versión e impórtalo en localhost con **Restore from backup**. Chrome guarda los datos por separado en cada dirección.
+
+En **Write** o **Journal**, pulsa **Review with Claude**. Haiku revisa un máximo de dos errores y da pistas en inglés sencillo. Puedes reescribir la frase, revelar la corrección y guardar una tarjeta en **Recall**. Para revisar una parte del diario, selecciónala en el editor antes de pulsar el botón.
+
+En **Speak** y **Mock interview**, dicta o escribe tu respuesta y pulsa **Get a speaking hint**. Claude recibe el texto y la consigna. Si detecta algo que puedes mejorar, te da una pista. Repite la frase para desbloquear el modelo y guardarlo en **Recall** si te sirve. Después de repasar una corrección al menos una vez, puedes pedirle a Claude otra situación para practicar el mismo patrón. La variación usa el calendario de la tarjeta original.
+
+## El coach de ChatGPT (flujo manual)
+
+Puedes practicar una conversación completa o una entrevista en un **Proyecto de ChatGPT** llamado **English Coach**.
 
 Configúralo una vez desde la página **ChatGPT coach** de la app (también aparece en la sesión 1): ahí copias las instrucciones del proyecto y descargas tres archivos (`learner-profile.md`, `rubrics.md`, `syllabus.md`).
 
-1. En *Speak*, *Mock interview* o *Write*, copia el prompt y abre tu proyecto de English Coach con el botón del bloque.
+1. En *Speak* o *Mock interview*, abre el apartado de ChatGPT y copia el prompt. En *Write*, el botón está en **Get writing feedback**.
 2. Pégalo en un chat del proyecto. Para hablar, cambia a modo voz y di **"feedback"** al terminar.
 3. Pega la respuesta completa en el campo **Feedback from English Coach**. La app guarda la nota y convierte las correcciones en tarjetas. Para importar después de cerrar la sesión, abre **English Coach feedback** desde *Plan*.
 
@@ -152,7 +168,7 @@ Requiere **Node 18 o superior**.
 ```bash
 npm install        # solo la primera vez
 npm run build      # genera "English Daily.html"
-npm run dev        # reconstruye en cada cambio; recarga la pestaña
+pnpm run dev       # construye, observa cambios y sirve la app con NestJS
 npm run typecheck  # opcional
 ```
 

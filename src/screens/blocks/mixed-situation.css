@@ -1,0 +1,49 @@
+.mixed-situation {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 4vw, 28px);
+}
+
+.mixed-situation-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mixed-situation-heading h2 {
+  margin: 0;
+  font-size: clamp(18px, 4vw, 24px);
+}
+
+.mixed-situation-icon {
+  display: grid;
+  flex: 0 0 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: var(--shape-medium);
+  background: var(--lamp-soft);
+  color: var(--lamp);
+}
+
+.mixed-situation-context {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.mixed-situation .opt {
+  box-shadow: 0 3px 0 var(--hairline);
+}
+
+.mixed-situation .opt:enabled:hover {
+  border-color: var(--lamp);
+}
+
+.mixed-situation .opt:enabled:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--hairline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mixed-situation .opt:enabled:active { transform: none; }
+}

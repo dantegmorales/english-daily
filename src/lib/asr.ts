@@ -28,6 +28,7 @@ const MESSAGES: Record<string, string> = {
   'no-speech': 'No escuché nada. Acércate al micrófono y vuelve a intentarlo.',
   network: 'El reconocimiento en la nube necesita internet. Revisa tu conexión o descarga el modelo de voz local.',
   'audio-capture': 'No encontré un micrófono. Revisa que esté conectado y seleccionado en Ajustes del Sistema.',
+  busy: 'El micrófono ya está en uso. Termina esa grabación e intenta otra vez.',
   'language-not-supported': 'El inglés (en-US) no está disponible para reconocimiento en este navegador.',
   aborted: 'Se detuvo la grabación.',
   unsupported: 'Este navegador no tiene reconocimiento de voz. Usa la autoevaluación.',
@@ -65,30 +66,60 @@ export async function asrSupport(lang = 'en-US'): Promise<AsrMode> {
   return (await localModelStatus(lang)) === 'available' ? 'local' : 'cloud';
 }
 
-let current: AnyRec = null;
+let current: { rec: AnyRec; signal?: AbortSignal } | null = null;
 
-export function stopListening() {
+export function stopListening(signal?: AbortSignal) {
+  if (!current || (signal && current.signal !== signal)) return false;
   try {
-    current?.stop();
+    current.rec.stop();
+    return true;
   } catch {
-    /* already stopped */
+    return false;
   }
 }
 
 /** Listens for one utterance. Resolves with the result or with an error (never rejects). */
-export function listenOnce({ lang = 'en-US', maxMs = 8000, preferLocal = true }: { lang?: string; maxMs?: number; preferLocal?: boolean } = {}): Promise<AsrResult | AsrError> {
+export function listenOnce({ lang = 'en-US', maxMs = 8000, preferLocal = true, signal }: {
+  lang?: string; maxMs?: number; preferLocal?: boolean; signal?: AbortSignal;
+} = {}): Promise<AsrResult | AsrError> {
   const C = Ctor();
   if (!C) return Promise.resolve({ error: 'unsupported', message: asrMessage('unsupported') });
+  if (signal?.aborted) return Promise.resolve({ error: 'aborted', message: asrMessage('aborted') });
   return new Promise((resolve) => {
     let done = false;
     let rec: AnyRec;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let endTimer: ReturnType<typeof setTimeout> | undefined;
     const finish = (v: AsrResult | AsrError) => {
       if (done) return;
       done = true;
       clearTimeout(timer);
-      current = null;
+      clearTimeout(endTimer);
+      signal?.removeEventListener('abort', cancel);
+      if (current?.rec === rec) current = null;
       resolve(v);
     };
+    function cancel() {
+      const active = current?.rec === rec && rec != null;
+      finish({ error: 'aborted', message: asrMessage('aborted') });
+      if (active) {
+        try { rec.abort(); } catch { /* already ended */ }
+      }
+    }
+    signal?.addEventListener('abort', cancel, { once: true });
+    timer = setTimeout(() => {
+      if (current?.rec !== rec) {
+        finish({ error: 'no-speech', message: asrMessage('no-speech') });
+        return;
+      }
+      endTimer = setTimeout(() => {
+        if (current?.rec === rec) {
+          try { rec.abort(); } catch { /* already ended */ }
+        }
+        finish({ error: 'no-speech', message: asrMessage('no-speech') });
+      }, 1500);
+      try { rec.stop(); } catch { finish({ error: 'no-speech', message: asrMessage('no-speech') }); }
+    }, maxMs);
     try {
       rec = new C();
       rec.lang = lang;
@@ -113,6 +144,11 @@ export function listenOnce({ lang = 'en-US', maxMs = 8000, preferLocal = true }:
       return;
     }
     function start() {
+      if (done) return;
+      if (current) {
+        finish({ error: 'busy', message: asrMessage('busy') });
+        return;
+      }
       rec.onresult = (e: AnyRec) => {
         const res = e.results?.[0];
         if (!res) return finish({ error: 'no-speech', message: asrMessage('no-speech') });
@@ -123,19 +159,12 @@ export function listenOnce({ lang = 'en-US', maxMs = 8000, preferLocal = true }:
       rec.onerror = (e: AnyRec) => finish({ error: e?.error ?? 'unknown', message: asrMessage(e?.error ?? 'unknown') });
       rec.onend = () => finish({ error: 'no-speech', message: asrMessage('no-speech') });
       try {
-        current = rec;
+        current = { rec, signal };
         rec.start();
       } catch {
         finish({ error: 'unknown', message: asrMessage('unknown') });
       }
     }
-    const timer = setTimeout(() => {
-      try {
-        rec?.stop();
-      } catch {
-        /* ignore */
-      }
-    }, maxMs);
   });
 }
 

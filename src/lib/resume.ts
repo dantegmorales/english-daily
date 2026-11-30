@@ -1,6 +1,6 @@
 import { SESSIONS } from '../content';
 import { blocksFor } from './plan';
-import { readingSteps } from './readingSteps';
+import { readingStepIndex, readingSteps } from './readingSteps';
 import type { ActiveSession } from './storage';
 
 export function resumePoint(active: ActiveSession): { label: string; cue: string } {
@@ -14,9 +14,10 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
   switch (block?.id) {
     case 'read': {
       const steps = readingSteps(lesson);
-      const item = steps[Math.min(index('readingPosition'), steps.length - 1)];
+      const item = steps[readingStepIndex(steps, scratch[`${step}:readingStage`], index('readingPosition'))];
       if (item.kind === 'read') return { label: `Lectura · párrafo ${item.part} de ${lesson.reading.length}`, cue: 'Lee o escucha este párrafo.' };
       if (item.kind === 'recall') return { label: 'Lectura · recuperación', cue: 'Recuerda una idea del texto y compárala con el ejemplo.' };
+      if (item.kind === 'main-idea') return { label: 'Lectura · idea principal', cue: 'Reconstruye la idea principal y compárala con la lectura.' };
       const question = lesson.questions.findIndex(({ id }) => id === item.id) + 1;
       return { label: `Lectura · pregunta ${question} de ${lesson.questions.length}`, cue: 'Responde o revisa tu respuesta guardada.' };
     }

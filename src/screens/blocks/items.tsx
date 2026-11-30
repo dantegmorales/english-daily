@@ -64,6 +64,7 @@ export function MCItem({
   keyboardActive = true,
   reading,
   readingOpen = false,
+  explanation,
 }: {
   q: MCQuestion;
   picked?: number;
@@ -72,6 +73,7 @@ export function MCItem({
   keyboardActive?: boolean;
   reading?: ReadingMaterial;
   readingOpen?: boolean;
+  explanation?: string;
 }) {
   const order = useMemo(() => seededShuffle(q.options.map((_, i) => i), q.id), [q]);
   const answered = picked !== undefined;
@@ -117,6 +119,7 @@ export function MCItem({
       <Reveal show={answered && reveal} instant={answeredOnMount}>
         <AnswerFeedback tone={picked === q.answer ? 'correct' : 'retry'} instant={answeredOnMount} announce={false}>
           {picked === q.answer ? 'Correct.' : `Not quite. The answer is: ${q.options[q.answer]}`}
+          {explanation && <p className="why">{explanation}</p>}
         </AnswerFeedback>
       </Reveal>
     </div>

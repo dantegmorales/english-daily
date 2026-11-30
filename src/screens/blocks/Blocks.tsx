@@ -1,10 +1,12 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { Root as Collapsible, Trigger as CollapsibleTrigger, Content as CollapsibleContent } from '@radix-ui/react-collapsible';
 import { motion, AnimatePresence } from 'motion/react';
 import { fadeUp, slide, reveal as revealV, press, softSpring, dur, ease } from '../../lib/motion';
 import type { BlockProps } from './types';
 import { useScratch, addScore } from './types';
 import { RecallDeck } from './Recall';
 import { MCItem, ErrorView, GapView, DictationView, Dots } from './items';
+import { MixedSituationView } from './MixedSituation';
 import { getState, setState, useStore } from '../../lib/storage';
 import { speak, stopSpeaking, chime } from '../../lib/speech';
 import { pickDictation, wordCount, seededShuffle } from '../../lib/text';
@@ -13,9 +15,13 @@ import { importCoachFeedback } from '../../lib/feedback';
 import { weekInfo, blocksFor } from '../../lib/plan';
 import { SESSIONS, WEEKS, weekOf, dayIndexOf, isSaturday } from '../../content';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial } from '../../content';
-import { Scale, Icon, useKey, isTyping, onControl, toast } from '../../components/ui';
+import { mixedSituations, type MixedSituation } from '../../content/mixedPractice';
+import { Scale, Icon, useKey, isTyping, onControl } from '../../components/ui';
 import { CoachPromptDetails, CoachPromptLink, FeedbackImport } from '../../components/CoachFeedback';
+import { ClaudeReview } from '../../components/ClaudeReview';
+import { PracticeButton, PracticeCard, PracticeTextarea } from '../../components/practice-ui';
 import { ReadingReference } from '../../components/ReadingReference';
+import { SpeakingPractice } from './SpeakingPractice';
 import type { Match } from '../../lib/text';
 
 const Foot = ({ onNext, label = 'Next block', disabled, note }: { onNext: () => void; label?: string; disabled?: boolean; note?: string }) => {
@@ -60,7 +66,7 @@ export function Recall({ step, done, n }: BlockProps) {
 }
 
 /* ======================= Language focus ======================= */
-type FocusItem = { kind: 'err'; e: ErrorItem } | { kind: 'gap'; g: GapItem } | { kind: 'dict'; sentence: string } | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial };
+type FocusItem = { kind: 'err'; e: ErrorItem } | { kind: 'gap'; g: GapItem } | { kind: 'dict'; sentence: string } | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial } | { kind: 'situation'; situation: MixedSituation };
 type FocusResult = { ok: boolean; data: unknown };
 
 function GrammarTip({ n, open }: { n: number; open: boolean }) {
@@ -88,16 +94,17 @@ function GrammarTip({ n, open }: { n: number; open: boolean }) {
   );
 }
 
-function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel }: {
+function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel, resultKey = 'res' }: {
   items: FocusItem[];
   step: number;
   scoreKeyOf: (it: FocusItem) => 'errors' | 'gaps' | 'dictation' | 'mixed' | 'mc';
   update: BlockProps['update'];
   onFinish: () => void;
   finishLabel?: string;
+  resultKey?: string;
 }) {
   const [idx, setIdx] = useScratch(step, 'idx', 0);
-  const [res, setRes] = useScratch<Record<number, FocusResult>>(step, 'res', {});
+  const [res, setRes] = useScratch<Record<number, FocusResult>>(step, resultKey, {});
   const it = items[idx];
   const r = res[idx];
   const record = (ok: boolean, data: unknown, id: string) => {
@@ -124,6 +131,7 @@ function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel }: 
         {it.kind === 'gap' && <GapView g={it.g} result={r?.data as { value: string; match: Match }} onCheck={(value, match) => record(match !== 'wrong', { value, match }, it.g.id)} />}
         {it.kind === 'dict' && <DictationView sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= 0.85, { value, accuracy }, `dict`)} />}
         {it.kind === 'mc' && <MCItem q={it.q} reading={it.reading} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i, it.q.id)} />}
+        {it.kind === 'situation' && <MixedSituationView situation={it.situation} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i, it.situation.question.id)} />}
       </motion.div>
       </AnimatePresence>
       </div>
@@ -152,21 +160,28 @@ export function Focus({ s, n, step, update, done }: BlockProps) {
 
 /* ======================= Mixed (Saturday) ======================= */
 export function Mixed({ n, step, update, done }: BlockProps) {
+  // A pre-existing answer indexes into the original exercise order.
+  const legacy = Object.hasOwn(getState().active?.scratch ?? {}, `${step}:res`);
   const items = useMemo<FocusItem[]>(() => {
     const st = getState();
     const w = weekOf(n);
-    const pool: { it: FocusItem; id: string; weight: number }[] = [];
+    const situations = legacy ? [] : mixedSituations(w);
+    const pool: { it: FocusItem; weight: number; missed: boolean }[] = [];
     const push = (k: number, earlier: boolean) => {
       const c = SESSIONS[k];
       if (!c || k === 1 || isSaturday(k)) return;
       const wrong = new Set(st.records[k]?.wrong ?? []);
       const reading = { title: c.title, paragraphs: c.reading };
-      c.questions.forEach((q) => q.kind === 'mc' && pool.push({ it: { kind: 'mc', q, reading }, id: q.id, weight: (wrong.has(q.id) ? 2 : 0) + (earlier ? -1 : 0) }));
-      c.errors.forEach((e) => pool.push({ it: { kind: 'err', e }, id: e.id, weight: (wrong.has(e.id) ? 2 : 0) + (earlier ? -1 : 0) }));
-      c.gaps.forEach((g) => pool.push({ it: { kind: 'gap', g }, id: g.id, weight: (wrong.has(g.id) ? 2 : 0) + (earlier ? -1 : 0) }));
+      const add = (it: FocusItem, id: string) => {
+        const missed = wrong.has(id);
+        pool.push({ it, missed, weight: (missed ? 2 : 0) + (earlier ? -1 : 0) });
+      };
+      c.questions.forEach((q) => q.kind === 'mc' && add({ kind: 'mc', q, reading }, q.id));
+      c.errors.forEach((e) => add({ kind: 'err', e }, e.id));
+      c.gaps.forEach((g) => add({ kind: 'gap', g }, g.id));
     };
     for (let k = (w - 1) * 6 + 1; k < n; k++) push(k, false);
-    const thisWeek = seededShuffle(pool.filter((p) => p.weight >= 0), `mix${n}`).sort((a, b) => b.weight - a.weight).slice(0, 12);
+    const thisWeek = seededShuffle(pool, `mix${n}`).sort((a, b) => b.weight - a.weight).slice(0, 12 - situations.length);
     const earlierPool: typeof pool = [];
     for (let k = 2; k <= (w - 1) * 6; k++) {
       const before = pool.length;
@@ -174,12 +189,20 @@ export function Mixed({ n, step, update, done }: BlockProps) {
       earlierPool.push(...pool.splice(before));
     }
     const earlier = seededShuffle(earlierPool, `old${n}`).sort((a, b) => b.weight - a.weight).slice(0, 3);
-    return seededShuffle([...thisWeek, ...earlier], `all${n}`).map((p) => p.it);
-  }, [n]);
+    const review = seededShuffle([...thisWeek, ...earlier], `all${n}`);
+    if (legacy) return review.map(({ it }) => it);
+
+    const exercises = review.sort((a, b) => Number(b.missed) - Number(a.missed)).map(({ it }) => it);
+    const items: FocusItem[] = [];
+    situations.forEach((situation, i) => {
+      items.push({ kind: 'situation', situation }, ...exercises.slice(i * 2, i * 2 + 2));
+    });
+    return [...items, ...exercises.slice(situations.length * 2)];
+  }, [n, legacy]);
   return (
     <div className="stack-lg">
-      <p className="muted">Questions from this week, mixed with a few from earlier weeks. The ones you missed come first.</p>
-      <ItemRunner items={items} step={step} update={update} onFinish={done} scoreKeyOf={() => 'mixed'} />
+      <p className="muted">{legacy ? 'Review exercises from this week and earlier lessons.' : 'Alternate between workplace situations and review exercises.'}</p>
+      <ItemRunner items={items} step={step} update={update} onFinish={done} scoreKeyOf={() => 'mixed'} resultKey={legacy ? 'res' : 'mixedAnswers'} />
     </div>
   );
 }
@@ -297,57 +320,7 @@ function weekTerms(n: number) {
   return out.slice(0, 10);
 }
 
-/* ======================= Speak & Mock (ChatGPT) ======================= */
-const SPEAKING_SECONDS = 60;
-
-function SpeakingPrompt({ question, answer, onChange }: { question: string; answer: string; onChange: (value: string) => void }) {
-  const [left, setLeft] = useState(SPEAKING_SECONDS);
-  const [phase, setPhase] = useState<'ready' | 'running' | 'paused' | 'finished'>('ready');
-  const running = phase === 'running';
-  const finished = phase === 'finished';
-
-  useEffect(() => {
-    if (!running || left === 0) return;
-    const timer = window.setTimeout(() => {
-      setLeft(left - 1);
-      if (left === 1) {
-        setPhase('finished');
-        chime('soft');
-      }
-    }, 1000);
-    return () => window.clearTimeout(timer);
-  }, [left, running]);
-
-  return (
-    <>
-      <p className="study-question">{question}</p>
-      <label className="field">
-        <span>Draft your answer or jot down cue words</span>
-        <textarea rows={2} value={answer} onChange={(e) => onChange(e.target.value)} />
-      </label>
-      <div className="row">
-        <button className="btn" onClick={() => {
-          if (running) {
-            setPhase('paused');
-            return;
-          }
-          stopSpeaking();
-          if (finished) setLeft(SPEAKING_SECONDS);
-          setPhase('running');
-        }}><Icon name={running ? 'pause' : 'mic'} />{running ? 'Pause practice' : finished ? 'Try again' : phase === 'paused' ? 'Resume speaking' : 'Speak for 1 minute'}</button>
-        {!running && <button className="btn ghost" onClick={() => speak(question, { onError: () => toast('Voice unavailable. Try another English voice in Settings.') })}>
-          <Icon name="speaker" /> Listen to prompt
-        </button>}
-        {phase !== 'ready' && !finished && <>
-          <span className="num" role="timer">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>
-          <button className="btn ghost" onClick={() => setPhase('finished')}>Finish speaking</button>
-        </>}
-      </div>
-      {finished && <p className="small muted" role="status">Practice complete. Check whether you answered the prompt and included an example.</p>}
-    </>
-  );
-}
-
+/* ======================= Speak & Mock ======================= */
 export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
   const isMock = block.id === 'mock';
   const prompt = isMock ? mockPrompt(s) : speakPrompt(s);
@@ -357,6 +330,10 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
   const sp = s.speak;
   const questions = isMock && s.mock?.questions.length ? s.mock.questions : [sp?.goal ?? s.title];
   const position = Math.min(promptIndex, questions.length - 1);
+  const question = questions[position];
+  const task = sp && !isMock
+    ? `${question}\nSituation: ${sp.situation}\nSpeaker: ${sp.userRole}\nListener: ${sp.aiRole}`
+    : question;
   const move = (next: number) => {
     stopSpeaking();
     chime('advance');
@@ -364,40 +341,25 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
   };
   return (
     <div className="stack-lg">
-      <section className="panel stack coach-panel" aria-label="Practice with ChatGPT">
-        <h2>{isMock ? 'Interview with ChatGPT' : 'Conversation with ChatGPT'}</h2>
-        <p className="es">Copia el prompt, pégalo en un chat nuevo de English Coach y envíalo. ChatGPT inicia la práctica en inglés. Puedes seguir por texto o activar el modo de voz y decir “feedback” al terminar.</p>
-        <div className="row"><CoachPromptLink prompt={prompt} /></div>
-        <CoachPromptDetails prompt={prompt} />
-        {isMock && s.tag !== 'review' && <p className="es">Guarda la estimación de tu nivel CEFR para compararla con tus otras evaluaciones.</p>}
-        <FeedbackImport
-          target={{ n, step, kind: 'speaking' }}
-          entry={rec.coachFeedback?.speaking}
-          score={rec.speakScore}
-          initialText={rec.coachFeedback?.speaking ? '' : previousFixes}
-          onScore={(value) => update((r) => ({ ...r, speakScore: value }))}
-        />
-      </section>
-      {sp && !isMock && (
-        <details className="panel tight tip">
-          <summary>Conversation roles</summary>
-          <dl className="scenario">
-            <dt>Partner</dt><dd>{sp.aiRole}</dd>
-            <dt>You are</dt><dd>{sp.userRole}</dd>
-          </dl>
-        </details>
-      )}
       {sp?.usesReading && <ReadingReference material={{ title: s.title, paragraphs: s.reading }} />}
-      <section className="study-card speaking-card" aria-label="Practice here">
+      <PracticeCard className="study-card speaking-card" aria-label="Speaking practice">
         <div className="spread">
-          <h2>{isMock && s.mock ? s.mock.kind : 'Practice here'}</h2>
+          <div className="study-card-header"><Icon name="mic" size={20} /><h2>{isMock && s.mock ? s.mock.kind : 'Speaking task'}</h2></div>
           {questions.length > 1 && <span className="num small muted">Question {position + 1} of {questions.length}</span>}
         </div>
-        {sp && !isMock && <p className="muted">{sp.situation}</p>}
+        {sp && !isMock && (
+          <div className="speaking-context stack">
+            <p>{sp.situation}</p>
+            <dl className="scenario small">
+              <dt>You</dt><dd>{sp.userRole}</dd>
+              <dt>Partner</dt><dd>{sp.aiRole}</dd>
+            </dl>
+          </div>
+        )}
         {isMock && s.mock && <p className="small muted">Interviewer: {s.mock.interviewer}</p>}
         <AnimatePresence mode="wait" custom={1} initial={false}>
           <motion.div className="stack" key={position} custom={1} variants={slide} initial="enter" animate="center" exit="exit">
-            <SpeakingPrompt question={questions[position]} answer={answers[position] ?? ''}
+            <SpeakingPractice question={question} task={task} session={n} answer={answers[position] ?? ''}
               onChange={(value) => setAnswers((previous) => ({ ...previous, [position]: value }))} />
           </motion.div>
         </AnimatePresence>
@@ -407,7 +369,27 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
             {position < questions.length - 1 && <button className="btn primary" onClick={() => move(position + 1)}>Next question <Icon name="chevron" /></button>}
           </div>
         )}
-      </section>
+      </PracticeCard>
+      <Collapsible className="panel tight coach-panel speaking-external">
+        <CollapsibleTrigger asChild>
+          <PracticeButton className="ghost speaking-external-trigger">
+            <Icon name="coach" /> {isMock ? 'Full interview in ChatGPT' : 'Full conversation in ChatGPT'} <Icon name="chevron" />
+          </PracticeButton>
+        </CollapsibleTrigger>
+        <CollapsibleContent forceMount className="stack speaking-external-content">
+          <p className="es">Pega el prompt en un chat de English Coach. Puedes responder por escrito o activar la voz y decir “feedback” al terminar.</p>
+          <div className="row"><CoachPromptLink prompt={prompt} /></div>
+          <CoachPromptDetails prompt={prompt} />
+          {isMock && s.tag !== 'review' && <p className="es">Guarda la estimación de tu nivel CEFR para compararla con tus otras evaluaciones.</p>}
+          <FeedbackImport
+            target={{ n, step, kind: 'speaking' }}
+            entry={rec.coachFeedback?.speaking}
+            score={rec.speakScore}
+            initialText={rec.coachFeedback?.speaking ? '' : previousFixes}
+            onScore={(value) => update((r) => ({ ...r, speakScore: value }))}
+          />
+        </CollapsibleContent>
+      </Collapsible>
       <Foot onNext={() => {
         if (previousFixes && !rec.coachFeedback?.speaking) importCoachFeedback(previousFixes, { n, step, kind: 'speaking' });
         done();
@@ -434,7 +416,7 @@ export function Write({ s, n, step, rec, update, done }: BlockProps) {
       {s.reference && <ReadingReference material={s.reference} initiallyOpen />}
       {task.usesReading && <ReadingReference material={{ title: s.title, paragraphs: s.reading }} initiallyOpen />}
       <div className="stack">
-        <textarea
+        <PracticeTextarea
           aria-label="Your written answer"
           value={text}
           onChange={(e) => {
@@ -461,6 +443,7 @@ export function Write({ s, n, step, rec, update, done }: BlockProps) {
       </RevealPanel>
       <section className="panel stack coach-panel">
         <h2>Get writing feedback</h2>
+        <ClaudeReview request={{ kind: 'writing', text, prompt: task.prompt }} session={n} />
         <p className="muted">Send the correction prompt in English Coach. You can also return to this session from Plan.</p>
         <div className="row"><CoachPromptLink prompt={packet} label="Copy writing & open English Coach" /></div>
         <CoachPromptDetails prompt={packet} />

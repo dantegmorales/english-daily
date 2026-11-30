@@ -27,10 +27,10 @@ const B: Record<BlockId, Omit<BlockDef, 'minutes'>> = {
   read: { id: 'read', title: 'Listen & read', es: 'Lee o escucha por partes y recuerda las ideas clave', strand: 'input' },
   focus: { id: 'focus', title: 'Language focus', es: 'Gramática de la semana: errores, huecos y dictado', strand: 'language' },
   retell: { id: 'retell', title: 'Retell', es: 'Fluidez: cuenta lo mismo tres veces, cada vez más rápido', strand: 'fluency' },
-  speak: { id: 'speak', title: 'Speak', es: 'Inicia una conversación en inglés con ChatGPT.', strand: 'output' },
+  speak: { id: 'speak', title: 'Speak', es: 'Responde en inglés y vuelve a intentarlo con una pista.', strand: 'output' },
   write: { id: 'write', title: 'Write', es: 'Escribe, compara y pide corrección', strand: 'output' },
   mixed: { id: 'mixed', title: 'Mixed practice', es: 'Práctica intercalada con lo de la semana', strand: 'language' },
-  mock: { id: 'mock', title: 'Mock interview', es: 'Haz una entrevista en inglés con ChatGPT, una pregunta a la vez.', strand: 'output' },
+  mock: { id: 'mock', title: 'Mock interview', es: 'Practica una entrevista en inglés, una pregunta a la vez.', strand: 'output' },
   reflect: { id: 'reflect', title: 'Reflect', es: 'Reflexión semanal y plan para la próxima', strand: 'setup' },
   celebrate: { id: 'celebrate', title: 'Your three months', es: 'Compara dónde empezaste y dónde estás', strand: 'setup' },
 };

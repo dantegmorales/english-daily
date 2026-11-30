@@ -1,5 +1,6 @@
 import { ActiveEdge } from '../../components/ActiveEdge';
-import { readingSteps } from '../../lib/readingSteps';
+import { PracticeButton, PracticeCard, PracticeTextarea } from '../../components/practice-ui';
+import { readingStepIndex, readingSteps } from '../../lib/readingSteps';
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useIsPresent } from 'motion/react';
 import type { SessionContent, VocabItem } from '../../content';
@@ -35,7 +36,7 @@ function StudyControls({ back, next, label, disabled, other }: {
   }, [present, disabled]);
   return (
     <div className="study-controls">
-      {back && <button className="btn ghost" onClick={back} disabled={!present}><Icon name="back" /> Back</button>}
+      {back && <PracticeButton className="ghost" onClick={back} disabled={!present}><Icon name="back" /> Back</PracticeButton>}
       <span className="grow" />
       {other}
       <MotionButton className="btn primary" onClick={next} disabled={disabled || !present}>
@@ -193,14 +194,17 @@ function ReadingPart({ text, part, s }: { text: string; part: number; s: Session
 
 export function Read({ s, step, update, done }: BlockProps) {
   const stages = useMemo(() => readingSteps(s), [s]);
-  const [savedPosition, setPosition] = useScratch(step, 'readingPosition', 0);
+  const [savedPosition] = useScratch(step, 'readingPosition', 0);
+  const [savedStage, setStage] = useScratch(step, 'readingStage', '');
   const [recalled, setRecalled] = useScratch(step, 'readingRecall', false);
   const [recallText, setRecallText] = useScratch(step, 'readingRecallText', '');
+  const [mainIdea, setMainIdea] = useScratch(step, 'readingMainIdea', '');
+  const [mainIdeaAttempt, setMainIdeaAttempt] = useScratch<'written' | 'aloud' | 'skipped' | null>(step, 'readingMainIdeaAttempt', null);
   const [answers, setAnswers] = useScratch<Record<string, number>>(step, 'mc', {});
   const [open, setOpen] = useScratch<Record<string, string>>(step, 'open', {});
   const [shown, setShown] = useScratch<Record<string, boolean>>(step, 'shown', {});
   const [direction, setDirection] = useState(1);
-  const position = Math.min(savedPosition, stages.length - 1);
+  const position = readingStepIndex(stages, savedStage, savedPosition);
   const current = stages[position];
   const last = position === stages.length - 1;
   useEffect(() => () => stopSpeaking(), []);
@@ -213,14 +217,24 @@ export function Read({ s, step, update, done }: BlockProps) {
     }
     chime('advance');
     setDirection(amount);
-    setPosition(position + amount);
+    setStage(stages[position + amount].id);
   };
 
   const isRecall = current.kind === 'recall';
-  const waitingForAnswer = current.kind === 'mc' && answers[current.id] === undefined;
-  const nextLabel = last ? 'Next block' : isRecall && !recalled ? (recallText.trim() ? 'Compare answer' : 'Show answer') : 'Continue';
+  const isMainIdea = current.kind === 'main-idea';
+  const rebuilding = isMainIdea && !mainIdeaAttempt;
+  const waitingForAnswer = (current.kind === 'mc' && answers[current.id] === undefined) || (rebuilding && !mainIdea.trim());
+  const nextLabel = rebuilding ? 'Compare with the text' : last ? 'Next block' :
+    isRecall && !recalled ? (recallText.trim() ? 'Compare answer' : 'Show answer') : 'Continue';
+  const compareMainIdea = (method: 'written' | 'aloud' | 'skipped') => {
+    stopSpeaking();
+    setMainIdeaAttempt(method);
+    chime('select');
+  };
   const next = () => {
-    if (isRecall && !recalled) {
+    if (rebuilding) {
+      if (mainIdea.trim()) compareMainIdea('written');
+    } else if (isRecall && !recalled) {
       setRecalled(true);
       chime('select');
     } else move(1);
@@ -246,6 +260,36 @@ export function Read({ s, step, update, done }: BlockProps) {
               )}
             </article>
           )}
+          {isMainIdea && (
+            <PracticeCard className="study-card recall-study-card">
+              <div className="study-card-header"><Icon name="quote" size={21} /><h2>Rebuild the main idea</h2></div>
+              {rebuilding ? (
+                <>
+                  <p className="study-question">What is the main point of the whole reading?</p>
+                  <label className="field">
+                    <span>Summarize it in one sentence, in your own words.</span>
+                    <PracticeTextarea rows={2} value={mainIdea} onChange={(event) => setMainIdea(event.target.value)}
+                      placeholder="The main point is…" />
+                  </label>
+                  <div className="row">
+                    <PracticeButton onClick={() => compareMainIdea('aloud')}><Icon name="mic" /> I said it aloud</PracticeButton>
+                    <PracticeButton className="ghost" onClick={() => compareMainIdea('skipped')}>I couldn’t recall it</PracticeButton>
+                  </div>
+                </>
+              ) : (
+                <motion.div className="stack" variants={fadeIn} initial="hidden" animate="show">
+                  {mainIdeaAttempt === 'written' && <YourAnswer value={mainIdea} />}
+                  <p role="status" className="small muted">
+                    {mainIdeaAttempt === 'skipped'
+                      ? 'As you reread, look for the main point and one detail that supports it.'
+                      : 'Compare your summary with the text. Did you capture the main point?'}
+                  </p>
+                  <ReadingReference material={{ title: 'Full reading', paragraphs: s.reading }} initiallyOpen />
+                  {s.reference && <ReadingReference material={s.reference} />}
+                </motion.div>
+              )}
+            </PracticeCard>
+          )}
           {current.kind === 'mc' && current.q.kind === 'mc' && (
             <div className="study-card question-study-card"><ActiveEdge />
               <MCItem q={current.q} picked={answers[current.id]} onPick={(i, ok) => {
@@ -260,7 +304,7 @@ export function Read({ s, step, update, done }: BlockProps) {
               <p className="study-question">{current.q.prompt}</p>
               <label className="field">
                 <span>Write 1–3 sentences. This step is optional.</span>
-                <textarea value={open[current.id] ?? ''} onChange={(event) => {
+                <PracticeTextarea value={open[current.id] ?? ''} onChange={(event) => {
                   const value = event.target.value;
                   setOpen((previous) => ({ ...previous, [current.id]: value }));
                   update((record) => ({ ...record, open: { ...(record.open ?? {}), [current.id]: value } }));
@@ -272,7 +316,7 @@ export function Read({ s, step, update, done }: BlockProps) {
             </article>
           )}
           <StudyControls
-            back={position > 0 ? () => move(-1) : undefined}
+            back={position > 0 && !rebuilding ? () => move(-1) : undefined}
             next={next}
             disabled={waitingForAnswer}
             label={nextLabel}
@@ -280,10 +324,12 @@ export function Read({ s, step, update, done }: BlockProps) {
           />
         </motion.div>
       </AnimatePresence>
-      <div className="reference-list" key={current.id}>
-        {s.reference && <ReadingReference material={s.reference} />}
-        <ReadingReference material={{ title: 'Full reading', paragraphs: s.reading }} />
-      </div>
+      {!isMainIdea && (
+        <div className="reference-list" key={current.id}>
+          {s.reference && <ReadingReference material={s.reference} />}
+          <ReadingReference material={{ title: 'Full reading', paragraphs: s.reading }} />
+        </div>
+      )}
     </div>
   );
 }

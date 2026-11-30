@@ -1,33 +1,51 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { slide, fadeUp, reveal as revealV, ease } from '../../lib/motion';
+import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
+import { motion, useIsPresent } from 'motion/react';
+import { fadeUp } from '../../lib/motion';
 import { getState, setState, useStore, type Card } from '../../lib/storage';
 import { dueCards, schedule, type Grade } from '../../lib/srs';
 import { matchAnswer, norm, levenshtein, type Match } from '../../lib/text';
 import { cleanPhrase } from '../../lib/chunks';
 import { chime, speak, stopSpeaking } from '../../lib/speech';
+import { isAsrError, listenOnce } from '../../lib/asr';
+import { MAX_RECALL_VARIANT_TEXT, type RecallVariant, type RecallVariantRequest } from '../../lib/claudeReview';
 import { AnswerFeedback, Icon, isTyping, matchTone, onControl, useKey } from '../../components/ui';
+import { PracticeButton, PracticeCard, PracticeInput, PracticeTextarea } from '../../components/practice-ui';
 import { canBuildPhrase, phraseWords, WordTiles } from '../../components/WordTiles';
 import { addScore } from './types';
 import { findRepair, Repair } from './Repair';
+import './recall.css';
 
 interface RecallProgress {
   pos: number;
   typedText: string;
   match: Match | null;
   revealed: boolean;
+  attempt?: 'spoken' | 'skipped';
   repairPick?: number;
   tileOrder?: number[];
   writeVersion?: boolean;
+  variant?: RecallVariant;
 }
 
-const emptyProgress: RecallProgress = { pos: 0, typedText: '', match: null, revealed: false };
+type AttemptChange = Partial<Omit<RecallProgress, 'pos'>>;
 
-/**
- * Spaced retrieval practice. Vocab cards: read the definition, type the word.
- * Fix cards: edit a small part or assemble the saved correction.
- */
-/** Phrase matching: ignores "…" and end punctuation, tolerates small typos in long phrases. */
+const emptyProgress: RecallProgress = { pos: 0, typedText: '', match: null, revealed: false };
+const grades: Grade[] = ['again', 'good', 'easy'];
+
+const prompts = {
+  vocab: { title: 'Recall the word', label: 'Word or expression', placeholder: 'Type the English word' },
+  chunk: { title: 'Recall the phrase', label: 'English phrase', placeholder: 'Type the complete phrase' },
+  fix: { title: 'Fix the sentence', label: 'Corrected sentence', placeholder: 'Rewrite the sentence in English' },
+  custom: { title: 'Recall the answer', label: 'Your answer', placeholder: 'Type what you remember' },
+};
+
+const situation = {
+  title: 'Use the same pattern in a new situation',
+  label: 'What would you say?',
+  placeholder: 'Write a sentence for this situation',
+};
+
+/** Phrase matching ignores “…” and end punctuation, and tolerates small typos. */
 function matchPhrase(input: string, phrase: string): Match {
   const a = norm(cleanPhrase(input));
   const b = norm(cleanPhrase(phrase));
@@ -37,10 +55,11 @@ function matchPhrase(input: string, phrase: string): Match {
   return levenshtein(a, b) <= allowed ? 'close' : matchAnswer(input, [phrase]);
 }
 
-const checkCard = (c: Card, value: string): Match =>
-  c.kind === 'chunk'
-    ? matchPhrase(value, c.back)
-    : matchAnswer(value, [c.back, c.back.replace(/^to /, ''), c.back.replace(/\s*\(.*?\)/g, '')]);
+function checkCard(card: Card, value: string): Match {
+  return card.kind === 'chunk'
+    ? matchPhrase(value, card.back)
+    : matchAnswer(value, [card.back, card.back.replace(/^to /, ''), card.back.replace(/\s*\(.*?\)/g, '')]);
+}
 
 export function RecallDeck({
   limit,
@@ -60,246 +79,391 @@ export function RecallDeck({
   sessionStep?: number;
 }) {
   useEffect(() => {
-    if (queue === null) setQueue(dueCards(getState(), limit).map((c) => c.id));
+    if (queue === null) setQueue(dueCards(getState(), limit).map((card) => card.id));
+    // Take a snapshot of the queue when a review starts.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
   const [localProgress, setLocalProgress] = useState(emptyProgress);
+  const localPosition = useRef(0);
+  const present = useIsPresent();
+  const emptyDeck = useRef<HTMLDivElement>(null);
   const progressKey = sessionStep === undefined ? undefined : `${sessionStep}:recallProgress`;
-  const savedProgress = useStore((s) => progressKey === undefined ? undefined : s.active?.scratch[progressKey] as RecallProgress | undefined);
-  const olderPosition = useStore((s) => progressKey === undefined ? 0 : (s.active?.rec.score.recall?.[1] ?? 0));
-  const progress = progressKey === undefined ? localProgress : savedProgress ?? { ...emptyProgress, pos: Math.min(olderPosition, queue?.length ?? 0) };
-  const { pos, typedText, match, revealed } = progress;
-  const input = useRef<HTMLInputElement>(null);
-  const resumedAnswer = useRef(match !== null ? pos : undefined).current;
-
+  const active = useStore((state) => progressKey === undefined ? undefined : state.active);
+  const olderPosition = active?.rec.score.recall?.[1] ?? 0;
+  const savedProgress = progressKey === undefined ? undefined : active?.scratch[progressKey] as RecallProgress | undefined;
   const ids = queue ?? [];
-  const card = ids[pos] ? getState().cards[ids[pos]] : undefined;
-  const manualReview = card?.kind === 'fix' || card?.kind === 'custom';
-  const repair = card?.kind === 'fix' ? findRepair(card.front, card.back) : null;
-  const repairWords = card?.kind === 'fix' && !repair ? phraseWords(card.back) : [];
-  const guided = !!repair || canBuildPhrase(repairWords);
-  const writing = !guided || (progress.writeVersion ?? Boolean(typedText));
+  const progress = progressKey === undefined ? localProgress : savedProgress ?? { ...emptyProgress, pos: Math.min(olderPosition, ids.length) };
+  const { pos } = progress;
+  const card = useStore((state) => state.cards[ids[pos]]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => input.current?.focus(), 30);
-    return () => clearTimeout(timer);
-  }, [pos]);
-
-  const saveAttempt = (change: Partial<Omit<RecallProgress, 'pos'>>) => {
-    const next = { ...progress, ...change };
+  const saveAttempt = (change: AttemptChange) => {
     if (progressKey === undefined) {
-      setLocalProgress(next);
+      setLocalProgress((current) => current.pos === pos ? { ...current, ...change } : current);
       return;
     }
-    setState((s) => {
-      const active = s.active;
-      if (!active || active.step !== sessionStep) return s;
-      const saved = active.scratch[progressKey] as RecallProgress | undefined;
-      if (saved && saved.pos !== pos) return s;
-      return { ...s, active: { ...active, scratch: { ...active.scratch, [progressKey]: next } } };
+    setState((state) => {
+      const current = state.active;
+      if (!current || current.startedAt !== active?.startedAt || current.step !== sessionStep) return state;
+      const stored = current.scratch[progressKey] as RecallProgress | undefined;
+      if (stored && stored.pos !== pos) return state;
+      return { ...state, active: { ...current, scratch: { ...current.scratch, [progressKey]: { ...(stored ?? progress), ...change } } } };
     });
   };
 
-  const grade = (g: Grade) => {
-    if (!card) return;
+  const grade = (value: Grade) => {
+    if (!card || (progressKey === undefined && localPosition.current !== pos)) return;
     const next = { ...emptyProgress, pos: pos + 1 };
     let graded = false;
-    setState((s) => {
-      const active = s.active;
-      const saved = progressKey === undefined ? undefined : active?.scratch[progressKey] as RecallProgress | undefined;
-      if (progressKey !== undefined && (!active || active.step !== sessionStep || saved?.pos !== pos)) return s;
-      const cards = { ...s.cards, [card.id]: schedule(s.cards[card.id] ?? card, g) };
+    setState((state) => {
+      const current = state.active;
+      const stored = progressKey === undefined ? undefined : current?.scratch[progressKey] as RecallProgress | undefined;
+      if (progressKey !== undefined && (!current || current.startedAt !== active?.startedAt || current.step !== sessionStep || stored?.pos !== pos)) return state;
+      const cards = { ...state.cards, [card.id]: schedule(state.cards[card.id] ?? card, value) };
       graded = true;
-      if (progressKey === undefined || !active) return { ...s, cards };
-      return { ...s, cards, active: { ...active, rec: addScore(active.rec, 'recall', g !== 'again'), scratch: { ...active.scratch, [progressKey]: next } } };
+      if (progressKey === undefined || !current) return { ...state, cards };
+      return {
+        ...state,
+        cards,
+        active: {
+          ...current,
+          rec: addScore(current.rec, 'recall', value !== 'again'),
+          scratch: { ...current.scratch, [progressKey]: next },
+        },
+      };
     });
     if (!graded) return;
     stopSpeaking();
     chime('advance');
     if (progressKey === undefined) {
+      localPosition.current = next.pos;
       setLocalProgress(next);
-      onScore?.(g !== 'again', card);
+      onScore?.(value !== 'again', card);
     }
   };
 
-  const suggested: Grade = match === 'wrong' ? 'again' : 'good';
-  const showAnswer = revealed || match !== null;
+  useKey((event) => {
+    if (!present || emptyDeck.current?.closest('[inert]') || queue === null || card || event.repeat ||
+      event.defaultPrevented || isTyping(event) || onControl(event)) return;
+    if (event.key === 'Enter') onEmptyDone();
+  }, [present, queue, card, onEmptyDone]);
 
-  useKey(
-    (e) => {
-      if (onControl(e) || e.repeat || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (!card) {
-        if (e.key === 'Enter' && !isTyping(e)) onEmptyDone();
-        return;
-      }
-      if (showAnswer && !isTyping(e)) {
-        if (e.key === '1') grade('again');
-        if (e.key === '2') grade('good');
-        if (e.key === '3') grade('easy');
-        if (e.key === 'Enter') grade(suggested);
-      } else if (manualReview && writing && (e.key === ' ' || e.key === 'Enter') && !isTyping(e)) {
-        e.preventDefault();
-        chime('select');
-        saveAttempt({ revealed: true });
-      }
-    },
-    [card, manualReview, writing, showAnswer, suggested],
-  );
-
-  if (queue !== null && !card) {
+  if (queue === null) return null;
+  if (!card) {
     return (
-      <div className="stack">
-        <motion.div className="card-face" variants={fadeUp} initial="hidden" animate="show">
-          <p className="front">{ids.length ? `Done. You reviewed ${ids.length} card${ids.length === 1 ? '' : 's'}.` : emptyText ?? 'Nothing to review yet. Your new words will appear here tomorrow.'}</p>
-          <p className="es">{ids.length ? 'Lo que recuerdas con esfuerzo se queda más tiempo.' : 'Las palabras de hoy entran a tu mazo y regresan en 1, 3, 7, 14 y 30 días.'}</p>
+      <div className="stack" ref={emptyDeck}>
+        <motion.div variants={fadeUp} initial="hidden" animate="show">
+          <PracticeCard className="card-face">
+            <p className="front">{ids.length ? `Done. You reviewed ${ids.length} card${ids.length === 1 ? '' : 's'}.` : emptyText ?? 'Nothing to review yet. Your new words will appear here tomorrow.'}</p>
+            <p className="es">{ids.length ? 'Lo que recuerdas con esfuerzo se queda más tiempo.' : 'Las palabras de hoy entran a tu mazo y regresan en distintos días.'}</p>
+          </PracticeCard>
         </motion.div>
         <div className="block-foot">
-          <button className="btn primary" onClick={onEmptyDone}>
+          <PracticeButton className="primary" onClick={onEmptyDone}>
             Continue <span className="kbd">⏎</span>
-          </button>
+          </PracticeButton>
         </div>
       </div>
     );
   }
-  if (!card) return null;
+
+  return <RecallCard key={`${pos}:${card.id}`} card={card} progress={progress} total={ids.length} onAttempt={saveAttempt} onGrade={grade} />;
+}
+
+function RecallCard({ card, progress, total, onAttempt, onGrade }: {
+  card: Card;
+  progress: RecallProgress;
+  total: number;
+  onAttempt: (change: AttemptChange) => void;
+  onGrade: (grade: Grade) => void;
+}) {
+  const { attempt, match, pos, revealed, typedText, variant } = progress;
+  const showAnswer = revealed || match !== null;
+  const manualReview = card.kind === 'fix' || card.kind === 'custom';
+  const repair = card.kind === 'fix' && !variant ? findRepair(card.front, card.back) : null;
+  const repairWords = card.kind === 'fix' && !repair && !variant ? phraseWords(card.back) : [];
+  const guided = !!repair || canBuildPhrase(repairWords);
+  const resumedGuidance = progress.repairPick !== undefined || !!progress.tileOrder?.length;
+  const writing = !guided || (progress.writeVersion ?? !resumedGuidance);
+  const hasAnswer = !!typedText.trim();
+  const suggested: Grade = attempt === 'skipped' || match === 'wrong' ? 'again' : 'good';
+  const prompt = variant ? situation : prompts[card.kind];
+  const front = variant?.prompt ?? card.front;
+  const answer = variant?.answer ?? card.back;
+  const mayRequestVariant = card.kind === 'fix' && card.reps > 0 && !variant && window.location.protocol !== 'file:' &&
+    card.front.length <= MAX_RECALL_VARIANT_TEXT && card.back.length <= MAX_RECALL_VARIANT_TEXT;
+
+  const titleId = useId();
+  const fieldId = useId();
+  const answerId = useId();
+  const present = useIsPresent();
+  const cardElement = useRef<HTMLDivElement>(null);
+  const answerFace = useRef<HTMLElement>(null);
+  const input = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
+  const pendingVariant = useRef<AbortController | null>(null);
+  const recording = useRef<AbortController | null>(null);
+  const [listening, setListening] = useState(false);
+  const [speechNote, setSpeechNote] = useState('');
+  const [generating, setGenerating] = useState(false);
+  const [variantError, setVariantError] = useState('');
+
+  useEffect(() => {
+    if (showAnswer) answerFace.current?.focus({ preventScroll: true });
+    else if (writing && window.matchMedia('(pointer: fine)').matches) input.current?.focus({ preventScroll: true });
+  }, [showAnswer, writing, variant]);
+
+  useEffect(() => () => {
+    pendingVariant.current?.abort();
+    recording.current?.abort();
+  }, []);
+
+  const cancelVariant = () => {
+    if (!pendingVariant.current) return;
+    pendingVariant.current.abort();
+    pendingVariant.current = null;
+    setGenerating(false);
+  };
+
+  const endRecording = () => {
+    if (!recording.current) return;
+    recording.current.abort();
+    recording.current = null;
+    setListening(false);
+  };
 
   const submit = () => {
+    if (!hasAnswer) return;
+    cancelVariant();
+    endRecording();
     if (manualReview) {
       chime('select');
-      saveAttempt({ revealed: true });
-    } else {
-      const result = checkCard(card, typedText);
-      chime(typedText.trim() ? matchTone[result] : 'select');
-      saveAttempt({ match: result });
+      onAttempt({ revealed: true });
+      return;
+    }
+    const result = checkCard(card, typedText);
+    chime(matchTone[result]);
+    onAttempt({ match: result });
+  };
+
+  const reveal = (source: 'spoken' | 'skipped') => {
+    cancelVariant();
+    endRecording();
+    chime('select');
+    onAttempt({ revealed: true, attempt: source });
+  };
+
+  useKey((event) => {
+    if (!present || cardElement.current?.closest('[inert]') || event.repeat || event.defaultPrevented ||
+      event.metaKey || event.ctrlKey || event.altKey || isTyping(event)) return;
+    if (showAnswer) {
+      const grade = grades[Number(event.key) - 1];
+      if (grade || (event.key === 'Enter' && !onControl(event))) {
+        event.preventDefault();
+        onGrade(grade ?? suggested);
+      }
+    } else if (writing && hasAnswer && !onControl(event) && (event.key === ' ' || event.key === 'Enter')) {
+      event.preventDefault();
+      submit();
+    }
+  }, [present, showAnswer, writing, hasAnswer, suggested, pos]);
+
+  const record = async () => {
+    if (recording.current) {
+      endRecording();
+      return;
+    }
+    cancelVariant();
+    stopSpeaking();
+    const request = new AbortController();
+    recording.current = request;
+    setListening(true);
+    setSpeechNote('');
+    const result = await listenOnce({ maxMs: card.kind === 'vocab' ? 6000 : 12000, signal: request.signal });
+    if (request.signal.aborted || recording.current !== request) return;
+    recording.current = null;
+    setListening(false);
+    if (isAsrError(result) || !result.transcript.trim()) {
+      setSpeechNote('Microphone transcription is unavailable. Type your answer or use “I said it aloud”.');
+      return;
+    }
+    onAttempt({ typedText: result.transcript });
+    setSpeechNote('Check the transcript before turning the card.');
+    input.current?.focus({ preventScroll: true });
+  };
+
+  const requestVariant = async () => {
+    if (pendingVariant.current || hasAnswer || listening) return;
+    const request = new AbortController();
+    pendingVariant.current = request;
+    setGenerating(true);
+    setVariantError('');
+    setSpeechNote('');
+    const body: RecallVariantRequest = { original: card.front, correction: card.back };
+    try {
+      const response = await fetch('/api/coach/recall-variant', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: request.signal,
+      });
+      const result = response.headers.get('content-type')?.includes('application/json') ? await response.json() : null;
+      if (!response.ok || typeof result?.prompt !== 'string' || typeof result.answer !== 'string' || !result.prompt.trim() || !result.answer.trim()) {
+        throw new Error('Could not generate a new situation.');
+      }
+      if (!request.signal.aborted) onAttempt({ variant: { prompt: result.prompt, answer: result.answer }, writeVersion: true });
+    } catch {
+      if (!request.signal.aborted) setVariantError('Could not generate a new situation. You can practice the saved correction.');
+    } finally {
+      if (pendingVariant.current === request) {
+        pendingVariant.current = null;
+        setGenerating(false);
+      }
     }
   };
-  const hasAnswer = !!typedText.trim();
-  const placeholder = {
-    fix: 'Your correction…', custom: 'Type your answer…',
-    chunk: 'Type the phrase…', vocab: 'Type the word or expression…',
-  }[card.kind];
-  const submitLabel = manualReview ? (hasAnswer ? 'Compare' : 'Reveal') : (hasAnswer ? 'Check' : "I don't know");
+
+  const inputProps = {
+    id: fieldId,
+    value: typedText,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      endRecording();
+      cancelVariant();
+      setSpeechNote('');
+      onAttempt({ typedText: event.target.value });
+    },
+    placeholder: prompt.placeholder,
+    'aria-describedby': titleId,
+    autoComplete: 'off',
+    autoCorrect: 'off',
+    spellCheck: false,
+  };
 
   return (
-    <div className="stack">
-      <div className="spread">
-        <span className="small faint num">
-          Card {pos + 1} of {ids.length}
-        </span>
-        {!manualReview && <span className="small faint">{card.kind === 'vocab' ? 'Type the word' : 'Type the phrase'}</span>}
-      </div>
-      <div style={{ position: 'relative' }}>
-      <AnimatePresence mode="popLayout" initial={false} custom={1}>
-      <motion.div key={pos} className="stack" custom={1} variants={slide} initial="enter" animate="center" exit="exit">
-      <div className={`card-face${guided ? ' guided-card' : ''}`} style={{ perspective: 800 }}>
-        {card.kind === 'vocab' ? (
-          <>
-            <p className="front">{card.front}</p>
-            {card.es && <p className="es">{card.es}</p>}
-          </>
-        ) : card.kind === 'chunk' ? (
-          <>
-            <p className="small faint">Which phrase fits?</p>
-            <p className="front">{card.front}</p>
-          </>
-        ) : (
-          <>
-            <p className="small faint">{card.kind === 'fix' ? 'Fix this sentence' : 'Recall the answer'}</p>
-            {!showAnswer && !writing && repair ? (
-              <Repair sentence={repair} seed={card.id} picked={progress.repairPick} onPick={(repairPick) => saveAttempt({ repairPick })}
-                onSolved={() => saveAttempt({ match: 'exact' })} />
-            ) : <p className="front">{card.front}</p>}
-            {!showAnswer && !writing && !repair && (
-              <WordTiles words={repairWords} seed={card.id} order={progress.tileOrder ?? []} onChange={(tileOrder) => saveAttempt({ tileOrder })}
-                onSolved={() => saveAttempt({ match: 'exact' })} />
-            )}
-            {!showAnswer && writing && (
-              <p className="es">{card.kind === 'fix' ? 'Escribe la frase corregida o dila en voz alta y pulsa Reveal.' : 'Escribe tu respuesta o dila en voz alta y pulsa Reveal.'}</p>
-            )}
-          </>
-        )}
-        {showAnswer && (
-          <motion.div
-            className="stack"
-            style={{ marginTop: 8, transformOrigin: 'top center' }}
-            initial={{ opacity: 0, rotateX: -70, y: 6 }}
-            animate={{ opacity: 1, rotateX: 0, y: 0 }}
-            transition={{ duration: 0.3, ease }}
-          >
-            {manualReview && hasAnswer && (
-              <div className="inset">
-                <p className="small muted">Your version</p>
-                <p>{typedText.trim()}</p>
-              </div>
-            )}
-            {manualReview && <p className="small muted">{card.kind === 'fix' ? 'Suggested correction' : 'Saved answer'}</p>}
-            <div className="row">
-              <span className="answer">{card.back}</span>
-              <button className="btn ghost sm" onClick={() => speak(manualReview ? card.back : `${card.back.replace(/…/g, '')}. ${card.example ?? ''}`)} aria-label="Listen">
-                <Icon name="speaker" />
-              </button>
-            </div>
-            {card.example && <p className="muted" style={{ fontFamily: 'var(--font-read)' }}>{card.example}</p>}
-            {card.kind === 'chunk' && <p className="es">Now say it aloud in your own sentence. Ahora dila en voz alta en una oración tuya.</p>}
-          </motion.div>
-        )}
+    <motion.div className="stack recall-card" ref={cardElement} variants={fadeUp} initial="hidden" animate="show">
+      <div className="recall-position">
+        <span className="small muted num">Card {pos + 1} of {total}</span>
+        <progress aria-label="Cards reviewed" value={pos} max={total} />
       </div>
 
-      {!showAnswer && writing && (
-        <div className="row">
-          <input
-            ref={manualReview ? undefined : input}
-            type="text"
-            className="grow"
-            style={{ width: 'auto', minWidth: 0, flex: 1 }}
-            value={typedText}
-            onChange={(e) => saveAttempt({ typedText: e.target.value })}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.repeat && !e.nativeEvent.isComposing) {
-                e.preventDefault();
-                e.stopPropagation();
-                submit();
-              }
-            }}
-            placeholder={placeholder}
-            aria-label={card.kind === 'fix' ? 'Your corrected sentence' : 'Your answer'}
-            autoComplete="off"
-            spellCheck={false}
-          />
-          <button className="btn" onClick={submit}>
-            {submitLabel}
-            {manualReview && !hasAnswer && <span className="kbd">space</span>}
-          </button>
+      <div className="recall-flip" data-revealed={showAnswer}>
+        <div className="recall-flip-inner">
+          <PracticeCard className="card-face recall-side recall-front" aria-hidden={showAnswer} inert={showAnswer}>
+            <p className="recall-label" id={titleId}>{prompt.title}</p>
+            {!writing && repair ? (
+              <Repair sentence={repair} seed={card.id} picked={progress.repairPick}
+                onPick={(repairPick) => onAttempt({ repairPick })}
+                onSolved={() => onAttempt({ match: 'exact' })} />
+            ) : <p className="front">{front}</p>}
+            {!writing && !repair && (
+              <WordTiles words={repairWords} seed={card.id} order={progress.tileOrder ?? []}
+                onChange={(tileOrder) => onAttempt({ tileOrder })}
+                onSolved={() => onAttempt({ match: 'exact' })} />
+            )}
+            {card.kind === 'vocab' && card.es && <p className="es">{card.es}</p>}
+          </PracticeCard>
+
+          <PracticeCard className="card-face recall-side recall-back" ref={answerFace} tabIndex={-1}
+            aria-hidden={!showAnswer} inert={!showAnswer} aria-labelledby={showAnswer ? answerId : undefined}>
+            {showAnswer && (
+              <>
+                <p className="recall-label">{variant ? 'Example response' : card.kind === 'fix' ? 'Suggested correction' : 'Answer'}</p>
+                <div className="row recall-answer-row">
+                  <span className="answer" id={answerId}>{answer}</span>
+                  <PracticeButton className="ghost sm recall-audio" onClick={() => speak(answer.replace(/…/g, ''))} aria-label="Listen to the answer">
+                    <Icon name="speaker" />
+                  </PracticeButton>
+                </div>
+                {!variant && card.example && <p className="muted recall-example">{card.example}</p>}
+                {manualReview && hasAnswer && attempt !== 'skipped' && (
+                  <div className="recall-comparison">
+                    <p className="small muted">Your version</p>
+                    <p>{typedText.trim()}</p>
+                  </div>
+                )}
+              </>
+            )}
+          </PracticeCard>
         </div>
-      )}
-      {!showAnswer && guided && (
-        <div className="row">
-          <button type="button" className="btn sm ghost" onClick={() => saveAttempt({ writeVersion: !writing })}>
-            {writing ? 'Use guided practice' : 'Write your own version'}
-          </button>
-          {!writing && <button type="button" className="btn sm ghost" onClick={submit}>Reveal correction</button>}
-        </div>
-      )}
-      {match !== null && (
-        <motion.div variants={revealV} initial="hidden" animate="show" style={{ overflow: 'hidden' }}>
-          <AnswerFeedback tone={match === 'wrong' && !hasAnswer ? 'close' : matchTone[match]} instant={resumedAnswer === pos}>
-            {match === 'exact' ? (manualReview ? 'Correction complete.' : 'Correct.') : match === 'close' ? 'Almost. Check the spelling.' : hasAnswer ? `You wrote "${typedText}".` : 'No problem. It will come back soon.'}
-          </AnswerFeedback>
-        </motion.div>
-      )}
-      {showAnswer && (
-        <motion.div className="row" style={{ justifyContent: 'flex-end' }} variants={fadeUp} initial="hidden" animate="show">
-          <span className="hint">How well did you know it?</span>
-          {(['again', 'good', 'easy'] as Grade[]).map((g, i) => (
-            <button key={g} className={`btn ${g === suggested ? 'primary' : ''}`} onClick={() => grade(g)}>
-              {g === 'again' ? 'Again' : g === 'good' ? 'Good' : 'Easy'} <span className="kbd">{i + 1}</span>
-            </button>
-          ))}
-        </motion.div>
-      )}
-      </motion.div>
-      </AnimatePresence>
       </div>
-    </div>
+
+      {!showAnswer && (
+        <div className="stack recall-controls">
+          {writing && (
+            <form className="stack" onSubmit={(event) => { event.preventDefault(); submit(); }}>
+              <label className="recall-answer-label" htmlFor={fieldId}>{prompt.label}</label>
+              <div className="recall-entry">
+                {card.kind === 'vocab' ? (
+                  <PracticeInput {...inputProps} ref={(node) => { input.current = node; }} />
+                ) : (
+                  <PracticeTextarea {...inputProps} ref={(node) => { input.current = node; }} rows={2}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                        event.preventDefault();
+                        submit();
+                      }
+                    }} />
+                )}
+                <PracticeButton className="primary recall-flip-action" type="submit" disabled={!hasAnswer || listening}>
+                  <Icon name="retry" /> Turn card
+                </PracticeButton>
+              </div>
+            </form>
+          )}
+          {listening ? <p className="small muted" role="status">Listening…</p> : speechNote && <p className="small muted" role="status">{speechNote}</p>}
+          <div className="row recall-options">
+            {writing && (
+              <>
+                <PracticeButton className="sm" onClick={() => void record()} disabled={generating}>
+                  <Icon name={listening ? 'close' : 'mic'} /> {listening ? 'Cancel mic' : 'Use mic'}
+                </PracticeButton>
+                {!hasAnswer && <PracticeButton className="ghost sm" onClick={() => reveal('spoken')}>I said it aloud</PracticeButton>}
+              </>
+            )}
+            {guided && (
+              <PracticeButton className="ghost sm" onClick={() => {
+                endRecording();
+                cancelVariant();
+                setSpeechNote('');
+                onAttempt({ writeVersion: !writing });
+              }}>{writing ? 'Use guided practice' : 'Write your own version'}</PracticeButton>
+            )}
+            <PracticeButton className="ghost sm" onClick={() => reveal('skipped')}>I don’t remember</PracticeButton>
+          </div>
+          {mayRequestVariant && writing && !hasAnswer && (
+            <div className="stack">
+              <div className="row">
+                <PracticeButton className="ghost sm" disabled={generating || listening} onClick={() => void requestVariant()}>
+                  <Icon name="coach" /> {generating ? 'Creating a situation…' : 'Try a new situation with Claude'}
+                </PracticeButton>
+                {generating && <span className="small muted" role="status">You can keep practicing this card.</span>}
+              </div>
+              {variantError && <p className="small muted" role="status">{variantError}</p>}
+            </div>
+          )}
+        </div>
+      )}
+
+      {showAnswer && (
+        <div className="stack">
+          {attempt === 'skipped' ? (
+            <AnswerFeedback tone="close">Choose Again to bring this card back tomorrow.</AnswerFeedback>
+          ) : match !== null ? (
+            <AnswerFeedback tone={matchTone[match]}>
+              {match === 'exact' ? (manualReview ? 'Correction complete.' : 'Correct.') : match === 'close' ? 'Almost. Check the spelling.' : hasAnswer ? `You answered “${typedText}”.` : 'Choose Again to bring this card back tomorrow.'}
+            </AnswerFeedback>
+          ) : null}
+          {card.kind === 'chunk' && <p className="small muted">Say it aloud in a sentence of your own.</p>}
+          <div className="recall-grading">
+            <span className="small muted">How well did you remember?</span>
+            <div className="row" role="group" aria-label="Grade your recall">
+              {grades.map((grade, index) => (
+                <PracticeButton key={grade} className={grade === suggested ? 'primary' : undefined} onClick={() => onGrade(grade)}>
+                  {grade === 'again' ? 'Again' : grade === 'good' ? 'Good' : 'Easy'} <span className="kbd">{index + 1}</span>
+                </PracticeButton>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </motion.div>
   );
 }
