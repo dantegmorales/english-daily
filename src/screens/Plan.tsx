@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { fadeUp, reveal, spring } from '../lib/motion';
 import { setState, useStore, type ScoreKey, type AppState } from '../lib/storage';
 import { blocksFor, nextSession, kindLabel, sessionLabel } from '../lib/plan';
-import { startSession } from '../lib/session';
+import { sessionDraft, startSession } from '../lib/session';
 import { evalPacket, speakPrompt, mockPrompt } from '../lib/prompts';
 import { SESSIONS, WEEKS, dayIndexOf, DAY_NAMES, TOTAL_SESSIONS } from '../content';
 import { Track } from '../components/Track';
@@ -28,7 +28,7 @@ function statusOf(st: AppState, n: number, next: number) {
     const extra = rec.speakScore ? `, speaking ${rec.speakScore}/5` : rec.score.placement ? `, ${rec.score.placement[0]}/${rec.score.placement[1]}` : '';
     return { text: `Done ${shortDate(rec.finishedAt)}${extra}`, cls: 'st ok' };
   }
-  if (st.active?.n === n && !st.active.practice) return { text: 'In progress', cls: 'st' };
+  if (sessionDraft(st)?.n === n) return { text: 'In progress', cls: 'st' };
   if (n === next) return { text: 'Next', cls: 'st' };
   return { text: kindLabel(n), cls: 'st' };
 }
@@ -37,7 +37,8 @@ function Detail({ n, st, next }: { n: number; st: AppState; next: number }) {
   const s = SESSIONS[n];
   const rec = st.records[n];
   const done = !!rec?.finishedAt;
-  const inProgress = st.active?.n === n && !st.active.practice;
+  const inProgress = sessionDraft(st)?.n === n;
+  const practiceInProgress = sessionDraft(st, true)?.n === n;
   const canStart = n === next || inProgress;
   const blocks = blocksFor(n);
   const scores = rec ? (Object.keys(SCORE_LABEL) as ScoreKey[]).filter((k) => rec.score[k]) : [];
@@ -111,7 +112,7 @@ function Detail({ n, st, next }: { n: number; st: AppState; next: number }) {
         )}
         {done && (
           <button className="btn" onClick={() => startSession(n, true)}>
-            Practice again
+            {practiceInProgress ? 'Continue practice' : 'Practice again'}
           </button>
         )}
         {!canStart && !done && (
@@ -121,7 +122,7 @@ function Detail({ n, st, next }: { n: number; st: AppState; next: number }) {
             </button>
             <span className="hint">Finish session {next} first</span>
             <button className="btn ghost sm" onClick={() => startSession(n, true)}>
-              Preview as practice
+              {practiceInProgress ? 'Continue practice' : 'Preview as practice'}
             </button>
           </>
         )}

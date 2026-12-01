@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useStore, setState, getState, today, type JournalEntry } from '../lib/storage';
+import { useStore, useSaveFailure, setState, getState, today, type JournalEntry } from '../lib/storage';
 import { MOODS, moodWord, moodColor, TAGS, startersFor, WORD_TARGET, longDate, shortDate, journalPrompt, journalMarkdown, journalStats } from '../lib/journal';
 import { parseFixes } from '../lib/srs';
 import { nextSession } from '../lib/plan';
@@ -16,10 +16,10 @@ import { ClaudeReview } from '../components/ClaudeReview';
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function saveEntry(date: string, patch: Partial<JournalEntry>) {
-  setState((s) => {
+  return setState((s) => {
     const prev = s.journal[date];
     const next: JournalEntry = { ...(prev ?? { date, mood: 0, text: '' }), ...patch, updated: new Date().toISOString() };
-    if (!next.text.trim() && !next.mood && !next.corrected?.trim()) {
+    if (!next.text.trim() && !next.mood && !next.energy && !next.tags?.length && !next.corrected?.trim()) {
       if (!prev) return s;
       const journal = { ...s.journal };
       delete journal[date];
@@ -32,12 +32,14 @@ function saveEntry(date: string, patch: Partial<JournalEntry>) {
 /* ======================= Editor ======================= */
 function Editor({ date }: { date: string }) {
   const entry = useStore((s) => s.journal[date]);
+  const saveFailed = useSaveFailure();
   const [text, setText] = useState(entry?.text ?? '');
   const [selectedText, setSelectedText] = useState('');
   const [saved, setSaved] = useState<'idle' | 'saved' | 'done'>('idle');
   const [fixes, setFixes] = useState('');
   const [showFix, setShowFix] = useState(!!entry?.corrected);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const pendingText = useRef<string | undefined>(undefined);
   const savedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const area = useRef<HTMLTextAreaElement>(null);
   const isToday = date === today();
@@ -47,34 +49,47 @@ function Editor({ date }: { date: string }) {
     clearTimeout(savedTimer.current);
     savedTimer.current = setTimeout(() => setSaved('idle'), kind === 'done' ? 2200 : 1400);
   };
-  const onText = (v: string) => {
-    setText(v);
-    setSelectedText('');
+  const save = (patch: Partial<JournalEntry>, kind: 'saved' | 'done' = 'saved') => {
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      saveEntry(date, { text: v });
-      flash('saved');
-    }, 400);
-  };
-  useEffect(
-    () => () => {
-      // flush pending autosave when leaving the day/page
-      if (timer.current) {
-        clearTimeout(timer.current);
-        const cur = area.current?.value;
-        if (cur !== undefined && cur !== (getState().journal[date]?.text ?? '')) saveEntry(date, { text: cur });
-      }
+    pendingText.current = undefined;
+    if (saveEntry(date, { text, ...patch })) {
+      flash(kind);
+      if (kind === 'done') toast('Journal saved');
+    } else {
       clearTimeout(savedTimer.current);
-    },
-    [date],
-  );
+      setSaved('idle');
+    }
+  };
 
-  const saveNow = () => {
+  const onText = (value: string) => {
+    setText(value);
+    setSelectedText('');
+    setSaved('idle');
     clearTimeout(timer.current);
-    timer.current = undefined;
-    saveEntry(date, { text });
-    flash('done');
-    toast('Journal saved');
+    pendingText.current = value;
+    timer.current = setTimeout(() => save({ text: value }), 400);
+  };
+  useEffect(() => {
+    const flushDraft = () => {
+      clearTimeout(timer.current);
+      const draft = pendingText.current;
+      if (draft === undefined) return;
+      pendingText.current = undefined;
+      saveEntry(date, { text: draft });
+    };
+    window.addEventListener('pagehide', flushDraft);
+    return () => {
+      window.removeEventListener('pagehide', flushDraft);
+      flushDraft();
+      clearTimeout(savedTimer.current);
+    };
+  }, [date]);
+
+  const saveNow = () => save({}, 'done');
+  const downloadDraft = () => {
+    const corrected = getState().journal[date]?.corrected;
+    const contents = corrected ? `${text}\n\nCorrected version\n\n${corrected}` : text;
+    downloadText(`english-daily-journal-draft-${date}.txt`, contents, 'text/plain;charset=utf-8');
   };
   const addStarter = (st: string) => {
     const base = text.trim() ? `${text.trimEnd()} ` : '';
@@ -113,7 +128,7 @@ function Editor({ date }: { date: string }) {
           <span className="small faint">{isToday ? 'Today' : 'Past entry'}</span>
           <h2>{longDate(date)}</h2>
         </div>
-        <AnimatePresence>
+        {!saveFailed && <AnimatePresence>
           {saved !== 'idle' && (
             <motion.span
               key={saved}
@@ -123,10 +138,10 @@ function Editor({ date }: { date: string }) {
               animate={{ opacity: 1, y: 0, transition: { duration: dur.fast, ease } }}
               exit={{ opacity: 0, transition: { duration: dur.base } }}
             >
-              <Icon name="check" /> {saved === 'done' ? 'Saved for today' : 'Saved'}
+              <Icon name="check" /> Saved
             </motion.span>
           )}
-        </AnimatePresence>
+        </AnimatePresence>}
       </motion.div>
 
       <motion.div className="stack" variants={fadeUp}>
@@ -134,7 +149,7 @@ function Editor({ date }: { date: string }) {
           <span>How did you feel {isToday ? 'today' : 'that day'}?</span>
           <div className="seg" role="group" aria-label="Mood">
             {MOODS.map((m, i) => (
-              <button key={m} aria-pressed={entry?.mood === i + 1} onClick={() => (saveEntry(date, { mood: entry?.mood === i + 1 ? 0 : i + 1, text }), flash('saved'))}>
+              <button key={m} aria-pressed={entry?.mood === i + 1} onClick={() => save({ mood: entry?.mood === i + 1 ? 0 : i + 1 })}>
                 {m}
               </button>
             ))}
@@ -144,7 +159,7 @@ function Editor({ date }: { date: string }) {
           <span className="muted small">Energy (optional)</span>
           <div className="seg" role="group" aria-label="Energy">
             {[1, 2, 3, 4, 5].map((v) => (
-              <button key={v} aria-pressed={entry?.energy === v} onClick={() => (saveEntry(date, { energy: entry?.energy === v ? undefined : v, text }), flash('saved'))}>
+              <button key={v} aria-pressed={entry?.energy === v} onClick={() => save({ energy: entry?.energy === v ? undefined : v })}>
                 {v}
               </button>
             ))}
@@ -190,6 +205,12 @@ function Editor({ date }: { date: string }) {
             Save <span className="kbd">⌘⏎</span>
           </MotionButton>
         </div>
+        {saveFailed && (
+          <div className="row">
+            <span role="alert" className="small" style={{ color: 'var(--bad)' }}>Your latest changes could not be saved to this browser.</span>
+            <button className="btn sm" onClick={downloadDraft}><Icon name="download" /> Download draft</button>
+          </div>
+        )}
         <p id="journal-hint" className="es">Escribe como te salga; equivocarte es parte. 4–6 oraciones bastan.</p>
         <ClaudeReview
           request={{ kind: 'journal', text: selectedText || text }}
@@ -205,7 +226,7 @@ function Editor({ date }: { date: string }) {
                 className="chip"
                 aria-pressed={on}
                 style={{ cursor: 'pointer', font: 'inherit', fontSize: 13, color: on ? 'var(--lamp-ink)' : 'var(--ink-2)', background: on ? 'var(--lamp)' : undefined, borderColor: on ? 'transparent' : undefined }}
-                onClick={() => (saveEntry(date, { text, tags: on ? tags.filter((x) => x !== t) : [...tags, t] }), flash('saved'))}
+                onClick={() => save({ tags: on ? tags.filter((x) => x !== t) : [...tags, t] })}
               >
                 {t}
               </button>
@@ -244,7 +265,9 @@ function Editor({ date }: { date: string }) {
                   <span>Paste the corrected version</span>
                   <textarea
                     defaultValue={entry?.corrected ?? ''}
-                    onBlur={(e) => e.target.value !== (entry?.corrected ?? '') && (saveEntry(date, { text, corrected: e.target.value }), flash('saved'))}
+                    onBlur={(e) => {
+                      if (e.target.value !== (entry?.corrected ?? '')) save({ corrected: e.target.value });
+                    }}
                     placeholder="CORRECTED: …"
                     style={{ minHeight: 90, fontFamily: 'var(--font-read)', fontSize: 15.5 }}
                   />
