@@ -42,12 +42,13 @@ Situation
 - I am: ${sp.userRole}
 - Context: ${sp.situation}
 - My goal: ${sp.goal}
-${sp.usesReading ? `\nReference reading\n${s.reading.join('\n\n')}\n` : ''}
+${sp.usesReading ? `\nReference reading\n${s.reading.join('\n\n')}\n` : lessonTopics(s)}
 
 Rules
 1. Start now with your first line. ${kindLine}
 2. Speak at B1+ level. Keep your turns short (1–3 sentences) and ask one question at a time.
 3. Don't correct me during the conversation. If I get stuck, give me a hint, not the answer.
+   We may use voice mode: keep each turn short and easy to answer out loud.
 4. Help me use these words: ${vocabList(s)}. Grammar of the week: ${wk.grammar}.${phraseRule()}
 5. After about 12 exchanges, or when I say "feedback", stop and reply with:
 ${FEEDBACK_FORMAT}${phraseFeedback()}`;
@@ -128,6 +129,23 @@ export function evalPacket(s: SessionContent, open: { q: string; a: string }[], 
 
 export const PROJECT_NAME = 'English Coach';
 export const CHATGPT_URL = 'https://chatgpt.com/';
+
+// ChatGPT reads ?q= and puts the prompt in the message box. It is not documented, so the
+// prompt is always copied to the clipboard too, and very long prompts are only copied.
+const MAX_PREFILL_URL = 8000;
+
+export function chatgptLaunch(prompt: string, projectUrl: unknown): { url: string; prefilled: boolean } {
+  const base = getCoachProjectUrl(projectUrl) ?? CHATGPT_URL;
+  const url = `${base}?${new URLSearchParams({ q: prompt })}`;
+  return url.length <= MAX_PREFILL_URL ? { url, prefilled: true } : { url: base, prefilled: false };
+}
+
+/** The main ideas of today's reading, one line each, so the role-play reuses the lesson. */
+function lessonTopics(s: SessionContent): string {
+  if (!s.reading.length) return '';
+  const ideas = s.reading.map((p) => `- ${p.split(/(?<=[.!?])\s/)[0]}`).join('\n');
+  return `\nToday's lesson: "${s.title}". Main ideas I read:\n${ideas}\nBring these ideas into the conversation when it feels natural.\n`;
+}
 
 export function getCoachProjectUrl(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;

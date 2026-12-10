@@ -27,7 +27,7 @@ const B: Record<BlockId, Omit<BlockDef, 'minutes'>> = {
   read: { id: 'read', title: 'Listen & read', help: 'Read or listen part by part. Tap a highlighted word to see its meaning.', strand: 'input' },
   focus: { id: 'focus', title: 'Language focus', help: 'Grammar of the week: errors, gaps and dictation', strand: 'language' },
   retell: { id: 'retell', title: 'Retell', help: 'Fluency: tell the same story three times in short rounds, then get feedback', strand: 'fluency' },
-  speak: { id: 'speak', title: 'Speak', help: 'Answer in three short parts. Then try again with a hint.', strand: 'output' },
+  speak: { id: 'speak', title: 'Speak', help: 'Talk with ChatGPT about today’s lesson, in a voice role-play.', strand: 'output' },
   write: { id: 'write', title: 'Write', help: 'Write, compare and ask for corrections', strand: 'output' },
   mixed: { id: 'mixed', title: 'Mixed practice', help: 'Mixed practice with this week’s topics', strand: 'language' },
   mock: { id: 'mock', title: 'Mock interview', help: 'Practice an interview in English, one question at a time.', strand: 'output' },

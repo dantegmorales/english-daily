@@ -3,19 +3,25 @@ import { AnimatePresence, motion } from 'motion/react';
 import { copyText } from '../lib/clipboard';
 import { importCoachFeedback, type FeedbackTarget } from '../lib/feedback';
 import { press, reveal } from '../lib/motion';
-import { CHATGPT_URL, getCoachProjectUrl } from '../lib/prompts';
+import { CHATGPT_URL, chatgptLaunch, getCoachProjectUrl } from '../lib/prompts';
 import { chime } from '../lib/speech';
 import { useStore, type CoachFeedback as SavedFeedback } from '../lib/storage';
 import { CopyButton, Icon, Scale, toast } from './ui';
 
-export function CoachPromptLink({ prompt, label = 'Copy prompt & open English Coach', className = 'btn primary' }: { prompt: string; label?: string; className?: string }) {
+export function CoachPromptLink({ prompt, label = 'Copy prompt & open English Coach', className = 'btn primary', prefill = false }: {
+  prompt: string; label?: string; className?: string; prefill?: boolean;
+}) {
   const projectUrl = useStore((s) => s.settings.coachProjectUrl);
+  const launch = chatgptLaunch(prompt, projectUrl);
+  const prefilled = prefill && launch.prefilled;
   return (
-    <motion.a className={className} href={getCoachProjectUrl(projectUrl) ?? CHATGPT_URL} target="_blank" rel="noreferrer" {...press}
+    <motion.a className={className} href={prefilled ? launch.url : getCoachProjectUrl(projectUrl) ?? CHATGPT_URL} target="_blank" rel="noreferrer" {...press}
       onClick={() => {
         void copyText(prompt).then((copied) => {
           if (copied) chime('saved');
-          toast(copied ? 'Prompt copied. Paste it into English Coach.' : 'Could not copy. Use the separate Copy prompt button.');
+          toast(prefilled
+            ? 'ChatGPT opens with your prompt. If the message box is empty, paste it (⌘V).'
+            : copied ? 'Prompt copied. Paste it into English Coach (⌘V).' : 'Could not copy. Use the separate Copy prompt button.');
         });
       }}
     >
@@ -98,10 +104,10 @@ export function FeedbackImport({ target, entry, score, initialText = '', onScore
   );
 }
 
-export function CoachPromptDetails({ prompt }: { prompt: string }) {
+export function CoachPromptDetails({ prompt, summary = 'View prompt or copy it separately' }: { prompt: string; summary?: string }) {
   return (
     <details className="coach-details">
-      <summary>View prompt or copy it separately</summary>
+      <summary>{summary}</summary>
       <div className="stack">
         <pre className="prompt-box">{prompt}</pre>
         <CopyButton text={prompt} done="Prompt copied. Paste it into English Coach." className="btn sm" />

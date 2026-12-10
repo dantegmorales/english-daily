@@ -416,52 +416,61 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
   return (
     <div className="stack-lg">
       {sp?.usesReading && <ReadingReference material={{ title: s.title, paragraphs: s.reading }} />}
-      <PracticeCard className="study-card speaking-card" aria-label="Speaking practice">
-        <div className="spread">
-          <div className="study-card-header"><Icon name="mic" size={20} /><h2>{isMock && s.mock ? s.mock.kind : 'Speaking task'}</h2></div>
-          {questions.length > 1 && <span className="num small muted">{isMock ? 'Question' : 'Part'} {position + 1} of {questions.length}</span>}
-        </div>
+      <PracticeCard className="study-card speaking-card" aria-label="Conversation with AI">
+        <div className="study-card-header"><Icon name="coach" size={20} /><h2>{isMock ? 'Mock interview with AI' : 'Conversation with AI'}</h2></div>
         {sp && !isMock && (
           <div className="speaking-context stack">
             <p>{sp.situation}</p>
             <dl className="scenario small">
               <dt>You</dt><dd>{sp.userRole}</dd>
-              <dt>Partner</dt><dd>{sp.aiRole}</dd>
+              <dt>AI</dt><dd>{sp.aiRole}</dd>
+              <dt>Goal</dt><dd>{sp.goal}</dd>
             </dl>
           </div>
         )}
-        {isMock && s.mock && <p className="small muted">Interviewer: {s.mock.interviewer}</p>}
-        <AnimatePresence mode="wait" custom={1} initial={false}>
-          <motion.div className="stack" key={position} custom={1} variants={slide} initial="enter" animate="center" exit="exit">
-            <SpeakingPractice question={question} task={task} session={n} seconds={isMock ? 40 : 30} answer={answers[position] ?? ''}
-              onChange={(value) => setAnswers((previous) => ({ ...previous, [position]: value }))} />
-          </motion.div>
-        </AnimatePresence>
-        {questions.length > 1 && (
-          <div className="row">
-            {position > 0 && <button className="btn ghost" onClick={() => move(position - 1)}><Icon name="back" /> {isMock ? 'Previous question' : 'Previous part'}</button>}
-            {position < questions.length - 1 && <button className="btn primary" onClick={() => move(position + 1)}>{isMock ? 'Next question' : 'Next part'} <Icon name="chevron" /></button>}
-          </div>
+        {isMock && s.mock && <p className="small muted">Interviewer: {s.mock.interviewer} · {s.mock.questions.length} questions</p>}
+        {!isMock && s.vocab.length > 0 && (
+          <div className="chips" aria-label="Words to use">{s.vocab.map((v) => <span className="chip" key={v.id}>{v.term}</span>)}</div>
         )}
+        <div className="row"><CoachPromptLink prompt={prompt} prefill label={isMock ? 'Start the interview in ChatGPT' : 'Start the conversation in ChatGPT'} className="btn primary big" /></div>
+        <ol className="help stack" style={{ margin: 0, paddingLeft: 20 }}>
+          <li>The button opens your English Coach project with the prompt in the message box. Press send.</li>
+          <li>Tap the voice button in ChatGPT and talk. Your phone works best for voice.</li>
+          <li>Say “feedback” when you finish. Paste the answer below.</li>
+        </ol>
+        <CoachPromptDetails prompt={prompt} summary="Empty message box? Copy the prompt and paste it in ChatGPT" />
+        {isMock && s.tag !== 'review' && <p className="help">Save your estimated CEFR level. Compare it with your other tests later.</p>}
+        <FeedbackImport
+          target={{ n, step, kind: 'speaking' }}
+          entry={rec.coachFeedback?.speaking}
+          score={rec.speakScore}
+          initialText={rec.coachFeedback?.speaking ? '' : previousFixes}
+          onScore={(value) => update((r) => ({ ...r, speakScore: value }))}
+        />
       </PracticeCard>
       <Collapsible className="panel tight coach-panel speaking-external">
         <CollapsibleTrigger asChild>
           <PracticeButton className="ghost speaking-external-trigger">
-            <Icon name="coach" /> {isMock ? 'Full interview in ChatGPT' : 'Full conversation in ChatGPT'} <Icon name="chevron" />
+            <Icon name="mic" /> No ChatGPT today? Practice here in short turns <Icon name="chevron" />
           </PracticeButton>
         </CollapsibleTrigger>
         <CollapsibleContent forceMount className="stack speaking-external-content">
-          <p className="help">Paste the prompt in an English Coach chat. Answer in writing or use voice mode. Say “feedback” when you finish.</p>
-          <div className="row"><CoachPromptLink prompt={prompt} /></div>
-          <CoachPromptDetails prompt={prompt} />
-          {isMock && s.tag !== 'review' && <p className="help">Save your estimated CEFR level. Compare it with your other tests later.</p>}
-          <FeedbackImport
-            target={{ n, step, kind: 'speaking' }}
-            entry={rec.coachFeedback?.speaking}
-            score={rec.speakScore}
-            initialText={rec.coachFeedback?.speaking ? '' : previousFixes}
-            onScore={(value) => update((r) => ({ ...r, speakScore: value }))}
-          />
+          <div className="spread">
+            <p className="help">Dictate or type a short answer and get a hint from Claude.</p>
+            {questions.length > 1 && <span className="num small muted">{isMock ? 'Question' : 'Part'} {position + 1} of {questions.length}</span>}
+          </div>
+          <AnimatePresence mode="wait" custom={1} initial={false}>
+            <motion.div className="stack" key={position} custom={1} variants={slide} initial="enter" animate="center" exit="exit">
+              <SpeakingPractice question={question} task={task} session={n} seconds={isMock ? 40 : 30} answer={answers[position] ?? ''}
+                onChange={(value) => setAnswers((previous) => ({ ...previous, [position]: value }))} />
+            </motion.div>
+          </AnimatePresence>
+          {questions.length > 1 && (
+            <div className="row">
+              {position > 0 && <button className="btn ghost" onClick={() => move(position - 1)}><Icon name="back" /> {isMock ? 'Previous question' : 'Previous part'}</button>}
+              {position < questions.length - 1 && <button className="btn primary" onClick={() => move(position + 1)}>{isMock ? 'Next question' : 'Next part'} <Icon name="chevron" /></button>}
+            </div>
+          )}
         </CollapsibleContent>
       </Collapsible>
       <Foot onNext={() => {

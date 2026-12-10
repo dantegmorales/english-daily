@@ -32,7 +32,7 @@ Each week has 7 sessions: 5 lessons, 1 AI lesson and 1 review. You do one sessio
 | New words | 3 | Review the 6 words from the text: remember the meaning and compare |
 | Language focus | 7 | The grammar of the week: find mistakes, fill in gaps, dictation |
 | Retell | 5 | Fluency: tell the text 3 times in shorter rounds (1:00 → 0:45 → 0:30; review: 1:30 → 1:00 → 0:45). Dictate in short turns to see your words per minute and key words, then get feedback |
-| Speak | 9 | Answer a situation in three short parts (open, main point, close), get a hint and try again |
+| Speak | 9 | A voice role-play with ChatGPT about the lesson: one button opens your English Coach project with the prompt. Without ChatGPT, practice in three short parts with hints from Claude |
 | Write | 3 | Write, compare with a model and ask for feedback on structure, natural English and mistakes |
 
 **Review, the last session of each week (40 min):** Recall (8) · Mixed practice (10) · Retell the week (6) · Mock interview (13) · Reflect (3).
@@ -103,16 +103,16 @@ In **Write** or **Journal**, press **Review with Claude**. Claude looks at the w
 
 In **Retell**, dictate a few short turns in each round. After each round you see your time, words, words per minute and key words used. At the end, **Get retell feedback** shows the main ideas you included, the ideas to add next time, how your rounds compare, one correction and a short model retell you can listen to.
 
-In **Speak** and **Mock interview**, dictate or type your answer and press **Get a speaking hint**. Dictation listens for up to 10 seconds per turn: say one or two sentences, then press **Dictate** again to add the next one. The browser microphone works better with short turns. Claude gets the text and the task. If something can be better, it gives you a hint. Say the phrase again to unlock the model answer, and save it to **Recall** if it helps. After you review a correction at least once, you can ask Claude for a new situation to practice the same pattern. The new card uses the schedule of the original card.
+If you can't use ChatGPT, open **No ChatGPT today? Practice here in short turns** in **Speak** or **Mock interview**: dictate or type your answer and press **Get a speaking hint**. Dictation listens for up to 10 seconds per turn: say one or two sentences, then press **Dictate** again to add the next one. The browser microphone works better with short turns. Claude gets the text and the task. If something can be better, it gives you a hint. Say the phrase again to unlock the model answer, and save it to **Recall** if it helps. After you review a correction at least once, you can ask Claude for a new situation to practice the same pattern. The new card uses the schedule of the original card.
 
-## The ChatGPT coach (manual flow)
+## The ChatGPT coach
 
 You can practice a full conversation or an interview in a **ChatGPT Project** called **English Coach**.
 
 Set it up once on the **ChatGPT coach** page of the app (it also appears in session 1). There you copy the project instructions and download three files (`learner-profile.md`, `rubrics.md`, `syllabus.md`).
 
-1. In *Speak* or *Mock interview*, open the ChatGPT section and copy the prompt. In *Write*, the button is under **Get writing feedback**.
-2. Paste it into a chat in the project. To speak, switch to voice mode and say **"feedback"** at the end.
+1. In *Speak* or *Mock interview*, press **Start the conversation in ChatGPT**. It opens your English Coach project with a role-play prompt about today's lesson (situation, main ideas of the reading, new words and grammar) already in the message box, and it also copies the prompt. Press send. If the box is empty, paste the prompt (⌘V) or copy it from **Empty message box?** below the button. In *Write*, the button is under **Get writing feedback**.
+2. Tap the voice button in ChatGPT and talk. Your phone works best for voice. Say **"feedback"** at the end.
 3. Paste the full answer into **Feedback from English Coach**. The app saves the score and turns the corrections into cards. To import later, open **English Coach feedback** from *Plan*.
 
 ## Voice and sounds
