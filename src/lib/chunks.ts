@@ -39,7 +39,7 @@ export function chunkToCard(c: Chunk, session: number): Card {
   return {
     id: c.id,
     kind: 'chunk',
-    front: `${c.es} — ${c.use}`,
+    front: c.use,
     back: c.phrase,
     es: c.es,
     example: c.example,

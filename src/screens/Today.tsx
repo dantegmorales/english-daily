@@ -62,7 +62,7 @@ export function Today() {
     <motion.div className="panel tight spread" variants={fadeUp} initial="hidden" animate="show">
       <span>Practice session {practice.n}, {SESSIONS[practice.n]?.title}.</span>
       <span className="row">
-        <button className="btn sm" onClick={() => startSession(practice.n, true)}>Retomar práctica · {resumePoint(practice).label}</button>
+        <button className="btn sm" onClick={() => startSession(practice.n, true)}>Resume practice · {resumePoint(practice).label}</button>
         <button className="btn sm ghost" onClick={() => discardDraft(practice)}>Discard practice</button>
       </span>
     </motion.div>
@@ -73,7 +73,7 @@ export function Today() {
       <motion.div className="stack-lg" variants={fadeUp} initial="hidden" animate="show">
         <div className="page-head">
           <h1>You finished all {TOTAL_SESSIONS} sessions.</h1>
-          <p className="es">Terminaste el programa. Sigue repasando tu mazo unos minutos al día y repite las entrevistas simuladas cuando quieras.</p>
+          <p className="help">You finished the program. Keep reviewing your cards a few minutes a day. Repeat the mock interviews when you want.</p>
         </div>
         {pendingPractice}
         <div className="progress-streak"><StreakCard celebrate /></div>
@@ -95,7 +95,7 @@ export function Today() {
             You have an unfinished session {otherActive.n}, {SESSIONS[otherActive.n]?.title}.
           </span>
           <span className="row">
-            <button className="btn sm" onClick={() => startSession(otherActive.n)}>Retomar · {resume?.label}</button>
+            <button className="btn sm" onClick={() => startSession(otherActive.n)}>Resume · {resume?.label}</button>
             <button className="btn sm ghost" onClick={() => discardDraft(otherActive)}>Discard</button>
           </span>
         </motion.div>
@@ -123,7 +123,7 @@ export function Today() {
                 <motion.div className="row today-actions" variants={fadeUp}>
                   <MotionButton className="btn primary big" onClick={() => startSession(n)}>
                     <Icon name="play" />
-                    {resumingThis ? `Retomar · ${resume?.label}` : relaxed ? 'Start next session' : 'Start session'}
+                    {resumingThis ? `Resume · ${resume?.label}` : relaxed ? 'Start next session' : 'Start session'}
                     {!relaxed && <span className="kbd">⏎</span>}
                   </MotionButton>
                   {resumingThis && <p className="today-resume-cue">{resume?.cue}</p>}
@@ -225,7 +225,7 @@ export function Today() {
             <div className="panel tight spread">
               <span>
                 Get a daily reminder at {formatTime(st.settings.reminderTime)}, Monday to Saturday.
-                <span className="es" style={{ display: 'block' }}>La app no puede avisarte sola: agrega el evento a tu Calendario.</span>
+                <span className="help" style={{ display: 'block' }}>The app cannot remind you by itself. Add the event to your Calendar.</span>
               </span>
               <span className="row">
                 <button className="btn sm ghost" onClick={() => go('settings')}>Change time</button>

@@ -17,24 +17,24 @@ export interface AsrResult {
 }
 export interface AsrError {
   error: string; // code
-  message: string; // Spanish, user-facing
+  message: string; // English, user-facing
 }
 
 const Ctor = (): AnyRec => (typeof window === 'undefined' ? undefined : (window as AnyRec).SpeechRecognition || (window as AnyRec).webkitSpeechRecognition);
 
 const MESSAGES: Record<string, string> = {
-  'not-allowed': 'Chrome no tiene permiso para usar el micrófono. Haz clic en el ícono del candado o de la cámara en la barra de direcciones y permite el micrófono.',
-  'service-not-allowed': 'Chrome no permite el reconocimiento de voz en esta página. Usa la autoevaluación por ahora.',
-  'no-speech': 'No escuché nada. Acércate al micrófono y vuelve a intentarlo.',
-  network: 'El reconocimiento en la nube necesita internet. Revisa tu conexión o descarga el modelo de voz local.',
-  'audio-capture': 'No encontré un micrófono. Revisa que esté conectado y seleccionado en Ajustes del Sistema.',
-  busy: 'El micrófono ya está en uso. Termina esa grabación e intenta otra vez.',
-  'language-not-supported': 'El inglés (en-US) no está disponible para reconocimiento en este navegador.',
-  aborted: 'Se detuvo la grabación.',
-  unsupported: 'Este navegador no tiene reconocimiento de voz. Usa la autoevaluación.',
+  'not-allowed': 'Chrome cannot use the microphone. Click the lock or camera icon in the address bar. Then allow the microphone.',
+  'service-not-allowed': 'Chrome does not allow speech recognition on this page. Use self-check for now.',
+  'no-speech': 'I did not hear anything. Move closer to the microphone and try again.',
+  network: 'Online recognition needs the internet. Check your connection or download the local voice model.',
+  'audio-capture': 'No microphone found. Check that it is connected and selected in System Settings.',
+  busy: 'The microphone is already in use. Stop that recording and try again.',
+  'language-not-supported': 'This browser cannot recognize English (en-US).',
+  aborted: 'Recording stopped.',
+  unsupported: 'This browser has no speech recognition. Use self-check.',
 };
 
-export const asrMessage = (code: string) => MESSAGES[code] ?? 'Algo falló con el reconocimiento de voz. Intenta otra vez.';
+export const asrMessage = (code: string) => MESSAGES[code] ?? 'Something went wrong with speech recognition. Try again.';
 
 /** Status of the on-device English model (Chrome 139+). */
 export async function localModelStatus(lang = 'en-US'): Promise<LocalModel> {

@@ -61,7 +61,7 @@ export function ParkSheet({ session, onClose }: { session?: number; onClose: () 
             <Icon name="close" />
           </button>
         </div>
-        <p className="es">Escribe la idea que te distrae y decide cuándo la atenderás. Así tu mente la suelta.</p>
+        <p className="help">Write the idea that distracts you. Choose when you will deal with it. Then your mind can let it go.</p>
         <textarea ref={ref} aria-label="Thought to park" value={text} onChange={(e) => setText(e.target.value)} placeholder="Reply to Luis about the deploy, look up that keyboard…" style={{ minHeight: 84 }} />
         <div className="row">
           <span className="small muted">I'll deal with it</span>

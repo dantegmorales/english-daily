@@ -15,17 +15,17 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
     case 'read': {
       const steps = readingSteps(lesson);
       const item = steps[readingStepIndex(steps, scratch[`${step}:readingStage`], index('readingPosition'))];
-      if (item.kind === 'read') return { label: `Lectura · párrafo ${item.part} de ${lesson.reading.length}`, cue: 'Lee o escucha este párrafo.' };
-      if (item.kind === 'recall') return { label: 'Lectura · recuperación', cue: 'Recuerda una idea del texto y compárala con el ejemplo.' };
-      if (item.kind === 'main-idea') return { label: 'Lectura · idea principal', cue: 'Reconstruye la idea principal y compárala con la lectura.' };
+      if (item.kind === 'read') return { label: `Reading · paragraph ${item.part} of ${lesson.reading.length}`, cue: 'Read or listen to this paragraph.' };
+      if (item.kind === 'recall') return { label: 'Reading · recall', cue: 'Remember one idea from the text. Compare it with the example.' };
+      if (item.kind === 'main-idea') return { label: 'Reading · main idea', cue: 'Write the main idea again. Compare it with the reading.' };
       const question = lesson.questions.findIndex(({ id }) => id === item.id) + 1;
-      return { label: `Lectura · pregunta ${question} de ${lesson.questions.length}`, cue: 'Responde o revisa tu respuesta guardada.' };
+      return { label: `Reading · question ${question} of ${lesson.questions.length}`, cue: 'Answer, or check your saved answer.' };
     }
-    case 'words': return { label: `Vocabulario · palabra ${Math.min(index('wordPosition') + 1, lesson.vocab.length)} de ${lesson.vocab.length}`, cue: 'Recuerda qué significa cada palabra de la lectura y compara.' };
+    case 'words': return { label: `Vocabulary · word ${Math.min(index('wordPosition') + 1, lesson.vocab.length)} of ${lesson.vocab.length}`, cue: 'Remember what each word from the reading means. Then check.' };
     case 'placement':
     case 'focus':
-    case 'mixed': return { label: `${block.title} · ejercicio ${index('idx') + 1}`, cue: 'Retoma el ejercicio que dejaste abierto.' };
-    case 'write': return { label: 'Escritura', cue: 'Sigue escribiendo o revisa tu borrador.' };
-    default: return { label: block?.title ?? 'Resumen de la sesión', cue: block?.es ?? 'Revisa tu progreso y guarda la sesión.' };
+    case 'mixed': return { label: `${block.title} · exercise ${index('idx') + 1}`, cue: 'Continue the exercise you left open.' };
+    case 'write': return { label: 'Writing', cue: 'Keep writing, or check your draft.' };
+    default: return { label: block?.title ?? 'Session summary', cue: block?.help ?? 'Check your progress and save the session.' };
   }
 }

@@ -211,7 +211,7 @@ function Editor({ date }: { date: string }) {
             <button className="btn sm" onClick={downloadDraft}><Icon name="download" /> Download draft</button>
           </div>
         )}
-        <p id="journal-hint" className="es">Escribe como te salga; equivocarte es parte. 4–6 oraciones bastan.</p>
+        <p id="journal-hint" className="help">Write freely. Mistakes are OK. 4–6 sentences are enough.</p>
         <ClaudeReview
           request={{ kind: 'journal', text: selectedText || text }}
           session={Math.min(nextSession(getState()), TOTAL_SESSIONS)}
@@ -248,8 +248,8 @@ function Editor({ date }: { date: string }) {
           {showFix && (
             <motion.div key="fix" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
               <div className="stack" style={{ paddingTop: 4 }}>
-                <p className="es">
-                  Puedes copiar tu borrador para pedir una corrección en ChatGPT.
+                <p className="help">
+                  Copy your draft and ask ChatGPT for a correction.
                 </p>
                 <div className="row">
                   {text.trim() ? (
@@ -280,7 +280,7 @@ function Editor({ date }: { date: string }) {
                   <button className="btn" disabled={!parsed.length} onClick={addFixes}>
                     Add {parsed.length || ''} to review deck
                   </button>
-                  <span className="hint">Cada línea con flecha se vuelve una tarjeta de repaso.</span>
+                  <span className="hint">Each line with an arrow becomes a review card.</span>
                 </div>
               </div>
             </motion.div>
@@ -378,7 +378,7 @@ function Insights() {
   return (
     <div className="panel stack">
       <h3>Patterns</h3>
-      <p className="es">Para notar patrones, no para juzgarte.</p>
+      <p className="help">This helps you see patterns. It is not a grade.</p>
       <div className="stack" style={{ gap: 8 }}>
         <div className="spread">
           <span>Entries this month</span>
@@ -407,7 +407,7 @@ function MoodChart() {
   return (
     <section className="panel stack">
       <h3>Mood over the last 30 days</h3>
-      <p className="es">1 = rough, 5 = great. Los días sin entrada quedan vacíos.</p>
+      <p className="help">1 = rough, 5 = great. Days with no entry stay empty.</p>
       <LineChart
         title="Mood over the last 30 days"
         labels={st.days30.map((d) => String(Number(d.slice(8))))}
@@ -445,7 +445,7 @@ export function Journal() {
       <div className="page-head spread" style={{ alignItems: 'flex-end' }}>
         <div>
           <h1>Journal</h1>
-          <p className="es">Un párrafo al día en inglés: cómo te sentiste y cómo estuvo tu día. Nadie lo califica.</p>
+          <p className="help">Write one paragraph a day in English: how you felt and how your day was. Nobody grades it.</p>
         </div>
         {hasAny && (
           <button className="btn sm" onClick={() => (downloadText(`english-daily-journal-${today()}.md`, journalMarkdown(getState().journal)), toast('Journal downloaded'))}>
@@ -459,7 +459,7 @@ export function Journal() {
           <button className="btn ghost sm" onClick={() => setDate(today())}>
             ‹ Back to today
           </button>
-          <span className="hint">Puedes llenar días pasados si se te olvidó.</span>
+          <span className="hint">You can fill in past days if you forgot.</span>
         </div>
       )}
       <Editor key={date} date={date} />

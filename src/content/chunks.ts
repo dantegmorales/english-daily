@@ -5,22 +5,22 @@ export interface Chunk {
   id: string; // stable, e.g. "ch-walk-you-through"
   group: ChunkGroup;
   phrase: string; // e.g. "Let me walk you through…"
-  es: string; // Spanish meaning / when to use it
+  es: string; // Spanish translation, shown only when translations are on
   use: string; // short English note on when to use it
   example: string; // natural example sentence for a fullstack dev
 }
 
-export const CHUNK_GROUPS: { id: ChunkGroup; title: string; es: string }[] = [
-  { id: 'standup', title: 'Daily standup', es: 'Para reportar avances, planes y bloqueos en la daily.' },
-  { id: 'meetings', title: 'Meetings', es: 'Para participar, interrumpir con cortesía y cerrar acuerdos en juntas.' },
-  { id: 'clarify', title: 'Asking for clarification', es: 'Para pedir que repitan, expliquen o confirmen algo que no entendiste.' },
-  { id: 'disagree', title: 'Disagreeing politely', es: 'Para no estar de acuerdo sin sonar grosero, en juntas o code reviews.' },
-  { id: 'explain', title: 'Explaining technical ideas', es: 'Para explicar tu código, arquitectura o decisiones paso a paso.' },
-  { id: 'tradeoffs', title: 'Talking about trade-offs', es: 'Para comparar opciones técnicas, ventajas y desventajas.' },
-  { id: 'interview', title: 'Job interviews', es: 'Para contar tu experiencia en entrevistas con el método STAR.' },
-  { id: 'buytime', title: 'Buying time', es: 'Para ganar unos segundos y pensar antes de responder.' },
-  { id: 'smalltalk', title: 'Small talk', es: 'Para platicar casualmente con colegas antes o después de una llamada.' },
-  { id: 'email', title: 'Email and Slack', es: 'Para abrir, dar seguimiento y cerrar correos o mensajes de Slack.' },
+export const CHUNK_GROUPS: { id: ChunkGroup; title: string; about: string }[] = [
+  { id: 'standup', title: 'Daily standup', about: 'To report progress, plans and blockers in the daily standup.' },
+  { id: 'meetings', title: 'Meetings', about: 'To take part, interrupt politely and agree on next steps in meetings.' },
+  { id: 'clarify', title: 'Asking for clarification', about: 'To ask people to repeat, explain or confirm something you did not understand.' },
+  { id: 'disagree', title: 'Disagreeing politely', about: 'To disagree without sounding rude, in meetings or code reviews.' },
+  { id: 'explain', title: 'Explaining technical ideas', about: 'To explain your code, architecture or decisions step by step.' },
+  { id: 'tradeoffs', title: 'Talking about trade-offs', about: 'To compare technical options, with their pros and cons.' },
+  { id: 'interview', title: 'Job interviews', about: 'To talk about your experience in interviews with the STAR method.' },
+  { id: 'buytime', title: 'Buying time', about: 'To get a few seconds to think before you answer.' },
+  { id: 'smalltalk', title: 'Small talk', about: 'To chat casually with colleagues before or after a call.' },
+  { id: 'email', title: 'Email and Slack', about: 'To start, follow up and end emails or Slack messages.' },
 ];
 
 export const CHUNKS: Chunk[] = [

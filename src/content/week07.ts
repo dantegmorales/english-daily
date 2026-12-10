@@ -21,10 +21,10 @@ V: ORM | ORM (mapeador objeto-relacional) | a library that maps tables to classe
 V: migration | migración | a file that changes the database schema in a controlled way | Run the migrations before you start the app.
 V: queue | cola | a list of jobs that are processed in order | Emails are sent through a queue.
 V: in the background | en segundo plano | while the user does other things | The PDF is generated in the background.
-ERR: A middleware is a function {what|that} runs before the handler. // en definiciones usa that/which, nunca what
-ERR: The developer {which|who} wrote this migration is on vacation. // personas → who
-ERR: Prisma is the ORM {who|that} we use in this project. // cosas → that/which
-ERR: A queue is a list of jobs {that they are|that are} processed in the background. // no repitas el sujeto (they)
+ERR: A middleware is a function {what|that} runs before the handler. // For things, use that or which, never what
+ERR: The developer {which|who} wrote this migration is on vacation. // For people, use who
+ERR: Prisma is the ORM {who|that} we use in this project. // For things, use that or which
+ERR: A queue is a list of jobs {that they are|that are} processed in the background. // Don't repeat the subject (they)
 GAP: An ORM is a library ___ maps tables to classes. = that, which | that / which
 GAP: The user ___ clicked the button doesn't need to wait. = who, that | who
 GAP: Staging is the environment ___ we test every release. = where, in which | where
@@ -50,10 +50,10 @@ V: to revert | revertir, deshacer | to return to a previous state | The down fun
 V: to apply | aplicar | to put a change into effect | The migration was applied in production.
 V: default value | valor por defecto | the value that is used when no other value is given | The new column has a default value of 0.
 V: to break | romper, hacer fallar | to make something stop working | This change will break the old code.
-ERR: Up is the function {who|which} applies the change. // cosas → which/that
-ERR: Never edit a migration {that it has|that has} already run in production. // no repitas el sujeto (it)
-ERR: The developer {that his|whose} migration failed fixed it quickly. // posesivo en relativas: whose
-ERR: Keep each migration small, {that|which} makes problems easier to find. // después de coma: which (no that)
+ERR: Up is the function {who|which} applies the change. // For things, use which or that
+ERR: Never edit a migration {that it has|that has} already run in production. // Don't repeat the subject (it)
+ERR: The developer {that his|whose} migration failed fixed it quickly. // For "his" or "her", use whose
+ERR: Keep each migration small, {that|which} makes problems easier to find. // After a comma, use which, not that
 GAP: Down is the function ___ reverts the change. = that, which | that / which
 GAP: Production is the place ___ mistakes are most expensive. = where | where
 GAP: The teammate ___ wrote the migration is on vacation. = who, that | who
@@ -81,10 +81,10 @@ V: to build | compilar, construir | to turn source code into a version that can 
 V: green build | build exitoso (en verde) | a pipeline run where every step passed | Only green builds can be deployed.
 V: feedback | retroalimentación | information about how good something is, used to improve it | CI gives you fast feedback.
 V: flaky | inestable, poco fiable (prueba) | that fails sometimes for no clear reason | This flaky test fails once a week.
-ERR: The developer {which|who} pushed the change gets a notification. // personas → who
-ERR: A pipeline is a series of steps {what|that} run automatically. // that/which, nunca what
-ERR: The tests {that runs|that run} in the pipeline must be reliable. // "tests" es plural → run
-ERR: GitHub Actions uses YAML files, {that|which} live in the repository. // después de coma: which
+ERR: The developer {which|who} pushed the change gets a notification. // For people, use who
+ERR: A pipeline is a series of steps {what|that} run automatically. // For things, use that or which, never what
+ERR: The tests {that runs|that run} in the pipeline must be reliable. // "Tests" is plural → run
+ERR: GitHub Actions uses YAML files, {that|which} live in the repository. // After a comma, use which
 GAP: A flaky test is a test ___ sometimes fails for no clear reason. = that, which | that / which
 GAP: The developer ___ broke the build fixed it in ten minutes. = who, that | who
 GAP: The repository is the place ___ the pipeline files live. = where | where
@@ -110,10 +110,10 @@ V: to lead to | llevar a, dar lugar a | to cause something to happen later | Her
 V: moth | polilla | an insect similar to a butterfly that flies at night | They found a moth inside the computer.
 V: to share | compartir | to let other people use or have something | He shared the code for free.
 V: to improve | mejorar | to make something better | Thousands of people improved Linux.
-ERR: Ada Lovelace was a mathematician {which|who} lived in the 19th century. // personas → who
-ERR: COBOL is a language {who|which} is still used by banks. // cosas → which/that
-ERR: Linus Torvalds is the engineer {that he created|who created} Linux. // no repitas el sujeto
-ERR: Hopper, {that|who} was a rear admiral, helped make the word "bug" popular. // después de coma: who/which, no that
+ERR: Ada Lovelace was a mathematician {which|who} lived in the 19th century. // For people, use who
+ERR: COBOL is a language {who|which} is still used by banks. // For things, use which or that
+ERR: Linus Torvalds is the engineer {that he created|who created} Linux. // Don't repeat the subject (he)
+ERR: Hopper, {that|who} was a rear admiral, helped make the word "bug" popular. // After a comma, use who or which, not that
 GAP: Linus Torvalds is an engineer ___ created Linux. = who, that | who
 GAP: Grace Hopper was a scientist ___ ideas changed programming. = whose | whose
 GAP: Git is the tool ___ you have probably used today. = that, which | that / which
@@ -141,10 +141,10 @@ V: runtime | entorno de ejecución | the software that runs your code, like Node
 V: instance | instancia | one concrete copy of something created from a template or a class | We run three instances of the API.
 V: isolated | aislado | separated from other things | Each container is isolated.
 V: host | anfitrión (máquina) | the computer where containers or virtual machines run | The container shares the kernel of the host.
-ERR: A container is a running instance {who|that} comes from an image. // cosas → that/which
-ERR: The Dockerfile is a file {where contains|that contains} the instructions. // "where" es para lugares
-ERR: Containers are {more light|lighter} than virtual machines. // light → lighter
-ERR: Docker Compose is the tool {that most teams uses|that most teams use}. // "teams" es plural → use
+ERR: A container is a running instance {who|that} comes from an image. // For things, use that or which
+ERR: The Dockerfile is a file {where contains|that contains} the instructions. // "Where" is for places
+ERR: Containers are {more light|lighter} than virtual machines. // Light → lighter
+ERR: Docker Compose is the tool {that most teams uses|that most teams use}. // "Teams" is plural → use
 GAP: An image is a template ___ includes everything the app needs. = that, which | that / which
 GAP: The host is the machine ___ the containers run. = where, on which | where
 GAP: The developer ___ laptop has the problem should try Docker. = whose | whose
@@ -173,10 +173,10 @@ V: observation | observación (resultado) | the result that an agent receives af
 V: agent loop | ciclo del agente | the repeated cycle in which a model acts, reads the result and decides again | We limit the agent loop to 20 steps.
 V: autonomous | autónomo | able to work and make decisions without help | A fully autonomous agent can be risky in production.
 V: MCP server | servidor MCP | a program that exposes tools to AI agents through the Model Context Protocol | We installed an MCP server for our database.
-ERR: An agent is a system {what|that} uses a model to reach a goal. // para cosas: that / which, nunca "what"
-ERR: The engineer {which|who} built the agent left the company. // para personas: who
-ERR: The agent loop, {that|which} can run for minutes, needs a limit. // con comas (información extra) se usa which
-ERR: An observation is the result {who|that} the agent receives after a tool call. // para cosas: that / which, no who
+ERR: An agent is a system {what|that} uses a model to reach a goal. // For things, use that or which, never what
+ERR: The engineer {which|who} built the agent left the company. // For people, use who
+ERR: The agent loop, {that|which} can run for minutes, needs a limit. // Extra information between commas → use which
+ERR: An observation is the result {who|that} the agent receives after a tool call. // For things, use that or which, not who
 GAP: A tool is a function ___ the agent is allowed to use. = that, which | relative pronoun (thing)
 GAP: The user ___ wrote the task forgot to add the tests. = who, that | relative pronoun (person)
 GAP: A sandbox is a place ___ the agent can run code safely. = where | relative adverb (place)

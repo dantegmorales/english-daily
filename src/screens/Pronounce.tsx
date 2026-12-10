@@ -153,7 +153,7 @@ function SayIt({
         {st.kind === 'self' && (
           <motion.div key="s" className="inset stack" style={{ gap: 8, overflow: 'hidden' }} variants={reveal} initial="hidden" animate="show" exit="exit">
             <p className="small muted">Say it out loud, then be honest with yourself.</p>
-            <p className="es">Sin reconocimiento de voz: compara con el audio y decide tú.</p>
+            <p className="help">No speech recognition. Compare with the audio and decide yourself.</p>
             <div className="row">
               <button className={`btn sm ${st.ok === true ? 'good' : ''}`} onClick={() => self(true)}>
                 <Icon name="check" /> I said it well
@@ -283,7 +283,7 @@ function Words({ mode, log, focusId }: { mode: AsrMode; log: Record<string, Pron
                 <span className="num" style={{ fontSize: 20, color: 'var(--lamp)' }}>{w.soundsLike}</span>
                 <span className="faint" style={{ fontFamily: 'var(--font-read)', fontSize: 18 }}>{w.ipa}</span>
               </div>
-              <p className="es" style={{ fontSize: 15 }}>{w.tipEs}</p>
+              <p className="help" style={{ fontSize: 15 }}>{w.tip}</p>
             </div>
             <ListenButtons text={w.word} />
             <SayIt id={`w:${w.id}`} target={w.word} mode={mode} hotkey />
@@ -348,7 +348,7 @@ function Pairs({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
   return (
     <div className="stack-lg">
       <div className="spread">
-        <p className="es">Primero entrena el oído: escucha y elige cuál palabra fue. Luego di la otra.</p>
+        <p className="help">First train your ear: listen and choose the word you heard. Then say the other one.</p>
         <Stepper idx={idx} total={order.length} setIdx={(i) => (setDir(i > idx ? 1 : -1), setIdx(i))} />
       </div>
       <AnimatePresence mode="popLayout" custom={dir} initial={false}>
@@ -385,7 +385,7 @@ function Pairs({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
               <motion.div key="fb" className="stack" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
                 <AnswerFeedback tone={ok ? 'correct' : 'retry'}>
                   {ok ? 'You heard it right.' : `It was “${played === 'a' ? p.a : p.b}”.`}
-                  <span className="why">{p.tipEs}</span>
+                  <span className="why">{p.tip}</span>
                 </AnswerFeedback>
                 <p className="muted">
                   Now say <b style={{ color: 'var(--ink)' }}>{other}</b>, then the sentence: <span style={{ fontFamily: 'var(--font-read)' }}>{p.sentence}</span>
@@ -430,7 +430,7 @@ function Sounds({ mode }: { mode: AsrMode }) {
             {open === t.id && (
               <motion.div key="c" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
                 <div className="stack" style={{ paddingTop: 12 }}>
-                  <p className="es" style={{ fontSize: 15 }}>{t.es}</p>
+                  <p className="help" style={{ fontSize: 15 }}>{t.explain}</p>
                   <div className="list">
                     {t.examples.map((ex, i) => (
                       <div className="list-row" key={ex} style={{ flexWrap: 'wrap' }}>
@@ -505,13 +505,13 @@ function Sentences({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
     return (
       <div className="panel stack">
         <p>Your sentences appear here after your first session.</p>
-        <p className="es">Usamos frases de tus lecturas terminadas y las correcciones que pegaste de ChatGPT.</p>
+        <p className="help">These sentences come from your finished readings and your ChatGPT corrections.</p>
       </div>
     );
   return (
     <div className="stack-lg">
       <div className="spread">
-        <p className="es">Shadowing: escucha, luego dilo al mismo ritmo, como si fueras el eco de la voz.</p>
+        <p className="help">Shadowing: listen, then say it at the same speed, like an echo.</p>
         <Stepper idx={Math.min(idx, list.length - 1)} total={list.length} setIdx={(i) => (setDir(i > idx ? 1 : -1), setIdx(i))} />
       </div>
       <AnimatePresence mode="popLayout" custom={dir} initial={false}>
@@ -592,19 +592,19 @@ export function Pronounce() {
 
   const modeLine =
     mode === 'local'
-      ? { t: 'Automatic feedback on. Recognition runs on this Mac.', es: 'Tu voz no sale de la computadora.' }
+      ? { t: 'Automatic feedback on. Recognition runs on this Mac.', help: 'Your voice stays on this computer.' }
       : mode === 'cloud'
-        ? { t: 'Automatic feedback on. It uses Chrome’s online recognition.', es: 'Necesita internet: Chrome envía el audio a su servicio para transcribirlo.' }
+        ? { t: 'Automatic feedback on. It uses Chrome’s online recognition.', help: 'It needs the internet. Chrome sends the audio to its service to write it down.' }
         : mode === 'none'
-          ? { t: 'Self-check mode. This browser has no speech recognition.', es: 'Escucha, repite en voz alta y califícate tú. Todo lo demás funciona igual.' }
-          : { t: 'Checking speech recognition…', es: '' };
+          ? { t: 'Self-check mode. This browser has no speech recognition.', help: 'Listen, repeat out loud and score yourself. Everything else works the same.' }
+          : { t: 'Checking speech recognition…', help: '' };
 
   return (
     <div className="stack-lg">
       <div className="page-head">
         <h1>Pronunciation</h1>
-        <p className="es">
-          Escucha, repite y deja que Chrome te diga qué entendió. El reconocimiento es una ayuda, no un juez perfecto: los acentos varían y a veces se equivoca.
+        <p className="help">
+          Listen, repeat, and Chrome shows what it heard. Recognition is a help, not a perfect judge. Accents are different, and sometimes it makes mistakes.
         </p>
       </div>
 
@@ -620,9 +620,9 @@ export function Pronounce() {
             </button>
           )}
         </div>
-        {modeLine.es && <p className="es">{modeLine.es}</p>}
+        {modeLine.help && <p className="help">{modeLine.help}</p>}
         {mode !== 'none' && (
-          <p className="es">Como la app se abre desde un archivo local, Chrome puede pedirte permiso para el micrófono cada vez. Elige “Permitir”.</p>
+          <p className="help">The app opens from a local file, so Chrome may ask for the microphone every time. Choose “Allow”.</p>
         )}
       </motion.div>
 
@@ -655,7 +655,7 @@ export function Pronounce() {
       {needsWork.length > 0 && (
         <div className="panel stack">
           <h3>Needs work</h3>
-          <p className="es">Lo que te costó (menos de 60%). Vuelve a practicarlo otro día.</p>
+          <p className="help">Items you found hard (under 60%). Practice them again another day.</p>
           <div className="chips">
             {needsWork.map((x) => (
               <button key={x.id} className="chip" style={{ cursor: 'pointer', color: 'inherit', font: 'inherit' }} onClick={() => (setSection(x.section), setFocus(x.id))}>

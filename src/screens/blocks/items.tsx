@@ -275,7 +275,7 @@ export function DictationView({ sentence, result, onCheck }: { sentence: string;
   return (
     <div className="q">
       <p className="q-prompt">Dictation: listen and type what you hear.</p>
-      <p className="es">Escucha las veces que necesites. La versión lenta ayuda con las palabras pegadas.</p>
+      <p className="help">Listen as many times as you need. The slow version helps with linked words.</p>
       <div className="row">
         <button className="btn" onClick={() => play()}>
           <Icon name="play" /> Play

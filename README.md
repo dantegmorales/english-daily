@@ -1,93 +1,95 @@
 # English Daily
 
-Tu rutina guiada de inglés: **40 minutos por la noche, de lunes a sábado, en 13 semanas temáticas (91 sesiones)**. Está pensada para un desarrollador fullstack (React, NestJS, PostgreSQL) que quiere inglés técnico, inglés para inteligencia artificial, entrevistas en inglés y más fluidez en conversaciones normales.
+Your guided English routine: **40 minutes every evening, Monday to Saturday, for 13 weekly themes (91 sessions)**. It is made for a fullstack developer (React, NestJS, PostgreSQL). You practice technical English, English for AI, job interviews and everyday conversation.
 
-La app te dice qué hacer, en qué orden y por cuánto tiempo, como una app de ejercicio. Tú solo presionas **Enter**.
+The app tells you what to do, in what order and for how long, like a workout app. You only press **Enter**.
 
----
-
-## Cómo abrirla
-
-1. Haz doble clic en **`English Daily.html`** (o en `start.command`). Ábrela con **Google Chrome**.
-2. Puedes abrirla y estudiar sin servidor ni instalación. La voz neuronal descarga sus recursos la primera vez que la usas. ChatGPT requiere conexión.
-3. Tu progreso se guarda en el almacenamiento local de Chrome **en esta Mac**. Si borras los datos de navegación de Chrome, se pierde.
-4. **Cada semana descarga un respaldo**: Settings → *Download backup*. Para restaurarlo: Settings → *Restore from backup*.
-
-> Si `start.command` no abre la primera vez, haz clic derecho → *Abrir* (macOS pide confirmar archivos descargados).
+The app is all in English. Instructions use simple words. You can turn on Spanish translations of new words and phrases in **Settings → Spanish translations**. They are off by default.
 
 ---
 
-## La rutina
+## How to open it
 
-Cada semana tiene 7 sesiones: 5 lecciones, 1 lección de IA y 1 de repaso. Haces una sesión por día de lunes a sábado; como el plan avanza por sesión, una semana del curso dura poco más de una semana del calendario.
+1. Double-click **`English Daily.html`** (or `start.command`). Open it in **Google Chrome**.
+2. You can study without a server or an install. The neural voice downloads its files the first time you use it. ChatGPT needs an internet connection.
+3. Chrome saves your progress **on this Mac**. If you delete Chrome's browsing data, you lose it.
+4. **Download a backup every week**: Settings → *Download backup*. To restore it: Settings → *Restore from backup*.
 
-**Lecciones y lección de IA (40 min)**
+> If `start.command` does not open the first time, right-click it → *Open*. macOS asks you to confirm downloaded files.
 
-| Bloque | Min | Qué haces |
+---
+
+## The routine
+
+Each week has 7 sessions: 5 lessons, 1 AI lesson and 1 review. You do one session a day, Monday to Saturday. The plan moves by session, not by date, so one course week takes a little more than one calendar week.
+
+**Lessons and the AI lesson (40 min)**
+
+| Block | Min | What you do |
 |---|---|---|
-| Recall | 4 | Di o escribe la respuesta, voltea la tarjeta y califica cuánto recordaste |
-| Listen & read | 9 | Escuchar el texto, leerlo y contestar preguntas; las palabras nuevas aparecen resaltadas con su significado |
-| New words | 3 | Repasar las 6 palabras de la lectura: recordar su significado y compararlo |
-| Language focus | 7 | Gramática de la semana: detectar errores, llenar huecos, dictado |
-| Retell | 5 | Fluidez: contar el texto 3 veces (2:00 → 1:30 → 1:00) |
-| Speak | 9 | Responde a una situación en tres partes cortas (abrir, idea principal, cerrar), recibe una pista y vuelve a intentarlo |
-| Write | 3 | Escribir, comparar con un modelo y pedir un análisis de estructura, naturalidad y errores |
+| Recall | 4 | Say or type the answer, flip the card and rate how well you remembered |
+| Listen & read | 9 | Listen to the text, read it and answer questions. New words are highlighted with their meaning |
+| New words | 3 | Review the 6 words from the text: remember the meaning and compare |
+| Language focus | 7 | The grammar of the week: find mistakes, fill in gaps, dictation |
+| Retell | 5 | Fluency: tell the text 3 times in shorter rounds (1:00 → 0:45 → 0:30; review: 1:30 → 1:00 → 0:45). Dictate in short turns to see your words per minute and key words, then get feedback |
+| Speak | 9 | Answer a situation in three short parts (open, main point, close), get a hint and try again |
+| Write | 3 | Write, compare with a model and ask for feedback on structure, natural English and mistakes |
 
-**Repaso, la última sesión de cada semana (40 min):** Recall (8) · Mixed practice (10) · Retell de la semana (6) · Mock interview (13) · Reflect (3).
+**Review, the last session of each week (40 min):** Recall (8) · Mixed practice (10) · Retell the week (6) · Mock interview (13) · Reflect (3).
 
-**Domingo:** descanso.
+**Sunday:** rest.
 
-**Inglés para IA.** La sexta sesión de cada semana trata un tema de inteligencia artificial con la gramática de esa semana: modelos y LLM, prompts, cómo la IA cambió el trabajo, entrenamiento y fine-tuning, alucinaciones, elegir un modelo (tokens, latencia, ventana de contexto), agentes y MCP, RAG y embeddings, contexto y memoria, programar en pareja con IA, riesgos y uso responsable, un incidente con un agente y evals.
+**English for AI.** Session 6 of each week is about artificial intelligence, with that week's grammar: models and LLMs, prompts, how AI changed work, training and fine-tuning, hallucinations, choosing a model (tokens, latency, context window), agents and MCP, RAG and embeddings, context and memory, pair programming with AI, risks and responsible use, an incident with an agent, and evals.
 
-Cuando una actividad necesita una lectura o un ejemplo, el bloque muestra **Reference material**. La sesión 2 incluye **Taskly README.md** dentro de *Listen & read*, *Retell* y *Write*.
+When an activity needs a text or an example, the block shows **Reference material**. Session 2 includes **Taskly README.md** in *Listen & read*, *Retell* and *Write*.
 
-**Listen & read** divide el texto en párrafos e intercala una pregunta breve de memoria. Al llegar al final, intenta reconstruir la idea principal en una frase antes de volver al texto y compararla. **Mixed practice** alterna ejercicios de repaso con situaciones como aclarar un requisito, comunicar un retraso y elegir el tiempo verbal que pide el contexto.
+**Listen & read** shows the text one paragraph at a time, with a short memory question in the middle. At the end, try to say the main idea in one sentence. Then go back to the text and compare. **Mixed practice** mixes review exercises with situations like asking about a requirement, telling someone about a delay and choosing the right verb tense.
 
-**Racha.** Cuenta un día al terminar una sesión del curso o una pausa con ejercicios respondidos. Varias prácticas el mismo día cuentan una vez. Puedes descansar el domingo y continuar la racha el lunes. En respaldos antiguos, la app reconoce las pausas que alcanzaron su duración prevista y registraron respuestas.
+**Streak.** A day counts when you finish a course session or a break with answered exercises. Many practices on the same day count once. You can rest on Sunday and keep your streak on Monday. With old backups, the app counts breaks that reached their planned time and saved answers.
 
-**Sesiones especiales**
-- **S1** — diagnóstico: prueba de ubicación de 24 preguntas, muestra de escritura, entrevista de evaluación y configuración del coach de ChatGPT.
-- **S28 y S63** — checkpoints mensuales con evaluación oral (nivel CEFR estimado).
-- **S91** — evaluación final: repite la prueba de la sesión 1 para comparar.
+**Special sessions**
+- **S1**: diagnostic. A 24-question placement test, a writing sample, an interview and the ChatGPT coach setup.
+- **S28 and S63**: monthly checkpoints with a speaking test (estimated CEFR level).
+- **S91**: final test. It repeats the test from session 1 so you can compare.
 
-Si faltas un día no pasa nada: el plan avanza **por sesión, no por fecha**. Continúas con la siguiente.
+If you miss a day, it is OK: the plan moves **by session, not by date**. You just continue with the next one.
 
 ---
 
-## Atajos de teclado
+## Keyboard shortcuts
 
-| Tecla | Acción |
+| Key | Action |
 |---|---|
-| `Enter` | Acción principal (empezar, siguiente bloque, comprobar) |
-| `⌥ P` | *Park a thought*: anota una idea que te distrae y decide cuándo atenderla |
-| `1` `2` `3` | Elegir opción en preguntas / calificar tarjeta (Again, Good, Easy) |
-| `Espacio` | Voltear una tarjeta después de escribir una respuesta, cuando el foco está fuera del campo |
-| `Esc` | Cerrar la ventana de *Park a thought* |
-| `1` `2` `3` (en Breaks) | Empezar una pausa de 3, 5 o 10 minutos (`Enter` = 5 min) |
-| `Enter` (en Interview prep) | Empezar / terminar el temporizador de 2:00 y pasar a la siguiente pregunta |
+| `Enter` | Main action (start, next block, check) |
+| `⌥ P` | *Park a thought*: write down an idea that distracts you and decide when to deal with it |
+| `1` `2` `3` | Choose an option / rate a card (Again, Good, Easy) |
+| `Space` | Flip a card after you type an answer, when the focus is outside the text field |
+| `Esc` | Close the *Park a thought* window |
+| `1` `2` `3` (in Breaks) | Start a 3, 5 or 10-minute break (`Enter` = 5 min) |
+| `Enter` (in Interview prep) | Start / stop the 2:00 timer and go to the next question |
 
-El temporizador (arriba a la derecha) se pausa con un clic. Cuando se acaba el tiempo suena una campana, pero no te saca del bloque.
-
----
-
-## Funciones extra (fuera de los 40 minutos)
-
-Son opcionales y **no mueven tu plan de 91 sesiones**.
-
-- **Breaks** — pausas de 3, 5 o 10 minutos con lo que ya estudiaste: tarjetas pendientes, ejercicios mezclados (primero los que fallaste), un dictado y, en la de 10, palabras para decir en voz alta. Úsalas entre tareas del trabajo o en un rato libre. Los minutos aparecen como extra en Progress.
-- **Interview prep** — 50 preguntas reales de entrevista (comportamiento, React, NestJS, PostgreSQL, diseño de sistemas, cierre), tus historias STAR y práctica en voz alta con temporizador de 2 minutos. Pega una vacante real y copia el prompt para que ChatGPT te prepare para ese puesto. Ideal para fines de semana.
-- **Phrases** — 150 frases hechas en 10 grupos (daily standup, juntas, no estar de acuerdo, explicar trade-offs, pedir aclaraciones, entrevistas, ganar tiempo, small talk, correos). Hay una frase del día en Today y las frases que agregues regresan como tarjetas en Recall.
-- **Pronunciation** — palabras técnicas que casi todos pronuncian mal, pares mínimos (ship/sheep), consejos de sonidos difíciles para hispanohablantes y shadowing. Chrome transcribe lo que dices y marca lo que no reconoció. Necesita **permiso de micrófono** (al abrir la app como archivo local, Chrome puede pedirlo en cada visita) y puede descargar una vez un modelo de inglés para reconocer la voz en tu Mac.
-- **Journal** — un párrafo diario en inglés sobre cómo te sentiste y cómo estuvo tu día, con tu ánimo del 1 al 5. Para la noche, después de la sesión o antes de dormir. La corrección con ChatGPT es opcional.
-- **Recordatorio en Calendario** — en Settings eliges la hora y descargas un `.ics`; con doble clic queda en Calendario de lunes a sábado, con alerta y sin domingos.
-
-**Privacidad:** el progreso y el diario se guardan en Chrome. Al pedir una revisión en Journal, Claude recibe el texto de la entrada o el fragmento seleccionado. Los campos de ánimo, energía y etiquetas se quedan en el navegador.
+Click the timer (top right) to pause it. When time is up, a bell rings, but you stay in the block.
 
 ---
 
-## Practicar con Claude
+## Extra features (outside the 40 minutes)
 
-Con Node 22.9 o superior y pnpm, puedes levantar la interfaz y el backend de NestJS con un solo comando. Crea `.env` a partir del ejemplo e introduce tu clave de Claude Console en `ANTHROPIC_API_KEY`.
+They are optional and **do not move your 91-session plan**.
+
+- **Breaks**: 3, 5 or 10-minute breaks with things you already studied: due cards, mixed exercises (the ones you missed come first), a dictation and, in the 10-minute break, words to say out loud. Use them between work tasks or in free time. The minutes show as extra time in Progress.
+- **Interview prep**: 50 real interview questions (behavioral, React, NestJS, PostgreSQL, system design, closing), your STAR stories and speaking practice with a 2-minute timer. Paste a real job post and copy the prompt so ChatGPT prepares you for that job. Good for weekends.
+- **Phrases**: 150 useful phrases in 10 groups (daily standup, meetings, disagreeing, explaining trade-offs, asking for clarification, interviews, buying time, small talk, email). Today shows a phrase of the day, and the phrases you add come back as cards in Recall.
+- **Pronunciation**: tech words that many people say wrong, minimal pairs (ship/sheep), tips for sounds that are hard for Spanish speakers, and shadowing. Chrome writes down what you say and marks what it did not understand. It needs **microphone permission** (when you open the app as a local file, Chrome may ask every time) and it may download an English speech model once.
+- **Journal**: one paragraph a day in English about how you felt and how your day was, with your mood from 1 to 5. Do it in the evening, after the session or before bed. Feedback from ChatGPT is optional.
+- **Calendar reminder**: in Settings, choose a time and download an `.ics` file. Double-click it to add an event to Calendar, Monday to Saturday, with an alert and no Sundays.
+
+**Privacy:** your progress and journal stay in Chrome. When you ask for a Journal review, Claude gets the text of the entry or the part you selected. Mood, energy and tags stay in the browser.
+
+---
+
+## Practice with Claude
+
+With Node 22.9 or newer and pnpm, one command starts the app and the NestJS backend. Create `.env` from the example and add your Claude Console key to `ANTHROPIC_API_KEY`.
 
 ```bash
 pnpm install
@@ -95,116 +97,120 @@ cp .env.example .env
 pnpm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). Si ya estudiaste abriendo el archivo HTML, descarga un respaldo en **Settings → Download backup** desde esa versión e impórtalo en localhost con **Restore from backup**. Chrome guarda los datos por separado en cada dirección.
+Open [http://localhost:3000](http://localhost:3000). If you already studied with the HTML file, download a backup there (**Settings → Download backup**) and import it on localhost with **Restore from backup**. Chrome keeps the data for each address separately.
 
-En **Write** o **Journal**, pulsa **Review with Claude**. Claude analiza el párrafo completo: qué funciona, si cumple la consigna, consejos de estructura (orden de ideas, conectores, inicio y cierre), frases que suenan traducidas con una versión más natural y hasta dos errores con pistas en inglés sencillo. Al final puedes ver una versión mejorada de tu texto. Puedes reescribir cada frase, revelar la corrección y guardar tarjetas en **Recall**. Esta revisión usa esfuerzo alto y tarda entre 15 y 60 segundos; puedes cambiar el modelo o el esfuerzo con `ANTHROPIC_WRITING_MODEL` y `ANTHROPIC_WRITING_EFFORT` en `.env`. Para revisar una parte del diario, selecciónala en el editor antes de pulsar el botón.
+In **Write** or **Journal**, press **Review with Claude**. Claude looks at the whole paragraph: what works, whether it does the task, structure tips (order of ideas, linking words, start and end), phrases that sound translated with a more natural version, and up to two mistakes with hints in simple English. At the end you can see a stronger version of your text. You can rewrite each phrase, show the correction and save cards to **Recall**. This review uses high effort and takes 15 to 60 seconds. You can change the model or the effort with `ANTHROPIC_WRITING_MODEL` and `ANTHROPIC_WRITING_EFFORT` in `.env`. To review only part of a journal entry, select it before you press the button.
 
-En **Speak** y **Mock interview**, dicta o escribe tu respuesta y pulsa **Get a speaking hint**. El dictado escucha hasta 10 segundos por turno: di una o dos oraciones y vuelve a pulsar **Dictate** para agregar la siguiente. El micrófono del navegador funciona mejor con turnos cortos. Claude recibe el texto y la consigna. Si detecta algo que puedes mejorar, te da una pista. Repite la frase para desbloquear el modelo y guardarlo en **Recall** si te sirve. Después de repasar una corrección al menos una vez, puedes pedirle a Claude otra situación para practicar el mismo patrón. La variación usa el calendario de la tarjeta original.
+In **Retell**, dictate a few short turns in each round. After each round you see your time, words, words per minute and key words used. At the end, **Get retell feedback** shows the main ideas you included, the ideas to add next time, how your rounds compare, one correction and a short model retell you can listen to.
 
-## El coach de ChatGPT (flujo manual)
+In **Speak** and **Mock interview**, dictate or type your answer and press **Get a speaking hint**. Dictation listens for up to 10 seconds per turn: say one or two sentences, then press **Dictate** again to add the next one. The browser microphone works better with short turns. Claude gets the text and the task. If something can be better, it gives you a hint. Say the phrase again to unlock the model answer, and save it to **Recall** if it helps. After you review a correction at least once, you can ask Claude for a new situation to practice the same pattern. The new card uses the schedule of the original card.
 
-Puedes practicar una conversación completa o una entrevista en un **Proyecto de ChatGPT** llamado **English Coach**.
+## The ChatGPT coach (manual flow)
 
-Configúralo una vez desde la página **ChatGPT coach** de la app (también aparece en la sesión 1): ahí copias las instrucciones del proyecto y descargas tres archivos (`learner-profile.md`, `rubrics.md`, `syllabus.md`).
+You can practice a full conversation or an interview in a **ChatGPT Project** called **English Coach**.
 
-1. En *Speak* o *Mock interview*, abre el apartado de ChatGPT y copia el prompt. En *Write*, el botón está en **Get writing feedback**.
-2. Pégalo en un chat del proyecto. Para hablar, cambia a modo voz y di **"feedback"** al terminar.
-3. Pega la respuesta completa en el campo **Feedback from English Coach**. La app guarda la nota y convierte las correcciones en tarjetas. Para importar después de cerrar la sesión, abre **English Coach feedback** desde *Plan*.
+Set it up once on the **ChatGPT coach** page of the app (it also appears in session 1). There you copy the project instructions and download three files (`learner-profile.md`, `rubrics.md`, `syllabus.md`).
 
-## Voz y sonidos
+1. In *Speak* or *Mock interview*, open the ChatGPT section and copy the prompt. In *Write*, the button is under **Get writing feedback**.
+2. Paste it into a chat in the project. To speak, switch to voice mode and say **"feedback"** at the end.
+3. Paste the full answer into **Feedback from English Coach**. The app saves the score and turns the corrections into cards. To import later, open **English Coach feedback** from *Plan*.
 
-En **Settings → Voice**, el modo automático prefiere Google US English si Chrome la ofrece. Bella usa [KittenTTS Nano INT8](https://huggingface.co/KittenML/kitten-tts-nano-0.8-int8) para generar audio en el navegador. La app descarga los archivos de la voz al primer uso y recurre a una voz del sistema si la descarga falla. **System voice (offline only)** usa las voces locales de tu dispositivo.
+## Voice and sounds
 
-Las campanas del temporizador y los sonidos para iniciar, avanzar, responder, guardar y completar se controlan desde **Settings → Timer and exercise sounds**.
+In **Settings → Voice**, automatic mode uses Google US English if Chrome has it. Bella uses [KittenTTS Nano INT8](https://huggingface.co/KittenML/kitten-tts-nano-0.8-int8) to make audio in the browser. The app downloads the voice files the first time and uses a system voice if the download fails. **System voice (offline only)** uses the voices on your device.
 
----
-
-## Por qué está ordenada así
-
-- **Cuatro hebras de Nation**: cada sesión equilibra input (leer/escuchar), práctica del idioma, fluidez y producción (hablar/escribir).
-- **Repetición espaciada**: las tarjetas vuelven en 1, 3, 7, 14, 30 y 60 días; recordar con esfuerzo fija la memoria.
-- **Práctica intercalada**: en la sesión de repaso se mezclan tipos de ejercicio y temas de la semana (y algunos anteriores), empezando por lo que fallaste.
-- **Técnica 4/3/2 (adaptada a 2/1.5/1)**: contar lo mismo tres veces con menos tiempo desarrolla la fluidez.
-- **Ciclo de aprendizaje por tareas (Willis)**: preparar (palabras y lectura) → tarea (rol con ChatGPT) → enfoque en la forma (correcciones).
-- **Intenciones de implementación + "Park a thought"**: un plan "cuando X, entonces Y" crea el hábito, y anotar las ideas que distraen (con cuándo atenderlas) libera la atención.
-
-Las fuentes están en la página **Method** de la app.
+Turn the timer bells and the sounds for start, next, answer, save and finish on or off in **Settings → Timer and exercise sounds**.
 
 ---
 
-## Editar o agregar contenido
+## Why it works this way
 
-El contenido vive en `src/content/week01.ts` … `week13.ts` (y `diagnostic.ts`) en un formato de líneas sencillo:
+- **Nation's four strands**: each session balances input (reading and listening), language practice, fluency and output (speaking and writing).
+- **Spaced repetition**: cards come back after 1, 3, 7, 14, 30 and 60 days. Remembering with effort makes memory stronger.
+- **Interleaved practice**: the review session mixes exercise types and topics from the week (and some older ones). The ones you missed come first.
+- **4/3/2 technique (here 2/1.5/1)**: telling the same thing three times with less time builds fluency.
+- **Task-based learning cycle (Willis)**: prepare (reading and words) → task (role-play with ChatGPT) → focus on form (corrections).
+- **Implementation intentions + "Park a thought"**: a "when X, then Y" plan builds the habit. Writing down distracting ideas (and when to deal with them) frees your attention.
+
+The sources are on the **Method** page of the app.
+
+---
+
+## Edit or add content
+
+The content is in `src/content/week01.ts` … `week13.ts` (and `diagnostic.ts`) in a simple line format:
 
 ```
-## S2 | Título | tech|ai|general|soft|review|checkpoint|final
+## S2 | Title | tech|ai|general|soft|review|checkpoint|final
 READ:
-Párrafos del texto (línea en blanco = nuevo párrafo)
-Q: Pregunta | *opción correcta | opción | opción
-OPEN: Pregunta abierta => respuesta modelo
-V: término | español | definición | ejemplo
-ERR: Oración con {incorrecto|correcto} // explicación en español
-GAP: Oración con ___ = respuesta1, respuesta2 | pista
-SPEAK: roleplay|conversation|interview|explain | rol de ChatGPT | tu rol | situación | objetivo
-WRITE: Instrucción => respuesta modelo
+Paragraphs of the text (empty line = new paragraph)
+Q: Question | *correct option | option | option
+OPEN: Open question => model answer
+V: term | Spanish translation | definition | example
+ERR: Sentence with {wrong|right} // short explanation in basic English
+GAP: Sentence with ___ = answer1, answer2 | hint
+SPEAK: roleplay|conversation|interview|explain | ChatGPT's role | your role | situation | goal
+WRITE: Instructions => model answer
 ```
 
-Las sesiones de repaso (día 7 de cada semana) usan `TALK: tema` y `MOCK: tipo | entrevistador | pregunta1 ;; pregunta2 ;; …`.
+Review sessions (day 7 of each week) use `TALK: topic` and `MOCK: type | interviewer | question1 ;; question2 ;; …`.
 
-`REFERENCE: Título` permite incluir un ejemplo, seguido de sus párrafos. Usa `SPEAK-READ:` o `WRITE-READ:` para que el bloque correspondiente muestre la lectura de esa sesión y la incluya en el prompt del coach.
+`REFERENCE: Title` adds an example, followed by its paragraphs. Use `SPEAK-READ:` or `WRITE-READ:` so the block shows that session's text and adds it to the coach prompt.
 
-`READ-CHECK: número de párrafo | pregunta | respuesta` crea una pregunta breve de memoria entre dos párrafos.
+`READ-CHECK: paragraph number | question | answer` adds a short memory question between two paragraphs.
 
-Reglas: no uses comillas invertidas (`` ` ``) ni `${` dentro del texto; la sesión 6 de cada semana es de IA y usa la etiqueta `ai`; cada lección lleva 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` y 4 `GAP`; los términos de vocabulario no se repiten en todo el curso.
+Rules: do not use backticks (`` ` ``) or `${` in the text. Session 6 of each week is the AI lesson and uses the `ai` tag. Each lesson has 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` and 4 `GAP`. A vocabulary term appears only once in the whole course. All text is in English, except the Spanish translation in `V:` lines.
 
-Después de editar, valida:
+After you edit, validate:
 
 ```bash
-npm run validate
+pnpm run validate
 ```
 
 ---
 
-## Reconstruir la app
+## Build the app
 
-Requiere **Node 18 o superior**.
+You need **Node 18 or newer**.
 
 ```bash
-npm install        # solo la primera vez
-npm run build      # genera "English Daily.html"
-pnpm run dev       # construye, observa cambios y sirve la app con NestJS
-npm run typecheck  # opcional
+pnpm install         # first time only
+pnpm run build       # makes "English Daily.html"
+pnpm run dev         # builds, watches for changes and serves the app with NestJS
+pnpm run typecheck   # optional
+pnpm test            # optional
 ```
 
-El build genera un único archivo autocontenido, `English Daily.html`, en la raíz del proyecto (reemplaza al anterior; tus datos no se pierden porque viven en Chrome).
+The build makes one self-contained file, `English Daily.html`, in the project root. It replaces the old one. Your data is safe because it lives in Chrome.
 
-Las animaciones usan [Motion](https://motion.dev) (`motion/react`). El lenguaje de movimiento compartido (duraciones, curvas y reglas) está en `src/lib/motion.tsx`: el movimiento solo explica cambios (entrar, acertar, fallar, abrir), nunca se repite en bucle mientras practicas, y respeta la opción de macOS "Reducir movimiento".
+Animations use [Motion](https://motion.dev) (`motion/react`). The shared motion rules (durations, curves and rules) are in `src/lib/motion.tsx`. Motion only explains changes (enter, correct, wrong, open). It never loops while you practice, and it follows the macOS "Reduce motion" setting.
 
 ---
 
-## Estructura
+## Structure
 
 ```
-English Daily.html     ← la app lista para usar
-start.command          ← doble clic en Mac: abre la app (y la construye si hace falta)
-build.mjs              ← build con esbuild a un solo HTML
-index.html             ← plantilla del HTML
-scripts/validate.ts    ← validador del contenido
+English Daily.html     ← the app, ready to use
+start.command          ← double-click on Mac: opens the app (and builds it if needed)
+build.mjs              ← esbuild build into one HTML file
+index.html             ← HTML template
+server/                ← NestJS backend for Claude reviews
+scripts/validate.ts    ← content validator
 src/
-  content/             ← semanas, gramática, diagnóstico (formato de líneas)
-    interview.ts       ← banco de 50 preguntas de entrevista
-    chunks.ts          ← 150 frases hechas por situación
-    pronunciation.ts   ← palabras técnicas, pares mínimos y sonidos difíciles
-  lib/                 ← almacenamiento, repetición espaciada, voz, prompts, plan
-    breaks.ts          ← arma las pausas con material de sesiones terminadas
-    ics.ts             ← genera el recordatorio .ics para Calendario
-    interviewPrompts.ts← prompts de entrevista y vacantes para ChatGPT
-    journal.ts         ← lógica del diario
-    chunks.ts          ← frase del día y tarjetas de frases
-    asr.ts             ← reconocimiento de voz de Chrome (en el dispositivo si está disponible)
-  components/          ← track de la sesión, gráficas, UI
+  content/             ← weeks, grammar, diagnostic (line format)
+    interview.ts       ← 50 interview questions
+    chunks.ts          ← 150 useful phrases by situation
+    pronunciation.ts   ← tech words, minimal pairs and hard sounds
+  lib/                 ← storage, spaced repetition, voice, prompts, plan
+    breaks.ts          ← builds breaks from finished sessions
+    ics.ts             ← makes the .ics reminder for Calendar
+    interviewPrompts.ts← interview and job-post prompts for ChatGPT
+    journal.ts         ← journal logic
+    chunks.ts          ← phrase of the day and phrase cards
+    asr.ts             ← Chrome speech recognition (on device when possible)
+  components/          ← session track, charts, UI
   screens/             ← Today, Plan, Progress, Notebook, ChatGPT coach, Method, Settings
     Breaks.tsx, Interview.tsx, Phrases.tsx, Pronounce.tsx, Journal.tsx
-  screens/blocks/      ← cada bloque de la sesión
-  styles.css           ← tema "Dusk desk" (oscuro y claro)
+  screens/blocks/      ← each session block
+  styles.css           ← "Dusk desk" theme (dark and light)
 ```

@@ -14,25 +14,25 @@ export interface BlockDef {
   id: BlockId;
   minutes: number;
   title: string;
-  es: string; // Spanish helper
+  help: string; // short instruction in basic English
   strand: Strand;
 }
 
 const B: Record<BlockId, Omit<BlockDef, 'minutes'>> = {
-  intro: { id: 'intro', title: 'Welcome', es: 'Cómo funciona y tu plan de hábito', strand: 'setup' },
-  placement: { id: 'placement', title: 'Placement test', es: 'Prueba de ubicación: 24 preguntas, sin presión', strand: 'language' },
-  setup: { id: 'setup', title: 'Set up your coach', es: 'Configura tu proyecto en ChatGPT', strand: 'setup' },
-  recall: { id: 'recall', title: 'Recall', es: 'Repaso espaciado: recuerda antes de ver la respuesta', strand: 'language' },
-  words: { id: 'words', title: 'New words', es: 'Repasa las palabras de la lectura: recuerda su significado y compara', strand: 'language' },
-  read: { id: 'read', title: 'Listen & read', es: 'Lee o escucha por partes; toca las palabras resaltadas para ver su significado', strand: 'input' },
-  focus: { id: 'focus', title: 'Language focus', es: 'Gramática de la semana: errores, huecos y dictado', strand: 'language' },
-  retell: { id: 'retell', title: 'Retell', es: 'Fluidez: cuenta lo mismo tres veces, cada vez más rápido', strand: 'fluency' },
-  speak: { id: 'speak', title: 'Speak', es: 'Responde en tres partes cortas y vuelve a intentarlo con una pista.', strand: 'output' },
-  write: { id: 'write', title: 'Write', es: 'Escribe, compara y pide corrección', strand: 'output' },
-  mixed: { id: 'mixed', title: 'Mixed practice', es: 'Práctica intercalada con lo de la semana', strand: 'language' },
-  mock: { id: 'mock', title: 'Mock interview', es: 'Practica una entrevista en inglés, una pregunta a la vez.', strand: 'output' },
-  reflect: { id: 'reflect', title: 'Reflect', es: 'Reflexión semanal y plan para la próxima', strand: 'setup' },
-  celebrate: { id: 'celebrate', title: 'Your three months', es: 'Compara dónde empezaste y dónde estás', strand: 'setup' },
+  intro: { id: 'intro', title: 'Welcome', help: 'How the app works and your habit plan', strand: 'setup' },
+  placement: { id: 'placement', title: 'Placement test', help: 'Find your level: 24 questions, no pressure', strand: 'language' },
+  setup: { id: 'setup', title: 'Set up your coach', help: 'Set up your project in ChatGPT', strand: 'setup' },
+  recall: { id: 'recall', title: 'Recall', help: 'Spaced review: remember before you see the answer', strand: 'language' },
+  words: { id: 'words', title: 'New words', help: 'Review the words from the reading. Remember the meaning, then check.', strand: 'language' },
+  read: { id: 'read', title: 'Listen & read', help: 'Read or listen part by part. Tap a highlighted word to see its meaning.', strand: 'input' },
+  focus: { id: 'focus', title: 'Language focus', help: 'Grammar of the week: errors, gaps and dictation', strand: 'language' },
+  retell: { id: 'retell', title: 'Retell', help: 'Fluency: tell the same story three times in short rounds, then get feedback', strand: 'fluency' },
+  speak: { id: 'speak', title: 'Speak', help: 'Answer in three short parts. Then try again with a hint.', strand: 'output' },
+  write: { id: 'write', title: 'Write', help: 'Write, compare and ask for corrections', strand: 'output' },
+  mixed: { id: 'mixed', title: 'Mixed practice', help: 'Mixed practice with this week’s topics', strand: 'language' },
+  mock: { id: 'mock', title: 'Mock interview', help: 'Practice an interview in English, one question at a time.', strand: 'output' },
+  reflect: { id: 'reflect', title: 'Reflect', help: 'Think about your week and plan the next one', strand: 'setup' },
+  celebrate: { id: 'celebrate', title: 'Your three months', help: 'Compare where you started and where you are now', strand: 'setup' },
 };
 
 const make = (list: [BlockId, number][]): BlockDef[] => list.map(([id, minutes]) => ({ ...B[id], minutes }));

@@ -155,7 +155,7 @@ Rules:
 - Pay special attention to typical Spanish-speaker errors: missing -s, tenses, prepositions, articles, false friends, missing subjects ("Is important" → "It is important").
 - If I write in Spanish, answer in English and show me how to say what I wanted to say.
 - In voice mode, speak a little slower than normal, with clear pronunciation.
-- If I seem confused by a grammar point, add a short Spanish explanation in parentheses.
+- If I seem confused by a grammar point, explain it again in very simple English, with a short example.
 - syllabus.md says what I study each week. Reuse that week's vocabulary when you can.`;
 
 export const LEARNER_PROFILE_MD = `# Learner profile — Dante
@@ -212,10 +212,10 @@ export function syllabusMd(): string {
   return lines.join('\n');
 }
 
-export const EXTRA_PROMPTS: { title: string; es: string; text: string }[] = [
+export const EXTRA_PROMPTS: { title: string; help: string; text: string }[] = [
   {
     title: 'Free conversation',
-    es: 'Charla libre de 10 minutos cuando te sobre tiempo',
+    help: 'A 10-minute free chat when you have extra time',
     text: `[ROLEPLAY] Free conversation
 
 You are a friendly colleague from the US. ${ME}
@@ -224,7 +224,7 @@ ${FEEDBACK_FORMAT}`,
   },
   {
     title: 'Vocabulary check',
-    es: 'Repaso de las palabras de la semana con ChatGPT',
+    help: 'Review this week’s words with ChatGPT',
     text: `[EVALUATE] Vocabulary check
 
 Quiz me on these words, one at a time. Give me a short definition or a sentence with a gap, and I will answer with the word. After 10 words, tell me which ones I should review and give me one example sentence for each.
@@ -232,7 +232,7 @@ Words: {{WORDS}}`,
   },
   {
     title: 'Explain it simply',
-    es: 'Practica explicar un concepto técnico a alguien no técnico',
+    help: 'Practice explaining a technical idea to a non-technical person',
     text: `[ROLEPLAY] Explain it simply
 
 You are a curious friend who is not a developer. ${ME}

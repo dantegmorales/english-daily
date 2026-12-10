@@ -19,10 +19,10 @@ V: core | núcleo, parte central | the most important part of something | The co
 V: redirect | redirección | a response that sends the browser to another URL | The service responds with a 301 redirect.
 V: collision | colisión | when two different inputs produce the same value | Random codes can cause collisions.
 V: to clarify | aclarar | to make something clearer by asking or explaining | Always clarify the requirements first.
-ERR: If the system {would create|created} 100 million links a day, we would need sharding. // segundo condicional: if + pasado
-ERR: I {will|would} add a cache if reads were much more frequent. // resultado hipotético → would
-ERR: If I were you, I {would asked|would ask} about the scale first. // would + verbo base
-ERR: {What you would do|What would you do} if two links got the same code? // en preguntas directas se invierte el orden: What would you do…? (would antes del sujeto)
+ERR: If the system {would create|created} 100 million links a day, we would need sharding. // Not real: if + past → created
+ERR: I {will|would} add a cache if reads were much more frequent. // Not real result → would
+ERR: If I were you, I {would asked|would ask} about the scale first. // After would, use the base verb: ask
+ERR: {What you would do|What would you do} if two links got the same code? // In questions, put would before you: What would you do?
 GAP: If traffic grew a lot, I ___ add more instances. = would, could, might | would
 GAP: If you designed this system, how ___ you generate unique codes? = would, could | would
 GAP: If links ___, we would need a cleanup job. = expired | expire
@@ -50,10 +50,10 @@ V: stateless | sin estado | not storing user data between requests on the server
 V: object storage | almacenamiento de objetos | a service for storing files, like S3 | Uploaded images go to object storage.
 V: connection pooling | pool de conexiones | reusing a group of open database connections | Connection pooling reduced the errors.
 V: read replica | réplica de lectura | a copy of the database used only for reads | Reports run on a read replica.
-ERR: If the API were the bottleneck, we {would can|could} add more instances. // "podríamos" = could (nunca "would can")
-ERR: If we stored sessions on one server, users {will lose|would lose} them. // segundo condicional → would
-ERR: If I {would have|had} more time, I would add read replicas. // nunca "would" después de if
-ERR: Without data, you would probably {optimizing|optimize} the wrong thing. // would + verbo base
+ERR: If the API were the bottleneck, we {would can|could} add more instances. // Never "would can". Say "could".
+ERR: If we stored sessions on one server, users {will lose|would lose} them. // Not real result → would lose
+ERR: If I {would have|had} more time, I would add read replicas. // Never use would after if. Say "If I had".
+ERR: Without data, you would probably {optimizing|optimize} the wrong thing. // After would, use the base verb: optimize
 GAP: If the email took two seconds, I ___ move it to a queue. = would, could, might | would
 GAP: If sessions ___ stored on one server, users would lose them. = were | be
 GAP: The first thing I would do is ___ the response times. = measure, check, to measure, to check, look at, analyze | measure
@@ -81,10 +81,10 @@ V: diplomatic | diplomático | careful not to offend people | Her answer was ver
 V: I'm afraid… | me temo que… | a polite way to introduce bad news | I'm afraid that won't be possible.
 V: consequence | consecuencia | a result of an action | Explain the consequence of each option.
 V: in writing | por escrito | written down, not only said | Let's put the agreement in writing.
-ERR: If we {add|added} the filter now, we would need to move the release. // segundo condicional: if + pasado
-ERR: {Would it possible|Would it be possible} to move the deadline? // falta "be"
-ERR: I'm afraid that {won't possible|won't be possible} before Friday. // falta "be"
-ERR: {Could we to move|Could we move} the filter to the next sprint? // could + verbo base, sin "to"
+ERR: If we {add|added} the filter now, we would need to move the release. // Not real: if + past → added
+ERR: {Would it possible|Would it be possible} to move the deadline? // Add "be": Would it be possible
+ERR: I'm afraid that {won't possible|won't be possible} before Friday. // Add "be": won't be possible
+ERR: {Could we to move|Could we move} the filter to the next sprint? // After could, no "to": could we move
 GAP: ___ you prefer to keep the date or include the feature? = would, do | would
 GAP: If we included it, we ___ need another week. = would, might | would
 GAP: I'm ___ that won't be possible this week. = afraid | afraid
@@ -112,10 +112,10 @@ V: to admit | admitir, reconocer | to agree that something is true, often unwill
 V: to miss (someone) | extrañar (a alguien) | to feel sad because someone is not with you | I would miss my family.
 V: adventure | aventura | an exciting and unusual experience | Living in Japan would be an adventure.
 V: imaginary | imaginario | not real; only in the mind | The second conditional is for imaginary situations.
-ERR: If I {could to live|could live} anywhere, I would choose Lisbon. // could + verbo base
-ERR: If she lived there, she {will|would} work in the mornings. // segundo condicional → would
-ERR: Lisbon has a {soft|mild} climate. // clima templado = mild (soft = blando, suave al tacto)
-ERR: If he {would move|moved} to Kyoto, he would study Japanese. // if + pasado
+ERR: If I {could to live|could live} anywhere, I would choose Lisbon. // After could, no "to": could live
+ERR: If she lived there, she {will|would} work in the mornings. // Not real result → would
+ERR: Lisbon has a {soft|mild} climate. // Nice, not too hot or cold = mild. Soft = for touch.
+ERR: If he {would move|moved} to Kyoto, he would study Japanese. // If + past → moved. No would after if.
 GAP: If I ___ more money, I would buy a house near the mountains. = had | have
 GAP: Where ___ you live if you could choose? = would | would
 GAP: If I lived abroad, I ___ miss my family. = would | would
@@ -143,10 +143,10 @@ V: to concatenate | concatenar | to join strings together | Never concatenate us
 V: parameterized query | consulta parametrizada | a query where values are sent separately from the SQL | Always use parameterized queries.
 V: to escape | escapar (caracteres) | to convert special characters so they are shown as text, not run as code | React escapes values by default.
 V: victim | víctima | a person who is harmed by an attack | The script ran in the victim's browser.
-ERR: If an attacker {types|typed} that string, the query would return all the users. // segundo condicional: if + pasado
-ERR: The script {would ran|would run} in every visitor's browser. // would + verbo base
-ERR: Always use parameterized queries {for avoid|to avoid} SQL injection. // propósito: to + verbo
-ERR: React escapes values {by defect|by default}. // "por defecto" = by default
+ERR: If an attacker {types|typed} that string, the query would return all the users. // Not real: if + past → typed
+ERR: The script {would ran|would run} in every visitor's browser. // After would, use the base verb: run
+ERR: Always use parameterized queries {for avoid|to avoid} SQL injection. // For a reason, use to + verb: to avoid
+ERR: React escapes values {by defect|by default}. // Fixed phrase: "by default"
 GAP: If we used raw queries, we ___ create the same problem. = could, would, might | could
 GAP: An attacker ___ steal session cookies with XSS. = could, can, might, may | could
 GAP: Never ___ user input directly into a query. = concatenate, put, insert | concatenate
@@ -175,10 +175,10 @@ V: bias | sesgo | an unfair preference for or against a group, often learned fro
 V: prompt injection | inyección de prompts | an attack that hides instructions in content so a model breaks its rules | A web page with hidden text caused a prompt injection.
 V: sensitive | sensible, confidencial | private or secret, and dangerous if it is shared | Never send sensitive data to an unapproved AI tool.
 V: transparency | transparencia | being open and clear about how something works or was made | For transparency, we label every AI-generated answer.
-ERR: If I {would design|designed} an AI feature, I would show a clear label. // segundo condicional: if + pasado (sin would)
-ERR: If I {am|were} you, I would ask the security team first. // para aconsejar: If I were you
-ERR: Would it be possible {check|to check} the privacy settings? // possible + to + verbo
-ERR: What would you do if a teammate {pastes|pasted} customer data into a chatbot? // segundo condicional: if + pasado
+ERR: If I {would design|designed} an AI feature, I would show a clear label. // If + past → designed. No would after if.
+ERR: If I {am|were} you, I would ask the security team first. // To give advice: "If I were you"
+ERR: Would it be possible {check|to check} the privacy settings? // Possible + to + verb → to check
+ERR: What would you do if a teammate {pastes|pasted} customer data into a chatbot? // Not real: if + past → pasted
 GAP: If we ___ customer data to a public tool, we would break our privacy policy. = sent, shared | send (second conditional)
 GAP: If a model filtered candidates, it ___ reject good people. = could, might, would | modal (hypothetical)
 GAP: ___ it be possible to add a confirmation step? = Would | polite question

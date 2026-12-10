@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseWritingAnalysis } from '../server/coach';
+import { parseRetellAnalysis, parseWritingAnalysis } from '../server/coach';
 
 const draft = 'I am working in a new project. Then I finish it. It was good.';
 
@@ -29,4 +29,16 @@ test('writing analysis ignores an upgrade identical to the draft and missing fie
   assert.deepEqual(analysis.structure, []);
   assert.deepEqual(analysis.natural, []);
   assert.equal(analysis.works, '');
+});
+
+test('retell analysis trims lists and keeps text fields', () => {
+  const analysis = parseRetellAnalysis({
+    covered: ['README answers three questions', 'install steps', '', 'usage', 'env vars', 'extra'],
+    missing: ['troubleshooting section'],
+    fluency: 'Round 3 kept the main idea.',
+    model: 'A README tells you what a project does.',
+  });
+  assert.deepEqual(analysis.covered, ['README answers three questions', 'install steps', 'usage', 'env vars']);
+  assert.deepEqual(analysis.missing, ['troubleshooting section']);
+  assert.equal(parseRetellAnalysis({}).model, '');
 });

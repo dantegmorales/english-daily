@@ -70,12 +70,12 @@ export function Progress() {
     <div className="stack-lg">
       <div className="page-head">
         <h1>Progress</h1>
-        <p className="es">Tu avance real: sesiones, precisión por habilidad, puntajes de ChatGPT y tu mazo de repaso.</p>
+        <p className="help">Your real progress: sessions, accuracy by skill, ChatGPT scores and your review cards.</p>
       </div>
 
       <div className="progress-streak"><StreakCard /></div>
       <details className="panel stack">
-        <summary>Metas de las 13 semanas</summary>
+        <summary>Goals for the 13 weeks</summary>
         <div className="stack">{weeksForGoals.map((week) => <WeeklyGoal key={week} week={week} />)}</div>
       </details>
 
@@ -109,7 +109,7 @@ export function Progress() {
 
       <motion.div className="panel stack" {...inView}>
         <h2>Accuracy by week</h2>
-        <p className="es">Porcentaje de aciertos en cada tipo de ejercicio. Lo normal es que suba y baje: cada semana trae gramática nueva.</p>
+        <p className="help">Percent of correct answers for each exercise type. It is normal for it to go up and down. Each week has new grammar.</p>
         {finished.length ? (
           <LineChart title="Accuracy by week" labels={weeks.map((w) => `W${w}`)} series={accuracy} />
         ) : (
@@ -119,7 +119,7 @@ export function Progress() {
 
       <motion.div className="panel stack" {...inView}>
         <h2>ChatGPT scores</h2>
-        <p className="es">Los puntajes de 1 a 5 que anotas después de hablar o escribir con tu proyecto de ChatGPT.</p>
+        <p className="help">Your scores from 1 to 5 after you speak or write with your ChatGPT project.</p>
         {scored.length ? (
           <LineChart title="ChatGPT scores" labels={scored.map((r) => `S${r.n}`)} series={chat} min={0} max={5} unit="" ticks={[1, 3, 5]} />
         ) : (
@@ -129,7 +129,7 @@ export function Progress() {
 
       <motion.div className="panel stack" {...inView}>
         <h2>Your review deck</h2>
-        <p className="es">Learning = recién aprendidas; Familiar = las recuerdas con algunos días de distancia; Mastered = las recuerdas después de semanas.</p>
+        <p className="help">Learning = new words. Familiar = you remember them after a few days. Mastered = you remember them after weeks.</p>
         {deck.total ? (
           <>
             <div className="deckbar" role="img" aria-label={`Learning ${deck.learning}, familiar ${deck.familiar}, mastered ${deck.mastered}`}>
@@ -166,7 +166,7 @@ export function Progress() {
 
       <motion.div className="panel stack" {...inView}>
         <h2>Placement test</h2>
-        <p className="es">La misma prueba en la sesión 1 y en la sesión final, para comparar con justicia.</p>
+        <p className="help">The same test in session 1 and in the last session, so the comparison is fair.</p>
         <div className="two-col">
           <div className="stat">
             <div className="v">{p1 ? `${p1[0]} / ${p1[1]}` : '—'}</div>

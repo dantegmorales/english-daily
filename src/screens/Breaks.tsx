@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useStore, setState, getState, uid } from '../lib/storage';
+import { useStore, useTranslations, setState, getState, uid } from '../lib/storage';
 import { buildBreak, breakStats, finishedContentSessions, BREAK_SPECS, type BreakLength, type BreakPlan, type BreakItem } from '../lib/breaks';
 import { chime, stopSpeaking, speak } from '../lib/speech';
 import { takeQuickBreakRequest } from '../lib/route';
@@ -89,17 +89,17 @@ function Home({ onStart }: { onStart: (m: BreakLength) => void }) {
     <div className="stack-lg">
       <div className="page-head">
         <h1>Breaks</h1>
-        <p className="es">Práctica opcional de 3, 5 o 10 minutos con lo que ya estudiaste. No mueve tu plan.</p>
+        <p className="help">Optional 3, 5 or 10-minute practice with what you already studied. It does not change your plan.</p>
       </div>
 
       {!available ? (
         <motion.div className="panel stack" variants={fadeUp} initial="hidden" animate="show">
-          <h3>Tu primera práctica breve</h3>
-          <p className="muted">Lee un texto breve sobre una app de tareas y responde tres preguntas.</p>
+          <h3>Your first short practice</h3>
+          <p className="muted">Read a short text about a to-do app. Then answer three questions.</p>
 
           <div className="row">
             <button className="btn primary" onClick={() => onStart(3)}>
-              Empezar práctica de 3 minutos
+              Start a 3-minute practice
             </button>
           </div>
         </motion.div>
@@ -125,7 +125,7 @@ function Home({ onStart }: { onStart: (m: BreakLength) => void }) {
                   <span className="kbd">{i + 1}</span>
                 </span>
                 <span>{spec.desc}</span>
-                <span className="es">{spec.es}</span>
+                <span className="help">{spec.help}</span>
               </motion.button>
             );
           })}
@@ -305,6 +305,7 @@ function ItemView({ it, r, record }: { it: BreakItem; r?: ItemResult; record: (o
 }
 
 function SayItem({ v, revealed, onReveal }: { v: { term: string; es: string; def: string; example: string }; revealed: boolean; onReveal: () => void }) {
+  const translations = useTranslations();
   const [attempt, setAttempt] = useState('');
   useKey((e) => {
     if (revealed || e.repeat || e.defaultPrevented || isTyping(e) || onControl(e)) return;
@@ -316,10 +317,10 @@ function SayItem({ v, revealed, onReveal }: { v: { term: string; es: string; def
   return (
     <div className="q">
       <p className="q-prompt">Use the word in a sentence</p>
-      <p className="es">Recuerda la palabra y úsala en una frase. Puedes escribirla o decirla en voz alta.</p>
+      <p className="help">Remember the word and use it in a sentence. Write it or say it out loud.</p>
       <div className="card-face">
         <p className="front">{v.def}</p>
-        <p className="es">{v.es}</p>
+        {translations && <p className="translation">{v.es}</p>}
         <AnimatePresence initial={false}>
           {revealed && (
             <motion.div key="ans" variants={reveal} initial="hidden" animate="show" style={{ overflow: 'hidden' }}>
@@ -359,7 +360,7 @@ function Done({ minutes, seconds, correct, total, onHome, onAgain }: { minutes: 
     <motion.div className="stack-lg" variants={stagger(0.07)} initial="hidden" animate="show">
       <motion.div className="page-head" variants={fadeUp}>
         <h1>Break done</h1>
-        <p className="es">Pausa terminada. Estos minutos cuentan como extra; tu plan sigue igual.</p>
+        <p className="help">These minutes are extra. Your plan does not change.</p>
       </motion.div>
       <motion.div className="stats" variants={fadeUp} style={{ gridTemplateColumns: 'repeat(2, minmax(0, 260px))' }}>
         <div className="stat panel tight">

@@ -47,7 +47,7 @@ function StudyControls({ back, next, label, disabled, other }: {
 }
 
 export function Words({ s, n, step, done }: BlockProps) {
-  const spanish = useStore((st) => st.settings.showSpanish);
+  const spanish = useStore((st) => st.settings.showTranslations);
   const [savedPosition, setPosition] = useScratch(step, 'wordPosition', 0);
   const [revealed, setRevealed] = useScratch<Record<string, boolean>>(step, 'wordReveal', {});
   const [guesses] = useScratch<Record<string, string>>(step, 'wordGuesses', {});
@@ -111,7 +111,7 @@ export function Words({ s, n, step, done }: BlockProps) {
                 <div className="word-answer">
                   <p className="small muted">Meaning</p>
                   <p>{word.def}</p>
-                  {spanish && <p className="es">{word.es}</p>}
+                  {spanish && <p className="translation">{word.es}</p>}
                   <p className="word-example">{word.example}</p>
                 </div>
               </motion.div>
@@ -159,7 +159,7 @@ function Highlighted({ text, vocab, selected, onSelect, definitionId }: {
 function ReadingPart({ text, part, s }: { text: string; part: number; s: SessionContent }) {
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<VocabItem>();
-  const spanish = useStore((st) => st.settings.showSpanish);
+  const spanish = useStore((st) => st.settings.showTranslations);
   const definitionId = useId();
   const listen = (rate?: number) => speak(text, {
     rate,
@@ -176,7 +176,7 @@ function ReadingPart({ text, part, s }: { text: string; part: number; s: Session
       <div id={definitionId} aria-live="polite" className="reading-definition">
         {selected && (
           <div className="word-answer">
-            <strong>{selected.term}</strong><p>{selected.def}</p>{spanish && <p className="es">{selected.es}</p>}
+            <strong>{selected.term}</strong><p>{selected.def}</p>{spanish && <p className="translation">{selected.es}</p>}
           </div>
         )}
       </div>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { setState, useStore, uid, type Story } from '../lib/storage';
-import { QUESTIONS, CATEGORY_LABEL, CATEGORY_ES, STORY_TAGS, TAG_ES, type QCategory, type InterviewQuestion, type StoryTag } from '../content/interview';
+import { QUESTIONS, CATEGORY_LABEL, CATEGORY_HELP, STORY_TAGS, TAG_HELP, type QCategory, type InterviewQuestion, type StoryTag } from '../content/interview';
 import { questionPrompt, storyFeedbackPrompt, tailorPrompt, fullMockPrompt } from '../lib/interviewPrompts';
 import { CHATGPT_URL, getCoachProjectUrl } from '../lib/prompts';
 import { chime } from '../lib/speech';
@@ -38,8 +38,8 @@ export function Interview() {
     <motion.div className="stack-lg" variants={stagger(0.06)} initial="hidden" animate="show">
       <motion.div className="page-head" variants={fadeUp}>
         <h1>Interview prep</h1>
-        <p className="es">
-          Prepara tus historias una vez y practica respuestas en voz alta en tus ratos libres. No afecta tu plan de sesiones.
+        <p className="help">
+          Prepare your stories once. Practice answers out loud in your free time. This does not change your session plan.
         </p>
       </motion.div>
 
@@ -182,8 +182,8 @@ function PracticeTab({ startWith, clearStart }: { startWith: string | null; clea
         ) : (
           <motion.div key="empty" className="panel stack" variants={fadeUp} initial="hidden" animate="show">
             <h3>{queue.length ? 'You finished this set.' : 'Nothing here yet.'}</h3>
-            <p className="es">
-              {queue.length ? 'Buen trabajo. Elige otro grupo de preguntas o vuelve a empezar este.' : 'Ya practicaste todas las preguntas de este grupo. Elige "Mixed" para repasarlas.'}
+            <p className="help">
+              {queue.length ? 'Good work. Choose another group of questions, or start this one again.' : 'You practiced all the questions in this group. Choose "Mixed" to review them.'}
             </p>
             <div className="row">
               <button className="btn primary" onClick={() => changeFilter(filter)}>
@@ -274,7 +274,7 @@ function QuestionCard({ q, stories, prev, onNext }: { q: InterviewQuestion; stor
           {prev?.count ? `, practiced ${prev.count} time${prev.count === 1 ? '' : 's'}${prev.score ? `, last score ${prev.score}/5` : ''}` : ''}
         </span>
         <p style={{ fontFamily: 'var(--font-display)', fontSize: 32, lineHeight: 1.2, fontWeight: 620, letterSpacing: '-0.015em', maxWidth: '26ch' }}>{q.q}</p>
-        <p className="es">{q.es}</p>
+        <p className="help">{q.focus}</p>
       </div>
 
       <div className="inset stack" style={{ gap: 6 }}>
@@ -328,7 +328,7 @@ function QuestionCard({ q, stories, prev, onNext }: { q: InterviewQuestion; stor
         </div>
         {phase === 'ready' && (
           <>
-            <p className="es">Responde en voz alta como si estuvieras en la entrevista. No escribas la respuesta.</p>
+            <p className="help">Answer out loud, like in a real interview. Do not write the answer.</p>
             <MotionButton className="btn primary big" onClick={() => setPhase('running')}>
               <Icon name="play" /> Answer out loud <span className="kbd">⏎</span>
             </MotionButton>
@@ -372,11 +372,11 @@ function QuestionCard({ q, stories, prev, onNext }: { q: InterviewQuestion; stor
 /* ======================= Stories ======================= */
 const EMPTY_STORY = (): Story => ({ id: '', title: '', situation: '', task: '', action: '', result: '', tags: [], updated: '' });
 
-const FIELDS: { key: 'situation' | 'task' | 'action' | 'result'; label: string; es: string; rows: number }[] = [
-  { key: 'situation', label: 'Situation', es: 'Contexto breve: dónde trabajabas, el proyecto y qué pasaba. 1–2 frases.', rows: 2 },
-  { key: 'task', label: 'Task', es: 'Tu responsabilidad o el reto concreto. 1 frase.', rows: 2 },
-  { key: 'action', label: 'Action', es: 'Lo que TÚ hiciste, paso a paso, en primera persona ("I…"). Es la parte más larga.', rows: 5 },
-  { key: 'result', label: 'Result', es: 'El resultado, idealmente con un número, y lo que aprendiste.', rows: 3 },
+const FIELDS: { key: 'situation' | 'task' | 'action' | 'result'; label: string; help: string; rows: number }[] = [
+  { key: 'situation', label: 'Situation', help: 'Short context: where you worked, the project and what happened. 1–2 sentences.', rows: 2 },
+  { key: 'task', label: 'Task', help: 'Your responsibility or the specific challenge. 1 sentence.', rows: 2 },
+  { key: 'action', label: 'Action', help: 'What YOU did, step by step. Use "I…". This is the longest part.', rows: 5 },
+  { key: 'result', label: 'Result', help: 'The result, with a number if possible, and what you learned.', rows: 3 },
 ];
 
 const storyWords = (s: Story) => wordCount([s.situation, s.task, s.action, s.result].join(' '));
@@ -407,8 +407,8 @@ function StoriesTab() {
       {stories.length === 0 && !editing ? (
         <div className="panel stack">
           <h3>No stories yet</h3>
-          <p className="es">
-            Ideas para empezar: un conflicto con un compañero, un error en producción, una entrega con fecha límite muy ajustada, algo que aprendiste rápido y el proyecto del que estás más orgulloso.
+          <p className="help">
+            Ideas to start: a conflict with a teammate, a bug in production, a very tight deadline, something you learned fast, and the project you are most proud of.
           </p>
         </div>
       ) : (
@@ -494,7 +494,7 @@ function StoryEditor({ story, onClose }: { story: Story; onClose: () => void }) 
                 key={t}
                 className="chip"
                 aria-pressed={on}
-                title={TAG_ES[t]}
+                title={TAG_HELP[t]}
                 onClick={() => toggleTag(t)}
                 whileTap={{ scale: 0.94 }}
                 style={{
@@ -515,7 +515,7 @@ function StoryEditor({ story, onClose }: { story: Story; onClose: () => void }) 
       {FIELDS.map((f) => (
         <label className="field" key={f.key}>
           <span>
-            {f.label} <span className="es" style={{ display: 'inline', fontSize: 13 }}>{f.es}</span>
+            {f.label} <span className="help" style={{ display: 'inline', fontSize: 13 }}>{f.help}</span>
           </span>
           <textarea rows={f.rows} value={d[f.key]} onChange={(e) => set({ [f.key]: e.target.value } as Partial<Story>)} style={{ minHeight: f.rows * 28 + 24 }} />
         </label>
@@ -549,7 +549,7 @@ function PostingTab() {
         <span>Paste a real job posting</span>
         <textarea value={posting} onChange={(e) => setPosting(e.target.value)} placeholder="Senior Fullstack Developer (React / NestJS)… Responsibilities… Requirements…" style={{ minHeight: 220 }} />
       </label>
-      <p className="es">El texto de la vacante no se guarda: solo se usa para armar los prompts. Tus historias guardadas se incluyen por título.</p>
+      <p className="help">The app does not save the job posting. It only uses it to make the prompts. Your saved stories are added by title.</p>
       <div className="panel stack">
         <h3>Prepare for this job</h3>
         <p className="muted">ChatGPT lists the 8 most likely questions, matches them with your stories, writes a tailored “Tell me about yourself”, explains 5 key words and gives you 3 questions to ask.</p>
@@ -583,7 +583,7 @@ function BankTab({ onPractice }: { onPractice: (id: string) => void }) {
           <motion.section key={c} className="stack" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>
             <div>
               <h3>{CATEGORY_LABEL[c]}</h3>
-              <p className="es">{CATEGORY_ES[c]}</p>
+              <p className="help">{CATEGORY_HELP[c]}</p>
             </div>
             <div className="list">
               {qs.map((q) => {

@@ -19,10 +19,10 @@ V: consistency | consistencia (de datos) | when data follows all the rules and h
 V: to scale horizontally | escalar horizontalmente | to handle more load by adding more machines | MongoDB is easier to scale horizontally.
 V: lookup | búsqueda (rápida por clave) | a quick search for a value by its key | Redis is perfect for simple lookups.
 V: mature | maduro (tecnología) | old enough to be stable and well tested | PostgreSQL is a very mature project.
-ERR: SQL is {more expressive that|more expressive than} most NoSQL languages. // comparativo: than (no "that")
-ERR: Redis is {the more fast|the fastest} option for simple lookups. // superlativo corto: the fastest
-ERR: With NoSQL you have {less|fewer} rules in the database. // rules es contable → fewer
-ERR: MongoDB is {more easy|easier} to start with. // easy → easier
+ERR: SQL is {more expressive that|more expressive than} most NoSQL languages. // Compare with "than", not "that"
+ERR: Redis is {the more fast|the fastest} option for simple lookups. // Short word: the + -est → the fastest
+ERR: With NoSQL you have {less|fewer} rules in the database. // You can count rules → fewer
+ERR: MongoDB is {more easy|easier} to start with. // Easy → easier
 GAP: Document databases are ___ flexible than relational databases. = more | more
 GAP: Key-value stores are the ___ for simple lookups. = fastest | fast (superlative)
 GAP: With ___ rules in the database, you need more validation in code. = fewer | few (comparative)
@@ -48,10 +48,10 @@ V: field | campo | one piece of data in an object or a form | The client only as
 V: to slow down | ralentizar, hacer más lento | to make something slower | Big queries slow down the database.
 V: rate limiting | limitación de solicitudes | limiting how many requests a client can make in a period | We added rate limiting to the public API.
 V: to shine | destacar, brillar | to be very good in a particular situation | GraphQL shines with many different clients.
-ERR: GraphQL servers are {more complex that|more complex than} REST servers. // than
-ERR: REST is {the most simple|the simplest} option for a CRUD API. // simple → the simplest
-ERR: This endpoint returns {much|many} fields that the screen doesn't use. // fields es contable → many
-ERR: Caching is {more hard|harder} with GraphQL. // hard → harder
+ERR: GraphQL servers are {more complex that|more complex than} REST servers. // Compare with "than"
+ERR: REST is {the most simple|the simplest} option for a CRUD API. // Simple → the simplest
+ERR: This endpoint returns {much|many} fields that the screen doesn't use. // You can count fields → many
+ERR: Caching is {more hard|harder} with GraphQL. // Hard → harder
 GAP: GraphQL is ___ flexible than REST for complex screens. = more | more
 GAP: REST is usually ___ to maintain for a simple API. = easier, simpler | easy (comparative)
 GAP: The mobile app makes ___ requests with GraphQL. = fewer | few (comparative)
@@ -79,10 +79,10 @@ V: to operate | operar, mantener en funcionamiento | to run and manage a system 
 V: boundary | límite, frontera | a line that separates two areas or responsibilities | Keep clear boundaries between modules.
 V: to extract | extraer | to take something out of a bigger thing | We extracted the payments module into a service.
 V: cheap | barato | not expensive | A monolith is the cheapest option.
-ERR: Microservices are {more hard|harder} to operate than a monolith. // hard → harder
-ERR: A network call is {more slow|slower} than a function call. // slow → slower
-ERR: For small teams, a monolith is {the more simple|the simplest} option. // superlativo: the simplest
-ERR: Microservices need {much|many} more pipelines. // pipelines es contable → many more
+ERR: Microservices are {more hard|harder} to operate than a monolith. // Hard → harder
+ERR: A network call is {more slow|slower} than a function call. // Slow → slower
+ERR: For small teams, a monolith is {the more simple|the simplest} option. // Simple → the simplest
+ERR: Microservices need {much|many} more pipelines. // You can count pipelines → many more
 GAP: Debugging is ___ difficult with microservices. = more | more
 GAP: A monolith is usually ___ than microservices for a small team. = cheaper, simpler, easier | cheap (comparative)
 GAP: Netflix is one of the ___ famous examples of microservices. = most | most
@@ -110,10 +110,10 @@ V: unlimited | ilimitado | with no limit | The plan includes unlimited data.
 V: coverage | cobertura | the area where a service works | The coverage is worse in the mountains.
 V: best value | la mejor relación calidad-precio | the best quality for the money you pay | This plan is the best value.
 V: to fit | adaptarse, encajar | to be the right size or type for something | Choose the plan that fits your life.
-ERR: The first plan was {the most cheap|the cheapest} option. // cheap → the cheapest
-ERR: The contract was {more expensive that|more expensive than} the other plans. // than
-ERR: The coverage was {worst|worse} outside the city. // comparativo de bad: worse (worst = superlativo)
-ERR: There were {more options that|more options than} he expected. // than
+ERR: The first plan was {the most cheap|the cheapest} option. // Cheap → the cheapest
+ERR: The contract was {more expensive that|more expensive than} the other plans. // Compare with "than"
+ERR: The coverage was {worst|worse} outside the city. // Bad → worse → the worst
+ERR: There were {more options that|more options than} he expected. // Compare with "than"
 GAP: The second plan was the ___ expensive of the three. = most | most
 GAP: The third plan had ___ data than the first one. = more | more
 GAP: It wasn't the cheapest, but it was the best ___ for his needs. = value | value
@@ -143,10 +143,10 @@ V: to prevent | evitar, impedir | to stop something from happening | React.memo 
 V: calculation | cálculo | the process of finding a result with numbers or logic | Sorting 10,000 items is an expensive calculation.
 V: virtualization | virtualización (de listas) | rendering only the visible part of a long list | We used virtualization for the logs table.
 V: huge | enorme | very big | We had a huge context with everything inside.
-ERR: The table re-renders {more often that|more often than} necessary. // than
-ERR: Splitting the context means {less|fewer} components re-render. // components es contable → fewer
-ERR: Virtualization is {much more fast|much faster} than rendering all rows. // fast → faster
-ERR: React.memo prevents the component {to re-render|from re-rendering}. // prevent + objeto + from + -ing
+ERR: The table re-renders {more often that|more often than} necessary. // Compare with "than"
+ERR: Splitting the context means {less|fewer} components re-render. // You can count components → fewer
+ERR: Virtualization is {much more fast|much faster} than rendering all rows. // Fast → faster
+ERR: React.memo prevents the component {to re-render|from re-rendering}. // Prevent + something + from + -ing
 GAP: Moving state down means ___ re-renders. = fewer | few (comparative)
 GAP: The simplest solutions are often the ___ ones. = best | good (superlative)
 GAP: This chart is the ___ expensive component in the app. = most | most
@@ -175,10 +175,10 @@ V: token | token (unidad de texto) | a small piece of text that models read and 
 V: context window | ventana de contexto | the maximum number of tokens a model can read at once | The document is too long for the context window.
 V: benchmark | prueba comparativa | a standard test used to compare the quality or speed of different systems | The new model scored higher on coding benchmarks.
 V: open-weight model | modelo de pesos abiertos | a model whose weights are published, so you can run it on your own servers | We tested an open-weight model on our own GPUs.
-ERR: The large model is {more smart|smarter} than the small one. // adjetivo corto: smarter
-ERR: Shorter prompts mean {less|fewer} tokens. // tokens es contable → fewer
-ERR: This is the {most cheap|cheapest} model in the list. // adjetivo corto: the cheapest
-ERR: Small models are {more fast|faster}, so their latency is lower. // fast → faster
+ERR: The large model is {more smart|smarter} than the small one. // Short word: add -er → smarter
+ERR: Shorter prompts mean {less|fewer} tokens. // You can count tokens → fewer
+ERR: This is the {most cheap|cheapest} model in the list. // Short word: the + -est → the cheapest
+ERR: Small models are {more fast|faster}, so their latency is lower. // Fast → faster
 GAP: Small models cost ___ than large ones. = less | little (comparative)
 GAP: Long prompts use ___ tokens than short ones. = more | many (comparative)
 GAP: This is the ___ capable model we tested. = most | superlative

@@ -126,7 +126,7 @@ export interface Settings {
   voiceURI: string;
   rate: number;
   sounds: boolean;
-  showSpanish: boolean;
+  showTranslations: boolean;
   reminderTime: string; // "HH:MM", local time, Mon–Sat
   reminderAlarm: number; // minutes before
 }
@@ -185,7 +185,7 @@ const fresh = (): AppState => ({
     voiceURI: '',
     rate: 0.95,
     sounds: true,
-    showSpanish: true,
+    showTranslations: false,
     reminderTime: '20:00',
     reminderAlarm: 5,
   },
@@ -320,3 +320,6 @@ export function resetAll() {
 }
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
+
+/** Spanish translations of words and phrases are optional; everything else is in English. */
+export const useTranslations = () => useStore((s) => s.settings.showTranslations);

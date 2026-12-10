@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
 import { motion, useIsPresent } from 'motion/react';
 import { fadeUp } from '../../lib/motion';
-import { getState, setState, useStore, type Card } from '../../lib/storage';
+import { getState, setState, useStore, useTranslations, type Card } from '../../lib/storage';
 import { dueCards, schedule, type Grade } from '../../lib/srs';
 import { matchAnswer, norm, levenshtein, type Match } from '../../lib/text';
 import { cleanPhrase } from '../../lib/chunks';
@@ -155,7 +155,7 @@ export function RecallDeck({
         <motion.div variants={fadeUp} initial="hidden" animate="show">
           <PracticeCard className="card-face">
             <p className="front">{ids.length ? `Done. You reviewed ${ids.length} card${ids.length === 1 ? '' : 's'}.` : emptyText ?? 'Nothing to review yet. Your new words will appear here tomorrow.'}</p>
-            <p className="es">{ids.length ? 'Lo que recuerdas con esfuerzo se queda más tiempo.' : 'Las palabras de hoy entran a tu mazo y regresan en distintos días.'}</p>
+            <p className="help">{ids.length ? 'When you work hard to remember, you remember longer.' : 'Today’s words go into your cards. They come back on different days.'}</p>
           </PracticeCard>
         </motion.div>
         <div className="block-foot">
@@ -177,6 +177,7 @@ function RecallCard({ card, progress, total, onAttempt, onGrade }: {
   onAttempt: (change: AttemptChange) => void;
   onGrade: (grade: Grade) => void;
 }) {
+  const translations = useTranslations();
   const { attempt, match, pos, revealed, typedText, variant } = progress;
   const showAnswer = revealed || match !== null;
   const manualReview = card.kind === 'fix' || card.kind === 'custom';
@@ -358,7 +359,7 @@ function RecallCard({ card, progress, total, onAttempt, onGrade }: {
                 onChange={(tileOrder) => onAttempt({ tileOrder })}
                 onSolved={() => onAttempt({ match: 'exact' })} />
             )}
-            {card.kind === 'vocab' && card.es && <p className="es">{card.es}</p>}
+            {card.kind === 'vocab' && card.es && translations && <p className="translation">{card.es}</p>}
           </PracticeCard>
 
           <PracticeCard className="card-face recall-side recall-back" ref={answerFace} tabIndex={-1}

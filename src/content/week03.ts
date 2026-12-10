@@ -19,10 +19,10 @@ V: to crash | fallar, caerse (una app) | to stop working suddenly | The app cras
 V: breaking change | cambio incompatible | a change that forces users to update their code | Removing the old endpoint is a breaking change.
 V: patch | parche, corrección menor | a small update that fixes bugs | Version 2.4.1 is a patch release.
 V: audience | público, audiencia | the people who read or watch something | Release notes are written for a wider audience.
-ERR: Last month we {have released|released} version 3.0. // "last month" es un momento terminado → pasado simple
-ERR: We {improved|have improved} search since the last release. // "since" pide presente perfecto
-ERR: The login page {crashs|crashed} yesterday. // pasado regular: crashed (y presente sería crashes)
-ERR: A changelog {group|groups} changes into categories. // 3ª persona singular: groups
+ERR: Last month we {have released|released} version 3.0. // "Last month" is finished time → use the past: released
+ERR: We {improved|have improved} search since the last release. // "Since" → use have/has + past participle
+ERR: The login page {crashs|crashed} yesterday. // Past of crash: crashed
+ERR: A changelog {group|groups} changes into categories. // He, she, it: add -s → groups
 GAP: In version 2.3 we ___ the old API. = removed, deleted, dropped | remove
 GAP: We ___ several bugs since the last release. = have fixed | fix
 GAP: ___ you read the release notes yet? = have | have
@@ -50,10 +50,10 @@ V: side effect | efecto secundario | an action that affects something outside th
 V: to fetch | obtener, traer (datos) | to get data, usually from an API | The effect fetches the user profile.
 V: dependency array | arreglo de dependencias | the list of values that decides when an effect runs again | Add userId to the dependency array.
 V: to disappear | desaparecer | to stop being visible or present | After the fix, the warning disappeared.
-ERR: React 16.8 {has introduced|introduced} hooks in 2019. // fecha concreta (in 2019) → pasado simple
-ERR: Since then, most developers {wrote|have written} components as functions. // "since then" → presente perfecto
-ERR: Last week I {find|found} a bug in the profile page. // pasado irregular: find → found
-ERR: The effect {didn't ran|didn't run} again. // después de didn't va el verbo base
+ERR: React 16.8 {has introduced|introduced} hooks in 2019. // A date (in 2019) → use the past: introduced
+ERR: Since then, most developers {wrote|have written} components as functions. // "Since then" → use have/has + past participle
+ERR: Last week I {find|found} a bug in the profile page. // Past of find: found
+ERR: The effect {didn't ran|didn't run} again. // After didn't, use the base verb: run
 GAP: I ___ the missing dependency, and the bug disappeared. = added | add
 GAP: ___ you ever used useReducer? = have | have
 GAP: The component ___ the wrong profile when we changed the user. = showed, displayed, rendered, loaded | show
@@ -81,10 +81,10 @@ V: delay | retraso | extra time before something happens | There is a delay of n
 V: hypothesis | hipótesis | a possible explanation that you need to test | My hypothesis is that the cache is empty.
 V: to drop | bajar, caer | to become lower or smaller | The response time dropped to 200 ms.
 V: to deploy | desplegar, publicar | to put new code on a server so users can use it | We deployed the fix on Monday.
-ERR: On Monday our monitoring tool {has sent|sent} an alert. // "on Monday" es un momento concreto → pasado
-ERR: Since that day we {found|have found} two more N+1 problems. // "since" → presente perfecto
-ERR: The response time {droped|dropped} to 200 milliseconds. // drop → dropped (se duplica la p)
-ERR: I {didn't saw|didn't see} any errors in the logs. // didn't + verbo base
+ERR: On Monday our monitoring tool {has sent|sent} an alert. // "On Monday" is a finished time → use the past: sent
+ERR: Since that day we {found|have found} two more N+1 problems. // "Since" → use have/has + past participle
+ERR: The response time {droped|dropped} to 200 milliseconds. // Drop → dropped (two p's)
+ERR: I {didn't saw|didn't see} any errors in the logs. // After didn't, use the base verb: see
 GAP: First, I ___ the logs. = checked, read, looked at, reviewed | check
 GAP: We ___ the fix the same afternoon. = deployed | deploy
 GAP: Since then, we ___ a performance test for this endpoint. = have added | add
@@ -112,10 +112,10 @@ V: standard | estándar, norma | an official set of rules that everyone agrees t
 V: to allow | permitir | to make something possible | Node.js allowed developers to use JavaScript on the server.
 V: on top of | encima de, sobre | added over something that already exists | TypeScript adds types on top of JavaScript.
 V: career | carrera profesional | the jobs and progress in your professional life | I have built my career on JavaScript.
-ERR: Brendan Eich {has created|created} JavaScript in 1995. // año concreto → pasado simple
-ERR: Since 2015 the language {received|has received} new features every year. // since → presente perfecto
-ERR: Node.js allowed developers {run|to run} JavaScript on the server. // allow + persona + to + verbo
-ERR: I {work|have worked} with JavaScript for six years. // duración hasta hoy (for…) → presente perfecto
+ERR: Brendan Eich {has created|created} JavaScript in 1995. // A year (1995) → use the past: created
+ERR: Since 2015 the language {received|has received} new features every year. // "Since" → use have/has + past participle
+ERR: Node.js allowed developers {run|to run} JavaScript on the server. // Allow + person + to + verb
+ERR: I {work|have worked} with JavaScript for six years. // From the past until now (for…) → have worked
 GAP: Brendan Eich ___ the first version in only ten days. = wrote | write
 GAP: TypeScript ___ static types on top of JavaScript. = has added, adds | add
 GAP: In 2006, jQuery ___ extremely popular. = became | become
@@ -141,10 +141,10 @@ V: connection | conexión, escala | a second flight you take to continue your tr
 V: voucher | vale, cupón | a paper or code you can use instead of money | They gave me a voucher for dinner.
 V: reservation | reservación | an arrangement to have a room or a table for you | I have a reservation for three nights.
 V: noisy | ruidoso | full of noise | The room next to the elevator was noisy.
-ERR: Last summer I {have traveled|traveled} to Vancouver. // "last summer" → pasado simple
-ERR: The receptionist {didn't found|didn't find} my reservation. // didn't + verbo base
-ERR: I {lost|missed} my flight because I arrived late. // perder un vuelo = miss (lose = extraviar)
-ERR: I {have met|met} many developers at the conference last year. // "last year" → pasado simple
+ERR: Last summer I {have traveled|traveled} to Vancouver. // "Last summer" → use the past: traveled
+ERR: The receptionist {didn't found|didn't find} my reservation. // After didn't, use the base verb: find
+ERR: I {lost|missed} my flight because I arrived late. // Miss a flight = not get on it. Lose = can't find it
+ERR: I {have met|met} many developers at the conference last year. // "Last year" → use the past: met
 GAP: The agent ___ me on the next flight. = booked, put, rebooked | book
 GAP: I ___ in Vancouver at midnight. = arrived, landed | arrive
 GAP: I ___ traveled a lot since then. = have | have
@@ -172,10 +172,10 @@ V: chatbot | chatbot, asistente conversacional | a program that you can talk to 
 V: to generate | generar | to create something automatically | The tool generated ten unit tests in a minute.
 V: productivity | productividad | how much useful work you can do in a period of time | My productivity has improved on repetitive tasks.
 V: to rely on | depender de, confiar en | to need or trust someone or something to do a job | I rely on AI for first drafts, not for final decisions.
-ERR: I {have used|used} my first AI tool in 2022. // fecha concreta (in 2022) → pasado simple
-ERR: Since then, AI tools {became|have become} part of my daily work. // since then → presente perfecto
-ERR: {Did you ever use|Have you ever used} an AI code assistant? // experiencia sin fecha (ever) → presente perfecto
-ERR: Last year I {have accepted|accepted} a bad suggestion. // last year → pasado simple
+ERR: I {have used|used} my first AI tool in 2022. // A date (in 2022) → use the past: used
+ERR: Since then, AI tools {became|have become} part of my daily work. // "Since then" → use have/has + past participle
+ERR: {Did you ever use|Have you ever used} an AI code assistant? // "Ever" with no date → Have you ever used
+ERR: Last year I {have accepted|accepted} a bad suggestion. // "Last year" → use the past: accepted
 GAP: My productivity ___ since I started using AI. = has improved, has increased, has grown | improve (present perfect)
 GAP: Yesterday the chatbot ___ a very clear explanation. = gave, wrote, generated | give (past)
 GAP: Since that day, I have never ___ AI code without a review. = merged | merge (participle)

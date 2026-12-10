@@ -19,10 +19,10 @@ V: consistent | coherente, uniforme | always the same, following the same rules 
 V: generic | genérico | general, not specific | Unknown errors return a generic message.
 V: to log | registrar (en logs) | to write information about events into a log | Always log unexpected errors.
 V: unless | a menos que | except if | Don't catch errors unless you can handle them.
-ERR: If the order {won't exist|doesn't exist}, the API returns a 404. // después de "if" no se usa "will"
-ERR: If you throw a TypeError, Nest {return|returns} a 500 error. // 3ª persona singular: returns
-ERR: If you {will catch|catch} an error and do nothing, you will hide bugs. // if + presente, will en la otra parte
-ERR: Don't catch the error {if not|unless} you can handle it. // "a menos que" = unless
+ERR: If the order {won't exist|doesn't exist}, the API returns a 404. // After "if", don't use "will"
+ERR: If you throw a TypeError, Nest {return|returns} a 500 error. // He, she, it: add -s → returns
+ERR: If you {will catch|catch} an error and do nothing, you will hide bugs. // If + present, will in the other part
+ERR: Don't catch the error {if not|unless} you can handle it. // "If not" here → say "unless"
 GAP: If the record doesn't exist, Nest ___ a 404 response. = returns, sends, will return, will send | return
 GAP: If you log the error, you ___ find the problem faster. = will, can | will
 GAP: The client never sees the details ___ you send them. = unless | unless / if
@@ -50,10 +50,10 @@ V: shape | forma, estructura | the structure of an object: its fields and types 
 V: pipe | pipe (en NestJS) | a class that transforms or validates input before the controller | The ValidationPipe checks every request.
 V: to reach | llegar a, alcanzar | to arrive at a place | Invalid requests never reach the controller.
 V: mysterious | misterioso | strange and difficult to understand | The frontend got a mysterious 500 error.
-ERR: If the email is invalid, the request {will never reaches|will never reach} the controller. // will + verbo base
-ERR: If you {will enable|enable} the pipe globally, you won't forget it. // if + presente
-ERR: I don't {trust in|trust} data that comes from the client. // trust no lleva "in" aquí
-ERR: If a property {are|is} not in the DTO, it is removed. // "a property" es singular
+ERR: If the email is invalid, the request {will never reaches|will never reach} the controller. // After will, use the base verb: reach
+ERR: If you {will enable|enable} the pipe globally, you won't forget it. // After "if", use the present: enable
+ERR: I don't {trust in|trust} data that comes from the client. // Say "trust data", not "trust in data"
+ERR: If a property {are|is} not in the DTO, it is removed. // "A property" is one thing → is
 GAP: If you send an extra field, the request ___. = fails, will fail | fail
 GAP: If the frontend sends wrong data, they ___ a clear message. = see, get, will see, will get, receive, will receive | see
 GAP: Invalid data will ___ up in the database if you don't validate it. = end | end
@@ -81,10 +81,10 @@ V: otherwise | de lo contrario, si no | if not | Enable the flag; otherwise, use
 V: risky | arriesgado | dangerous; something could go wrong | Big releases are risky.
 V: to roll back | revertir | to go back to a previous version | We rolled back the deployment in five minutes.
 V: owner | responsable, dueño | the person who is responsible for something | Every flag needs an owner.
-ERR: If the flag {will be|is} enabled, users see the new page. // if + presente
-ERR: If we {forgot|forget} to remove old flags, the code will be hard to read. // primer condicional: if + presente
-ERR: Each flag {add|adds} a new path to the code. // 3ª persona singular: adds
-ERR: Flags are useful. {Otherwise|However}, they have a cost. // para contrastar = however (otherwise = de lo contrario)
+ERR: If the flag {will be|is} enabled, users see the new page. // After "if", use the present: is
+ERR: If we {forgot|forget} to remove old flags, the code will be hard to read. // After "if", use the present: forget
+ERR: Each flag {add|adds} a new path to the code. // He, she, it: add -s → adds
+ERR: Flags are useful. {Otherwise|However}, they have a cost. // For a contrast, use "however"
 GAP: If the error rate increases, we ___ the flag off. = turn, will turn | turn
 GAP: If you enable the flag for 5% of users, you ___ the risk. = reduce, will reduce, limit, will limit, lower, will lower | reduce
 GAP: Turn on the flag; ___, nobody will see the feature. = otherwise | otherwise
@@ -112,10 +112,10 @@ V: chance of rain | probabilidad de lluvia | how likely it is that it will rain 
 V: indoor | bajo techo, en interiores | inside a building | Let's make indoor plans.
 V: backup plan | plan de respaldo | a second plan in case the first one fails | We always have a backup plan.
 V: either way | de cualquier forma | in both cases | Either way, we will have fun.
-ERR: If it {will rain|rains} on Saturday, we will go to the gym. // if + presente
-ERR: If the weather is nice, she {take|will take} them to the park. // resultado futuro: will + verbo
-ERR: I always check the {prognostic|forecast} before I go hiking. // pronóstico del clima = forecast
-ERR: Unless there {isn't|is} a storm, they never cancel. // unless ya es negativo: unless there is
+ERR: If it {will rain|rains} on Saturday, we will go to the gym. // After "if", use the present: rains
+ERR: If the weather is nice, she {take|will take} them to the park. // Future result → will + verb
+ERR: I always check the {prognostic|forecast} before I go hiking. // Weather report = forecast
+ERR: Unless there {isn't|is} a storm, they never cancel. // "Unless" is already negative: unless there is
 GAP: If the sky is gray, she ___ an umbrella. = takes, brings, carries | take
 GAP: If it ___ on Sunday, we will stay home. = rains | rain
 GAP: We ___ cancel unless there is a storm. = won't, will not, don't, do not, never | not (will/do)
@@ -143,10 +143,10 @@ V: in-memory | en memoria | stored in RAM, not on disk | Redis is an in-memory d
 V: cache hit | acierto de caché | when the data you need is found in the cache | We have a 90% cache hit rate.
 V: stale | desactualizado, viejo | old and no longer correct | Users saw stale prices for ten minutes.
 V: to measure | medir | to find the size or amount of something | Measure the response time before you optimize.
-ERR: If the app {will find|finds} the data in Redis, it returns it immediately. // if + presente
-ERR: If the price changes tomorrow, users {see|will see} the old price until the TTL expires. // situación futura concreta (tomorrow) → primer condicional: will + verbo
-ERR: Redis is very fast {because of|because} it stores data in memory. // because + frase; because of + sustantivo
-ERR: Caching {sound|sounds} easy, but it isn't. // 3ª persona singular: sounds
+ERR: If the app {will find|finds} the data in Redis, it returns it immediately. // After "if", use the present: finds
+ERR: If the price changes tomorrow, users {see|will see} the old price until the TTL expires. // Future result (tomorrow) → will + verb
+ERR: Redis is very fast {because of|because} it stores data in memory. // Because + sentence. Because of + noun
+ERR: Caching {sound|sounds} easy, but it isn't. // He, she, it: add -s → sounds
 GAP: If the data is in the cache, the request ___ much faster. = is, will be | be
 GAP: If you choose a short TTL, users ___ see stale data for long. = won't, will not | will (negative)
 GAP: There are two hard things in computer science: cache invalidation and ___ things. = naming | name
@@ -175,10 +175,10 @@ V: confident | seguro, convencido | sure that something is true or correct | The
 V: grounding | anclaje (en fuentes) | giving a model reliable sources so it answers from them, not from memory | Grounding with our docs reduced wrong answers.
 V: to verify | verificar, comprobar | to check that something is true or correct | Always verify the links that the model gives you.
 V: guardrail | barrera de seguridad, salvaguarda | a rule or check that stops an AI product from doing something wrong or unsafe | We added a guardrail that blocks answers without a source.
-ERR: If the model {will invent|invents} a package, the risk is bigger. // después de "if" no se usa will
-ERR: If you give it the docs, the answer {is being|will be} more accurate. // primer condicional: if + presente, will + verbo
-ERR: {Unless you don't verify|Unless you verify} it, you cannot trust the answer. // unless ya significa "if not": sin doble negación
-ERR: If the model {don't|doesn't} know the answer, it often makes one up. // 3ª persona singular: doesn't
+ERR: If the model {will invent|invents} a package, the risk is bigger. // After "if", don't use "will"
+ERR: If you give it the docs, the answer {is being|will be} more accurate. // If + present, then will + verb
+ERR: {Unless you don't verify|Unless you verify} it, you cannot trust the answer. // "Unless" means "if not": no double negative
+ERR: If the model {don't|doesn't} know the answer, it often makes one up. // He, she, it: use doesn't
 GAP: If the answer has no source, the app ___ a warning. = shows, displays | show (zero conditional)
 GAP: If you paste the docs, the model ___ more accurate answers. = will give, will write | give (first conditional)
 GAP: ___ you verify an answer, you cannot trust it. = Unless | if not

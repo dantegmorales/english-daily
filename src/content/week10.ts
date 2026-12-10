@@ -19,10 +19,10 @@ V: to reply | responder | to answer a message | She replied two hours later.
 V: back and forth | ida y vuelta | going from one side to the other many times | The discussion went back and forth for days.
 V: guilty | culpable | feeling bad because you did something wrong | Don't feel guilty about not answering immediately.
 V: reasonable | razonable | fair and sensible | Four hours is a reasonable response time.
-ERR: Avoid {to send|sending} a message that only says "Hi!" // avoid + -ing
-ERR: Don't feel guilty about {not answer|not answering} immediately. // después de preposición: -ing
-ERR: Many teams agree {moving|to move} to a call after three replies. // agree + to + verbo
-ERR: I'm looking forward to {hear|hearing} from you. // look forward to + -ing
+ERR: Avoid {to send|sending} a message that only says "Hi!" // Avoid + -ing → avoid sending
+ERR: Don't feel guilty about {not answer|not answering} immediately. // After about, in, at, for: use -ing
+ERR: Many teams agree {moving|to move} to a call after three replies. // Agree + to + verb → agree to move
+ERR: I'm looking forward to {hear|hearing} from you. // Look forward to + -ing → hearing
 GAP: Avoid ___ "Do you have a minute?" without context. = writing, sending, asking, saying | write
 GAP: We decided ___ a call after three replies. = to have, to start, to schedule, to set up, to do | have
 GAP: Thanks for ___ so quickly! = replying, answering, responding | reply
@@ -50,10 +50,10 @@ V: readability | legibilidad | how easy something is to read and understand | Th
 V: to waste | desperdiciar, perder (tiempo) | to use something badly or for no reason | Arguing about commas wastes time.
 V: nit | detalle menor (nitpick) | a very small, optional suggestion in a review | nit: rename this variable to userId.
 V: to take (something) personally | tomarlo personal | to feel that a comment is an attack on you | Don't take review comments personally.
-ERR: Try {to don't take|not to take} the comments personally. // infinitivo negativo: not to + verbo (nunca "to don't")
-ERR: I suggest {to extract|extracting} this logic into a function. // suggest + -ing
-ERR: Thanks for {review|reviewing} my pull request so quickly! // después de preposición: -ing
-ERR: The reviewer finished {to read|reading} the PR in ten minutes. // finish + -ing
+ERR: Try {to don't take|not to take} the comments personally. // Negative: "not to" + verb. Never "to don't".
+ERR: I suggest {to extract|extracting} this logic into a function. // Suggest + -ing → suggest extracting
+ERR: Thanks for {review|reviewing} my pull request so quickly! // After for, use -ing → reviewing
+ERR: The reviewer finished {to read|reading} the PR in ten minutes. // Finish + -ing → finished reading
 GAP: I recommend ___ this into a separate function. = extracting, moving, putting | extract
 GAP: Do you mind ___ a screenshot of the new screen? = adding, sharing, attaching, including, taking | add
 GAP: We need ___ this before we merge. = to fix, to change, to test, to review, to check, to update | fix
@@ -81,10 +81,10 @@ V: a handful of | un puñado de | a small number of | I follow a handful of peop
 V: to tend to | tender a, soler | to usually do something | Experienced developers tend to build things.
 V: to keep up to date | mantenerse actualizado | to know the latest information | How do you keep up to date?
 V: patient | paciente | able to wait calmly | Learning takes time; be patient.
-ERR: Many developers avoid {to follow|following} every trend. // avoid + -ing
-ERR: I'm interested in {learn|learning} Kubernetes. // después de preposición (in): -ing
-ERR: I decided {learning|to learn} NestJS last year. // decide + to + verbo
-ERR: I spend two hours every Friday {to learn|learning} new things. // spend time + -ing
+ERR: Many developers avoid {to follow|following} every trend. // Avoid + -ing → avoid following
+ERR: I'm interested in {learn|learning} Kubernetes. // After in, use -ing → learning
+ERR: I decided {learning|to learn} NestJS last year. // Decide + to + verb → decided to learn
+ERR: I spend two hours every Friday {to learn|learning} new things. // Spend time + -ing → spend two hours learning
 GAP: I enjoy ___ small projects to learn new tools. = building, making, creating, doing, coding | build
 GAP: We plan ___ to Kubernetes next month. = to migrate, to move, to switch | migrate
 GAP: Explaining a concept forces you ___ your knowledge. = to organize, to structure | organize
@@ -112,10 +112,10 @@ V: away from | lejos de | not near something | I like spending time away from sc
 V: to get into | empezar a interesarse en, entrarle a | to start doing and enjoying an activity | How did you get into climbing?
 V: passionate about | apasionado por | with a very strong interest in something | She's passionate about music.
 V: scale | escala (musical) | a series of musical notes in order | I practice scales every morning.
-ERR: I enjoy {to cook|cooking} for my friends. // enjoy + -ing
-ERR: I'd like {trying|to try} climbing next year. // would like + to + verbo
-ERR: I'm good at {play|playing} the guitar. // después de preposición: -ing
-ERR: How did you get {in|into} that hobby? // get into = empezar a interesarse
+ERR: I enjoy {to cook|cooking} for my friends. // Enjoy + -ing → enjoy cooking
+ERR: I'd like {trying|to try} climbing next year. // Would like + to + verb → to try
+ERR: I'm good at {play|playing} the guitar. // After at, use -ing → playing
+ERR: How did you get {in|into} that hobby? // Get into = start to like something
 GAP: I love ___ to music when I code. = listening | listen
 GAP: I want ___ a mechanical keyboard. = to build, to buy, to make, to get | build
 GAP: How long have you been ___ guitar? = playing, learning | play
@@ -143,10 +143,10 @@ V: to specialize in | especializarse en | to focus on one particular area | This
 V: built-in | integrado, incluido | included as part of something | Context is a built-in React tool.
 V: boilerplate | código repetitivo | code you must write again and again with few changes | Zustand needs very little boilerplate.
 V: obvious | obvio, evidente | easy to see or understand | The answer becomes obvious.
-ERR: We stopped {to use|using} Redux for server data. // stop + -ing = dejar de hacer algo (stop + to = detenerse para hacer otra cosa)
-ERR: I suggest {to try|trying} Zustand for the global store. // suggest + -ing
-ERR: Instead of {choose|choosing} a library first, list your state. // instead of + -ing
-ERR: TanStack Query is good at {handle|handling} caching and errors. // después de preposición (at): -ing
+ERR: We stopped {to use|using} Redux for server data. // Stop + -ing = not do it anymore
+ERR: I suggest {to try|trying} Zustand for the global store. // Suggest + -ing → suggest trying
+ERR: Instead of {choose|choosing} a library first, list your state. // Instead of + -ing → choosing
+ERR: TanStack Query is good at {handle|handling} caching and errors. // After at, use -ing → handling
 GAP: We decided ___ TanStack Query for server data. = to use, to try, to adopt | use
 GAP: Try ___ the state your app really has. = listing, writing down, to list, to write down | list
 GAP: Do you mind ___ the modal state local? = keeping | keep
@@ -177,10 +177,10 @@ V: to accept (a suggestion) | aceptar (una sugerencia) | to agree to use code or
 V: to double-check | volver a revisar, verificar dos veces | to check something again to be sure it is correct | I always double-check the time zones.
 V: human in the loop | supervisión humana | a process where a person reviews or approves what an AI does | We keep a human in the loop for every deployment.
 V: over-reliance | dependencia excesiva | depending on something too much | Over-reliance on AI can make your debugging skills weaker.
-ERR: I avoid {to ask|asking} for a whole feature at once. // avoid + -ing
-ERR: I'm used to {read|reading} every line of AI code. // be used to + -ing
-ERR: We decided {staying|to stay} in control of every merge. // decide + to + verbo
-ERR: Thanks for {review|reviewing} the AI-generated tests. // después de preposición: -ing
+ERR: I avoid {to ask|asking} for a whole feature at once. // Avoid + -ing → avoid asking
+ERR: I'm used to {read|reading} every line of AI code. // Be used to + -ing → reading
+ERR: We decided {staying|to stay} in control of every merge. // Decide + to + verb → decided to stay
+ERR: Thanks for {review|reviewing} the AI-generated tests. // After for, use -ing → reviewing
 GAP: I enjoy ___ AI for the boring parts. = using | use
 GAP: I recommend ___ the problem yourself first. = trying | try
 GAP: We agreed ___ every AI change before merging. = to review, to test | review

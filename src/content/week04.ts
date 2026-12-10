@@ -19,10 +19,10 @@ V: load balancer | balanceador de carga | a service that distributes requests be
 V: route | ruta | a URL pattern that is connected to a piece of code | The /orders route is handled by the OrdersController.
 V: to parse | analizar, interpretar (código o texto) | to read a text and understand its structure | The browser parses the HTML.
 V: to notice | notar, darse cuenta | to see or become aware of something | Most users never notice these steps.
-ERR: The domain name {is translate|is translated} into an IP address. // pasiva: be + participio (translated)
-ERR: The request {is handle|is handled} by a controller method. // pasiva: be + participio
-ERR: The page {renders by|is rendered by} the browser. // si dices "by" (quién lo hace), usa pasiva
-ERR: Most of the time nobody {notice|notices} it. // nobody → 3ª persona singular
+ERR: The domain name {is translate|is translated} into an IP address. // Passive: be + past participle (translated)
+ERR: The request {is handle|is handled} by a controller method. // Passive: be + past participle (handled)
+ERR: The page {renders by|is rendered by} the browser. // With "by" (who does it), use the passive
+ERR: Most of the time nobody {notice|notices} it. // "Nobody" is like "he" → add -s: notices
 GAP: The connection ___ with TLS. = is encrypted | encrypt (passive)
 GAP: A query ___ to the database. = is sent | send (passive)
 GAP: The results ___ to JSON before they are sent. = are converted | convert (passive)
@@ -50,10 +50,10 @@ V: to sign | firmar | to add a signature that proves who created something | The
 V: claim | dato, atributo (del token) | a piece of information inside a token, like the user ID | The "exp" claim is the expiration time.
 V: to expire | expirar, caducar | to stop being valid after a time | The token expires in fifteen minutes.
 V: stolen | robado | taken without permission | A stolen token can be used by an attacker.
-ERR: The real password {is never store|is never stored}. // pasiva: be + participio
-ERR: The token {is send|is sent} in the Authorization header. // participio irregular: sent
-ERR: A JWT {is consisted of|consists of} three parts: a header, a payload and a signature. // "consist of" no se usa en voz pasiva
-ERR: Sensitive data should never {put|be put} in a token. // pasiva con modal: should be + participio
+ERR: The real password {is never store|is never stored}. // Passive: be + past participle (stored)
+ERR: The token {is send|is sent} in the Authorization header. // Send → sent (irregular)
+ERR: A JWT {is consisted of|consists of} three parts: a header, a payload and a signature. // "Consist of" is never passive: consists of
+ERR: Sensitive data should never {put|be put} in a token. // Passive after should: should be + past participle
 GAP: The token ___ with a secret key. = is signed | sign (passive)
 GAP: The request ___ with a 401 error. = is rejected | reject (passive)
 GAP: A refresh token ___ to get a new access token. = is used | use (passive)
@@ -81,10 +81,10 @@ V: decorator | decorador | a special function that adds metadata or behavior to 
 V: thin | delgado, ligero | with very little code or logic | Keep your controllers thin.
 V: business logic | lógica de negocio | the rules of what the app does for the business | Business logic belongs in services.
 V: to inject | inyectar | to give an object to a class from outside | The service is injected into the controller.
-ERR: All the user code {is place|is placed} in the UsersModule. // pasiva: be + participio
-ERR: The business logic {written|is written} in services. // falta el verbo "be" en la pasiva
-ERR: The service {is create|is created} by NestJS. // participio: created
-ERR: Controllers should {staying|stay} thin. // should + verbo base
+ERR: All the user code {is place|is placed} in the UsersModule. // Passive: be + past participle (placed)
+ERR: The business logic {written|is written} in services. // The passive needs "be": is written
+ERR: The service {is create|is created} by NestJS. // Past participle: created
+ERR: Controllers should {staying|stay} thin. // After should, use the base verb: stay
 GAP: Each method ___ to a route with a decorator. = is connected, is mapped, is linked, is bound | connect (passive)
 GAP: The service ___ into the controller through the constructor. = is injected | inject (passive)
 GAP: In unit tests, the real service can ___ by a mock. = be replaced | replace (passive)
@@ -112,10 +112,10 @@ V: to sort | clasificar, ordenar | to put things into groups | Packages are sort
 V: proof | prueba, comprobante | something that shows that a thing is true | A photo is taken as proof of delivery.
 V: damaged | dañado | broken or in bad condition | The box arrived damaged.
 V: refund | reembolso | money that is returned to you | I asked for a refund.
-ERR: My package {was deliver|was delivered} to the wrong address. // pasiva: participio delivered
-ERR: The items {packed|are packed} in a box. // las cosas no se empacan solas: pasiva
-ERR: The package {was lose|was lost} during the trip. // participio irregular: lose → lost
-ERR: The box {was arrived|arrived} damaged. // "arrive" no tiene pasiva
+ERR: My package {was deliver|was delivered} to the wrong address. // Passive: was + past participle (delivered)
+ERR: The items {packed|are packed} in a box. // Things don't pack themselves → passive: are packed
+ERR: The package {was lose|was lost} during the trip. // Lose → lost (irregular)
+ERR: The box {was arrived|arrived} damaged. // "Arrive" has no passive: arrived
 GAP: Your order ___ by the online store. = is received | receive (passive)
 GAP: A label ___ and attached to the box. = is printed | print (passive)
 GAP: My package ___ yesterday, but nobody was at home. = was delivered | deliver (passive)
@@ -143,10 +143,10 @@ V: to grow | crecer | to become bigger | The table grows by 10,000 rows a day.
 V: though | aunque, sin embargo (al final de frase) | however (used in informal speech, often at the end) | Indexes are not free, though.
 V: foreign key | clave foránea | a column that points to a row in another table | customer_id is a foreign key.
 V: execution time | tiempo de ejecución | how long it takes to run something | The execution time dropped to 5 ms.
-ERR: An index {is create|is created} with the CREATE INDEX command. // pasiva: participio created
-ERR: Every page {must read|must be read}. // pasiva con modal: must be + participio
-ERR: The query {was took|took} three seconds. // "take" aquí es activo: the query took
-ERR: The table {grow|grows} by 10,000 rows every day. // 3ª persona singular: grows
+ERR: An index {is create|is created} with the CREATE INDEX command. // Passive: is + past participle (created)
+ERR: Every page {must read|must be read}. // Passive after must: must be + past participle
+ERR: The query {was took|took} three seconds. // Here the query does the action: took
+ERR: The table {grow|grows} by 10,000 rows every day. // He, she, it: add -s → grows
 GAP: Each index ___ on disk. = is stored, is saved, is kept | store (passive)
 GAP: The plan ___ by PostgreSQL is shown by EXPLAIN. = chosen, selected, picked | choose (participle)
 GAP: Foreign keys are often ___. = indexed | index (participle)
@@ -175,10 +175,10 @@ V: model weights | pesos del modelo | the numbers inside a model that are adjust
 V: compute | capacidad de cómputo | the processing power (GPUs, servers) needed to train or run models | Training a large model needs a lot of compute.
 V: fine-tuning | ajuste fino | extra training on a smaller, specific dataset to adapt a model to a task | We used fine-tuning to teach the model our writing style.
 V: labeled example | ejemplo etiquetado | an input paired with the correct answer, used for training | We prepared 500 labeled examples for fine-tuning.
-ERR: The data {is clean|is cleaned} before training. // pasiva: is + participio
-ERR: The model {was fine-tune|was fine-tuned} with labeled examples. // participio: fine-tuned
-ERR: A lot of compute {is need|is needed} for pre-training. // participio: needed
-ERR: The weights {are adjust|are adjusted} every time the model is wrong. // participio: adjusted
+ERR: The data {is clean|is cleaned} before training. // Passive: is + past participle (cleaned)
+ERR: The model {was fine-tune|was fine-tuned} with labeled examples. // Past participle: fine-tuned
+ERR: A lot of compute {is need|is needed} for pre-training. // Past participle: needed
+ERR: The weights {are adjust|are adjusted} every time the model is wrong. // Past participle: adjusted
 GAP: Duplicates ___ from the dataset. = are removed, are deleted | remove (passive)
 GAP: The model ___ on thousands of GPUs last year. = was trained | train (passive, past)
 GAP: Before its release, every model must ___ with benchmarks. = be evaluated, be tested | evaluate (passive)

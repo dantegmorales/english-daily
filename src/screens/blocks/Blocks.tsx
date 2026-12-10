@@ -9,7 +9,7 @@ import { MCItem, ErrorView, GapView, DictationView, Dots } from './items';
 import { MixedSituationView } from './MixedSituation';
 import { getState, setState, useStore } from '../../lib/storage';
 import { speak, stopSpeaking, chime } from '../../lib/speech';
-import { pickDictation, wordCount, seededShuffle } from '../../lib/text';
+import { pickDictation, wordCount, seededShuffle, termPattern } from '../../lib/text';
 import { speakPrompt, mockPrompt, evalPacket } from '../../lib/prompts';
 import { importCoachFeedback } from '../../lib/feedback';
 import { weekInfo, blocksFor } from '../../lib/plan';
@@ -22,6 +22,8 @@ import { ClaudeReview } from '../../components/ClaudeReview';
 import { PracticeButton, PracticeCard, PracticeTextarea } from '../../components/practice-ui';
 import { ReadingReference } from '../../components/ReadingReference';
 import { SpeakingPractice } from './SpeakingPractice';
+import { SpeechAnswerField } from '../../components/SpeechAnswerField';
+import { MAX_REVIEW_PROMPT, MAX_REVIEW_TEXT } from '../../lib/claudeReview';
 import type { Match } from '../../lib/text';
 
 const Foot = ({ onNext, label = 'Next block', disabled, note }: { onNext: () => void; label?: string; disabled?: boolean; note?: string }) => {
@@ -208,22 +210,60 @@ export function Mixed({ n, step, update, done }: BlockProps) {
 }
 
 /* ======================= Retell (fluency) ======================= */
+interface RetellRound { text: string; seconds: number }
+
+const usedTerm = (term: string, text: string) => new RegExp(`\\b${termPattern(term)}`, 'i').test(text);
+
+function retellSource(readings: ReadingMaterial[], topic: string) {
+  // One reading is sent in full; for a week review, the first sentence of each paragraph keeps it short.
+  const body = readings.length === 1
+    ? readings[0].paragraphs.join('\n')
+    : readings.map((r) => `${r.title}: ${r.paragraphs.map((p) => p.split(/(?<=[.!?])\s/)[0]).join(' ')}`).join('\n');
+  return `Topic: ${topic}\nSource:\n${body}`.slice(0, MAX_REVIEW_PROMPT);
+}
+
+function RoundSummary({ index, round, previous, keywords }: { index: number; round: RetellRound; previous?: RetellRound; keywords: string[] }) {
+  const words = wordCount(round.text);
+  const wpm = round.seconds > 0 && words ? Math.round((words / round.seconds) * 60) : 0;
+  const used = keywords.filter((k) => usedTerm(k, round.text)).length;
+  const before = previous && wordCount(previous.text) && previous.seconds ? Math.round((wordCount(previous.text) / previous.seconds) * 60) : 0;
+  return (
+    <div className="inset spread small">
+      <strong>Round {index + 1}</strong>
+      <span className="num">{round.seconds} s</span>
+      {words ? <>
+        <span className="num">{words} words</span>
+        <span className="num">{wpm} words/min{before ? (wpm > before ? ' ↑' : wpm < before ? ' ↓' : '') : ''}</span>
+        {keywords.length > 0 && <span className="num">{used}/{keywords.length} key words</span>}
+      </> : <span className="muted">Spoken aloud, no transcript</span>}
+    </div>
+  );
+}
+
 export function Retell({ s, n, step, update, done }: BlockProps) {
-  const rounds = isSaturday(n) ? [180, 120, 60] : [120, 90, 60];
+  // Short rounds: browser speech recognition struggles with long monologues.
+  const rounds = isSaturday(n) ? [90, 60, 45] : [60, 45, 30];
   const [round, setRound] = useScratch(step, 'round', 0);
   const [left, setLeft] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
-  const [cues, setCues] = useScratch(step, 'retellCues', '');
+  const [results, setResults] = useScratch<Record<number, RetellRound>>(step, 'retellRounds', {});
+  const [draft, setDraft] = useScratch(step, 'retellDraft', '');
   const [rating, setRating] = useScratch<number | undefined>(step, 'rating', undefined);
   const finished = round >= rounds.length;
   const roundId = useId();
+
+  const endRound = (seconds: number) => {
+    setResults((previous) => ({ ...previous, [round]: { text: draft.trim(), seconds } }));
+    setDraft('');
+    setLeft(null);
+    setRound(round + 1);
+  };
 
   useEffect(() => {
     if (left === null || paused) return;
     if (left <= 0) {
       chime('soft');
-      setLeft(null);
-      setRound(round + 1);
+      endRound(rounds[round]);
       return;
     }
     const t = setTimeout(() => setLeft(left - 1), 1000);
@@ -231,30 +271,31 @@ export function Retell({ s, n, step, update, done }: BlockProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [left, paused]);
 
-  const topic = s.talk ?? `Summarize "${s.title}" in your own words. Use the reference below to prepare before starting the timer.`;
+  const topic = s.talk ?? `Retell "${s.title}" in your own words.`;
   const assignedReference = s.talk ? s.reference : undefined;
   const keywords = s.vocab.length ? s.vocab.map((v) => v.term) : weekTerms(n);
-  const readings = isSaturday(n)
-    ? Array.from({ length: 5 }, (_, i) => SESSIONS[n - 5 + i])
+  const readings: ReadingMaterial[] = isSaturday(n)
+    ? Array.from({ length: 6 }, (_, i) => SESSIONS[n - 6 + i])
         .filter((session) => session?.tag !== 'diagnostic' && session?.reading.length)
         .map(({ title, reading }) => ({ title, paragraphs: reading }))
     : [assignedReference ?? { title: s.title, paragraphs: s.reading }];
   const fmt = (x: number) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+  const allText = [...Object.values(results).map((r) => r.text), draft].join(' ');
+  const transcript = rounds.map((seconds, i) => results[i]?.text ? `Round ${i + 1} (${results[i].seconds} of ${seconds} seconds): ${results[i].text}` : '')
+    .filter(Boolean).join('\n').slice(0, MAX_REVIEW_TEXT);
+  const done_ = Object.keys(results).map(Number).sort((a, b) => a - b);
 
   return (
     <div className="stack-lg">
       <div className="stack">
         <p style={{ fontSize: 19, fontFamily: 'var(--font-read)' }}>{topic}</p>
-        <p className="es">Habla en voz alta sin detenerte a corregir. Cuenta lo mismo tres veces: cada ronda tiene menos tiempo, así que irás más rápido y con más soltura.</p>
-        <div className="chips">
-          {keywords.map((k) => (
-            <span className="chip" key={k}>{k}</span>
-          ))}
+        <p className="help">Tell the same story three times. Each round is shorter. Don't stop to fix mistakes. Dictate one or two sentences at a time to keep a transcript, or just speak out loud.</p>
+        <div className="chips" aria-label="Key words">
+          {keywords.map((k) => {
+            const used = usedTerm(k, allText);
+            return <span className={`chip${used ? ' used' : ''}`} key={k}>{used && <Icon name="check" size={13} />} {k}</span>;
+          })}
         </div>
-        <label className="field">
-          <span>Your cue words (optional)</span>
-          <input type="text" value={cues} onChange={(event) => setCues(event.target.value)} placeholder="Two or three words to help you get started" />
-        </label>
       </div>
       {readings.length > 0 && (
         <div className="reference-list">
@@ -291,23 +332,40 @@ export function Retell({ s, n, step, update, done }: BlockProps) {
               <Icon name="play" /> Start round {round + 1}
             </motion.button>
           ) : (
-            <div className="row">
-              <button className="btn" onClick={() => setPaused(!paused)}>{paused ? 'Resume round' : 'Pause round'}</button>
-              <button className="btn" onClick={() => {
-                chime('advance');
-                setLeft(null);
-                setRound(round + 1);
-              }}>I finished early</button>
+            <div className="stack" style={{ width: '100%', textAlign: 'left' }}>
+              <SpeechAnswerField label={`Round ${round + 1} transcript (optional)`} value={draft} onChange={setDraft} maxLength={1000}
+                placeholder="Dictate in short turns, or speak without a transcript…" />
+              <div className="row" style={{ justifyContent: 'center' }}>
+                <button className="btn" onClick={() => setPaused(!paused)}>{paused ? 'Resume round' : 'Pause round'}</button>
+                <button className="btn" onClick={() => {
+                  chime('advance');
+                  endRound(rounds[round] - left);
+                }}>I finished early</button>
+              </div>
             </div>
           )
         )}
-        {finished && (
-          <motion.div className="stack centered" variants={fadeUp} initial="hidden" animate="show">
+      </div>
+      {done_.length > 0 && (
+        <section className="stack" aria-label="Your rounds">
+          {done_.map((i) => <RoundSummary key={i} index={i} round={results[i]} previous={results[i - 1]} keywords={keywords} />)}
+          {!finished && results[round - 1] && (
+            <p className="help">Next round: say the same main ideas in less time. Try to use one more key word.</p>
+          )}
+        </section>
+      )}
+      {finished && (
+        <motion.section className="panel stack coach-panel" variants={fadeUp} initial="hidden" animate="show">
+          <h2>Retell feedback</h2>
+          {transcript
+            ? <ClaudeReview request={{ kind: 'retell', text: transcript, prompt: retellSource(readings, topic) }} session={n} />
+            : <p className="help">No transcript this time. Next time, dictate a few short turns in each round to get feedback on your ideas.</p>}
+          <div className="stack centered">
             <p>How fluent did the last round feel?</p>
             <Scale label="Fluency" value={rating} onChange={(v) => (setRating(v), update((r) => ({ ...r, fluency: v })))} />
-          </motion.div>
-        )}
-      </div>
+          </div>
+        </motion.section>
+      )}
       {(finished || round > 0) && <Foot onNext={done} label="Next block" note={finished ? undefined : 'You can skip the remaining rounds'} />}
     </div>
   );
@@ -393,10 +451,10 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
           </PracticeButton>
         </CollapsibleTrigger>
         <CollapsibleContent forceMount className="stack speaking-external-content">
-          <p className="es">Pega el prompt en un chat de English Coach. Puedes responder por escrito o activar la voz y decir “feedback” al terminar.</p>
+          <p className="help">Paste the prompt in an English Coach chat. Answer in writing or use voice mode. Say “feedback” when you finish.</p>
           <div className="row"><CoachPromptLink prompt={prompt} /></div>
           <CoachPromptDetails prompt={prompt} />
-          {isMock && s.tag !== 'review' && <p className="es">Guarda la estimación de tu nivel CEFR para compararla con tus otras evaluaciones.</p>}
+          {isMock && s.tag !== 'review' && <p className="help">Save your estimated CEFR level. Compare it with your other tests later.</p>}
           <FeedbackImport
             target={{ n, step, kind: 'speaking' }}
             entry={rec.coachFeedback?.speaking}
@@ -427,7 +485,7 @@ export function Write({ s, n, step, rec, update, done }: BlockProps) {
     <div className="stack-lg">
       <div className="stack">
         <p style={{ fontSize: 19, fontFamily: 'var(--font-read)', lineHeight: 1.5 }}>{task.prompt}</p>
-        <p className="es">Escribe sin traducir palabra por palabra. Usa las palabras y la gramática de hoy.</p>
+        <p className="help">Do not translate word by word. Use today’s words and grammar.</p>
       </div>
       {s.reference && <ReadingReference material={s.reference} initiallyOpen />}
       {task.usesReading && <ReadingReference material={{ title: s.title, paragraphs: s.reading }} initiallyOpen />}
@@ -505,7 +563,7 @@ export function Reflect({ n, done }: BlockProps) {
         <span>Your when–then plan for next week</span>
         <input type="text" value={plan} onChange={(e) => setPlan(e.target.value)} />
       </label>
-      <p className="es">Un plan "cuando X, entonces Y" ligado a algo que ya haces (cenar, cerrar la laptop del trabajo) es lo que más ayuda a crear el hábito.</p>
+      <p className="help">A "when X, then Y" plan helps you build the habit most. Link it to something you already do, like dinner or closing your work laptop.</p>
       <Foot onNext={save} label="Save and finish" />
     </div>
   );

@@ -19,10 +19,10 @@ V: business model | modelo de negocio | the way a company makes money | What is 
 V: to underline | subrayar | to draw a line under words to mark them | Underline the skills they mention.
 V: missed opportunity | oportunidad perdida | a chance that you didn't use | Not asking questions is a missed opportunity.
 V: to face | enfrentar | to deal with a difficult situation | What challenges is the team facing?
-ERR: Last year the recruiter said that she {can't|couldn't} find good candidates, but now her team is complete. // estilo indirecto: can → could (la situación ya cambió, así que hay que retroceder el tiempo)
-ERR: She told {to me|me} that he was the best candidate. // told + persona (sin "to")
-ERR: She said the team {will|would} grow the following year. // estilo indirecto: will → would (y next year → the following year)
-ERR: She asked me {what was my experience|what my experience was} with NestJS. // en preguntas indirectas no se invierte el orden
+ERR: Last year the recruiter said that she {can't|couldn't} find good candidates, but now her team is complete. // Reported speech: can → could. Things are different now.
+ERR: She told {to me|me} that he was the best candidate. // Told + person. No "to": told me
+ERR: She said the team {will|would} grow the following year. // Reported speech: will → would. Next year → the following year.
+ERR: She asked me {what was my experience|what my experience was} with NestJS. // Reported question: subject before verb → what my experience was
 GAP: The recruiter ___ me that the team was growing. = told, informed | tell / say
 GAP: She ___ that the role was fully remote. = said, mentioned, explained, confirmed | tell / say
 GAP: He asked me if I ___ experience with Docker. = had | have
@@ -50,10 +50,10 @@ V: contractor | contratista (independiente) | a person who works for a company b
 V: benefits | prestaciones, beneficios | extra things you receive from a job besides salary | The benefits include health insurance.
 V: to negotiate | negociar | to discuss to reach an agreement | It's normal to negotiate an offer.
 V: flexibility | flexibilidad | the ability to change or adapt | Is there any flexibility on the salary?
-ERR: The recruiter asked me what {were my salary expectations|my salary expectations were}. // pregunta indirecta: sin invertir
-ERR: Yesterday the recruiter told me she {is|was} too busy to talk, so we moved the call to today. // estilo indirecto: is → was (ya no es verdad, así que el tiempo retrocede)
-ERR: The offer includes {a health insurance|health insurance}. // insurance es incontable
-ERR: I'm looking {something|for something} between 3,500 and 4,200 dollars a month. // buscar = look for
+ERR: The recruiter asked me what {were my salary expectations|my salary expectations were}. // Reported question: subject before verb → my expectations were
+ERR: Yesterday the recruiter told me she {is|was} too busy to talk, so we moved the call to today. // Reported speech: is → was. It is not true now.
+ERR: The offer includes {a health insurance|health insurance}. // You cannot count insurance. No "a".
+ERR: I'm looking {something|for something} between 3,500 and 4,200 dollars a month. // Say "look for" to search for something
 GAP: The recruiter asked if I ___ work as a contractor. = would, could, can, wanted to | will / would
 GAP: She told me that the salary ___ paid in dollars. = was, is, would be | be
 GAP: Could I have until Friday ___ review the offer? = to | to
@@ -89,10 +89,10 @@ V: whether | si (en preguntas indirectas) | used like "if" to introduce a yes/no
 V: to mention | mencionar | to say something briefly | He mentioned a problem with the invoices.
 V: to confirm | confirmar | to say that something is true or definite | The client confirmed the budget.
 V: summary | resumen | a short description of the main points | I'll send a summary after the meeting.
-ERR: The client asked us {don't change|not to change} the design. // peticiones en estilo indirecto: ask/tell + (not) to + verbo
-ERR: She asked when {could we|we could} deliver it. // pregunta indirecta: sin invertir
-ERR: He asked {that|if} we used TypeScript. // pregunta sí/no → if / whether
-ERR: The client {said me|told me} that the budget was approved. // told me (no "said me")
+ERR: The client asked us {don't change|not to change} the design. // Reported request: ask + (not) to + verb
+ERR: She asked when {could we|we could} deliver it. // Reported question: subject before verb → we could
+ERR: He asked {that|if} we used TypeScript. // Yes or no question → if or whether
+ERR: The client {said me|told me} that the budget was approved. // Say "told me". Never "said me".
 GAP: She ___ us that the designs were ready. = told, informed | tell / say
 GAP: The client said they ___ send the designs the following week. = would, could | will (reported)
 GAP: He asked ___ we could start in January. = if, whether | if / whether
@@ -122,10 +122,10 @@ V: shared | compartido | experienced or used by more than one person | Comment o
 V: open question | pregunta abierta | a question that can't be answered with yes or no | Ask open questions.
 V: to grab (a coffee) | ir por (un café) | to get something quickly | Let's grab a coffee after the talk.
 V: to do (someone) a favor | hacerle un favor (a alguien) | to help someone | If you start the conversation, you do them a favor.
-ERR: It was great {to talking|talking} to you. // "It was great talking…" (o "great to talk")
-ERR: Hi, I'm Dante. Nice to {know you|meet you}! // al conocer a alguien: "Nice to meet you" (know = conocer bien a alguien)
-ERR: She asked me {where did I work|where I worked}. // pregunta indirecta: sin invertir
-ERR: Most people {feels|feel} a little nervous at these events. // "people" es plural → feel
+ERR: It was great {to talking|talking} to you. // Say "great talking" or "great to talk"
+ERR: Hi, I'm Dante. Nice to {know you|meet you}! // First time you see someone: "Nice to meet you"
+ERR: She asked me {where did I work|where I worked}. // Reported question: subject before verb → where I worked
+ERR: Most people {feels|feel} a little nervous at these events. // "People" is plural → feel (no -s)
 GAP: Is this your first time ___ this conference? = at, attending | at / in / on
 GAP: What are you working ___ these days? = on | on
 GAP: It was great ___ to you. = talking, to talk, speaking, to speak | talk
@@ -153,10 +153,10 @@ V: good fit | buen candidato, encajar bien | a person who matches the role and t
 V: achievement | logro | something good you did with effort | Mention one achievement per job.
 V: to catch (someone's) attention | llamar la atención | to make someone notice something | This position caught my attention.
 V: in depth | a fondo | in detail | Choose projects you can explain in depth.
-ERR: I {have studied|studied} computer systems from 2014 to 2018. // periodo terminado → pasado simple
-ERR: I'm looking for a role {where I can to work|where I can work} on bigger products. // can + verbo base
-ERR: I {work|have been working} with React since 2019. // algo que empezó en el pasado y sigue (since/for) → present perfect (continuous), no presente simple
-ERR: This position {called my attention|caught my attention}. // "llamar la atención" = catch someone's attention
+ERR: I {have studied|studied} computer systems from 2014 to 2018. // Finished time in the past → simple past: studied
+ERR: I'm looking for a role {where I can to work|where I can work} on bigger products. // After can, no "to": can work
+ERR: I {work|have been working} with React since 2019. // Started in the past and still true (since) → have been + -ing
+ERR: This position {called my attention|caught my attention}. // Fixed phrase: "caught my attention"
 GAP: I ___ my first job as a frontend developer in 2019. = got, started, found, landed, began | get
 GAP: Since then, I ___ worked with React, NestJS and PostgreSQL. = have | have
 GAP: I led the migration, ___ reduced response times by 60%. = which | which / that
@@ -187,10 +187,10 @@ V: golden dataset | conjunto de referencia | a set of real examples with approve
 V: regression | regresión | when something that worked before gets worse after a change | The new prompt caused a regression on billing questions.
 V: LLM-as-a-judge | LLM como evaluador | using one model to grade the answers of another model | We use LLM-as-a-judge to check the tone of the answers.
 V: A/B test | prueba A/B | an experiment where two groups of users see different versions | The A/B test showed that version B solved more problems.
-ERR: She {said us|told us} that evals were important. // tell + persona; say sin persona
-ERR: Someone asked {could a model|whether a model could} grade another model. // pregunta reportada: if/whether y orden de afirmación
-ERR: She said that her team {has created|had created} a golden dataset. // el tiempo retrocede: has created → had created
-ERR: He asked me {what did I think|what I thought} about the results. // pregunta reportada: sin auxiliar did, orden de afirmación
+ERR: She {said us|told us} that evals were important. // Tell + person. Say + no person. → told us
+ERR: Someone asked {could a model|whether a model could} grade another model. // Reported question: whether + subject + verb
+ERR: She said that her team {has created|had created} a golden dataset. // Reported speech: move back in time: has → had created
+ERR: He asked me {what did I think|what I thought} about the results. // Reported question: no "did", subject before verb
 GAP: The speaker ___ that most teams tested by vibes. = said | say (past)
 GAP: She ___ us that evals were essential. = told | tell (past)
 GAP: "We run evals every day." → She said that they ___ evals every day. = ran | run (backshift)

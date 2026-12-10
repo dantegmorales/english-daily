@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CHUNKS, CHUNK_GROUPS, type Chunk, type ChunkGroup } from '../content/chunks';
-import { useStore, setState, getState } from '../lib/storage';
+import { useStore, useTranslations, setState, getState } from '../lib/storage';
 import { chunkToCard, groupChunks, groupProgress, phraseOfTheDay } from '../lib/chunks';
 import { nextSession } from '../lib/plan';
 import { TOTAL_SESSIONS } from '../content';
@@ -75,6 +75,7 @@ function ProgressBar({ total, inDeck, mastered }: { total: number; inDeck: numbe
 
 /* ======================= Practice ======================= */
 function Practice({ group, onExit }: { group: ChunkGroup; onExit: () => void }) {
+  const translations = useTranslations();
   const queue = useMemo(() => seededShuffle(groupChunks(group), `${group}-${new Date().toDateString()}`), [group]);
   const [idx, setIdx] = useState(0);
   const [response, setResponse] = useState<'pending' | 'solved' | 'revealed'>('pending');
@@ -129,7 +130,7 @@ function Practice({ group, onExit }: { group: ChunkGroup; onExit: () => void }) 
         <p>
           You knew {got} of {queue.length}. {missed ? `${missed} went to your review deck so they come back.` : 'Nice, all of them.'}
         </p>
-        <p className="es">Usa una de estas frases hoy en tu sesión con ChatGPT o en un mensaje de trabajo.</p>
+        <p className="help">Use one of these phrases today with ChatGPT or in a work message.</p>
         <div className="row">
           <button className="btn primary" onClick={onExit}>
             Back to phrases <span className="kbd">⏎</span>
@@ -156,10 +157,10 @@ function Practice({ group, onExit }: { group: ChunkGroup; onExit: () => void }) 
         <AnimatePresence mode="popLayout" initial={false} custom={1}>
           <motion.div key={idx} className="card-face guided-card" custom={1} variants={slide} initial="enter" animate="center" exit="exit">
             <p className="small faint">{build ? 'Build the English phrase' : 'How do you say it?'}</p>
-            <p className="front">{c.es}</p>
-            <p className="muted">{c.use}</p>
+            <p className="front">{c.use}</p>
+            {translations && <p className="translation">{c.es}</p>}
             {!shown && build && <WordTiles words={words} seed={c.id} order={order} onChange={setOrder} onSolved={() => setResponse('solved')} />}
-            {!shown && !build && <p className="es">Di la frase en inglés antes de revelar el ejemplo.</p>}
+            {!shown && !build && <p className="help">Say the phrase in English. Then show the example.</p>}
             {shown && (
               <motion.div className="stack" style={{ marginTop: 8, overflow: 'hidden' }} variants={reveal} initial="hidden" animate="show">
                 {response === 'solved' && <AnswerFeedback tone="correct">Correct order.</AnswerFeedback>}
@@ -199,6 +200,7 @@ function Practice({ group, onExit }: { group: ChunkGroup; onExit: () => void }) 
 
 /* ======================= Page ======================= */
 export function Phrases() {
+  const translations = useTranslations();
   const st = useStore((s) => s);
   const [group, setGroup] = useState<ChunkGroup | undefined>(CHUNK_GROUPS[0]?.id);
   const [practice, setPractice] = useState(false);
@@ -209,7 +211,7 @@ export function Phrases() {
       <div className="stack-lg">
         <div className="page-head">
           <h1>Phrases</h1>
-          <p className="es">Frases hechas que los nativos usan en juntas y entrevistas. Aprenderlas en bloque te hace sonar más fluido.</p>
+          <p className="help">Common phrases that native speakers use in meetings and interviews. Learn them as whole phrases to sound more fluent.</p>
         </div>
         <div className="panel">
           <p>The phrase library is not available in this build yet.</p>
@@ -226,7 +228,7 @@ export function Phrases() {
     <div className="stack-lg">
       <div className="page-head">
         <h1>{practice ? g.title : 'Phrases'}</h1>
-        {!practice && <p className="es">Frases hechas que los nativos usan en juntas y entrevistas. Aprenderlas en bloque te hace sonar más fluido.</p>}
+        {!practice && <p className="help">Common phrases that native speakers use in meetings and interviews. Learn them as whole phrases to sound more fluent.</p>}
       </div>
 
       {!practice && <div className="chips" role="group" aria-label="Phrase groups">
@@ -256,7 +258,7 @@ export function Phrases() {
             <div className="spread" style={{ alignItems: 'flex-start' }}>
               <div className="stack" style={{ gap: 4 }}>
                 <h2>{g.title}</h2>
-                <p className="es">{g.es}</p>
+                <p className="help">{g.about}</p>
               </div>
               <div className="row">
                 <button className="btn primary" onClick={() => setPractice(true)}>
@@ -284,7 +286,7 @@ export function Phrases() {
                   <span className="term-big" style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 620 }}>
                     {c.phrase}
                   </span>
-                  <span className="es">{c.es}</span>
+                  {translations && <span className="translation">{c.es}</span>}
                   <span className="small muted">{c.use}</span>
                   <span style={{ fontFamily: 'var(--font-read)', fontSize: 16 }}>{c.example}</span>
                 </div>
@@ -321,7 +323,7 @@ export function PhraseOfTheDay() {
       <div className="stack" style={{ gap: 2 }}>
         <span className="small faint">Phrase of the day</span>
         <b style={{ fontSize: 17 }}>{c.phrase}</b>
-        <span className="es">{c.es.replace(/[.\s]+$/, '')}. Úsala hoy en tu conversación con ChatGPT.</span>
+        <span className="help">{c.use}. Try to use it today.</span>
       </div>
       <div className="row" style={{ flexWrap: 'nowrap' }}>
         <button className="btn sm ghost" onClick={() => listen(c)} aria-label="Listen to the phrase of the day">

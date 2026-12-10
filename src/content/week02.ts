@@ -19,10 +19,10 @@ V: LTS (long-term support) | versión con soporte extendido | a version that rec
 V: shortcut | atajo | a quick way to do something long | npm scripts are shortcuts for long commands.
 V: watch mode | modo observación | a mode that restarts or rebuilds the app when a file changes | The dev script runs the server in watch mode.
 V: to recreate | volver a crear | to create something again from the same instructions | You can recreate node_modules with npm install.
-ERR: You must {to keep|keep} the lock file in the repository. // después de must va el verbo sin "to"
-ERR: You {don't should|shouldn't} commit node_modules. // negativo de should: should not / shouldn't
-ERR: {Runs|Run} npm install before you start the server. // las instrucciones usan imperativo (verbo base)
-ERR: This file {list|lists} all the dependencies of the project. // 3ª persona singular: lists
+ERR: You must {to keep|keep} the lock file in the repository. // After must, use the verb without "to"
+ERR: You {don't should|shouldn't} commit node_modules. // Negative of should: should not or shouldn't
+ERR: {Runs|Run} npm install before you start the server. // Instructions start with the base verb: Run
+ERR: This file {list|lists} all the dependencies of the project. // He, she, it: add -s → lists
 GAP: ___ the terminal and run node -v. = open | open (imperative)
 GAP: You ___ commit node_modules. It is too big. = should not, must not, shouldn't, mustn't | should (negative)
 GAP: You ___ to restart the terminal after you install nvm. = need, have, will need, might need, may need | need
@@ -50,10 +50,10 @@ V: by mistake | por error | not on purpose | I deleted the branch by mistake.
 V: to rotate (a key) | rotar, cambiar (una clave) | to replace a key or password with a new one | We rotate the API keys every three months.
 V: plain text | texto plano | text without encryption or formatting | Don't store passwords in plain text.
 V: to fill in | llenar, completar | to write the missing information | Fill in your own database URL.
-ERR: You {mustn't to|mustn't} commit secrets to Git. // mustn't + verbo base, sin "to"
-ERR: The app {read|reads} the port from an environment variable. // 3ª persona singular: reads
-ERR: I deleted the key {for mistake|by mistake}. // la expresión es "by mistake"
-ERR: You {should rotating|should rotate} the token immediately. // should + verbo base
+ERR: You {mustn't to|mustn't} commit secrets to Git. // After mustn't, use the verb without "to"
+ERR: The app {read|reads} the port from an environment variable. // He, she, it: add -s → reads
+ERR: I deleted the key {for mistake|by mistake}. // Say "by mistake"
+ERR: You {should rotating|should rotate} the token immediately. // After should, use the base verb: rotate
 GAP: ___ the .env.example file and rename it to .env. = copy | copy (imperative)
 GAP: You ___ never commit secrets, even in a private repository. = must, should | must
 GAP: New developers ___ fill in their own values. = can, need to, have to, must, should | can
@@ -81,10 +81,10 @@ V: parent | padre (componente padre) | the component that renders another compon
 V: read-only | solo lectura | something you can read but not change | Props are read-only.
 V: to split | dividir, separar | to divide one thing into smaller parts | Split this component into three smaller ones.
 V: to render | renderizar, mostrar | to draw UI on the screen | The list renders one item for each user.
-ERR: A component {must not changes|must not change} its own props. // modal + verbo base, sin -s
-ERR: React {treat|treats} lowercase names as HTML tags. // 3ª persona singular: treats
-ERR: {Don't to name|Don't name} components in lowercase. // imperativo negativo: Don't + verbo base
-ERR: You can {passing|pass} functions as props. // can + verbo base
+ERR: A component {must not changes|must not change} its own props. // After must not, use the verb without -s
+ERR: React {treat|treats} lowercase names as HTML tags. // He, she, it: add -s → treats
+ERR: {Don't to name|Don't name} components in lowercase. // Say "Don't" + verb, without "to"
+ERR: You can {passing|pass} functions as props. // After can, use the base verb: pass
 GAP: ___ this component into smaller pieces; it is too long. = split | split (imperative)
 GAP: Props ___ like the arguments of a function. = work, act, behave | work
 GAP: A child component ___ change its props. = must not, cannot, can't, mustn't, should not, shouldn't | must (negative)
@@ -112,10 +112,10 @@ V: indentation | sangría, indentación | the spaces at the beginning of a line 
 V: hook | hook (gancho) | code that runs automatically at a specific moment | The pre-commit hook runs the tests.
 V: to disable | desactivar, deshabilitar | to turn off a feature or a rule | Don't disable this rule without asking the team.
 V: to propose | proponer | to suggest an idea for others to decide | I want to propose a change to our ESLint config.
-ERR: The linter {find|finds} unused variables. // 3ª persona singular: finds
-ERR: You {should to run|should run} the formatter before every commit. // should + verbo base
-ERR: Nobody {need|needs} to discuss tabs versus spaces anymore. // nobody es 3ª persona singular
-ERR: I would like to {discuss about|discuss} this rule with the team. // discuss no lleva "about"
+ERR: The linter {find|finds} unused variables. // He, she, it: add -s → finds
+ERR: You {should to run|should run} the formatter before every commit. // After should, use the verb without "to"
+ERR: Nobody {need|needs} to discuss tabs versus spaces anymore. // "Nobody" is like "he" → add -s: needs
+ERR: I would like to {discuss about|discuss} this rule with the team. // Say "discuss this", not "discuss about this"
 GAP: ___ the linter before you push your code. = run | run (imperative)
 GAP: If the code does not pass, you ___ fix the problems first. = must, have to, need to, should | must
 GAP: You ___ disable a rule without talking to the team. = should not, shouldn't, must not, mustn't | should (negative)
@@ -143,10 +143,10 @@ V: to hurt | doler, lastimar | to feel pain | My wrists hurt after a long day of
 V: to ignore | ignorar | to pay no attention to something | Don't ignore back pain.
 V: to fall asleep | quedarse dormido | to start sleeping | I can't fall asleep after drinking coffee.
 V: workout | entrenamiento, rutina de ejercicio | a session of physical exercise | I do a short workout before work.
-ERR: You should {to stand|stand} up every hour. // should + verbo base
-ERR: My back {hurt|hurts} after a long day. // 3ª persona singular: hurts
-ERR: {Don't drinks|Don't drink} coffee after 4 p.m. // imperativo negativo: Don't + verbo base
-ERR: I {have|am} 28 years old and I want to start running. // la edad se dice con "be": I am 28
+ERR: You should {to stand|stand} up every hour. // After should, use the verb without "to"
+ERR: My back {hurt|hurts} after a long day. // He, she, it: add -s → hurts
+ERR: {Don't drinks|Don't drink} coffee after 4 p.m. // Say "Don't" + base verb: drink
+ERR: I {have|am} 28 years old and I want to start running. // For age, use "be": I am 28
 GAP: ___ a five-minute break every hour. = take | take (imperative)
 GAP: You ___ ignore pain in your wrists. = should not, shouldn't, must not, mustn't | should (negative)
 GAP: You ___ need to run a marathon to be healthy. = do not, don't | do (negative)
@@ -177,10 +177,10 @@ V: bullet point | viñeta, punto de lista | one short item in a list, marked wit
 V: few-shot example | ejemplo de muestra (en el prompt) | an example of input and output that you include in a prompt to show the pattern | I added two few-shot examples, and the format improved.
 V: output format | formato de salida | the shape of the answer you want, like JSON, a table or a list | Describe the output format at the end of the prompt.
 V: constraint | restricción, límite | a rule that limits what the answer can be or do | Add a constraint: use at most 50 words.
-ERR: You must {to ask|ask} for JSON if your code parses the answer. // modal + verbo base, sin "to"
-ERR: {You don't paste|Don't paste} API keys into a prompt. // imperativo negativo: Don't + verbo, sin sujeto
-ERR: You {should to include|should include} two or three examples. // should + verbo base
-ERR: You {don't need write|don't need to write} a perfect prompt the first time. // need sí lleva "to"
+ERR: You must {to ask|ask} for JSON if your code parses the answer. // After must, use the verb without "to"
+ERR: {You don't paste|Don't paste} API keys into a prompt. // Say "Don't" + verb, with no "you"
+ERR: You {should to include|should include} two or three examples. // After should, use the verb without "to"
+ERR: You {don't need write|don't need to write} a perfect prompt the first time. // "Need" uses "to": need to write
 GAP: ___ specific: say the language, the framework and the error. = Be | be (imperative)
 GAP: You ___ never paste passwords into a prompt. = should, must | modal
 GAP: If your code parses the answer, you need ___ for JSON. = to ask | ask

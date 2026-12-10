@@ -77,7 +77,7 @@ const draft: Check = (value) => object(value) && draftFields(value)
 const settings = shape({
   name: optional(string), coachProjectUrl: optional(string), intention: optional(string),
   theme: optional(oneOf('system', 'dark', 'light')), voiceURI: optional(string), rate: optional(range(0.1, 10)),
-  sounds: optional(boolean), showSpanish: optional(boolean),
+  sounds: optional(boolean), showTranslations: optional(boolean),
   reminderTime: optional((value) => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)),
   reminderAlarm: optional(count),
 });

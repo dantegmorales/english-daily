@@ -19,10 +19,10 @@ V: to belong to | pertenecer a | to be part of or owned by something | Each less
 V: to enroll | inscribirse | to officially join a course | She enrolled in three courses.
 V: join table | tabla intermedia | a table that connects two tables in a many-to-many relationship | Enrollments is a join table.
 V: on purpose | a propósito | intentionally, not by accident | We duplicated that column on purpose.
-ERR: Can you give me {an advice|some advice} about the data model? // advice es incontable: some advice / a piece of advice
-ERR: We store {the informations|the information} about payments in a separate table. // information no tiene plural
-ERR: {Most of students|Most students} prefer short lessons. // para hablar en general: most + sustantivo, sin "of" (most of the students solo para un grupo específico)
-ERR: A course has {much|many} lessons. // lessons es contable → many
+ERR: Can you give me {an advice|some advice} about the data model? // You cannot count advice. Say "some advice".
+ERR: We store {the informations|the information} about payments in a separate table. // Information has no plural. No -s.
+ERR: {Most of students|Most students} prefer short lessons. // For people in general: "most students" (no "of")
+ERR: A course has {much|many} lessons. // You can count lessons → many
 GAP: Each lesson belongs to ___ course. = a, one | a / an / one
 GAP: The ___ is stored in the payments table. = information, data | information (uncountable)
 GAP: We need ___ ID for every enrollment. = an | a / an
@@ -50,10 +50,10 @@ V: metric | métrica | a number that is measured over time | The error rate is o
 V: dashboard | tablero, panel | a screen that shows important information and charts | Check the dashboard before you deploy.
 V: on-call | de guardia | responsible for handling problems outside normal hours | I'm on call this weekend.
 V: trace | traza | the path of one request through all the services | The trace shows that the database was slow.
-ERR: Never log {a personal data|personal data}. // data es incontable aquí: sin "a"
-ERR: I received {an useful|a useful} alert this morning. // "useful" empieza con sonido /yu/ → a
-ERR: We need {a more information|more information} about this error. // information es incontable: sin "a"
-ERR: The engineer on call received {fifty alert|fifty alerts} last night. // contable plural: alerts
+ERR: Never log {a personal data|personal data}. // Here you cannot count data. No "a".
+ERR: I received {an useful|a useful} alert this morning. // "Useful" starts with a "you" sound → a
+ERR: We need {a more information|more information} about this error. // You cannot count information. No "a".
+ERR: The engineer on call received {fifty alert|fifty alerts} last night. // More than one → add -s: alerts
 GAP: A good log line has ___ timestamp and a clear message. = a | a / an
 GAP: There is ___ error in the payments service. = an | a / an
 GAP: How ___ alerts did you receive last night? = many | much / many
@@ -81,10 +81,10 @@ V: behavior | comportamiento | the way someone acts | Talk about behavior, not p
 V: rude | grosero, maleducado | not polite | It was rude to interrupt her.
 V: one-on-one | reunión uno a uno | a private meeting between a manager and one person | We have a one-on-one every two weeks.
 V: maturity | madurez | the quality of behaving like a responsible adult | Asking for feedback shows maturity.
-ERR: Can you give me {a feedback|some feedback} on my presentation? // feedback es incontable
-ERR: She gave me {an advice|a piece of advice} that changed my career. // advice: a piece of advice
-ERR: Negative feedback should be given in {the private|private}. // "in private" / "in public" son expresiones fijas, sin artículo
-ERR: I have {an one-on-one|a one-on-one} with my manager tomorrow. // "one" suena /wan/ → a
+ERR: Can you give me {a feedback|some feedback} on my presentation? // You cannot count feedback. Say "some feedback".
+ERR: She gave me {an advice|a piece of advice} that changed my career. // For one advice, say "a piece of advice"
+ERR: Negative feedback should be given in {the private|private}. // Fixed phrase: "in private". No "the".
+ERR: I have {an one-on-one|a one-on-one} with my manager tomorrow. // "One" starts with a "w" sound → a
 GAP: Can you give me ___ example? = an, another | a / an
 GAP: Thank you for ___ feedback. It was very useful. = the, your, this | the / your
 GAP: Positive feedback can be public, but negative feedback should be ___. = private, in private | private
@@ -112,10 +112,10 @@ V: stuffing | relleno | a mixture of bread and herbs cooked inside a turkey | I 
 V: gratitude | gratitud | the feeling of being thankful | They say "itadakimasu" to show gratitude.
 V: slice | rebanada | a thin, flat piece cut from something | Would you like a slice of pizza?
 V: delicious | delicioso | with a very good taste | The mole was delicious.
-ERR: I would like {a bread|a piece of bread}, please. // bread es incontable: a piece of bread
-ERR: In Mexico we eat {the tortillas|tortillas} almost every day. // en general, sin "the"
-ERR: Can I have {an information|some information} about the menu? // information es incontable
-ERR: She drinks {a lot of teas|a lot of tea} every day. // tea (bebida en general) es incontable
+ERR: I would like {a bread|a piece of bread}, please. // You cannot count bread. Say "a piece of bread".
+ERR: In Mexico we eat {the tortillas|tortillas} almost every day. // Talking in general → no "the"
+ERR: Can I have {an information|some information} about the menu? // You cannot count information. Say "some information".
+ERR: She drinks {a lot of teas|a lot of tea} every day. // Tea as a drink: you cannot count it. No -s.
 GAP: Would you like ___ cup of coffee? = a, another | a / an
 GAP: In Spain, lunch is usually ___ biggest meal of the day. = the | a / an / the
 GAP: In Mexico we eat a lot of ___ at Christmas: tamales, bacalao, romeritos and more. = food | food (uncountable)
@@ -143,10 +143,10 @@ V: guidelines | pautas, lineamientos | rules or advice about how to do something
 V: label | etiqueta | a text that describes a form field | Every input needs a label.
 V: contrast | contraste | the difference between the colors of text and background | The gray text has low contrast.
 V: focus | foco (de teclado) | the element that receives keyboard input | I can't see where the focus is.
-ERR: There are many free {accessibility softwares|accessibility tools}, like axe and Lighthouse. // software es incontable (sin plural); para contar usa tools o programs
-ERR: A div is not focusable with {keyboard|the keyboard}. // con instrumentos o medios en general se usa "the": with the keyboard, with the mouse
-ERR: {The accessibility|Accessibility} is just good design. // en general, sin "the"
-ERR: This modal has {a lot of bug|a lot of bugs}. // bug es contable → bugs
+ERR: There are many free {accessibility softwares|accessibility tools}, like axe and Lighthouse. // Software has no plural. Say "tools" or "programs".
+ERR: A div is not focusable with {keyboard|the keyboard}. // For tools in general, use "the": with the keyboard
+ERR: {The accessibility|Accessibility} is just good design. // Talking in general → no "the"
+ERR: This modal has {a lot of bug|a lot of bugs}. // You can count bugs → add -s
 GAP: Every input needs ___ label. = a | a / an
 GAP: Screen readers read ___ text of the page aloud. = the | a / an / the
 GAP: There isn't enough ___ between the text and the background. = contrast | contrast (uncountable)
@@ -175,10 +175,10 @@ V: to truncate | truncar, recortar | to cut the end or the beginning of somethin
 V: noise | ruido | information that is not useful and makes the important part harder to find | The full logs added too much noise.
 V: context engineering | ingeniería de contexto | the work of choosing what information goes into a model's context and how | Good context engineering improved our answers more than a new model.
 V: memory | memoria | information that an app saves and gives back to a model in later conversations | The assistant's memory says that I prefer TypeScript.
-ERR: The model needs more {informations|information}. // information es incontable: no tiene plural
-ERR: Can you give me {an advice|some advice} about prompts? // advice es incontable: some advice o a piece of advice
-ERR: I sent {a|an} LLM request with the full history. // "LLM" empieza con sonido vocal /el/ → an
-ERR: {The models|Models} have no memory between requests. // al hablar en general no se usa "the"
+ERR: The model needs more {informations|information}. // Information has no plural. No -s.
+ERR: Can you give me {an advice|some advice} about prompts? // You cannot count advice. Say "some advice".
+ERR: I sent {a|an} LLM request with the full history. // "LLM" starts with a vowel sound → an
+ERR: {The models|Models} have no memory between requests. // Talking in general → no "the"
 GAP: The logs added a lot of ___ to the context. = noise | noise (uncountable)
 GAP: I found ___ useful information in the docs. = some | quantifier (uncountable)
 GAP: The app sends ___ whole conversation again every time. = the | article (specific)

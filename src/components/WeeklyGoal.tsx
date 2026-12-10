@@ -4,8 +4,8 @@ import { SESSIONS, WEEKS, weekOf } from '../content';
 import { durationCheck, grammarChecks, weeklyGoals } from '../content/goals';
 
 function resultLabel(attempt: { correct: boolean; hinted: boolean }) {
-  if (attempt.correct) return attempt.hinted ? 'Logrado con pista' : 'Logrado sin pista';
-  return attempt.hinted ? 'Por practicar · con pista' : 'Por practicar · sin pista';
+  if (attempt.correct) return attempt.hinted ? 'Done, with a hint' : 'Done, without a hint';
+  return attempt.hinted ? 'Practice more · with a hint' : 'Practice more · without a hint';
 }
 
 function Exercise({ id, title, prompt, hint, criteria, choices }: {
@@ -26,11 +26,11 @@ function Exercise({ id, title, prompt, hint, criteria, choices }: {
       <p>{prompt}</p>
       {attempt ? (
         <p role="status" className={`feedback ${attempt.correct ? 'ok' : 'no'}`}>
-          {resultLabel(attempt)}{choices && ` · Respuesta: ${choices[0]}`}
+          {resultLabel(attempt)}{choices && ` · Answer: ${choices[0]}`}
         </p>
       ) : (
         <>
-          {hinted ? <p className="es">{hint}</p> : <button className="btn sm" onClick={() => setState((state) => ({ ...state, goalHints: { ...state.goalHints, [id]: true } }))}>Ver pista</button>}
+          {hinted ? <p className="help">{hint}</p> : <button className="btn sm" onClick={() => setState((state) => ({ ...state, goalHints: { ...state.goalHints, [id]: true } }))}>Show hint</button>}
           {choices ? (
             <form className="stack" onSubmit={(event) => {
               event.preventDefault();
@@ -43,7 +43,7 @@ function Exercise({ id, title, prompt, hint, criteria, choices }: {
                   </label>
                 ))}
               </div>
-              <div><button className="btn primary sm" disabled={!selected}>Comprobar</button></div>
+              <div><button className="btn primary sm" disabled={!selected}>Check</button></div>
             </form>
           ) : check ? (
             <>
@@ -57,12 +57,12 @@ function Exercise({ id, title, prompt, hint, criteria, choices }: {
                   </label>
                 ))}
               </div>
-              <button className="btn primary sm" onClick={() => save(marked.length === criteria?.length)}>Guardar autoevaluación</button>
+              <button className="btn primary sm" onClick={() => save(marked.length === criteria?.length)}>Save my check</button>
             </>
           ) : (
             <>
-              <p className="small muted">Responde en voz alta. Después, marca lo que incluiste.</p>
-              <button className="btn primary sm" onClick={() => setCheck(true)}>Revisar mi respuesta</button>
+              <p className="small muted">Answer out loud. Then check what you said.</p>
+              <button className="btn primary sm" onClick={() => setCheck(true)}>Check my answer</button>
             </>
           )}
         </>
@@ -78,12 +78,12 @@ export function WeeklyGoal({ week }: { week: number }) {
   const due = baseline && addDays(baseline.day, 3);
   return (
     <details className="panel tight">
-      <summary><strong>Semana {week}</strong> · Puedo {goalText.charAt(0).toLowerCase() + goalText.slice(1)}</summary>
+      <summary><strong>Week {week}</strong> · I can {goalText.charAt(0).toLowerCase() + goalText.slice(1)}</summary>
       <div className="stack" style={{ marginTop: 12 }}>
-        <Exercise id={`goal:${week}:first`} title="Primer caso" prompt={first} hint={WEEKS[week - 1].examples[0]} criteria={criteria} />
+        <Exercise id={`goal:${week}:first`} title="First task" prompt={first} hint={WEEKS[week - 1].examples[0]} criteria={criteria} />
         {due && due <= today() ? (
-          <Exercise id={`goal:${week}:transfer`} title="Segundo caso" prompt={transfer} hint={WEEKS[week - 1].examples[1]} criteria={criteria} />
-        ) : <p className="small muted">{due ? `El segundo caso estará disponible el ${due}.` : 'Podrás practicar con otro caso tres días después de guardar el primero.'}</p>}
+          <Exercise id={`goal:${week}:transfer`} title="Second task" prompt={transfer} hint={WEEKS[week - 1].examples[1]} criteria={criteria} />
+        ) : <p className="small muted">{due ? `The second task opens on ${due}.` : 'You can try a second task 3 days after you save the first one.'}</p>}
       </div>
     </details>
   );
@@ -120,19 +120,19 @@ export function PedagogyReview() {
   });
   return (
     <div className="stack">
-      <h2>Practica con un caso nuevo</h2>
+      <h2>Practice with a new task</h2>
       {dueWeeks.map((week) => {
         const result = attempts?.[`goal:${week}:transfer`];
         return result
-          ? <p key={week} className="small muted">Semana {week} · Segundo caso · {resultLabel(result)}</p>
+          ? <p key={week} className="small muted">Week {week} · Second task · {resultLabel(result)}</p>
           : <WeeklyGoal key={week} week={week} />;
       })}
       {dueGrammar.map(([id]) => {
         const week = Number(id.split(':')[1]);
         const [prompt, correct, other, hint] = id === 'grammar:duration' ? durationCheck : grammarChecks[week - 1];
-        return <Exercise key={id} id={id} title={id === 'grammar:duration' ? 'Since o for' : `Repaso de la semana ${week} · ${WEEKS[week - 1].grammar}`} prompt={prompt} hint={hint} choices={[correct, other]} />;
+        return <Exercise key={id} id={id} title={id === 'grammar:duration' ? 'Since or for' : `Week ${week} review · ${WEEKS[week - 1].grammar}`} prompt={prompt} hint={hint} choices={[correct, other]} />;
       })}
-      {!dueWeeks.length && !dueGrammar.length && <p className="small muted">Cuando haya un caso pendiente, aparecerá aquí.</p>}
+      {!dueWeeks.length && !dueGrammar.length && <p className="small muted">New tasks will show here when they are ready.</p>}
     </div>
   );
 }

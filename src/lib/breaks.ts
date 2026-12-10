@@ -16,10 +16,10 @@ export type BreakItem =
   | { kind: 'dict'; sentence: string }
   | { kind: 'say'; v: VocabItem };
 
-export const BREAK_SPECS: Record<BreakLength, { cards: number; mixed: number; dict: boolean; say: number; title: string; desc: string; es: string }> = {
-  3: { cards: 6, mixed: 3, dict: false, say: 0, title: '3 minutes', desc: 'Due cards and 3 mixed questions.', es: 'Para una pausa entre tareas.' },
-  5: { cards: 8, mixed: 5, dict: true, say: 0, title: '5 minutes', desc: 'Due cards, 5 mixed questions and one dictation.', es: 'La pausa típica después de un bloque de trabajo.' },
-  10: { cards: 12, mixed: 8, dict: true, say: 3, title: '10 minutes', desc: 'Due cards, 8 mixed questions, a dictation and 3 words to say out loud.', es: 'Para un descanso largo o un rato libre.' },
+export const BREAK_SPECS: Record<BreakLength, { cards: number; mixed: number; dict: boolean; say: number; title: string; desc: string; help: string }> = {
+  3: { cards: 6, mixed: 3, dict: false, say: 0, title: '3 minutes', desc: 'Due cards and 3 mixed questions.', help: 'For a short pause between tasks.' },
+  5: { cards: 8, mixed: 5, dict: true, say: 0, title: '5 minutes', desc: 'Due cards, 5 mixed questions and one dictation.', help: 'A normal break after a block of work.' },
+  10: { cards: 12, mixed: 8, dict: true, say: 3, title: '10 minutes', desc: 'Due cards, 8 mixed questions, a dictation and 3 words to say out loud.', help: 'For a long break or free time.' },
 };
 
 /** Weekday content sessions that are finished (diagnostic and Saturdays excluded). */

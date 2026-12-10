@@ -62,7 +62,7 @@ export function Settings() {
             )}
           </AnimatePresence>
         </div>
-        <p className="es">Tu nombre, tu plan de hábito, la apariencia, la voz y tus respaldos.</p>
+        <p className="help">Your name, habit plan, look, voice and backups.</p>
       </div>
 
       <div className="panel stack">
@@ -75,13 +75,13 @@ export function Settings() {
           <span>Your when–then plan</span>
           <input type="text" value={settings.intention} onChange={(e) => set('intention', e.target.value)} />
         </label>
-        <p className="es">Liga la práctica a algo que ya haces cada tarde: “Cuando termine de cenar, abro English Daily”.</p>
+        <p className="help">Link practice to something you already do every evening: “When I finish dinner, I open English Daily.”</p>
       </div>
 
       <div className="panel stack">
         <h2>Daily reminder</h2>
-        <p className="es">
-          Descarga el archivo .ics y haz doble clic: se abre Calendario, eliges un calendario y queda un evento de lunes a sábado a esta hora, con alerta. Los domingos se excluyen a propósito. Si cambias la hora, descárgalo de nuevo y borra el evento anterior.
+        <p className="help">
+          Download the .ics file and double-click it. Calendar opens. Choose a calendar. You get an event with an alert, Monday to Saturday, at this time. Sundays are not included. If you change the time, download the file again and delete the old event.
         </p>
         <div className="row" style={{ alignItems: 'flex-end' }}>
           <label className="field">
@@ -142,10 +142,10 @@ export function Settings() {
         </div>
         <label className="spread" style={{ cursor: 'pointer' }}>
           <span>
-            Spanish help
-            <span className="es" style={{ display: 'block' }}>Muestra las líneas de ayuda y traducciones en español.</span>
+            Spanish translations
+            <span className="help" style={{ display: 'block' }}>Show the Spanish meaning of new words and phrases. Off by default.</span>
           </span>
-          <input type="checkbox" checked={settings.showSpanish} onChange={(e) => set('showSpanish', e.target.checked)} />
+          <input type="checkbox" checked={settings.showTranslations} onChange={(e) => set('showTranslations', e.target.checked)} />
         </label>
         <div className="spread">
           <label className="row" style={{ cursor: 'pointer' }}>
@@ -160,7 +160,7 @@ export function Settings() {
 
       <div className="panel stack">
         <h2>Voice</h2>
-        <p className="es">En modo automático se usa Google US English si Chrome la ofrece, o Bella (voz neuronal). Bella descarga su modelo al primer uso y genera el audio en tu equipo. Si la descarga falla, se usa una voz del sistema.</p>
+        <p className="help">In Auto mode, the app uses Google US English if Chrome has it. If not, it uses Bella (a neural voice). Bella downloads its model the first time and makes the audio on your computer. If the download fails, the app uses a system voice.</p>
         <label className="field">
           <span>English voice</span>
           <select value={settings.voiceURI} onChange={(e) => set('voiceURI', e.target.value)}>
@@ -205,8 +205,8 @@ export function Settings() {
 
       <div className="panel stack">
         <h2>Backup</h2>
-        <p className="es">
-          Tus datos viven en este navegador (Chrome) en esta Mac. Si borras los datos de navegación, se pierden. Descarga un respaldo cada sábado.
+        <p className="help">
+          Your data is saved in this browser (Chrome) on this Mac. If you clear your browsing data, you lose it. Download a backup every Saturday.
         </p>
         <div className="row">
           <button
@@ -256,7 +256,7 @@ export function Settings() {
 
       <div className="panel stack">
         <h2>Reset</h2>
-        <p className="es">Borra todo tu progreso, tarjetas y notas. Descarga un respaldo antes.</p>
+        <p className="help">This deletes all your progress, cards and notes. Download a backup first.</p>
         <div className="row">
           <button
             className="btn bad"

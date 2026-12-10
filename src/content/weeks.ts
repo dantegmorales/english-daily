@@ -1,13 +1,12 @@
-// Week-level plan: theme + grammar focus. Grammar tips are written in Spanish
-// (help language) with English examples.
+// Week-level plan: theme + grammar focus. Grammar tips are written in very basic
+// English, with English examples.
 
 export interface WeekInfo {
   n: number;
   month: 1 | 2 | 3;
   theme: string;
-  themeEs: string;
   grammar: string;
-  tip: string; // Spanish explanation
+  tip: string; // explanation in basic English
   examples: string[]; // English examples
   watchOut: string; // typical Spanish-speaker trap
 }
@@ -15,105 +14,105 @@ export interface WeekInfo {
 export const WEEKS: WeekInfo[] = [
   {
     n: 1, month: 1,
-    theme: 'Docs & daily basics', themeEs: 'Documentación y lo básico del día a día',
+    theme: 'Docs & daily basics',
     grammar: 'Present simple vs. present continuous',
-    tip: 'La documentación describe lo que el código HACE siempre: presente simple ("The function returns a promise"). El presente continuo es para lo que pasa AHORA o temporalmente ("I am fixing the login bug this week"). En 3ª persona singular el presente simple lleva -s: it returns, she works, the app runs.',
+    tip: 'Docs describe what the code ALWAYS does, so use the present simple ("The function returns a promise"). Use the present continuous for things that happen NOW or for a short time ("I am fixing the login bug this week"). With he, she and it, the present simple takes -s: it returns, she works, the app runs.',
     examples: ['The CLI creates a new folder.', 'We are migrating the database this sprint.', 'This endpoint returns a list of users.'],
-    watchOut: 'No olvides la -s: "The API return…" ✗ → "The API returns…" ✓',
+    watchOut: 'Do not forget the -s: "The API return…" ✗ → "The API returns…" ✓',
   },
   {
     n: 2, month: 1,
-    theme: 'Instructions & setup', themeEs: 'Instrucciones y configuración',
+    theme: 'Instructions & setup',
     grammar: 'Imperatives & modal verbs (must, should, can, need to)',
-    tip: 'Las instrucciones usan imperativo sin sujeto: "Run npm install", "Do not commit the .env file". Los modales van seguidos del verbo base SIN "to": must use, should check, can skip. Excepción: "need to" y "have to" sí llevan "to".',
+    tip: 'Instructions use the imperative, with no subject: "Run npm install", "Do not commit the .env file". After a modal verb, use the base verb WITHOUT "to": must use, should check, can skip. Exception: "need to" and "have to" do use "to".',
     examples: ['Run the migrations before you start the server.', 'You should not store secrets in the repository.', 'You need to restart the terminal.'],
     watchOut: '"You must to install…" ✗ → "You must install…" ✓',
   },
   {
     n: 3, month: 1,
-    theme: 'Reporting work', themeEs: 'Reportar tu trabajo',
+    theme: 'Reporting work',
     grammar: 'Past simple vs. present perfect',
-    tip: 'Pasado simple = momento terminado y concreto (yesterday, last week, in 2023): "I fixed the bug yesterday". Presente perfecto = resultado relevante ahora, sin fecha concreta, o con for/since/already/yet/just: "I have already fixed it", "We have used React since 2021".',
+    tip: 'Past simple = a finished, specific time (yesterday, last week, in 2023): "I fixed the bug yesterday". Present perfect = the result matters now, and there is no specific time. Also use it with for, since, already, yet and just: "I have already fixed it", "We have used React since 2021".',
     examples: ['Yesterday I reviewed two pull requests.', 'We have deployed version 2.1.', 'Have you merged the branch yet?'],
     watchOut: '"I have fixed it yesterday" ✗ → "I fixed it yesterday" ✓',
   },
   {
     n: 4, month: 1,
-    theme: 'How systems work', themeEs: 'Cómo funcionan los sistemas',
+    theme: 'How systems work',
     grammar: 'Passive voice',
-    tip: 'La voz pasiva (be + participio) se usa cuando importa la acción, no quién la hace. Es MUY común en documentación: "The request is validated", "The token is signed with a secret", "The data was deleted". Si quieres decir quién lo hace, usa "by".',
+    tip: 'Use the passive voice (be + past participle) when the action matters more than the person who does it. It is VERY common in docs: "The request is validated", "The token is signed with a secret", "The data was deleted". To say who does the action, use "by".',
     examples: ['The password is hashed before it is saved.', 'The service was deployed last night.', 'Requests are handled by the controller.'],
     watchOut: '"The request is validate" ✗ → "The request is validated" ✓',
   },
   {
     n: 5, month: 2,
-    theme: 'Errors & edge cases', themeEs: 'Errores y casos límite',
+    theme: 'Errors & edge cases',
     grammar: 'Zero & first conditionals (if, when, unless)',
-    tip: 'Condicional cero = siempre es verdad: If + presente, presente ("If the token expires, the API returns 401"). Primer condicional = posible en el futuro: If + presente, will + verbo ("If we cache this, the page will load faster"). Nunca uses "will" después de "if". "Unless" = "if not".',
+    tip: 'Zero conditional = always true: If + present, present ("If the token expires, the API returns 401"). First conditional = possible in the future: If + present, will + verb ("If we cache this, the page will load faster"). Never use "will" after "if". "Unless" means "if not".',
     examples: ['If the input is invalid, the API returns a 400 error.', 'If you push now, the pipeline will fail.', 'The job does not run unless the flag is enabled.'],
     watchOut: '"If it will fail, …" ✗ → "If it fails, …" ✓',
   },
   {
     n: 6, month: 2,
-    theme: 'Trade-offs', themeEs: 'Ventajas y desventajas',
+    theme: 'Trade-offs',
     grammar: 'Comparatives, superlatives & quantifiers',
-    tip: 'Adjetivos cortos: -er / the -est (faster, the fastest). Largos: more / the most (more scalable). Irregulares: good → better → the best; bad → worse → the worst. Con contables: many, fewer; con incontables: much, less ("fewer requests", "less memory").',
+    tip: 'Short adjectives: -er / the -est (faster, the fastest). Long adjectives: more / the most (more scalable). Irregular: good → better → the best; bad → worse → the worst. With countable nouns, use many and fewer. With uncountable nouns, use much and less ("fewer requests", "less memory").',
     examples: ['GraphQL is more flexible than REST for complex screens.', 'This query is the slowest one in the app.', 'We need fewer re-renders and less memory.'],
     watchOut: '"more fast" ✗ → "faster" ✓ · "more better" ✗ → "better" ✓',
   },
   {
     n: 7, month: 2,
-    theme: 'Defining concepts', themeEs: 'Definir conceptos',
+    theme: 'Defining concepts',
     grammar: 'Relative clauses (that, which, who, where)',
-    tip: 'Para definir: "A middleware is a function THAT runs before the handler". Usa who para personas, which/that para cosas, where para lugares. En definiciones técnicas "that" es lo más natural. Con coma (información extra) se usa which, no that.',
+    tip: 'To define something, say: "A middleware is a function THAT runs before the handler". Use who for people, which/that for things, and where for places. In technical definitions, "that" is the most natural. With a comma (extra information), use which, not that.',
     examples: ['An ORM is a library that maps tables to objects.', 'The developer who wrote this module left the company.', 'Docker Hub is the place where images are stored.'],
     watchOut: '"A hook is a function what…" ✗ → "A hook is a function that…" ✓',
   },
   {
     n: 8, month: 2,
-    theme: 'Planning', themeEs: 'Planeación',
+    theme: 'Planning',
     grammar: 'Future forms (will, going to, present continuous)',
-    tip: '"Going to" = plan o intención ya decidida ("We are going to migrate to Postgres 16"). "Will" = decisión en el momento, promesa o predicción ("I will check it now"). Presente continuo = cita o plan con fecha ("We are releasing on Friday").',
+    tip: '"Going to" = a plan or intention you already decided ("We are going to migrate to Postgres 16"). "Will" = a decision you make now, a promise or a prediction ("I will check it now"). Present continuous = a meeting or plan with a date ("We are releasing on Friday").',
     examples: ['We are going to split the monolith next quarter.', 'Don\'t worry, I will review it after lunch.', 'We are meeting the client on Thursday.'],
     watchOut: '"I will to deploy" ✗ → "I will deploy" ✓',
   },
   {
     n: 9, month: 2,
-    theme: 'Data & information', themeEs: 'Datos e información',
+    theme: 'Data & information',
     grammar: 'Articles & countable / uncountable nouns',
-    tip: 'Incontables en inglés (sin plural, sin "a"): information, feedback, advice, software, hardware, equipment, research, code (como masa), data (normalmente singular). Se cuentan con "a piece of". "a" ante sonido consonante, "an" ante sonido vocal: an API, an SQL query (/es/), a user (/yu/). Para hablar en general NO se usa "the": "Users hate slow apps".',
+    tip: 'Some nouns are uncountable in English (no plural, no "a"): information, feedback, advice, software, hardware, equipment, research, code (as a mass), data (usually singular). To count them, use "a piece of". Use "a" before a consonant sound and "an" before a vowel sound: an API, an SQL query (/es/), a user (/yu/). Do NOT use "the" when you talk in general: "Users hate slow apps".',
     examples: ['Can you give me some feedback on my code?', 'I need an API key.', 'Data is stored in two tables.'],
     watchOut: '"informations / feedbacks / softwares" ✗ · "The users hate…" (general) ✗',
   },
   {
     n: 10, month: 3,
-    theme: 'Work style & teamwork', themeEs: 'Estilo de trabajo y equipo',
+    theme: 'Work style & teamwork',
     grammar: 'Gerunds vs. infinitives',
-    tip: 'Después de algunos verbos va -ing: enjoy, avoid, consider, finish, suggest, keep, mind ("I enjoy pairing"). Después de otros va to + verbo: decide, want, plan, need, agree, learn ("We decided to refactor"). Después de preposiciones SIEMPRE -ing: "I\'m good at debugging", "Thanks for helping", "I\'m used to working remotely".',
+    tip: 'After some verbs, use -ing: enjoy, avoid, consider, finish, suggest, keep, mind ("I enjoy pairing"). After other verbs, use to + verb: decide, want, plan, need, agree, learn ("We decided to refactor"). After a preposition, ALWAYS use -ing: "I\'m good at debugging", "Thanks for helping", "I\'m used to working remotely".',
     examples: ['I avoid pushing directly to main.', 'We agreed to use TypeScript strict mode.', 'I am interested in learning Go.'],
     watchOut: '"I\'m used to work remotely" ✗ → "I\'m used to working remotely" ✓',
   },
   {
     n: 11, month: 3,
-    theme: 'Hypotheticals & diplomacy', themeEs: 'Hipótesis y diplomacia',
+    theme: 'Hypotheticals & diplomacy',
     grammar: 'Second conditional & polite language (would, could)',
-    tip: 'Segundo condicional = situación imaginaria: If + pasado, would + verbo ("If traffic grew 10x, I would add a load balancer"). En entrevistas te preguntan "What would you do if…?" — responde con would. Para sonar amable: "Could you…?", "Would it be possible to…?", "I would suggest…".',
+    tip: 'Second conditional = an imagined situation: If + past, would + verb ("If traffic grew 10x, I would add a load balancer"). In interviews, people ask "What would you do if…?" Answer with would. To sound polite, say "Could you…?", "Would it be possible to…?" or "I would suggest…".',
     examples: ['If I had more time, I would add more tests.', 'Would it be possible to move the deadline?', 'I would start by measuring the problem.'],
     watchOut: '"If I would have time…" ✗ → "If I had time…" ✓',
   },
   {
     n: 12, month: 3,
-    theme: 'Telling stories', themeEs: 'Contar historias',
+    theme: 'Telling stories',
     grammar: 'Linkers & narrative tenses (past continuous, past perfect)',
-    tip: 'Para contar historias (STAR): pasado continuo para el contexto ("We were migrating the API when…"), pasado simple para las acciones, pasado perfecto para algo anterior ("The team had already released it"). Conectores: first, then, however, therefore, although, as a result, in the end.',
+    tip: 'To tell a story (STAR), use the past continuous for the background ("We were migrating the API when…"). Use the past simple for the actions. Use the past perfect for something that happened before ("The team had already released it"). Linkers: first, then, however, therefore, although, as a result, in the end.',
     examples: ['We were deploying when the database went down.', 'Although the deadline was tight, we delivered on time.', 'As a result, response time dropped by 40%.'],
-    watchOut: '"However" no une dos frases con coma: usa punto o punto y coma antes.',
+    watchOut: 'Do not use "However" with only a comma to join two sentences. Put a period or a semicolon before it.',
   },
   {
     n: 13, month: 3,
-    theme: 'Interview-ready', themeEs: 'Listo para la entrevista',
+    theme: 'Interview-ready',
     grammar: 'Reported speech & consolidation',
-    tip: 'Para reportar lo que alguien dijo, el verbo suele ir un tiempo atrás: "We need more tests" → "She said (that) they needed more tests". Usa "told + persona" y "said (to persona)": "He told me…", "He said…". Para preguntas: "She asked if we could…" (sin invertir el orden).',
+    tip: 'To report what someone said, the verb usually moves one tense back: "We need more tests" → "She said (that) they needed more tests". Use "told + person" and "said (to + person)": "He told me…", "He said…". For questions, say "She asked if we could…" (do not change the word order).',
     examples: ['The client said they wanted a dark mode.', 'My manager told me the release was delayed.', 'She asked if I had experience with NestJS.'],
     watchOut: '"He said me…" ✗ → "He told me…" ✓',
   },

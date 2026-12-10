@@ -21,10 +21,10 @@ V: responsible for | responsable de | having the duty to do or take care of some
 V: contribution | aportación, contribución | what you personally added to a result | What was your contribution?
 V: outcome | resultado | the final result of something | The outcome was a faster release.
 V: tight deadline | fecha límite muy ajustada | a deadline with very little time | We had a tight deadline.
-ERR: Last year I {was work|was working} at a fintech startup. // pasado continuo: was + -ing
-ERR: {As result|As a result}, we launched on time. // la expresión es "as a result"
-ERR: I was responsible {of|for} the payments integration. // responsible for
-ERR: We were preparing a release; {however we|however, we} didn't have enough testers. // however va seguido de coma
+ERR: Last year I {was work|was working} at a fintech startup. // Action in progress in the past: was + -ing
+ERR: {As result|As a result}, we launched on time. // Fixed phrase: "as a result"
+ERR: I was responsible {of|for} the payments integration. // Responsible for
+ERR: We were preparing a release; {however we|however, we} didn't have enough testers. // Put a comma after however
 GAP: While we ___ preparing the release, the bank changed its API. = were | be
 GAP: ___, I listed all the risks. Then I proposed two phases. = first, firstly, first of all | first / then / finally
 GAP: ___ a result, payment errors dropped by 30%. = as | as
@@ -52,10 +52,10 @@ V: to time out | agotar el tiempo de espera | to fail because something takes to
 V: root cause | causa raíz | the main, original cause of a problem | We found the root cause.
 V: to run out of | quedarse sin | to use all of something | The pool ran out of connections.
 V: to blame | culpar | to say that someone is responsible for something bad | A good postmortem doesn't blame anyone.
-ERR: While Daniela {checking|was checking} the logs, she noticed the problem. // pasado continuo completo: was + -ing (no omitas "was")
-ERR: The day before, a teammate {has added|had added} a reporting job. // algo anterior a otro pasado → pasado perfecto
-ERR: The service {was recovered|recovered} in two minutes. // recover aquí es intransitivo: sin pasiva
-ERR: The rollback didn't fix the errors, {although|so} the team looked for another cause. // consecuencia → so ("although" expresa contraste, no resultado)
+ERR: While Daniela {checking|was checking} the logs, she noticed the problem. // Action in progress in the past: was + -ing. Do not forget "was".
+ERR: The day before, a teammate {has added|had added} a reporting job. // Earlier than another past action → had + past participle
+ERR: The service {was recovered|recovered} in two minutes. // Here recover has no object. Do not use was.
+ERR: The rollback didn't fix the errors, {although|so} the team looked for another cause. // For a result, use so. Although = contrast.
 GAP: The pool ___ out of connections. = ran | run
 GAP: While she was checking the logs, she ___ that the pool was full. = noticed, saw, found, realized, discovered | notice
 GAP: A teammate ___ added a heavy job the day before. = had | have
@@ -83,10 +83,10 @@ V: pending | pendiente, en curso | waiting to be finished | The button is disabl
 V: idempotency key | clave de idempotencia | a unique key that makes repeated requests have only one effect | We added an idempotency key to the payments API.
 V: acceptance criteria | criterios de aceptación | conditions a feature must meet to be considered done | The ticket has three acceptance criteria.
 V: actual result | resultado real | what really happens (not what you expected) | Actual result: the page shows a 500 error.
-ERR: The description is short; {however it|however, it} explains everything. // "however" + coma
-ERR: When users double-clicked, two orders {was|were} created. // "two orders" es plural → were
-ERR: The {actual|current} version of the app is 2.3. // actual = real/verdadero; actual (español) = current
-ERR: I disabled the button {for prevent|to prevent} duplicate requests. // propósito: to + verbo
+ERR: The description is short; {however it|however, it} explains everything. // Put a comma after however
+ERR: When users double-clicked, two orders {was|were} created. // "Two orders" is plural → were
+ERR: The {actual|current} version of the app is 2.3. // Now = current. Actual = real.
+ERR: I disabled the button {for prevent|to prevent} duplicate requests. // For a reason, use to + verb: to prevent
 GAP: Two requests were sent, ___ two orders were created. = so, and | so / because
 GAP: ___ two requests arrive, only one order is saved. = even if, if, even when, when | even if
 GAP: Expected result: one order. ___ result: two orders. = actual | actual
@@ -116,10 +116,10 @@ V: suddenly | de repente | quickly and unexpectedly | Suddenly, the Wi-Fi stoppe
 V: unexpected | inesperado | not expected; surprising | Something unexpected happened.
 V: script | guion | the written text of what someone will say | I stopped following my script.
 V: to invest | invertir | to put money into something to get a profit | They invested in the company.
-ERR: I {was show|was showing} the login screen when the Wi-Fi stopped. // pasado continuo: was + -ing
-ERR: I had practiced for a week, {but|so} I knew every word. // resultado → so
-ERR: {Despite|Although} the demo never worked, they liked the conversation. // although + frase; despite + sustantivo/-ing
-ERR: Two months later, they invested {on|in} the company. // invest in
+ERR: I {was show|was showing} the login screen when the Wi-Fi stopped. // Action in progress in the past: was + -ing
+ERR: I had practiced for a week, {but|so} I knew every word. // For a result, use so
+ERR: {Despite|Although} the demo never worked, they liked the conversation. // Although + full sentence. Despite + noun or -ing.
+ERR: Two months later, they invested {on|in} the company. // Invest in
 GAP: I ___ practiced for a whole week before the presentation. = had | have
 GAP: While my colleague was fixing the Wi-Fi, I ___ about the problem. = talked, spoke, was talking, was speaking | talk
 GAP: ___ the demo didn't work, the investors liked the meeting. = although, even though, though | although / despite
@@ -149,10 +149,10 @@ V: to threaten | amenazar | to say you will do something bad if something doesn'
 V: composite index | índice compuesto | an index on two or more columns | We added a composite index on customer_id and date.
 V: summary table | tabla de resumen | a table that stores pre-calculated results | The summary table is updated every night.
 V: to renew | renovar | to continue a contract for another period | The customer renewed their contract.
-ERR: The main API call {take|took} nine seconds. // pasado simple irregular: took
-ERR: First, I measured {instead to guess|instead of guessing}. // instead of + -ing
-ERR: One customer {has threatened|had threatened} to cancel before I started. // anterior a otro pasado → had + participio
-ERR: The customer {renovated|renewed} their contract. // renovar un contrato = renew (renovate = remodelar)
+ERR: The main API call {take|took} nine seconds. // Past of take → took
+ERR: First, I measured {instead to guess|instead of guessing}. // Instead of + -ing → instead of guessing
+ERR: One customer {has threatened|had threatened} to cancel before I started. // Earlier than another past action → had + past participle
+ERR: The customer {renovated|renewed} their contract. // A contract → renew. Renovate = fix up a house.
 GAP: Customers ___ complaining about the dashboard. = were, had been | be
 GAP: The backend was the biggest problem; ___, the charts also re-rendered too often. = however | however / therefore
 GAP: ___ a result, the charts rendered only once. = as | as
@@ -181,10 +181,10 @@ V: audit log | registro de auditoría | a record of who did what in a system, an
 V: safeguard | salvaguarda, medida de protección | something that protects against damage or mistakes | Human approval is our main safeguard.
 V: sandbox | entorno aislado (sandbox) | an isolated environment where code can run without affecting real systems | The agent runs in a sandbox with fake data.
 V: dry run | simulacro, ejecución de prueba | running a process to see what it would do, without making real changes | The dry run showed that 40 tables would be deleted.
-ERR: While we {chatted|were chatting}, the agent deleted the tables. // acción en progreso de fondo → pasado continuo
-ERR: Luckily, we {made|had made} a backup the night before. // algo anterior a otro momento del pasado → past perfect
-ERR: {Despite|Although} the day was stressful, it taught us a lesson. // although + frase completa; despite + sustantivo
-ERR: We {were noticing|noticed} the problem when the QA lead sent a message. // acción puntual → pasado simple
+ERR: While we {chatted|were chatting}, the agent deleted the tables. // Action in progress in the background → were + -ing
+ERR: Luckily, we {made|had made} a backup the night before. // Earlier than another past moment → had made
+ERR: {Despite|Although} the day was stressful, it taught us a lesson. // Although + full sentence. Despite + noun.
+ERR: We {were noticing|noticed} the problem when the QA lead sent a message. // Short, single action → simple past: noticed
 GAP: We ___ for the weekend when the agent started. = were preparing, were getting ready | prepare (past continuous)
 GAP: Nobody ___ its permissions before the test. = had limited, had restricted | limit (past perfect)
 GAP: The data was lost. ___, we introduced three safeguards. = As a result, Therefore | linker (consequence)

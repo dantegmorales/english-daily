@@ -8,73 +8,73 @@ const STRANDS: Strand[] = ['input', 'language', 'fluency', 'output', 'setup'];
 const PRINCIPLES: { title: string; body: string; source: string; href: string }[] = [
   {
     title: 'One part at a time',
-    body: 'En Listen & read avanzas párrafo a párrafo. En New words ves una palabra por pantalla. El ritmo lo marcas tú. Mayer y Chandler probaron esta idea en explicaciones multimedia y encontraron mejoras en tareas de aplicación.',
-    source: 'Mayer y Chandler (2001)',
+    body: 'In Listen & read, you go one paragraph at a time. In New words, you see one word per screen. You choose the speed. Mayer and Chandler tested this idea with multimedia lessons. People did better when they used the new ideas.',
+    source: 'Mayer and Chandler (2001)',
     href: 'https://tecfa.unige.ch/tecfa/teaching/methodo/Mayer_Chandler01.pdf',
   },
   {
     title: 'Recall while you read',
-    body: 'A mitad de la lectura, Quick recall te pide recuperar una idea antes de mostrar la respuesta. Es una adaptación de dos experimentos en los que intercalar preguntas de memoria en clases en video redujo las distracciones mentales.',
-    source: 'Szpunar, Khan y Schacter (2013)',
+    body: 'In the middle of the reading, Quick recall asks you to remember an idea. Then it shows the answer. This comes from two studies. Memory questions in video classes helped people stay focused.',
+    source: 'Szpunar, Khan and Schacter (2013)',
     href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3631699/',
   },
   {
     title: 'Four balanced strands',
-    body: 'Un curso equilibrado reparte el tiempo entre input (escuchar y leer), enfoque en el idioma (vocabulario y gramática), fluidez y output (hablar y escribir). Por eso tus 40 minutos tienen esos cuatro tipos de bloque.',
+    body: 'A good course splits time into four parts: input (listen and read), language focus (words and grammar), fluency, and output (speak and write). That is why your 40 minutes have these four types of block.',
     source: 'Nation, The Four Strands',
     href: 'https://core.ac.uk/download/357330216.pdf',
   },
   {
     title: 'Spaced repetition',
-    body: 'Repasar con intervalos que crecen funciona mejor que repasar todo junto. El bloque Recall te devuelve cada palabra y cada error a los 1, 3, 7, 14, 30 y 60 días. Las pausas de Breaks usan la misma lógica en ráfagas cortas y opcionales.',
-    source: 'Kim & Webb (2022), meta-análisis',
+    body: 'Review with growing gaps of time. It works better than reviewing everything at once. The Recall block brings back each word and each mistake after 1, 3, 7, 14, 30 and 60 days. Breaks uses the same idea in short, optional practice.',
+    source: 'Kim & Webb (2022), meta-analysis',
     href: 'https://peeref.com/works/24199363',
   },
   {
     title: 'Interleaving',
-    body: 'Mezclar temas al practicar cuesta más en el momento, pero se retiene mejor. En la sesión de repaso de cada semana, el bloque Mixed practice combina la semana con algo de semanas anteriores.',
+    body: 'Mixing topics in practice feels harder, but you remember more. In each weekly review session, the Mixed practice block mixes this week with older weeks.',
     source: 'Pan et al. (2024)',
     href: 'https://sc-pan.github.io/pdf/PRKL_2024.pdf',
   },
   {
     title: 'Fluency through repetition',
-    body: 'Contar lo mismo tres veces con menos tiempo te obliga a hablar más rápido con palabras que ya conoces. Es la técnica 4/3/2, adaptada en el bloque Retell.',
-    source: 'Nation, técnica 4/3/2',
+    body: 'You tell the same story three times, with less time each round. This makes you speak faster with words you already know. This is the 4/3/2 technique. The Retell block uses it.',
+    source: 'Nation, 4/3/2 technique',
     href: 'https://englishonline.tki.org.nz/content/download/7184/40816/file/Paul+Nation%5C%27s+4-3-2.doc',
   },
   {
     title: 'Task first, then language',
-    body: 'Primero lees y entiendes, luego haces una tarea real (un rol, una entrevista) y al final revisas el idioma con la retroalimentación de ChatGPT.',
+    body: 'First you read and understand. Then you do a real task, like a role play or an interview. At the end, you check your language with feedback from ChatGPT.',
     source: 'Willis, Task-Based Learning',
     href: 'https://jalt-publications.org/tlt/articles/2333-task-based-learning-what-kind-adventure',
   },
   {
     title: 'When–then plans',
-    body: 'Decidir de antemano cuándo y dónde harás algo ("cuando termine de cenar, abro la app") aumenta mucho la probabilidad de hacerlo. Lo defines el día 1 y lo revisas en cada sesión de repaso.',
+    body: 'Decide when and where you will do something ("when I finish dinner, I open the app"). This makes you much more likely to do it. You set your plan on day 1. You check it in each review session.',
     source: 'Implementation intentions',
     href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5730820',
   },
   {
     title: 'Park the thought',
-    body: 'Una tarea pendiente sigue "sonando" en tu cabeza hasta que haces un plan para ella. Por eso el botón Park te pide la idea y cuándo la atenderás.',
+    body: 'An unfinished task stays in your head until you make a plan for it. That is why the Park button asks for the idea and when you will do it.',
     source: 'Masicampo & Baumeister (2011)',
     href: 'https://pubmed.ncbi.nlm.nih.gov/21688924/',
   },
   {
     title: 'Fixed timed blocks',
-    body: 'Los bloques con tiempo y descansos definidos reducen la fatiga mejor que decidir sobre la marcha. Tú no decides qué sigue: la app te lleva.',
+    body: 'Timed blocks with set breaks make you less tired than deciding as you go. You do not choose what comes next. The app guides you.',
     source: 'Pomodoro research summary',
     href: 'https://en.wikipedia.org/wiki/Pomodoro_Technique',
   },
   {
     title: 'Phrases you can reuse',
-    body: 'Hablar con fluidez depende mucho de frases que ya traes armadas ("Let me walk you through…", "The trade-off here is…"). Estudiarlas de forma explícita mejoró su uso y la fluidez oral en estudiantes de nivel intermedio. Por eso la página Phrases tiene 150 frases por situación, una frase del día en Today y tarjetas que regresan en Recall.',
-    source: 'Orang et al., formulaic sequences y fluidez oral',
+    body: 'Fluent speakers use many ready-made phrases ("Let me walk you through…", "The trade-off here is…"). Intermediate students who studied these phrases used them more and spoke more fluently. That is why Phrases has 150 phrases by situation. Today shows a phrase of the day, and phrase cards come back in Recall.',
+    source: 'Orang et al., formulaic sequences and oral fluency',
     href: 'https://katalog.lib.cas.cz/KNAV/EdsRecord/edo,181215431',
   },
   {
     title: 'Feedback on your pronunciation',
-    body: 'Un metaanálisis encontró que el reconocimiento de voz ayuda a adultos de nivel intermedio a mejorar su pronunciación, con más efecto en los sonidos individuales que en el ritmo. En Pronunciation dices palabras y frases, Chrome transcribe lo que entendió y te marca lo que no reconoció. Úsalo como práctica, no como calificación.',
+    body: 'A meta-analysis found that speech recognition helps intermediate adults improve their pronunciation. It helps more with single sounds than with rhythm. In Pronunciation, you say words and phrases. Chrome writes what it understood and marks what it did not understand. Use it for practice, not as a grade.',
     source: 'Ngo, Chen & Lai (2024), ReCALL',
     href: 'https://scholar.lib.ntnu.edu.tw/en/publications/the-effectiveness-of-automatic-speech-recognition-in-eslefl-pronu/',
   },
@@ -83,7 +83,7 @@ const PRINCIPLES: { title: string; body: string; source: string; href: string }[
 const HABITS: { title: string; body: string }[] = [
   {
     title: 'Writing about your day',
-    body: 'Escribir un párrafo diario sobre cómo te sentiste y cómo estuvo tu día crea el hábito de producir inglés sobre tu propia vida, que es justo lo que te piden en small talk y entrevistas. El Journal es una herramienta de hábito, no un ejercicio calificado: escribe con honestidad y sin presión; la corrección con ChatGPT es opcional.',
+    body: 'Write a short paragraph every day about how you felt and how your day was. This builds the habit of using English about your own life. You need this for small talk and interviews. The Journal is a habit tool, not a graded exercise. Write honestly and without pressure. Correction with ChatGPT is optional.',
   },
 ];
 
@@ -92,7 +92,7 @@ export function Method() {
     <div className="stack-lg">
       <div className="page-head">
         <h1>Why it works</h1>
-        <p className="es">La rutina está armada con hallazgos de investigación sobre aprendizaje de idiomas, memoria y atención.</p>
+        <p className="help">This routine is based on research about language learning, memory and attention.</p>
       </div>
 
       <div className="panel stack-lg">
@@ -144,7 +144,7 @@ export function Method() {
           >
             <h3>{p.title}</h3>
             <p style={{ marginTop: 4 }}>{p.body}</p>
-            <span className="small faint">Herramienta de hábito, sin fuente académica.</span>
+            <span className="small faint">Habit tool. No research source.</span>
           </motion.div>
         ))}
       </div>

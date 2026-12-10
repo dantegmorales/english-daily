@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { reveal, fadeIn, ease, dur } from '../lib/motion';
-import { setState, useStore, uid, today, addDays, type Card } from '../lib/storage';
+import { setState, useStore, useTranslations, uid, today, addDays, type Card } from '../lib/storage';
 import { deckStats, parseFixes } from '../lib/srs';
 import { nextSession } from '../lib/plan';
 import { TOTAL_SESSIONS } from '../content';
@@ -13,6 +13,7 @@ type Filter = 'all' | 'vocab' | 'fix' | 'custom';
 const boxLabel = (b: number) => (b <= 1 ? 'Learning' : b <= 3 ? 'Familiar' : 'Mastered');
 
 export function Notebook() {
+  const translations = useTranslations();
   const st = useStore((s) => s);
   const stats = deckStats(st);
   const [reviewing, setReviewing] = useState(false);
@@ -97,12 +98,12 @@ export function Notebook() {
     <div className="stack-lg">
       <div className="page-head">
         <h1>Notebook</h1>
-        <p className="es">Tu mazo de repaso, tus correcciones de ChatGPT y las ideas que estacionaste.</p>
+        <p className="help">Your review deck, your ChatGPT corrections and your parked ideas.</p>
       </div>
 
       <div className="panel stack">
         <h2>Review now</h2>
-        <p className="es">Útil los domingos o cuando te sobren 5 minutos. Repasar lo que ya toca no adelanta el plan, pero fija la memoria.</p>
+        <p className="help">Good for Sundays or when you have 5 free minutes. It does not move your plan forward, but it helps you remember.</p>
         <AnimatePresence mode="wait" initial={false}>
           {reviewing ? (
             <motion.div key="deck" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
@@ -134,7 +135,7 @@ export function Notebook() {
       <div className="two-col">
         <div className="panel stack">
           <h2>Add your own card</h2>
-          <p className="es">Para palabras que encuentres en tu trabajo o en documentación.</p>
+          <p className="help">For words you find at work or in documentation.</p>
           <label className="field">
             <span>Definition or wrong sentence</span>
             <input type="text" value={front} onChange={(e) => setFront(e.target.value)} />
@@ -144,7 +145,7 @@ export function Notebook() {
             <input type="text" value={back} onChange={(e) => setBack(e.target.value)} />
           </label>
           <label className="field">
-            <span>Spanish (optional)</span>
+            <span>Spanish translation (optional)</span>
             <input type="text" value={es} onChange={(e) => setEs(e.target.value)} />
           </label>
           <div className="row">
@@ -156,7 +157,7 @@ export function Notebook() {
 
         <div className="panel stack">
           <h2>Paste fixes from ChatGPT</h2>
-          <p className="es">Pega las líneas ❌ … → ✅ … de cualquier conversación; cada una se vuelve una tarjeta.</p>
+          <p className="help">Paste the ❌ … → ✅ … lines from any conversation. Each line becomes a card.</p>
           <textarea value={fixText} onChange={(e) => setFixText(e.target.value)} placeholder={'❌ I am agree → ✅ I agree'} style={{ minHeight: 150 }} />
           <div className="row">
             <button className="btn" onClick={addFixes} disabled={!fixText.trim()}>
@@ -204,7 +205,7 @@ export function Notebook() {
                 >
                   <td>
                     <b>{c.back}</b>
-                    {c.es && <div className="es">{c.es}</div>}
+                    {c.es && translations && <div className="translation">{c.es}</div>}
                   </td>
                   <td className="muted">{c.front}</td>
                   <td className="small">{boxLabel(c.box)}</td>
@@ -233,7 +234,7 @@ export function Notebook() {
             </button>
           )}
         </div>
-        <p className="es">Las ideas que estacionaste con ⌥P durante las sesiones.</p>
+        <p className="help">The ideas you parked with ⌥P during sessions.</p>
         {st.parked.length ? (
           <div className="list">
             <AnimatePresence initial={false}>

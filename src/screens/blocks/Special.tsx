@@ -44,8 +44,8 @@ export function Intro({ done }: BlockProps) {
         <p style={{ fontSize: 19 }}>
           Every evening, Monday to Saturday, you follow the same 40-minute routine. The app tells you what to do, in order, with a timer. You only need to press Enter.
         </p>
-        <p className="es">
-          Cada sesión tiene bloques con tiempo: repaso, palabras nuevas, lectura, gramática, fluidez, conversación con ChatGPT y escritura. Cada semana incluye una sesión de inglés para inteligencia artificial y termina con una sesión de repaso y entrevista simulada. El domingo descansas.
+        <p className="help">
+          Each session has timed blocks: review, new words, reading, grammar, fluency, a ChatGPT conversation and writing. Each week has one AI English session. It ends with a review session and a mock interview. Sunday is a rest day.
         </p>
       </div>
       <div className="panel stack">
@@ -64,7 +64,7 @@ export function Intro({ done }: BlockProps) {
         <span>Your when–then plan (connect it to something you already do every evening)</span>
         <input type="text" value={intention} onChange={(e) => setIntention(e.target.value)} />
       </label>
-      <p className="es">Ejemplo: “Cuando termine de cenar, abro English Daily y presiono Start.” Un disparador fijo es lo que convierte la práctica en hábito.</p>
+      <p className="help">Example: “When I finish dinner, I open English Daily and press Start.” A fixed trigger turns practice into a habit.</p>
       <Next onNext={save} label="Start the placement test" />
     </div>
   );
@@ -101,7 +101,7 @@ export function Placement({ n, step, update, done }: BlockProps) {
             <span className="badge">Rough level: <b style={{ color: 'var(--ink)' }}>{bandFor(score)}</b></span>
           </div>
           {first && <p className="muted">On day 1 you had {first[0]} of {first[1]}.</p>}
-          <p className="es">Es una estimación rápida de gramática, vocabulario y lectura. La evaluación oral y escrita con ChatGPT completa la foto.</p>
+          <p className="help">This is a quick check of grammar, vocabulary and reading. The speaking and writing test with ChatGPT gives the full picture.</p>
         </motion.div>
         {wrong.length > 0 && (
           <div className="stack">
@@ -125,7 +125,7 @@ export function Placement({ n, step, update, done }: BlockProps) {
   return (
     <div className="stack-lg">
       <Dots total={qs.length} current={idx} showScore={false} results={qs.map((x) => (answers[x.id] === undefined ? undefined : true))} />
-      <p className="es">Sin presión: si no sabes, elige la que te parezca mejor. No verás la respuesta hasta el final.</p>
+      <p className="help">No pressure. If you do not know, choose your best guess. You will see the answers at the end.</p>
       {isText && (
         <div className="reading inset" style={{ fontSize: 17 }}>
           {DIAGNOSTIC.reading.map((p, i) => (
@@ -210,7 +210,7 @@ export function Celebrate({ done }: BlockProps) {
           ))}
         </motion.tbody>
       </table>
-      <p className="es">Compara también el nivel CEFR que te dio ChatGPT el día 1 con el de hoy. Sigue repasando tu mazo: lo que no se repasa, se olvida.</p>
+      <p className="help">Also compare your CEFR level from ChatGPT on day 1 with today. Keep reviewing your cards. If you do not review, you forget.</p>
       <button className="btn" onClick={exportBackup} style={{ alignSelf: 'start' }}>
         <Icon name="download" /> Download a backup of everything
       </button>

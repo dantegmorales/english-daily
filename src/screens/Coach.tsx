@@ -15,8 +15,8 @@ export function Coach() {
     <div className="stack-lg">
       <div className="page-head">
         <h1>ChatGPT coach</h1>
-        <p className="es">
-          Sin API, tu ChatGPT Plus hace de evaluador dentro de un Proyecto: le das instrucciones fijas una vez, y cada día pegas el prompt que te da la app. Así no gastas tokens de API ni dependes de un servidor.
+        <p className="help">
+          No API needed. Your ChatGPT Plus checks your English inside a Project. You give it the instructions one time. Each day, you paste the prompt from the app. You do not pay for API tokens or need a server.
         </p>
       </div>
 
@@ -31,7 +31,7 @@ export function Coach() {
 
       <div className="panel stack">
         <h2>How the loop works</h2>
-        <p className="es">Cada sesión cierra el ciclo práctica → corrección → repaso.</p>
+        <p className="help">Each session completes the cycle: practice → correction → review.</p>
         <motion.ol className="steps" variants={stagger(0.06)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>
           <motion.li variants={fadeUp}>Copy the exercise prompt and open your English Coach project with one button.</motion.li>
           <motion.li variants={fadeUp}>Paste it in a chat in the project, then talk in voice mode or send your text.</motion.li>
@@ -43,7 +43,7 @@ export function Coach() {
 
       <div className="panel stack">
         <h2>Extra prompts</h2>
-        <p className="es">Para cuando te sobre tiempo o quieras practicar más allá de la sesión.</p>
+        <p className="help">Use these when you have extra time or want more practice.</p>
         <div className="list">
           {EXTRA_PROMPTS.map((p) => {
             const text = p.text.includes('{{WORDS}}') ? p.text.replace('{{WORDS}}', weekVocab(n)) : p.text;
@@ -51,7 +51,7 @@ export function Coach() {
               <div className="list-row" key={p.title}>
                 <div className="grow">
                   <b>{p.title}</b>
-                  <p className="es">{p.es}</p>
+                  <p className="help">{p.help}</p>
                 </div>
                 <CopyButton text={text} className="btn sm" />
               </div>

@@ -177,7 +177,7 @@ export function Scale({ value, onChange, max = 5, label }: { value?: number; onC
 }
 
 export function Es({ children }: { children: ReactNode }) {
-  return <p className="es">{children}</p>;
+  return <p className="help">{children}</p>;
 }
 
 /* ---------- Icons (SF Symbols-like, 1.6 stroke) ---------- */

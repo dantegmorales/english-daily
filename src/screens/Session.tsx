@@ -173,7 +173,7 @@ export function Session({ onExit }: { onExit: () => void }) {
                   </span>
                 </div>
                 <h1>{block.title}</h1>
-                <p className="es">{resumePoint(active).cue}</p>
+                <p className="help">{resumePoint(active).cue}</p>
               </div>
               <AnimatePresence initial={false}>
                 {remaining < 0 && (
@@ -245,7 +245,7 @@ function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () 
       <motion.div className="block-head" style={{ marginBottom: 0 }} variants={fadeUp}>
         <div className="step">Session {n} complete</div>
         <h1>{minutes > 0 ? `Nice work. That's ${minutes} minute${minutes === 1 ? '' : 's'} of English.` : 'Nice work.'}</h1>
-        <p className="es">Plan: {totalPlanned} min. Lo importante no es la perfección, es volver mañana.</p>
+        <p className="help">Plan: {totalPlanned} min. You do not need to be perfect. Just come back tomorrow.</p>
       </motion.div>
 
       {(scores.length > 0 || rec.speakScore || rec.writeScore) ? (
@@ -296,7 +296,7 @@ function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () 
       {open.length > 0 && (
         <motion.div className="panel stack" variants={fadeUp}>
           <h3>Parked thoughts</h3>
-          <p className="es">Ahora sí: decide qué hacer con cada idea que estacionaste.</p>
+          <p className="help">Now decide what to do with each idea you parked.</p>
           <div className="list">
             {open.map((p) => (
               <div className="list-row" key={p.id}>

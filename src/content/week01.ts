@@ -30,10 +30,10 @@ V: environment variable | variable de entorno | a value outside the code, like a
 V: to listen on | escuchar en (un puerto) | to wait for requests on a network port | The server listens on port 3000.
 V: deprecated | obsoleto, en desuso | still available but not recommended, because it will be removed | This endpoint is deprecated; use /v2/users instead.
 V: troubleshooting | solución de problemas | finding and fixing the cause of a problem | The troubleshooting section saved me an hour.
-ERR: The server {listen|listens} on port 3000 by default. // 3ª persona singular: listens
-ERR: Right now I {write|am writing} the installation section. // "right now" pide presente continuo
-ERR: This project {is depending|depends} on Node.js 20. // depend es verbo de estado: no se usa en continuo
-ERR: {Is|It is} important to read the prerequisites first. // en inglés el sujeto "it" es obligatorio
+ERR: The server {listen|listens} on port 3000 by default. // He, she, it: add -s → listens
+ERR: Right now I {write|am writing} the installation section. // "Right now" → use am/is/are + -ing
+ERR: This project {is depending|depends} on Node.js 20. // "Depend" does not use -ing: say depends
+ERR: {Is|It is} important to read the prerequisites first. // English needs a subject: say "It is"
 GAP: The README ___ how to install the app. = explains, shows, describes | explain
 GAP: Please be quiet. I ___ the docs at the moment. = am reading | read
 GAP: This script ___ a test user every time you run it. = creates | create
@@ -61,10 +61,10 @@ V: resource | recurso | a type of data that an API exposes, like users or orders
 V: endpoint | endpoint (ruta de la API) | a URL where a client can access a resource | The /users endpoint returns all the users.
 V: status code | código de estado | a number in the response that says if the request worked | The status code 201 means "created".
 V: body | cuerpo (de la petición o respuesta) | the main content of a request or response, often JSON | The response body contains the new user.
-ERR: The client {send|sends} a request to the server. // 3ª persona singular: sends
-ERR: The server {is answering|answers} with a status code and a body. // hecho general → presente simple
-ERR: Can you {explain me|explain to me} how this endpoint works? // explain + to + persona
-ERR: A REST API {organize|organizes} data into resources. // 3ª persona singular: organizes
+ERR: The client {send|sends} a request to the server. // He, she, it: add -s → sends
+ERR: The server {is answering|answers} with a status code and a body. // General fact → use the simple present
+ERR: Can you {explain me|explain to me} how this endpoint works? // Say "explain to me", not "explain me"
+ERR: A REST API {organize|organizes} data into resources. // He, she, it: add -s → organizes
 GAP: GET ___ data, and POST creates data. = reads, gets, retrieves, fetches | read
 GAP: Look! The frontend ___ the endpoint right now, and it works. = is calling | call
 GAP: A 500 code ___ that something failed on the server. = means | mean
@@ -92,10 +92,10 @@ V: to merge | fusionar, integrar | to combine the changes of one branch into ano
 V: pull request | solicitud de integración (PR) | a request to review changes and merge them into another branch | I opened a pull request this morning.
 V: merge conflict | conflicto de fusión | when Git cannot combine two changes to the same lines | I spent an hour fixing a merge conflict.
 V: approval | aprobación | when a reviewer says the changes are OK | The PR needs one more approval.
-ERR: Every commit {have|has} a message that describes it. // every + singular → has
-ERR: This week we {try|are trying} a new rule for pull requests. // "this week" (situación temporal) → continuo
-ERR: I {made|asked} a question in the pull request. // en inglés se dice "ask a question", no "make a question"
-ERR: Git {don't|doesn't} merge the branches when there is a conflict. // 3ª persona: doesn't
+ERR: Every commit {have|has} a message that describes it. // "Every" + one thing → has
+ERR: This week we {try|are trying} a new rule for pull requests. // "This week" (for now) → use are + -ing
+ERR: I {made|asked} a question in the pull request. // Say "ask a question", not "make a question"
+ERR: Git {don't|doesn't} merge the branches when there is a conflict. // He, she, it: use doesn't
 GAP: My teammate ___ my pull request right now. = is reviewing | review
 GAP: Git ___ the history of your code. = saves, stores, keeps, tracks, records | save
 GAP: We usually ___ two approvals before we merge. = need, require, get | need
@@ -121,10 +121,10 @@ V: accent | acento | the way people from a place pronounce a language | Some acc
 V: to focus on | concentrarse en | to give all your attention to one thing | I focus on one task at a time.
 V: to turn off | apagar, desactivar | to stop a device or a function | I turn off notifications when I code.
 V: these days | estos días, últimamente | in the present period, not forever | These days I'm learning NestJS.
-ERR: Marco {work|works} remotely for a company in Texas. // 3ª persona: works
-ERR: The meeting {is taking|takes} fifteen minutes every day. // rutina → presente simple
-ERR: People in the meeting {is|are} very friendly. // "people" es plural
-ERR: He {is agree|agrees} with his manager about the new process. // "agree" es verbo: I agree (no "I am agree")
+ERR: Marco {work|works} remotely for a company in Texas. // He, she, it: add -s → works
+ERR: The meeting {is taking|takes} fifteen minutes every day. // Every day (routine) → use the simple present
+ERR: People in the meeting {is|are} very friendly. // "People" is plural → are
+ERR: He {is agree|agrees} with his manager about the new process. // "Agree" is a verb: say "I agree", not "I am agree"
 GAP: Marco usually ___ coffee before the meeting. = makes | make
 GAP: These days his team ___ a new payment service. = is building | build
 GAP: What time ___ your workday usually start? = does | do
@@ -153,10 +153,10 @@ V: training data | datos de entrenamiento | the examples a model learns from | T
 V: to predict | predecir | to say what will probably happen or come next | The model predicts the next word in the sentence.
 V: parameter | parámetro | a number inside a model that changes during training | Modern models have billions of parameters.
 V: to summarize | resumir | to say the main ideas of something in a few words | The feature summarizes long tickets in three lines.
-ERR: The model {predict|predicts} the next piece of text. // 3ª persona singular: predicts
-ERR: Right now we {test|are testing} a new AI feature. // "right now" pide presente continuo
-ERR: An LLM {is knowing|knows} only what its training data contains. // know es verbo de estado: no se usa en continuo
-ERR: {Is|It is} not a person; it is a program. // en inglés el sujeto "it" es obligatorio
+ERR: The model {predict|predicts} the next piece of text. // He, she, it: add -s → predicts
+ERR: Right now we {test|are testing} a new AI feature. // "Right now" → use am/is/are + -ing
+ERR: An LLM {is knowing|knows} only what its training data contains. // "Know" does not use -ing: say knows
+ERR: {Is|It is} not a person; it is a program. // English needs a subject: say "It is"
 GAP: A model ___ patterns from many examples. = learns | learn
 GAP: These days my team ___ an LLM to our support app. = is adding, is integrating | add
 GAP: Why ___ the model make mistakes sometimes? = does | do

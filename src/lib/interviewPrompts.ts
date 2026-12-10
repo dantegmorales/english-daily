@@ -60,7 +60,7 @@ export function tailorPrompt(posting: string, stories: Story[]): string {
     '1. QUESTIONS: the 8 interview questions they are most likely to ask me for this role (mix behavioral and technical, based on the posting).',
     '2. STORIES: for each behavioral question, which of my stories (list below) I should use, and one sentence on what to emphasize.',
     '3. TELL ME ABOUT YOURSELF: a tailored answer of 60–90 seconds (150–200 words) for this role, written for me to say out loud.',
-    '4. KEY WORDS: the 5 most important words or phrases from the posting, each with its meaning in Spanish and an example sentence.',
+    '4. KEY WORDS: the 5 most important words or phrases from the posting, each with its meaning in very simple English and an example sentence.',
     '5. MY QUESTIONS: 3 smart questions I can ask the interviewer about this role.',
     'Be honest: if the posting asks for something I probably do not have, tell me how to talk about it.',
     '',

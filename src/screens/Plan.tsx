@@ -144,7 +144,7 @@ export function Plan() {
     <div className="stack-lg">
       <div className="page-head">
         <h1>Your 13-week plan</h1>
-        <p className="es">{TOTAL_SESSIONS} sesiones de lunes a sábado: cada semana tiene 5 lecciones, 1 de inteligencia artificial y 1 de repaso. Avanzas por sesión, no por fecha: si faltas un día, sigues con la siguiente.</p>
+        <p className="help">{TOTAL_SESSIONS} sessions, Monday to Saturday. Each week has 5 lessons, 1 AI session and 1 review session. You move by session, not by date. If you miss a day, just do the next one.</p>
       </div>
       <div>
         {WEEKS.map((w) => {
@@ -162,7 +162,6 @@ export function Plan() {
               <div className="stack" style={{ gap: 4 }}>
                 <span className="small faint">Week {w.n}</span>
                 <h3>{w.theme}</h3>
-                <p className="es">{w.themeEs}</p>
                 <p className="small muted">{w.grammar}</p>
               </div>
               <div>

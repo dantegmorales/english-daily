@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MAX_REVIEW_TEXT, type NaturalPhrasing, type ReviewCorrection, type ReviewRequest, type ReviewResult, type WritingAnalysis } from '../lib/claudeReview';
+import { MAX_REVIEW_TEXT, type NaturalPhrasing, type RetellAnalysis, type ReviewCorrection, type ReviewRequest, type ReviewResult, type WritingAnalysis } from '../lib/claudeReview';
 import { fixToCard } from '../lib/srs';
 import { setState, useStore } from '../lib/storage';
 import { speak } from '../lib/speech';
@@ -107,6 +107,39 @@ function Analysis({ analysis, session }: { analysis: WritingAnalysis; session: n
   );
 }
 
+function RetellView({ retell }: { retell: RetellAnalysis }) {
+  const [showModel, setShowModel] = useState(false);
+  return (
+    <div className="stack" aria-label="Retell feedback">
+      {retell.covered.length > 0 && (
+        <PracticeCard className="inset stack" aria-label="Ideas you included">
+          <p><strong>Ideas you included</strong></p>
+          <ul className="stack" style={{ margin: 0, paddingLeft: 20 }}>{retell.covered.map((idea) => <li key={idea}>{idea}</li>)}</ul>
+        </PracticeCard>
+      )}
+      {retell.missing.length > 0 ? (
+        <PracticeCard className="inset stack" aria-label="Ideas to add next time">
+          <p><strong>Add next time</strong></p>
+          <ul className="stack" style={{ margin: 0, paddingLeft: 20 }}>{retell.missing.map((idea) => <li key={idea}>{idea}</li>)}</ul>
+        </PracticeCard>
+      ) : <p className="feedback ok">You included all the main ideas.</p>}
+      {retell.fluency && <p><strong>Your rounds</strong> · {retell.fluency}</p>}
+      {retell.model && (showModel ? (
+        <div className="inset stack" aria-live="polite">
+          <p className="small faint">A short model retell</p>
+          <p style={{ fontFamily: 'var(--font-read)', fontSize: 17 }}>{retell.model}</p>
+          <div className="row">
+            <PracticeButton className="sm" onClick={() => speak(retell.model)}><Icon name="speaker" /> Listen</PracticeButton>
+            <span className="small muted">Listen, then say it once in your own words.</span>
+          </div>
+        </div>
+      ) : (
+        <div className="row"><PracticeButton className="sm ghost" onClick={() => setShowModel(true)}>Show a model retell</PracticeButton></div>
+      ))}
+    </div>
+  );
+}
+
 export function ClaudeReview({ request, session, selection = false }: {
   request: ReviewRequest;
   session: number;
@@ -115,7 +148,8 @@ export function ClaudeReview({ request, session, selection = false }: {
   const [result, setResult] = useState<{ draft: string; review: ReviewResult }>();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const speaking = request.kind === 'speaking';
+  const retell = request.kind === 'retell';
+  const speaking = request.kind === 'speaking' || retell;
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
 
@@ -167,24 +201,25 @@ export function ClaudeReview({ request, session, selection = false }: {
     <div className="stack">
       <div className="row">
         <PracticeButton className="primary" disabled={!draft || tooLong || loading || alreadyReviewed} onClick={() => void review()}>
-          {speaking ? 'Get a speaking hint' : 'Review with Claude'}
+          {retell ? 'Get retell feedback' : speaking ? 'Get a speaking hint' : 'Review with Claude'}
         </PracticeButton>
         <span className="small muted">
           {request.kind === 'journal'
             ? selection ? 'Sends the selected text to Claude.' : 'Select a passage to review just that part. Otherwise, this sends the whole entry.'
-            : speaking ? 'Sends your answer and the task to Claude.' : 'Sends your draft and the writing task to Claude.'}
+            : retell ? 'Sends your rounds and the text to Claude.' : speaking ? 'Sends your answer and the task to Claude.' : 'Sends your draft and the writing task to Claude.'}
         </span>
       </div>
       {tooLong && <p className="small muted">Choose up to 3,000 characters to review.</p>}
-      {loading && <p className="small muted" role="status">{speaking ? 'Reviewing your answer…' : 'Analyzing your writing. This can take up to a minute…'}</p>}
+      {loading && <p className="small muted" role="status">{retell ? 'Comparing your rounds with the text…' : speaking ? 'Reviewing your answer…' : 'Analyzing your writing. This can take up to a minute…'}</p>}
       {error && <p className="feedback no" role="alert">{error}</p>}
       {result && (
         <div className="stack" aria-label="Claude review">
           {!alreadyReviewed && <p className="small muted">These hints are for the text you sent.</p>}
+          {result.review.retell && <RetellView retell={result.review.retell} />}
           {result.review.analysis && <Analysis analysis={result.review.analysis} session={session} />}
-          {result.review.analysis && result.review.corrections.length > 0 && <p><strong>Fix</strong></p>}
+          {(result.review.analysis || result.review.retell) && result.review.corrections.length > 0 && <p><strong>Fix</strong></p>}
           {result.review.corrections.length === 0
-            ? <p className="feedback ok" role="status">{speaking ? 'Claude found no clear issue in your answer.' : 'Claude didn’t flag any errors in the text you sent.'}</p>
+            ? retell ? null : <p className="feedback ok" role="status">{speaking ? 'Claude found no clear issue in your answer.' : 'Claude didn’t flag any errors in the text you sent.'}</p>
             : result.review.corrections.map((item) => <Correction key={item.original} item={item} session={session} speaking={speaking} />)}
         </div>
       )}

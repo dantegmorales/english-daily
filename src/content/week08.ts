@@ -19,10 +19,10 @@ V: user story | historia de usuario | a short description of a need from the use
 V: to estimate | estimar | to guess the size, cost or time of something | We estimated the story at 5 points.
 V: velocity | velocidad (del equipo) | how much work a team usually completes in a sprint | Our velocity is about 30 points.
 V: to commit to | comprometerse a | to promise to do something | We committed to 28 points.
-ERR: This sprint we {will going to|are going to} launch saved cards. // "going to" se forma con el verbo be (are going to), nunca con "will"
-ERR: The team is not going to {promising|promise} 50 points. // going to + verbo base
-ERR: Don't worry, I {check|will check} it right now. // ofrecimiento o decisión en el momento → will (en español decimos "lo reviso", pero en inglés el presente simple no sirve aquí)
-ERR: The team committed to {deliver|delivering} three stories. // commit to + -ing (aquí "to" es preposición)
+ERR: This sprint we {will going to|are going to} launch saved cards. // Use be with going to: "are going to". Never "will".
+ERR: The team is not going to {promising|promise} 50 points. // After going to, use the base verb: promise
+ERR: Don't worry, I {check|will check} it right now. // Deciding or offering now → use will: "I will check"
+ERR: The team committed to {deliver|delivering} three stories. // Commit to + -ing → delivering
 GAP: Next sprint we ___ to work on the payments module. = are going | go (going to)
 GAP: OK, I ___ write the tests for that story. = will | will
 GAP: We ___ the sprint review on Friday at 10. = are having, have, will have, are going to have | have
@@ -50,10 +50,10 @@ V: stakeholder | parte interesada | a person who is affected by or interested in
 V: churn | tasa de abandono | the number of customers who stop using a product | Our goal is to reduce churn.
 V: accurate | preciso, exacto | correct and true in every detail | Give an accurate estimate.
 V: pushback | resistencia, objeciones | disagreement or opposition to an idea | Expect some pushback from sales.
-ERR: Next quarter we {will to start|are going to start} the mobile app. // going to + verbo / will + verbo (sin "to")
-ERR: We are planning {launching|to launch} the app in Q1. // plan + to + verbo
-ERR: The roadmap {is going to changes|is going to change} as we learn. // going to + verbo base
-ERR: We expect {starting|to start} beta testing in March. // expect + to + verbo
+ERR: Next quarter we {will to start|are going to start} the mobile app. // Say "going to start" or "will start". No "to" after will.
+ERR: We are planning {launching|to launch} the app in Q1. // Plan + to + verb → plan to launch
+ERR: The roadmap {is going to changes|is going to change} as we learn. // After going to, use the base verb: change
+ERR: We expect {starting|to start} beta testing in March. // Expect + to + verb → expect to start
 GAP: In Q2 we ___ going to focus on performance. = are | be
 GAP: We ___ the new dashboard to the board on Monday. = are presenting, will present, are going to present | present
 GAP: We expect ___ the beta in March. = to start, to launch | start
@@ -81,10 +81,10 @@ V: tempting | tentador | something you want to do, even if it isn't a good idea 
 V: proxy | proxy, intermediario | a server that receives requests and forwards them to another server | The proxy decides where each request goes.
 V: to shrink | encogerse, reducirse | to become smaller | The old system shrinks over time.
 V: reversible | reversible | that can be undone | Plan the migration in reversible steps.
-ERR: We {are going to built|are going to build} the new service in NestJS. // going to + verbo base
-ERR: If something goes wrong, we {can be able to|will be able to} switch back. // can + be able to no se combinan
+ERR: We {are going to built|are going to build} the new service in NestJS. // After going to, use the base verb: build
+ERR: If something goes wrong, we {can be able to|will be able to} switch back. // Do not use can with be able to. Say "will be able to".
 ERR: Big rewrites take {more long|longer} than expected. // long → longer
-ERR: The old system {keep|keeps} changing while we build the new one. // 3ª persona singular: keeps
+ERR: The old system {keep|keeps} changing while we build the new one. // He, she, it: add -s → keeps
 GAP: First we ___ going to write characterization tests. = are | be
 GAP: The proxy ___ each request to the old or the new system. = sends, forwards, routes | send
 GAP: After the migration, we ___ be able to switch off the old app. = will | will
@@ -112,10 +112,10 @@ V: landlord | arrendador, casero (dueño del depa) | the owner of a home that yo
 V: paperwork | trámites, papeleo | the documents you need to complete | The paperwork took two months.
 V: appointment | cita | a meeting at a fixed time, often official or medical | I have an appointment at the consulate.
 V: neighborhood | colonia, barrio | an area of a city | Which neighborhood do you recommend?
-ERR: Next month Valeria {will moving|is moving} to Madrid. // plan ya organizado → presente continuo (is moving); "will" va con verbo base (will move), nunca con -ing
-ERR: She {will to stay|is going to stay} in a short-term rental. // will/going to + verbo (sin "to" después de will)
-ERR: Next week she {has a date|has an appointment} at the consulate. // cita oficial o médica = appointment (date = romántica)
-ERR: I think the first weeks {are going be|will be} hard. // predicción/opinión → will be (going to be también, pero con "to")
+ERR: Next month Valeria {will moving|is moving} to Madrid. // A fixed plan → is + -ing: "is moving". Never "will moving".
+ERR: She {will to stay|is going to stay} in a short-term rental. // No "to" after will. Say "is going to stay".
+ERR: Next week she {has a date|has an appointment} at the consulate. // Doctor or office visit = appointment. Date = romantic.
+ERR: I think the first weeks {are going be|will be} hard. // Opinion about the future → will be
 GAP: The landlord ___ meeting her at the apartment. = is | be
 GAP: She ___ going to join a running club. = is | be
 GAP: She promises she ___ come back for Christmas. = will | will
@@ -143,10 +143,10 @@ V: end-to-end | de extremo a extremo (E2E) | testing the whole app like a real u
 V: fragile | frágil | easy to break | E2E tests are more fragile than unit tests.
 V: weight | peso, importancia | how important something is compared to other things | The trophy puts more weight on integration tests.
 V: suite | suite, conjunto (de pruebas) | a group of tests that run together | The test suite takes four minutes.
-ERR: Next sprint we {adding|are adding} E2E tests for checkout. // presente continuo para planes: are + -ing (no omitas el verbo be)
-ERR: Integration tests check that several parts {works|work} together. // "parts" es plural → work
+ERR: Next sprint we {adding|are adding} E2E tests for checkout. // Plans: are + -ing. Do not forget "are".
+ERR: Integration tests check that several parts {works|work} together. // "Parts" is plural → work (no -s)
 ERR: E2E tests are {more slow|slower} than unit tests. // slow → slower
-ERR: I {will to write|will write} a test for this bug. // will + verbo base
+ERR: I {will to write|will write} a test for this bug. // After will, use the base verb: will write
 GAP: Next sprint we ___ going to test the checkout flow. = are | be
 GAP: Don't worry, I ___ add a test for this bug now. = will, 'll | will
 GAP: E2E tests ___ a real user in a browser. = simulate | simulate
@@ -175,10 +175,10 @@ V: chunk | fragmento | a small piece of a larger document | Each chunk has about
 V: embedding | embedding (vector semántico) | a list of numbers that represents the meaning of a text | Similar sentences have similar embeddings.
 V: vector database | base de datos vectorial | a database that stores embeddings and finds the most similar ones quickly | We use pgvector as our vector database.
 V: semantic search | búsqueda semántica | a search that finds results by meaning, not by exact words | Semantic search found the answer even with different words.
-ERR: Next quarter we {going to build|are going to build} an assistant. // going to necesita el verbo be: we are going to
-ERR: Don't worry, {I'm going to write|I'll write} the script now. // decisión o promesa en el momento → will
-ERR: We {present|are presenting} the plan on Monday. // plan con fecha y hora → presente continuo
-ERR: The model {will answers|will answer} from our knowledge base. // will + verbo base, sin -s
+ERR: Next quarter we {going to build|are going to build} an assistant. // Going to needs be: "we are going to"
+ERR: Don't worry, {I'm going to write|I'll write} the script now. // Deciding or promising now → use will: "I'll write"
+ERR: We {present|are presenting} the plan on Monday. // A plan with a day and time → are + -ing
+ERR: The model {will answers|will answer} from our knowledge base. // After will, use the base verb, no -s: answer
 GAP: Next quarter we ___ an internal assistant. = are going to build, are going to create | build (plan)
 GAP: Nobody has tested the search yet? OK, I ___ it now. = will test, will do, 'll test | test (decision now)
 GAP: We ___ the prototype the day after the meeting. = are starting, are going to start | start (arrangement)

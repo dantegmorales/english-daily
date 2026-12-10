@@ -38,4 +38,4 @@ export function addScore(r: SessionRecord, key: ScoreKey, correct: boolean, id?:
   };
 }
 
-export const showSpanish = () => getState().settings.showSpanish;
+export const showTranslations = () => getState().settings.showTranslations;

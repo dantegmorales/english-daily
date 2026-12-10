@@ -15,7 +15,7 @@ export function CoachSetup() {
           <div className="stack" style={{ gap: 6 }}>
             <b>Create a project</b>
             <span className="muted">In ChatGPT, open the sidebar and choose “New project”. Name it “{PROJECT_NAME}”.</span>
-            <span className="es">Proyectos están incluidos en ChatGPT Plus. Las instrucciones del proyecto solo aplican dentro de él.</span>
+            <span className="help">Projects are part of ChatGPT Plus. Project instructions only work inside that project.</span>
           </div>
         </motion.li>
         <motion.li variants={fadeUp}>
@@ -54,7 +54,7 @@ export function CoachSetup() {
             <span className="muted">
               Each Speak, Write or interview block gives you a prompt that starts with a tag like [ROLEPLAY] or [EVALUATE]. Paste it in a new chat inside the project. For speaking, send the prompt first and then switch to voice mode in that same chat.
             </span>
-            <span className="es">Al terminar, di “feedback”: ChatGPT te da SCORE y líneas ❌ → ✅ que pegas en la app para que se vuelvan tarjetas de repaso.</span>
+            <span className="help">When you finish, say “feedback”. ChatGPT gives you a SCORE and ❌ → ✅ lines. Paste them in the app. They become review cards.</span>
           </div>
         </motion.li>
       </motion.ol>
