@@ -166,7 +166,7 @@ export function Progress() {
 
       <motion.div className="panel stack" {...inView}>
         <h2>Placement test</h2>
-        <p className="es">La misma prueba el día 1 y el día 78, para comparar con justicia.</p>
+        <p className="es">La misma prueba en la sesión 1 y en la sesión final, para comparar con justicia.</p>
         <div className="two-col">
           <div className="stat">
             <div className="v">{p1 ? `${p1[0]} / ${p1[1]}` : '—'}</div>
@@ -174,7 +174,7 @@ export function Progress() {
           </div>
           <div className="stat">
             <div className="v">{pF ? `${pF[0]} / ${pF[1]}` : '—'}</div>
-            <div className="l">Final{pF ? `, rough level ${bandFor(pF[0])}` : ': session 78'}</div>
+            <div className="l">Final{pF ? `, rough level ${bandFor(pF[0])}` : `: session ${TOTAL_SESSIONS}`}</div>
           </div>
         </div>
       </motion.div>

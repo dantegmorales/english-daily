@@ -21,7 +21,7 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
       const question = lesson.questions.findIndex(({ id }) => id === item.id) + 1;
       return { label: `Lectura · pregunta ${question} de ${lesson.questions.length}`, cue: 'Responde o revisa tu respuesta guardada.' };
     }
-    case 'words': return { label: `Vocabulario · palabra ${Math.min(index('wordPosition') + 1, lesson.vocab.length)} de ${lesson.vocab.length}`, cue: 'Escucha la palabra y comprueba qué significa.' };
+    case 'words': return { label: `Vocabulario · palabra ${Math.min(index('wordPosition') + 1, lesson.vocab.length)} de ${lesson.vocab.length}`, cue: 'Recuerda qué significa cada palabra de la lectura y compara.' };
     case 'placement':
     case 'focus':
     case 'mixed': return { label: `${block.title} · ejercicio ${index('idx') + 1}`, cue: 'Retoma el ejercicio que dejaste abierto.' };

@@ -19,5 +19,5 @@ const all = [diagnostic, w01, w02, w03, w04, w05, w06, w07, w08, w09, w10, w11, 
 
 export const SESSIONS: Record<number, SessionContent> = Object.fromEntries(all.map((s) => [s.n, s]));
 export const DIAGNOSTIC = SESSIONS[1];
-export { WEEKS, weekOf, dayIndexOf, isSaturday, DAY_NAMES, TOTAL_SESSIONS } from './weeks';
+export { WEEKS, weekOf, dayIndexOf, firstOfWeek, isSaturday, isAiDay, DAY_NAMES, TOTAL_SESSIONS, SESSIONS_PER_WEEK } from './weeks';
 export type * from './types';

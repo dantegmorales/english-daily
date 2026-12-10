@@ -1,5 +1,5 @@
 export default String.raw`
-## S13 | Changelogs and release notes | tech
+## S15 | Changelogs and release notes | tech
 READ:
 Every time a team releases a new version of a product, users want to know what changed. That is the job of a changelog: a file, usually called CHANGELOG.md, that lists the changes in each version, with the newest version at the top.
 
@@ -30,7 +30,7 @@ GAP: The team ___ version 3.0 last month. = released, published, launched, shipp
 SPEAK: roleplay | Laura, the team lead, running the daily standup | a developer reporting on yesterday's work | Laura asks what you did yesterday, what you have finished this week and what you will do today. Yesterday you fixed a bug in the checkout page and reviewed two pull requests. This week you have also updated the changelog. | Use the past simple for yesterday and the present perfect for this week's results; answer Laura's follow-up questions with details.
 WRITE: Write 4–5 lines of a changelog for a new version of an app you know. Use the categories Added, Changed and Fixed. => Version 1.3.0. Added: users can now export their tasks as a CSV file. Added: dark mode. Changed: the dashboard loads faster because we added pagination. Fixed: the app crashed when the task title was empty.
 
-## S14 | React hooks: useState and useEffect | tech
+## S16 | React hooks: useState and useEffect | tech
 READ:
 Before 2019, if a React component needed state, you had to write it as a class. Then React 16.8 introduced hooks, and since then most developers have written components as functions.
 
@@ -61,7 +61,7 @@ GAP: I ___ always kept that ESLint rule enabled since then. = have | have
 SPEAK: explain | Priya, a product manager who wants to understand why a bug happened | the developer who fixed the bug | Yesterday users saw the wrong profile when they switched accounts. You found the cause (a missing dependency in useEffect) and fixed it. Priya is not technical; explain what happened, what you did and what you have done to avoid it in the future. | Tell the story in order with the past simple, use the present perfect for the current result, and avoid heavy jargon.
 WRITE: Describe a bug you fixed recently (real or invented) in 4–5 sentences: what happened, the cause, the fix and the current situation. => Last week users couldn't save their profile photo. I checked the logs and found that the upload endpoint rejected files bigger than 1 MB. I changed the limit to 5 MB and added a clear error message. Since then, we have not received any new reports.
 
-## S15 | A debugging story | tech
+## S17 | A debugging story | tech
 READ:
 On Monday morning our monitoring tool sent an alert: the orders page was taking more than ten seconds to load. Nothing had changed in the frontend, so I started with the backend.
 
@@ -92,7 +92,7 @@ GAP: ___ you reproduced the problem locally yet? = have | have
 SPEAK: roleplay | Mr. Collins, your manager, who heard that the orders page was very slow this morning | the developer handling the incident | Mr. Collins calls you. He wants a quick status update: what happened, what you have done so far, what the cause was and if users are still affected. | Give a clear, calm update in chronological order (first, then, after that) and finish with the current status and next steps.
 WRITE: Write a short incident update for a Slack channel (4–5 sentences): what happened, the cause, the fix and the current status. => Update on the slow orders page: this morning the page took more than ten seconds to load. We found an N+1 query problem in the /orders endpoint. We rewrote the query with a join and deployed the fix at 3 p.m. Since then, the response time has been under 300 ms. We have also added a performance test.
 
-## S16 | A short history of JavaScript | tech
+## S18 | A short history of JavaScript | tech
 READ:
 In 1995, Brendan Eich created the first version of JavaScript at Netscape. He wrote it in only ten days. The goal was simple: to add small interactions to web pages, like checking a form before sending it.
 
@@ -123,7 +123,7 @@ GAP: I ___ used React since 2021. = have | have
 SPEAK: interview | Rachel, a technical recruiter, in a relaxed first call | a fullstack developer talking about your career | Rachel asks you to tell the story of your career: when and how you started programming, which technologies you learned first, your previous jobs and what you have learned so far. | Tell your career story in order (In 20XX I…, then…, since then I have…), mixing the past simple and the present perfect correctly.
 WRITE: Write a short "career story" paragraph (4–5 sentences) for your LinkedIn "About" section. => I started programming in 2018, when I built my first website for a local business. In 2020 I got my first job as a frontend developer and I learned React. Since then, I have worked on web apps with React, NestJS and PostgreSQL. I have also led small projects and mentored junior developers.
 
-## S17 | A trip that went wrong | general
+## S19 | A trip that went wrong | general
 READ:
 Last summer I traveled to Vancouver for a tech conference. I had planned everything carefully, but the trip didn't start well.
 
@@ -152,7 +152,38 @@ GAP: ___ you ever missed a flight? = have | have
 SPEAK: roleplay | a hotel receptionist in Vancouver at midnight | a tired traveler | You arrive at the hotel at midnight. The receptionist can't find your reservation. You have the confirmation email. Later, you also want a quieter room and to know the breakfast time. | Explain the problem politely but clearly, describe what happened on your trip (past simple) and get what you need.
 WRITE: Write a short email to a hotel (4–5 sentences) about a problem you had during your stay and what you want them to do. => Dear Hotel Team, I stayed in room 412 from May 3 to May 5. On the first night, the receptionist couldn't find my reservation because my name was written incorrectly. Also, the room was very noisy because it was next to the elevator. Could you please correct my name in your system and review my bill? Best regards, Dante.
 
-## S18 | Review & mock: A project you are proud of | review
+## S20 | How AI changed my workflow | ai
+READ:
+I wrote my first line of code with an AI assistant in 2022. At first, I used a simple autocomplete tool: it suggested the end of a line, and I pressed Tab. It felt like magic, but it also made silly mistakes.
+
+A few months later, chatbots became popular, and everything changed quickly. I started to ask them for regular expressions, SQL queries and explanations of errors. One night, a chatbot explained a strange TypeScript error in seconds, and I went to bed early for once.
+
+Since then, AI tools have become part of my daily work. I have used them to generate tests, write documentation and translate messages for clients. My productivity has improved, especially on boring tasks.
+
+However, I have also learned some hard lessons. Last year, I accepted a suggestion without reading it carefully, and it deleted the wrong rows in a staging database. Since that day, I have never merged AI code without a review.
+
+Today I rely on AI for the first draft, but I still make the final decisions. Have I become a worse programmer? I don't think so. I have just changed the way I spend my time.
+Q: What was the first AI tool the writer used? | A chatbot | *An autocomplete tool that suggested the end of a line | A tool that generated whole projects
+Q: What rule did the writer start following after the problem in staging? | *Never merge AI code without a review | Never use AI for SQL | Use AI only at night
+OPEN: How has your work changed since you started using AI tools? If you have never used them, how could they help you? => Since I started using AI tools, I have written tests faster and I have spent less time on documentation. Last month I used a chatbot to understand an old SQL query. I have also learned to review everything it generates.
+V: AI assistant | asistente de IA | a tool that uses AI to help you write, search or answer questions | My AI assistant writes the first version of my tests.
+V: autocomplete | autocompletado | a feature that suggests the rest of a word or line while you type | The autocomplete suggested the whole function.
+V: chatbot | chatbot, asistente conversacional | a program that you can talk to in a chat | I asked the chatbot to explain the error.
+V: to generate | generar | to create something automatically | The tool generated ten unit tests in a minute.
+V: productivity | productividad | how much useful work you can do in a period of time | My productivity has improved on repetitive tasks.
+V: to rely on | depender de, confiar en | to need or trust someone or something to do a job | I rely on AI for first drafts, not for final decisions.
+ERR: I {have used|used} my first AI tool in 2022. // fecha concreta (in 2022) → pasado simple
+ERR: Since then, AI tools {became|have become} part of my daily work. // since then → presente perfecto
+ERR: {Did you ever use|Have you ever used} an AI code assistant? // experiencia sin fecha (ever) → presente perfecto
+ERR: Last year I {have accepted|accepted} a bad suggestion. // last year → pasado simple
+GAP: My productivity ___ since I started using AI. = has improved, has increased, has grown | improve (present perfect)
+GAP: Yesterday the chatbot ___ a very clear explanation. = gave, wrote, generated | give (past)
+GAP: Since that day, I have never ___ AI code without a review. = merged | merge (participle)
+GAP: ___ you tried the new code assistant yet? = Have | have (present perfect question)
+SPEAK: conversation | Priya, a product manager at a tech meetup who is curious about how developers use AI | yourself, a fullstack developer | At a tech meetup, Priya asks how AI tools have changed your work: what you used at first, what has improved, and if anything went wrong. | Contrast the past simple (in 2023, last month) with the present perfect (since then, so far, never), and tell one concrete story.
+WRITE: Write 4–5 sentences about your experience with AI tools: when you started, what has changed and one lesson you have learned. => I started using an AI code assistant last year. At first, I only used it for autocomplete. Since then, I have used it to generate tests and explain errors. My productivity has improved, but I have learned to review every suggestion. Last month a generated query was wrong, and a test caught it.
+
+## S21 | Review & mock: A project you are proud of | review
 TALK: A bug or a problem you solved this month: what happened, what you did and the result.
 MOCK: Experience interview | Tom, a senior engineer at a product company, in a technical-behavioral interview | Tell me about a project you are proud of. ;; What was your role in that project? ;; What was the most difficult problem you solved, and how did you solve it? ;; What have you learned since then? ;; If you could start that project again, what would you change?
 `;

@@ -39,7 +39,7 @@ export function Interview() {
       <motion.div className="page-head" variants={fadeUp}>
         <h1>Interview prep</h1>
         <p className="es">
-          Prepara tus historias una vez y practica respuestas en voz alta en tus ratos libres. No afecta tu plan de 78 sesiones.
+          Prepara tus historias una vez y practica respuestas en voz alta en tus ratos libres. No afecta tu plan de sesiones.
         </p>
       </motion.div>
 

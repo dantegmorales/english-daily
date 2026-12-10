@@ -1,6 +1,6 @@
 # English Daily
 
-Tu rutina guiada de inglés: **40 minutos por la noche, de lunes a sábado, durante 13 semanas (78 sesiones)**. Está pensada para un desarrollador fullstack (React, NestJS, PostgreSQL) que quiere inglés técnico, entrevistas en inglés y más fluidez en conversaciones normales.
+Tu rutina guiada de inglés: **40 minutos por la noche, de lunes a sábado, en 13 semanas temáticas (91 sesiones)**. Está pensada para un desarrollador fullstack (React, NestJS, PostgreSQL) que quiere inglés técnico, inglés para inteligencia artificial, entrevistas en inglés y más fluidez en conversaciones normales.
 
 La app te dice qué hacer, en qué orden y por cuánto tiempo, como una app de ejercicio. Tú solo presionas **Enter**.
 
@@ -11,7 +11,7 @@ La app te dice qué hacer, en qué orden y por cuánto tiempo, como una app de e
 1. Haz doble clic en **`English Daily.html`** (o en `start.command`). Ábrela con **Google Chrome**.
 2. Puedes abrirla y estudiar sin servidor ni instalación. La voz neuronal descarga sus recursos la primera vez que la usas. ChatGPT requiere conexión.
 3. Tu progreso se guarda en el almacenamiento local de Chrome **en esta Mac**. Si borras los datos de navegación de Chrome, se pierde.
-4. **Cada sábado descarga un respaldo**: Settings → *Download backup*. Para restaurarlo: Settings → *Restore from backup*.
+4. **Cada semana descarga un respaldo**: Settings → *Download backup*. Para restaurarlo: Settings → *Restore from backup*.
 
 > Si `start.command` no abre la primera vez, haz clic derecho → *Abrir* (macOS pide confirmar archivos descargados).
 
@@ -19,21 +19,25 @@ La app te dice qué hacer, en qué orden y por cuánto tiempo, como una app de e
 
 ## La rutina
 
-**Lunes a viernes (40 min)**
+Cada semana tiene 7 sesiones: 5 lecciones, 1 lección de IA y 1 de repaso. Haces una sesión por día de lunes a sábado; como el plan avanza por sesión, una semana del curso dura poco más de una semana del calendario.
+
+**Lecciones y lección de IA (40 min)**
 
 | Bloque | Min | Qué haces |
 |---|---|---|
 | Recall | 4 | Di o escribe la respuesta, voltea la tarjeta y califica cuánto recordaste |
-| New words | 3 | 6 palabras nuevas: escuchar y repetir en voz alta |
-| Listen & read | 9 | Escuchar el texto, leerlo y contestar preguntas |
+| Listen & read | 9 | Escuchar el texto, leerlo y contestar preguntas; las palabras nuevas aparecen resaltadas con su significado |
+| New words | 3 | Repasar las 6 palabras de la lectura: recordar su significado y compararlo |
 | Language focus | 7 | Gramática de la semana: detectar errores, llenar huecos, dictado |
 | Retell | 5 | Fluidez: contar el texto 3 veces (2:00 → 1:30 → 1:00) |
-| Speak | 9 | Responde a una situación en inglés, recibe una pista y vuelve a intentarlo |
-| Write | 3 | Escribir, comparar con un modelo y pedir corrección |
+| Speak | 9 | Responde a una situación en tres partes cortas (abrir, idea principal, cerrar), recibe una pista y vuelve a intentarlo |
+| Write | 3 | Escribir, comparar con un modelo y pedir un análisis de estructura, naturalidad y errores |
 
-**Sábado (40 min):** Recall (8) · Mixed practice (10) · Retell de la semana (6) · Mock interview (13) · Reflect (3).
+**Repaso, la última sesión de cada semana (40 min):** Recall (8) · Mixed practice (10) · Retell de la semana (6) · Mock interview (13) · Reflect (3).
 
 **Domingo:** descanso.
+
+**Inglés para IA.** La sexta sesión de cada semana trata un tema de inteligencia artificial con la gramática de esa semana: modelos y LLM, prompts, cómo la IA cambió el trabajo, entrenamiento y fine-tuning, alucinaciones, elegir un modelo (tokens, latencia, ventana de contexto), agentes y MCP, RAG y embeddings, contexto y memoria, programar en pareja con IA, riesgos y uso responsable, un incidente con un agente y evals.
 
 Cuando una actividad necesita una lectura o un ejemplo, el bloque muestra **Reference material**. La sesión 2 incluye **Taskly README.md** dentro de *Listen & read*, *Retell* y *Write*.
 
@@ -43,8 +47,8 @@ Cuando una actividad necesita una lectura o un ejemplo, el bloque muestra **Refe
 
 **Sesiones especiales**
 - **S1** — diagnóstico: prueba de ubicación de 24 preguntas, muestra de escritura, entrevista de evaluación y configuración del coach de ChatGPT.
-- **S24 y S54** — checkpoints mensuales con evaluación oral (nivel CEFR estimado).
-- **S78** — evaluación final: repite la prueba del día 1 para comparar.
+- **S28 y S63** — checkpoints mensuales con evaluación oral (nivel CEFR estimado).
+- **S91** — evaluación final: repite la prueba de la sesión 1 para comparar.
 
 Si faltas un día no pasa nada: el plan avanza **por sesión, no por fecha**. Continúas con la siguiente.
 
@@ -68,7 +72,7 @@ El temporizador (arriba a la derecha) se pausa con un clic. Cuando se acaba el t
 
 ## Funciones extra (fuera de los 40 minutos)
 
-Son opcionales y **no mueven tu plan de 78 sesiones**.
+Son opcionales y **no mueven tu plan de 91 sesiones**.
 
 - **Breaks** — pausas de 3, 5 o 10 minutos con lo que ya estudiaste: tarjetas pendientes, ejercicios mezclados (primero los que fallaste), un dictado y, en la de 10, palabras para decir en voz alta. Úsalas entre tareas del trabajo o en un rato libre. Los minutos aparecen como extra en Progress.
 - **Interview prep** — 50 preguntas reales de entrevista (comportamiento, React, NestJS, PostgreSQL, diseño de sistemas, cierre), tus historias STAR y práctica en voz alta con temporizador de 2 minutos. Pega una vacante real y copia el prompt para que ChatGPT te prepare para ese puesto. Ideal para fines de semana.
@@ -93,9 +97,9 @@ pnpm run dev
 
 Abre [http://localhost:3000](http://localhost:3000). Si ya estudiaste abriendo el archivo HTML, descarga un respaldo en **Settings → Download backup** desde esa versión e impórtalo en localhost con **Restore from backup**. Chrome guarda los datos por separado en cada dirección.
 
-En **Write** o **Journal**, pulsa **Review with Claude**. Haiku revisa un máximo de dos errores y da pistas en inglés sencillo. Puedes reescribir la frase, revelar la corrección y guardar una tarjeta en **Recall**. Para revisar una parte del diario, selecciónala en el editor antes de pulsar el botón.
+En **Write** o **Journal**, pulsa **Review with Claude**. Claude analiza el párrafo completo: qué funciona, si cumple la consigna, consejos de estructura (orden de ideas, conectores, inicio y cierre), frases que suenan traducidas con una versión más natural y hasta dos errores con pistas en inglés sencillo. Al final puedes ver una versión mejorada de tu texto. Puedes reescribir cada frase, revelar la corrección y guardar tarjetas en **Recall**. Esta revisión usa esfuerzo alto y tarda entre 15 y 60 segundos; puedes cambiar el modelo o el esfuerzo con `ANTHROPIC_WRITING_MODEL` y `ANTHROPIC_WRITING_EFFORT` en `.env`. Para revisar una parte del diario, selecciónala en el editor antes de pulsar el botón.
 
-En **Speak** y **Mock interview**, dicta o escribe tu respuesta y pulsa **Get a speaking hint**. Claude recibe el texto y la consigna. Si detecta algo que puedes mejorar, te da una pista. Repite la frase para desbloquear el modelo y guardarlo en **Recall** si te sirve. Después de repasar una corrección al menos una vez, puedes pedirle a Claude otra situación para practicar el mismo patrón. La variación usa el calendario de la tarjeta original.
+En **Speak** y **Mock interview**, dicta o escribe tu respuesta y pulsa **Get a speaking hint**. El dictado escucha hasta 10 segundos por turno: di una o dos oraciones y vuelve a pulsar **Dictate** para agregar la siguiente. El micrófono del navegador funciona mejor con turnos cortos. Claude recibe el texto y la consigna. Si detecta algo que puedes mejorar, te da una pista. Repite la frase para desbloquear el modelo y guardarlo en **Recall** si te sirve. Después de repasar una corrección al menos una vez, puedes pedirle a Claude otra situación para practicar el mismo patrón. La variación usa el calendario de la tarjeta original.
 
 ## El coach de ChatGPT (flujo manual)
 
@@ -119,7 +123,7 @@ Las campanas del temporizador y los sonidos para iniciar, avanzar, responder, gu
 
 - **Cuatro hebras de Nation**: cada sesión equilibra input (leer/escuchar), práctica del idioma, fluidez y producción (hablar/escribir).
 - **Repetición espaciada**: las tarjetas vuelven en 1, 3, 7, 14, 30 y 60 días; recordar con esfuerzo fija la memoria.
-- **Práctica intercalada**: los sábados se mezclan tipos de ejercicio y temas de la semana (y algunos anteriores), empezando por lo que fallaste.
+- **Práctica intercalada**: en la sesión de repaso se mezclan tipos de ejercicio y temas de la semana (y algunos anteriores), empezando por lo que fallaste.
 - **Técnica 4/3/2 (adaptada a 2/1.5/1)**: contar lo mismo tres veces con menos tiempo desarrolla la fluidez.
 - **Ciclo de aprendizaje por tareas (Willis)**: preparar (palabras y lectura) → tarea (rol con ChatGPT) → enfoque en la forma (correcciones).
 - **Intenciones de implementación + "Park a thought"**: un plan "cuando X, entonces Y" crea el hábito, y anotar las ideas que distraen (con cuándo atenderlas) libera la atención.
@@ -133,7 +137,7 @@ Las fuentes están en la página **Method** de la app.
 El contenido vive en `src/content/week01.ts` … `week13.ts` (y `diagnostic.ts`) en un formato de líneas sencillo:
 
 ```
-## S2 | Título | tech|general|soft|review|checkpoint|final
+## S2 | Título | tech|ai|general|soft|review|checkpoint|final
 READ:
 Párrafos del texto (línea en blanco = nuevo párrafo)
 Q: Pregunta | *opción correcta | opción | opción
@@ -145,13 +149,13 @@ SPEAK: roleplay|conversation|interview|explain | rol de ChatGPT | tu rol | situa
 WRITE: Instrucción => respuesta modelo
 ```
 
-Los sábados usan `TALK: tema` y `MOCK: tipo | entrevistador | pregunta1 ;; pregunta2 ;; …`.
+Las sesiones de repaso (día 7 de cada semana) usan `TALK: tema` y `MOCK: tipo | entrevistador | pregunta1 ;; pregunta2 ;; …`.
 
 `REFERENCE: Título` permite incluir un ejemplo, seguido de sus párrafos. Usa `SPEAK-READ:` o `WRITE-READ:` para que el bloque correspondiente muestre la lectura de esa sesión y la incluya en el prompt del coach.
 
 `READ-CHECK: número de párrafo | pregunta | respuesta` crea una pregunta breve de memoria entre dos párrafos.
 
-Reglas: no uses comillas invertidas (`` ` ``) ni `${` dentro del texto; cada día entre semana lleva 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` y 4 `GAP`; los términos de vocabulario no se repiten en todo el curso.
+Reglas: no uses comillas invertidas (`` ` ``) ni `${` dentro del texto; la sesión 6 de cada semana es de IA y usa la etiqueta `ai`; cada lección lleva 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` y 4 `GAP`; los términos de vocabulario no se repiten en todo el curso.
 
 Después de editar, valida:
 

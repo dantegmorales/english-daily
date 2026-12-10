@@ -4,6 +4,9 @@ import { stopSpeaking } from '../lib/speech';
 import { PracticeButton, PracticeTextarea } from './practice-ui';
 import { Icon } from './ui';
 
+// Short turns work better with browser speech recognition than long monologues.
+export const DICTATION_MS = 10_000;
+
 export function SpeechAnswerField({ label, value, onChange, maxLength, placeholder }: {
   label: string;
   value: string;
@@ -30,7 +33,7 @@ export function SpeechAnswerField({ label, value, onChange, maxLength, placehold
     pending.current = controller;
     setListening(true);
     setError('');
-    const result = await listenOnce({ maxMs: 22_000, signal: controller.signal });
+    const result = await listenOnce({ maxMs: DICTATION_MS, signal: controller.signal });
     if (pending.current !== controller) return;
     pending.current = null;
     setListening(false);
@@ -55,7 +58,9 @@ export function SpeechAnswerField({ label, value, onChange, maxLength, placehold
           disabled={!listening && value.length >= maxLength}>
           <Icon name={listening ? 'stop' : 'mic'} /> {listening ? 'Stop dictation' : 'Dictate'}
         </PracticeButton>
-        {listening && <span className="small muted" role="status">Listening…</span>}
+        <span className="small muted" role={listening ? 'status' : undefined}>
+          {listening ? 'Listening… say one or two sentences.' : value.trim() ? 'Press Dictate again to add the next sentence.' : 'One or two sentences per turn (up to 10 seconds).'}
+        </span>
       </div>
       {error && <p className="small muted" role="status">{error}</p>}
     </div>

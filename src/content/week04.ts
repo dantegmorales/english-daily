@@ -1,5 +1,5 @@
 export default String.raw`
-## S19 | What happens when you open a web page | tech
+## S22 | What happens when you open a web page | tech
 READ:
 You type an address in the browser and press Enter. Less than a second later, the page appears. But what happens in between?
 
@@ -30,7 +30,7 @@ GAP: The CSS and JavaScript files ___ by the browser. = are downloaded | downloa
 SPEAK: explain | Mrs. Patel, the owner of a small bakery who hired you to build her online shop | the developer of her website | Mrs. Patel asks: "Why is my website sometimes slow? What happens when a customer opens it?" Explain the journey of a request in simple words, without heavy technical terms. | Explain the steps in order using the passive voice (the request is sent…, the data is read…) and simple comparisons.
 WRITE: Explain in 4–5 sentences what happens when a user submits a login form in an app you know. Use at least three passive forms. => When the user clicks "Log in", the form data is sent to the /auth/login endpoint. The request is checked by a validation pipe. Then the password is compared with the hash that is stored in the database. If the password is correct, a token is generated and returned to the browser.
 
-## S20 | Authentication with JWT | tech
+## S23 | Authentication with JWT | tech
 READ:
 Authentication answers the question "Who are you?", and authorization answers "What are you allowed to do?". Many modern APIs handle authentication with JSON Web Tokens, or JWTs.
 
@@ -61,7 +61,7 @@ GAP: Passwords should ___ in plain text. = never be stored, not be stored, never
 SPEAK: roleplay | Nadia, a security engineer doing a review of your login feature | the developer who built the authentication | Nadia asks how your login works: how passwords are stored, how tokens are created and sent, how long they last and what happens if one is stolen. | Describe the process with the passive voice and answer her security questions with confidence.
 WRITE: Write a short note for your team's documentation (4–5 sentences) explaining how users are authenticated in an app. => Users are authenticated with JWTs. When a user logs in, the password is compared with a bcrypt hash. If it is correct, an access token is generated and signed with our secret key. The token is sent in the Authorization header and it expires after fifteen minutes. A refresh token is used to get a new one.
 
-## S21 | NestJS modules, controllers and providers | tech
+## S24 | NestJS modules, controllers and providers | tech
 READ:
 NestJS is a framework for building server-side applications with Node.js and TypeScript. Its architecture is inspired by Angular, and it is organized around three main building blocks: modules, controllers and providers.
 
@@ -92,7 +92,7 @@ GAP: NestJS ___ by Angular. = is inspired, was inspired | inspire (passive)
 SPEAK: roleplay | Alex, a teammate pair programming with you on a call | a developer designing a new endpoint with Alex | You need to add a GET /orders/:id endpoint to an existing NestJS app. Discuss with Alex where each piece of code should go (module, controller, service), how the data is fetched and how errors are handled. | Think out loud, explain your decisions with the passive voice and ask Alex for his opinion.
 WRITE: Describe the structure of a NestJS feature you know (4–5 sentences). Mention the module, controller and service. => The products feature is organized in a ProductsModule. Requests to /products are handled by the ProductsController. The controller calls the ProductsService, where the business logic is written. The service is injected through the constructor, and the data is read from PostgreSQL with TypeORM.
 
-## S22 | How a package travels to your door | general
+## S25 | How a package travels to your door | general
 READ:
 You click "Buy now" and, two days later, a box is left at your door. Behind that simple experience, a complex process is carried out by thousands of people and machines.
 
@@ -123,7 +123,7 @@ GAP: Thousands of packages ___ every hour. = are scanned, are sorted, are proces
 SPEAK: roleplay | an agent from an online store's customer service, on the phone | a customer whose package was marked as delivered but never arrived | Your package with a new keyboard was marked as "delivered" two days ago, but you never received it. Your neighbors don't have it either. Explain the situation and ask for a solution. | Explain what happened with the passive voice (it was marked as delivered, it was left…), stay polite and get a refund or a replacement.
 WRITE: Write a short complaint email (4–5 sentences) about a package that arrived damaged. => Hello, I am writing about order #48213. The package was delivered yesterday, but the box was damaged and the keyboard inside was broken. A photo of the box is attached. Could you please send a replacement or give me a refund? Thank you, Dante.
 
-## S23 | Database indexes in PostgreSQL | tech
+## S26 | Database indexes in PostgreSQL | tech
 READ:
 Imagine a book with 1,000 pages and no index. If you want to find the word "transaction", every page must be read. A database table without an index works the same way: when you search for a row, the whole table is scanned. This is called a sequential scan, and it gets slower as the table grows.
 
@@ -154,7 +154,39 @@ GAP: An index must ___ every time a row is inserted. = be updated | update (pass
 SPEAK: roleplay | Grace, an experienced DBA (database administrator) | a developer whose query is slow | The query that loads a customer's orders takes 3 seconds in production. Grace asks questions: what the query does, how big the table is, which columns are used in the WHERE clause, and if any indexes have been created. Together you decide what to do. | Describe the problem with the passive voice and technical vocabulary, and agree on a solution with Grace.
 WRITE: Write a short pull request description (4–5 sentences) for a migration that adds an index. => This migration adds an index on orders.customer_id. The orders page was slow because the whole table was scanned on every request. With the index, the query time dropped from 3 seconds to 15 ms in staging. The index is created concurrently, so writes to the table are not blocked during the migration.
 
-## S24 | Checkpoint 1: month one review | checkpoint
+## S27 | How a model is trained and tuned | ai
+READ:
+How is a language model created? The process is long and very expensive, but the main steps are easy to understand.
+
+First, a huge dataset is collected. It is made of public web pages, books, code and other texts. Then the data is cleaned: duplicates are removed, and low-quality or dangerous content is filtered out.
+
+Next, the model is pre-trained. During pre-training, the model is shown billions of sentences, and it is asked to predict the next piece of text again and again. Every time it is wrong, its model weights are adjusted a little. This step is done on thousands of GPUs for weeks, so a lot of compute is needed.
+
+After pre-training, the model knows a lot about language, but it is not a good assistant yet. So it is fine-tuned. In fine-tuning, the model is trained on a smaller set of labeled examples: questions paired with good answers. Human reviewers are often asked to compare two answers and choose the better one, and the model is tuned to prefer that kind of answer.
+
+Finally, the model is evaluated with tests and benchmarks before it is released. Companies can also fine-tune an existing model with their own data, for example, to make it follow the company's writing style.
+READ-CHECK: 2 | What is done to the data before pre-training? | It is cleaned: duplicates are removed and low-quality or dangerous content is filtered out.
+Q: Why is a lot of compute needed for pre-training? | Because the dataset is deleted every day | *Because the model is trained on thousands of GPUs for weeks | Because human reviewers are very expensive
+Q: Why is a model fine-tuned after pre-training? | Because pre-training deletes its knowledge | *Because it knows a lot about language, but it is not a good assistant yet | Because its weights cannot be changed during pre-training
+OPEN: Describe the steps to create a language model. Use the passive voice. => First, a huge dataset is collected and cleaned. Then the model is pre-trained to predict the next piece of text, and its weights are adjusted. After that, it is fine-tuned with labeled examples. Finally, it is evaluated and released.
+V: dataset | conjunto de datos | a large collection of data used to train or test a model | The dataset was cleaned before training.
+V: pre-training | preentrenamiento | the first, very large training step, where a model learns general language | Pre-training takes weeks and costs millions of dollars.
+V: model weights | pesos del modelo | the numbers inside a model that are adjusted during training | The model weights are adjusted every time the model is wrong.
+V: compute | capacidad de cómputo | the processing power (GPUs, servers) needed to train or run models | Training a large model needs a lot of compute.
+V: fine-tuning | ajuste fino | extra training on a smaller, specific dataset to adapt a model to a task | We used fine-tuning to teach the model our writing style.
+V: labeled example | ejemplo etiquetado | an input paired with the correct answer, used for training | We prepared 500 labeled examples for fine-tuning.
+ERR: The data {is clean|is cleaned} before training. // pasiva: is + participio
+ERR: The model {was fine-tune|was fine-tuned} with labeled examples. // participio: fine-tuned
+ERR: A lot of compute {is need|is needed} for pre-training. // participio: needed
+ERR: The weights {are adjust|are adjusted} every time the model is wrong. // participio: adjusted
+GAP: Duplicates ___ from the dataset. = are removed, are deleted | remove (passive)
+GAP: The model ___ on thousands of GPUs last year. = was trained | train (passive, past)
+GAP: Before its release, every model must ___ with benchmarks. = be evaluated, be tested | evaluate (passive)
+GAP: Human reviewers ___ to compare two answers. = are asked | ask (passive)
+SPEAK: explain | a non-technical manager who wants to fine-tune a model "with all our company data by Friday" | an engineer on the AI team | Your manager thinks fine-tuning is fast and cheap. Explain how a model is trained and fine-tuned, what data is needed and why it takes time. Suggest a simpler first step, like a better prompt. | Use the passive voice to describe the process (data is collected, the model is tuned…), and manage the manager's expectations politely.
+WRITE: In 4–5 sentences, explain the difference between pre-training and fine-tuning. Use the passive voice at least three times. => In pre-training, a model is trained on a huge dataset of public text. It is asked to predict the next word billions of times, and its weights are adjusted. In fine-tuning, the model is trained on a much smaller set of labeled examples. This step is used to make it a helpful assistant or to adapt it to a specific task.
+
+## S28 | Checkpoint 1: month one review | checkpoint
 TALK: Month one: what you have learned, which activities helped you most, and what is still difficult for you in English.
 MOCK: Month 1 speaking checkpoint | an experienced English examiner who also knows software development | Tell me about yourself and your current job. ;; Explain what happens when a user logs in to an app you have built. ;; Tell me about a bug you fixed: what happened and what you did. ;; How do you set up a new project? Give me the steps. ;; What have you learned this month, and what do you want to improve?
 `;

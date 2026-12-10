@@ -1,5 +1,5 @@
 export default String.raw`
-## S49 | Data modeling basics | tech
+## S57 | Data modeling basics | tech
 READ:
 Before you write a single migration, it is worth spending an hour on the data model. A good model makes features easy to build; a bad one creates problems that last for years.
 
@@ -30,7 +30,7 @@ GAP: How ___ data do we store per student? = much | much / many
 SPEAK: roleplay | Ingrid, a backend developer, designing a database on a whiteboard with you | a developer modeling a new feature | You are building a small app for a gym: members, classes, instructors and bookings. A member can book many classes, and a class has one instructor. Design the tables and relationships with Ingrid. | Use articles and countable/uncountable nouns correctly (a member, an instructor, the data, some information) and justify your decisions.
 WRITE: Describe the data model of a small app you know (4–5 sentences): entities, relationships and one design decision. => The app has three main entities: users, projects and tasks. A user can have many projects, and each project belongs to one user. A project has many tasks, which are stored in a separate table with a foreign key. We duplicated the project name in an audit table on purpose, because the information must not change after an audit.
 
-## S50 | Logging and monitoring | tech
+## S58 | Logging and monitoring | tech
 READ:
 When something breaks in production at 2 a.m., logs and metrics are the only witnesses. Good observability doesn't prevent incidents, but it makes the difference between a ten-minute fix and a three-hour investigation.
 
@@ -61,7 +61,7 @@ GAP: Structured logs give you more ___ about each request. = information, contex
 SPEAK: roleplay | Bruno, the engineer who is taking over the on-call shift from you | the engineer finishing the on-call shift | It's Monday morning. During your shift, there was an incident with the payments service (high error rate for 20 minutes) and a lot of noisy disk alerts. Hand over to Bruno: what happened, what you did, what is still open and what he should watch. | Give a clear handover with correct articles and countable/uncountable nouns (an incident, the errors, some information, a few alerts).
 WRITE: Write an on-call handover note (4–5 sentences). => Handover: on Saturday at 9 p.m. there was an incident in the payments service. The error rate went up to 12% for about 20 minutes because of a timeout in the bank API. I restarted the service and the errors stopped. There is still an open ticket with the bank. Also, the disk alerts are too noisy; we need to adjust them.
 
-## S51 | Giving and receiving feedback | soft
+## S59 | Giving and receiving feedback | soft
 READ:
 For many developers, code reviews are easy, but feedback about people is hard. Yet good feedback is one of the most valuable gifts a colleague can give you.
 
@@ -92,7 +92,7 @@ GAP: I'd like to ask you for ___ advice. = some, your, a piece of | some / a
 SPEAK: roleplay | Michelle, your manager, in your monthly one-on-one | a developer receiving feedback | Michelle tells you that your technical work is excellent, but in meetings you rarely speak and your written updates are too short, so stakeholders don't know your progress. Receive the feedback well, ask for examples, and agree on two actions. | Listen, ask clarifying questions, thank her, and use articles and uncountable nouns correctly (some feedback, an example, the information).
 WRITE: Write a short piece of specific, fair feedback for a teammate using SBI (Situation, Behavior, Impact). => In yesterday's sprint review (situation), you explained the new search feature with a live demo and real customer data (behavior). The client understood the value immediately and approved the next phase in the meeting (impact). Thank you, it was a great example for the whole team.
 
-## S52 | Food traditions | general
+## S60 | Food traditions | general
 READ:
 Food is one of the best topics for small talk with colleagues from other countries. Everyone eats, and everyone has an opinion.
 
@@ -123,7 +123,7 @@ GAP: Can you pass me ___ slice of cake? = a, another, the | a / an
 SPEAK: conversation | Tom and Yuki, two colleagues from the US and Japan, having dinner with you during a company trip | yourself, the local host | You are in a restaurant in your city with two foreign colleagues. They ask about the dishes on the menu, Mexican food traditions and what you recommend. Ask them about food in their countries too. | Describe dishes and traditions, recommend food, and use countable/uncountable nouns correctly (some rice, a piece of…, a lot of…).
 WRITE: Write a short message to foreign colleagues recommending 3 local dishes they must try (4–5 sentences). => If you visit Puebla, you must try three dishes. Mole poblano is a rich sauce with chocolate and chiles, usually served with chicken and rice. Chiles en nogada are only available from July to September. For breakfast, try a cemita, a big sandwich with meat, avocado and cheese. And don't forget a piece of camote, a traditional sweet!
 
-## S53 | Web accessibility | tech
+## S61 | Web accessibility | tech
 READ:
 More than a billion people in the world live with some form of disability. Web accessibility, often shortened to a11y, means building websites that everyone can use, including people who are blind, who can't use a mouse, or who have low vision.
 
@@ -154,7 +154,39 @@ GAP: We found ___ accessibility issue in the modal. = an, another, one | a / an
 SPEAK: roleplay | Julia, a designer who created a beautiful login page with light gray text on a white background and icon-only buttons | a developer explaining accessibility issues | Before you implement Julia's design, explain the problems you see: low contrast, buttons without labels, and a modal that can't be closed with the keyboard. Suggest solutions without criticizing her work. | Explain issues diplomatically with correct articles and nouns (the contrast, a label, an icon) and propose concrete fixes.
 WRITE: Write a short accessibility checklist (5 items) for your team's pull requests. => 1. Every image has alternative text. 2. Every input has a label. 3. All buttons are real button elements. 4. Text has a contrast ratio of at least 4.5:1. 5. The feature works with the keyboard only, and the focus is always visible.
 
-## S54 | Checkpoint 2: month two review | checkpoint
+## S62 | Context is everything | ai
+READ:
+A model has no memory between requests. Everything it knows about your task must be inside the context: the text that is sent to the model with each request. The context usually includes a system prompt, the conversation history, documents and the results of tools.
+
+This has an important consequence. If a chatbot "remembers" what you said ten messages ago, it is because the app sends the whole conversation again every time. When the conversation becomes too long, the app has to truncate it or summarize the oldest messages.
+
+More information is not always better. A context full of noise, such as long logs or documents that are not relevant, can confuse the model and make the answer worse. Good context is like good advice: short, specific and useful.
+
+This is why many teams talk about context engineering. It is the work of choosing what goes into the context, in which order and in what format. A good engineer gives the model the right data, a few examples and clear instructions, and leaves out everything else.
+
+Some apps also add a kind of long-term memory. They save important facts about the user, for example "prefers TypeScript", in a database and add them to the context when they are useful. Memory is helpful, but it needs care: users should be able to see and delete it.
+READ-CHECK: 2 | Why does a chatbot "remember" earlier messages? | Because the app sends the whole conversation again with every request.
+Q: Why can more information make an answer worse? | *Because noise and irrelevant documents can confuse the model | Because models can only read ten messages | Because long contexts are free
+Q: What is context engineering? | Writing the code of the model | *Choosing what goes into the context, in which order and in what format | Deleting the conversation history
+OPEN: What do you include in the context for a model that writes release notes, and what do you leave out? => I include the list of merged pull requests, the version number and two examples of good release notes. I leave out the logs and the code diffs, because they add noise.
+V: context | contexto | all the text that is sent to a model with a request | The error message was not in the context, so the model guessed.
+V: conversation history | historial de la conversación | the previous messages in a chat, sent again with each request | The conversation history is getting too long.
+V: to truncate | truncar, recortar | to cut the end or the beginning of something to make it shorter | The app truncates old messages after 50 turns.
+V: noise | ruido | information that is not useful and makes the important part harder to find | The full logs added too much noise.
+V: context engineering | ingeniería de contexto | the work of choosing what information goes into a model's context and how | Good context engineering improved our answers more than a new model.
+V: memory | memoria | information that an app saves and gives back to a model in later conversations | The assistant's memory says that I prefer TypeScript.
+ERR: The model needs more {informations|information}. // information es incontable: no tiene plural
+ERR: Can you give me {an advice|some advice} about prompts? // advice es incontable: some advice o a piece of advice
+ERR: I sent {a|an} LLM request with the full history. // "LLM" empieza con sonido vocal /el/ → an
+ERR: {The models|Models} have no memory between requests. // al hablar en general no se usa "the"
+GAP: The logs added a lot of ___ to the context. = noise | noise (uncountable)
+GAP: I found ___ useful information in the docs. = some | quantifier (uncountable)
+GAP: The app sends ___ whole conversation again every time. = the | article (specific)
+GAP: She gave me ___ good piece of advice about context. = a | article
+SPEAK: explain | a frustrated user who says "Your chatbot forgot my name! Is AI stupid?" | a support engineer at an AI startup | A user complains that the assistant forgot information from yesterday's conversation. Explain how context and memory work, without technical jargon, and what the user can do. | Use articles and uncountable nouns correctly (information, advice, data, some, a piece of), and explain context with a simple analogy.
+WRITE: Write 4–5 sentences of advice for a teammate whose prompts include too much information. => Your prompts include a lot of information that the model does not need. Long logs add noise, so paste only the error and the relevant lines. Add some examples of the output you want. A short context with the right data usually gives a better answer.
+
+## S63 | Checkpoint 2: month two review | checkpoint
 TALK: Month two: compare your English now with one month ago. What is easier, what is still difficult, and what are you going to do next month?
 MOCK: Month 2 speaking checkpoint | an experienced English examiner who also knows software development | Compare two technologies you have used and explain which one you prefer. ;; Explain three technical terms using relative clauses. ;; What would happen if your team stopped writing tests? ;; Describe your plans for the next three months. ;; Tell me about some feedback you received and what you did with it.
 `;

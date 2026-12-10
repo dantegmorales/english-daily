@@ -6,17 +6,17 @@ import { Icon, toast } from '../../components/ui';
 import { MAX_REVIEW_PROMPT, MAX_REVIEW_TEXT } from '../../lib/claudeReview';
 import { chime, speak, stopSpeaking } from '../../lib/speech';
 
-const PRACTICE_SECONDS = 60;
 
-export function SpeakingPractice({ question, task, answer, onChange, session }: {
+export function SpeakingPractice({ question, task, answer, onChange, session, seconds: practiceSeconds = 30 }: {
   question: string;
+  seconds?: number;
   task: string;
   answer: string;
   onChange: (value: string) => void;
   session: number;
 }) {
   const [deadline, setDeadline] = useState<number | null>(null);
-  const [seconds, setSeconds] = useState(PRACTICE_SECONDS);
+  const [seconds, setSeconds] = useState(practiceSeconds);
   const [finished, setFinished] = useState(false);
   const running = deadline !== null;
 
@@ -40,7 +40,7 @@ export function SpeakingPractice({ question, task, answer, onChange, session }: 
       return;
     }
     stopSpeaking();
-    const duration = finished ? PRACTICE_SECONDS : seconds;
+    const duration = finished ? practiceSeconds : seconds;
     setFinished(false);
     setSeconds(duration);
     setDeadline(Date.now() + duration * 1000);
@@ -55,9 +55,9 @@ export function SpeakingPractice({ question, task, answer, onChange, session }: 
             <Icon name="speaker" /> Listen to task
           </PracticeButton>
           <PracticeButton className="ghost sm" onClick={toggleTimer}>
-            <Icon name={running ? 'pause' : 'play'} /> {running ? 'Pause timer' : seconds < PRACTICE_SECONDS && !finished ? 'Resume timer' : 'Start 1-minute timer'}
+            <Icon name={running ? 'pause' : 'play'} /> {running ? 'Pause timer' : seconds < practiceSeconds && !finished ? 'Resume timer' : `Start ${practiceSeconds}-second timer`}
           </PracticeButton>
-          {(running || seconds < PRACTICE_SECONDS) && !finished && (
+          {(running || seconds < practiceSeconds) && !finished && (
             <><span className="num" role="timer">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</span>
               <PracticeButton className="ghost sm" onClick={() => { setDeadline(null); setFinished(true); }}>Finish timer</PracticeButton></>
           )}

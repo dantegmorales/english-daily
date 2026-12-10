@@ -1,5 +1,5 @@
 export default String.raw`
-## S73 | Researching a company before an interview | soft
+## S85 | Researching a company before an interview | soft
 READ:
 One of the easiest ways to stand out in an interview is to show that you have done your homework. Recruiters often say that many candidates can't explain what the company actually does.
 
@@ -30,7 +30,7 @@ GAP: They asked what my salary expectations ___. = were | be
 SPEAK: interview | Nina, an engineering manager at the end of an interview | a candidate asking questions | Nina says: "We have ten minutes left. Do you have any questions for me?" Ask at least four good questions about the role, the team, the technology and how success is measured. React to her answers with follow-up questions. | Ask well-formed direct and indirect questions (Could you tell me how…? I was wondering if…), listen and follow up.
 WRITE: Write a short note (4–5 sentences) reporting what a recruiter told you about a job, using reported speech. => The recruiter told me that the role was for a fullstack developer with React and NestJS. She said that the team had eight developers and worked with US clients. She also said they were looking for someone who could start in January. Finally, she asked me if I had experience with Docker, and I said yes.
 
-## S74 | Salary and benefits | soft
+## S86 | Salary and benefits | soft
 READ:
 For many developers, talking about money is the most uncomfortable part of the hiring process, especially in a second language. But a little preparation makes a big difference.
 
@@ -61,7 +61,7 @@ GAP: Would there be any ___ on the base salary? = flexibility | flexible (noun)
 SPEAK: roleplay | Karen, a recruiter at a US company, calling to make you a job offer | a candidate who received an offer | Karen offers you a senior developer role: 3,600 dollars a month as a contractor, ten days of paid vacation and a 500-dollar course budget. You expected around 4,000. Thank her, ask questions about the offer and negotiate politely. | Ask clarifying questions, negotiate with polite language (Would there be any flexibility…? Based on my experience…, I was expecting…) and agree on next steps.
 WRITE: Write a polite email (4–5 sentences) negotiating a job offer. => Hi Karen, thank you very much for the offer; I'm really excited about joining the team. Before I accept, I would like to discuss the base salary. Based on my experience with React, NestJS and PostgreSQL, I was expecting something closer to 4,000 dollars a month. Would there be any flexibility on this? I'm happy to talk this week. Best regards, Dante.
 
-## S75 | Reporting what was said in a meeting | soft
+## S87 | Reporting what was said in a meeting | soft
 READ:
 After a meeting with a client, someone always has to tell the rest of the team what happened. In English, this means using reported speech: telling other people what someone said, asked or decided.
 
@@ -100,7 +100,7 @@ GAP: She ___ that the last release had too many bugs. = complained, said, mentio
 SPEAK: roleplay | your team (played by the AI as Laura, the team lead) in a short meeting | the developer who attended the client meeting | You just had a call with an important client. They said they wanted a dark mode, that they had found two bugs in the reports, that they would increase the budget, and they asked if the team could deliver by March. Report all this to Laura and answer her questions. | Use reported speech correctly (They said that…, She asked if…, They told me…) and a variety of reporting verbs.
 WRITE: Use the Acme call notes below. Write a short meeting summary (4–5 sentences) for your team using reported speech. => Summary of today's call with Acme: the client said they were happy with the new dashboard. However, they mentioned two bugs in the PDF reports and asked if we could fix them this week. They also confirmed that they would increase the budget for Q2. Finally, they asked whether we could deliver the mobile app by March.
 
-## S76 | Small talk at a tech conference | general
+## S88 | Small talk at a tech conference | general
 READ:
 Networking events can be scary, especially when you are not a native speaker. But small talk follows patterns, and patterns can be learned.
 
@@ -133,7 +133,7 @@ GAP: I'm going to ___ a coffee before the next talk. = grab, get, have, buy | gr
 SPEAK: conversation | Priya, a developer from India you meet during a coffee break at a big tech conference in Austin | yourself, a fullstack developer from Mexico | It's the coffee break after a talk about AI and web development. Start the conversation, find out what Priya does, share something interesting about your work, and end the conversation politely, asking to connect on LinkedIn. | Use safe openers, open questions and short stories, then finish the conversation naturally.
 WRITE: Write a LinkedIn connection message (3–4 sentences) to someone you met at a conference. => Hi Priya! It was great talking to you at the coffee break after the AI talk. I really liked your idea of using Playwright for visual tests, and I'm going to try it in my project. Let's stay in touch!
 
-## S77 | Walk me through your CV | soft
+## S89 | Walk me through your CV | soft
 READ:
 "Walk me through your CV" is often the first question in an interview, and it sets the tone for everything that follows. The goal is not to read your CV aloud. It is to tell the story of your career in about two minutes, so the interviewer understands who you are and why you are a good fit.
 
@@ -164,7 +164,41 @@ GAP: Now I'm looking for a role ___ I can grow. = where, in which | where / whic
 SPEAK: interview | Rachel, an engineering manager at a US company, starting a final interview | a candidate | Rachel starts with "Walk me through your CV." After your story, she asks about one achievement in depth, why you want to leave your current job, and which project on your GitHub you are most proud of. | Tell your career story (past → present → future) in about two minutes with numbers, then answer the follow-ups with confidence.
 WRITE: Write your full "Walk me through your CV" answer (6–8 sentences): past, present and future. => I studied computer systems in Puebla, and I got my first job as a frontend developer in 2019. In that job I built dashboards with React and learned a lot about performance. In 2021 I moved to a fullstack role, where I started working with NestJS and PostgreSQL. I led the migration of our reports module, which reduced response times by 60%. Now I work on a booking platform and I mentor two junior developers. I'm looking for an international team where I can work on bigger products, and that's why this position caught my attention.
 
-## S78 | Final assessment & celebration | final
+## S90 | Evaluating AI features | ai
+READ:
+Last week I attended a talk called "How do you know your AI feature works?". Here are my notes for the team.
+
+The speaker said that most teams tested AI features by "vibes": they tried five questions, liked the answers and shipped. She told us that this approach worked for demos but not for production.
+
+Her main advice was to build evals. An eval is an automated test for AI behavior. She explained that her team had created a golden dataset of 200 real questions with approved answers. Every time they changed the prompt or the model, they ran the evals and compared the scores.
+
+She said that one change had caused a regression: a new prompt made the answers shorter, and accuracy on billing questions dropped by 15 percent. Without evals, they would not have noticed it for weeks.
+
+Someone asked whether a model could grade another model. She said that LLM-as-a-judge was useful for checking style and tone, but that humans still needed to review a sample every week.
+
+Finally, she told us that they ran an A/B test for every big change: half of the users saw the old version, and half saw the new one. She said that the most important question was not "Do users like it?" but "Did it solve the problem?".
+READ-CHECK: 2 | What did the speaker's team create to test their AI feature? | A golden dataset of 200 real questions with approved answers.
+Q: What did the speaker say about testing by "vibes"? | It was the best approach for production | *It worked for demos but not for production | It was the same as using evals
+Q: What caused the regression? | A new model with more parameters | *A new prompt that made the answers shorter | A bug in the A/B test
+OPEN: Report what the speaker said about LLM-as-a-judge. Start with "She said that…". => She said that LLM-as-a-judge was useful for checking style and tone. She also told us that humans still needed to review a sample of answers every week.
+V: to ship | lanzar, publicar (un producto) | to release a product or feature to users | We shipped the new assistant on Monday.
+V: eval | evaluación automatizada (de IA) | an automated test that measures how well an AI feature behaves | Our evals run every time we change the prompt.
+V: golden dataset | conjunto de referencia | a set of real examples with approved answers, used to test a model | The golden dataset has 200 questions.
+V: regression | regresión | when something that worked before gets worse after a change | The new prompt caused a regression on billing questions.
+V: LLM-as-a-judge | LLM como evaluador | using one model to grade the answers of another model | We use LLM-as-a-judge to check the tone of the answers.
+V: A/B test | prueba A/B | an experiment where two groups of users see different versions | The A/B test showed that version B solved more problems.
+ERR: She {said us|told us} that evals were important. // tell + persona; say sin persona
+ERR: Someone asked {could a model|whether a model could} grade another model. // pregunta reportada: if/whether y orden de afirmación
+ERR: She said that her team {has created|had created} a golden dataset. // el tiempo retrocede: has created → had created
+ERR: He asked me {what did I think|what I thought} about the results. // pregunta reportada: sin auxiliar did, orden de afirmación
+GAP: The speaker ___ that most teams tested by vibes. = said | say (past)
+GAP: She ___ us that evals were essential. = told | tell (past)
+GAP: "We run evals every day." → She said that they ___ evals every day. = ran | run (backshift)
+GAP: "Is the new model better?" → He asked ___ the new model was better. = if, whether | yes/no question
+SPEAK: roleplay | Omar, your team lead, who missed the talk about AI evals | a developer who attended the talk | Omar asks what the speaker said and whether your team should build evals for the new support assistant. Report the main ideas and make a recommendation. | Use reported speech correctly (she said that…, she told us…, someone asked whether…), and finish with a clear recommendation.
+WRITE: Write a short message (4–5 sentences) to your team reporting what was said in a meeting about an AI feature. => Hi team, here is a summary of today's meeting about the support assistant. Ana said that the new prompt had improved the answers, but Carlos told us that the evals showed a regression on billing questions. The PM asked whether we could fix it before Friday. We agreed to add 50 billing questions to the golden dataset.
+
+## S91 | Final assessment & celebration | final
 TALK: Your three months: where you started, what you have learned, what changed in your English, and what you are going to do next.
 MOCK: Final speaking assessment | an experienced English examiner who also knows software development | Walk me through your CV. ;; Explain how an app you built works, from the request to the database. ;; Tell me about a time something went wrong and what you did (STAR). ;; What would you do if your API suddenly received ten times more traffic? ;; Tell me what a client or manager said to you recently and how you responded. ;; What are your goals for the next year?
 `;

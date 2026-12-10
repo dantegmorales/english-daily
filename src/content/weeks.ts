@@ -119,8 +119,12 @@ export const WEEKS: WeekInfo[] = [
   },
 ];
 
-export const weekOf = (session: number) => Math.ceil(session / 6);
-export const dayIndexOf = (session: number) => (session - 1) % 6; // 0 = Mon … 5 = Sat
-export const isSaturday = (session: number) => dayIndexOf(session) === 5;
-export const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-export const TOTAL_SESSIONS = 78;
+// Each week has 7 sessions: 5 lessons, 1 AI lesson (day 6) and a review (day 7).
+export const SESSIONS_PER_WEEK = 7;
+export const weekOf = (session: number) => Math.ceil(session / SESSIONS_PER_WEEK);
+export const dayIndexOf = (session: number) => (session - 1) % SESSIONS_PER_WEEK; // 0 … 6
+export const firstOfWeek = (week: number) => (week - 1) * SESSIONS_PER_WEEK + 1;
+export const isSaturday = (session: number) => dayIndexOf(session) === SESSIONS_PER_WEEK - 1; // weekly review
+export const isAiDay = (session: number) => dayIndexOf(session) === SESSIONS_PER_WEEK - 2;
+export const DAY_NAMES = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'AI', 'Review'];
+export const TOTAL_SESSIONS = 13 * SESSIONS_PER_WEEK;

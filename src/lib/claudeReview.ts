@@ -12,8 +12,24 @@ export interface ReviewCorrection {
   correction: string;
 }
 
+export interface NaturalPhrasing {
+  original: string;
+  better: string;
+  why: string;
+}
+
+/** Feedback on ideas and organization, returned for writing and journal reviews. */
+export interface WritingAnalysis {
+  works: string;
+  task: string;
+  structure: string[];
+  natural: NaturalPhrasing[];
+  upgrade: string;
+}
+
 export interface ReviewResult {
   corrections: ReviewCorrection[];
+  analysis?: WritingAnalysis;
 }
 
 export interface RecallVariantRequest {

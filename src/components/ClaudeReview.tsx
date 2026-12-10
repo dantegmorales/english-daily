@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MAX_REVIEW_TEXT, type ReviewCorrection, type ReviewRequest, type ReviewResult } from '../lib/claudeReview';
+import { MAX_REVIEW_TEXT, type NaturalPhrasing, type ReviewCorrection, type ReviewRequest, type ReviewResult, type WritingAnalysis } from '../lib/claudeReview';
 import { fixToCard } from '../lib/srs';
 import { setState, useStore } from '../lib/storage';
 import { speak } from '../lib/speech';
@@ -11,13 +11,6 @@ function Correction({ item, session, speaking }: { item: ReviewCorrection; sessi
   const [revealed, setRevealed] = useState(false);
   const [retry, setRetry] = useState('');
   const [spoken, setSpoken] = useState(false);
-  const card = fixToCard(item.original, item.correction, session);
-  const saved = useStore((state) => Boolean(state.cards[card.id]));
-
-  const save = () => {
-    setState((state) => state.cards[card.id] ? state : { ...state, cards: { ...state.cards, [card.id]: card } });
-    toast('Added to Recall');
-  };
 
   return (
     <PracticeCard className="inset stack coach-correction" aria-label="Coach feedback">
@@ -37,9 +30,7 @@ function Correction({ item, session, speaking }: { item: ReviewCorrection; sessi
           <p><strong>{speaking ? 'Model phrasing' : 'Correction'}</strong> · {item.correction}</p>
           <div className="row">
             {speaking && <PracticeButton className="sm" onClick={() => speak(item.correction)}><Icon name="speaker" /> Listen to model</PracticeButton>}
-            <PracticeButton className="sm" disabled={saved} onClick={save}>
-              {saved ? 'Saved to Recall' : 'Save to Recall'}
-            </PracticeButton>
+            <SaveToRecall wrong={item.original} right={item.correction} session={session} />
           </div>
         </div>
       ) : (
@@ -53,6 +44,66 @@ function Correction({ item, session, speaking }: { item: ReviewCorrection; sessi
         </div>
       )}
     </PracticeCard>
+  );
+}
+
+function SaveToRecall({ wrong, right, session }: { wrong: string; right: string; session: number }) {
+  const card = fixToCard(wrong, right, session);
+  const saved = useStore((state) => Boolean(state.cards[card.id]));
+  return (
+    <PracticeButton className="sm" disabled={saved} onClick={() => {
+      setState((state) => state.cards[card.id] ? state : { ...state, cards: { ...state.cards, [card.id]: card } });
+      toast('Added to Recall');
+    }}>
+      {saved ? 'Saved to Recall' : 'Save to Recall'}
+    </PracticeButton>
+  );
+}
+
+function Natural({ item, session }: { item: NaturalPhrasing; session: number }) {
+  return (
+    <div className="inset stack">
+      <p><span className="muted">You wrote</span> · {item.original}</p>
+      <p><strong>More natural</strong> · {item.better}</p>
+      {item.why && <p className="small muted">{item.why}</p>}
+      <div className="row"><SaveToRecall wrong={item.original} right={item.better} session={session} /></div>
+    </div>
+  );
+}
+
+function Analysis({ analysis, session }: { analysis: WritingAnalysis; session: number }) {
+  const [showUpgrade, setShowUpgrade] = useState(false);
+  return (
+    <div className="stack" aria-label="Writing analysis">
+      {analysis.works && <p className="feedback ok"><strong>What works</strong> · {analysis.works}</p>}
+      {analysis.task && <p><strong>The task</strong> · {analysis.task}</p>}
+      {analysis.structure.length > 0 && (
+        <PracticeCard className="inset stack" aria-label="Structure tips">
+          <p><strong>Structure and ideas</strong></p>
+          <ul className="stack" style={{ margin: 0, paddingLeft: 20 }}>
+            {analysis.structure.map((tip) => <li key={tip}>{tip}</li>)}
+          </ul>
+        </PracticeCard>
+      )}
+      {analysis.natural.length > 0 && (
+        <div className="stack">
+          <p><strong>Sound more natural</strong></p>
+          {analysis.natural.map((item) => <Natural key={item.original} item={item} session={session} />)}
+        </div>
+      )}
+      {analysis.upgrade && (showUpgrade ? (
+        <div className="inset stack" aria-live="polite">
+          <p className="small faint">A stronger version of your text</p>
+          <p style={{ fontFamily: 'var(--font-read)', fontSize: 17, whiteSpace: 'pre-wrap' }}>{analysis.upgrade}</p>
+          <p className="small muted">Compare it with yours: look at the first sentence, the linking words and the ending.</p>
+        </div>
+      ) : (
+        <div className="row">
+          <PracticeButton className="sm ghost" onClick={() => setShowUpgrade(true)}>Show a stronger version</PracticeButton>
+          <span className="small muted">Try the tips first, then compare.</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -125,11 +176,13 @@ export function ClaudeReview({ request, session, selection = false }: {
         </span>
       </div>
       {tooLong && <p className="small muted">Choose up to 3,000 characters to review.</p>}
-      {loading && <p className="small muted" role="status">{speaking ? 'Reviewing your answer…' : 'Reviewing your writing…'}</p>}
+      {loading && <p className="small muted" role="status">{speaking ? 'Reviewing your answer…' : 'Analyzing your writing. This can take up to a minute…'}</p>}
       {error && <p className="feedback no" role="alert">{error}</p>}
       {result && (
         <div className="stack" aria-label="Claude review">
           {!alreadyReviewed && <p className="small muted">These hints are for the text you sent.</p>}
+          {result.review.analysis && <Analysis analysis={result.review.analysis} session={session} />}
+          {result.review.analysis && result.review.corrections.length > 0 && <p><strong>Fix</strong></p>}
           {result.review.corrections.length === 0
             ? <p className="feedback ok" role="status">{speaking ? 'Claude found no clear issue in your answer.' : 'Claude didn’t flag any errors in the text you sent.'}</p>
             : result.review.corrections.map((item) => <Correction key={item.original} item={item} session={session} speaking={speaking} />)}

@@ -9,7 +9,7 @@ import { startSession, discardDraft, sessionDraft } from '../lib/session';
 import { go, openQuickBreak } from '../lib/route';
 import { resumePoint } from '../lib/resume';
 import { deckStats } from '../lib/srs';
-import { SESSIONS, TOTAL_SESSIONS, weekOf, WEEKS } from '../content';
+import { SESSIONS, TOTAL_SESSIONS, SESSIONS_PER_WEEK, firstOfWeek, weekOf, WEEKS } from '../content';
 import { StreakCard } from '../components/StreakCard';
 import art from '../assets/practice-notebook.webp';
 import { Icon, useKey, isTyping, onControl, MotionButton, toast } from '../components/ui';
@@ -49,7 +49,7 @@ export function Today() {
   const needsBackup = completed > 0 && (!st.lastBackup || Date.now() - new Date(st.lastBackup).getTime() > 7 * 864e5);
   const relaxed = sunday || already;
   const previous = resumingThis ? Math.min(active.step, blocks.length) : 0;
-  const weekSessions = Array.from({ length: 6 }, (_, i) => (week - 1) * 6 + i + 1);
+  const weekSessions = Array.from({ length: SESSIONS_PER_WEEK }, (_, i) => firstOfWeek(week) + i);
 
   useKey((e) => {
     if (e.key === 'Enter' && !isTyping(e) && !onControl(e) && !finishedAll && !relaxed) {
@@ -72,7 +72,7 @@ export function Today() {
     return (
       <motion.div className="stack-lg" variants={fadeUp} initial="hidden" animate="show">
         <div className="page-head">
-          <h1>You finished all 78 sessions.</h1>
+          <h1>You finished all {TOTAL_SESSIONS} sessions.</h1>
           <p className="es">Terminaste el programa. Sigue repasando tu mazo unos minutos al día y repite las entrevistas simuladas cuando quieras.</p>
         </div>
         {pendingPractice}

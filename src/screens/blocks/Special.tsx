@@ -45,7 +45,7 @@ export function Intro({ done }: BlockProps) {
           Every evening, Monday to Saturday, you follow the same 40-minute routine. The app tells you what to do, in order, with a timer. You only need to press Enter.
         </p>
         <p className="es">
-          Cada sesión tiene bloques con tiempo: repaso, palabras nuevas, lectura, gramática, fluidez, conversación con ChatGPT y escritura. Los sábados son de repaso y entrevista simulada. El domingo descansas.
+          Cada sesión tiene bloques con tiempo: repaso, palabras nuevas, lectura, gramática, fluidez, conversación con ChatGPT y escritura. Cada semana incluye una sesión de inglés para inteligencia artificial y termina con una sesión de repaso y entrevista simulada. El domingo descansas.
         </p>
       </div>
       <div className="panel stack">

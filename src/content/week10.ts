@@ -1,5 +1,5 @@
 export default String.raw`
-## S55 | Async communication in remote teams | soft
+## S64 | Async communication in remote teams | soft
 READ:
 In a remote team that works across time zones, most communication is asynchronous: you write a message now, and your colleague answers hours later. Getting good at async communication is one of the most valuable skills for a remote developer.
 
@@ -30,7 +30,7 @@ GAP: I'd like ___ a quick question about the API. = to ask | ask
 SPEAK: roleplay | Megan, a product designer in another time zone, on a short call after a long Slack thread | a developer who needs to clarify requirements | For two days, you and Megan have been exchanging messages about the new "filters" feature, and you still don't know if filters should be saved per user. Now you finally have a call. Clarify the requirements, summarize the decisions, and agree on how to communicate next time. | Use gerunds and infinitives correctly (I suggest saving…, We need to decide…, I'd prefer to…) and summarize the agreement clearly.
 WRITE: Write one complete async message (4–5 sentences) asking a teammate for help with a technical problem. => Hi Luis! I'm trying to run the payments service locally, but the tests fail with a "connection refused" error. I've already checked the .env file and restarted Docker. Do you remember having the same problem? If you have any ideas, I'd appreciate hearing them; no rush, tomorrow morning is fine.
 
-## S56 | Code reviews that help | tech
+## S65 | Code reviews that help | tech
 READ:
 A code review has two goals: finding problems before they reach production and sharing knowledge across the team. Done badly, it becomes a source of frustration. Done well, it is one of the best ways to learn.
 
@@ -61,7 +61,7 @@ GAP: I'm not good at ___ big pull requests. = reviewing, reading, writing, check
 SPEAK: roleplay | Viktor, a very direct senior developer who left 15 comments on your pull request, some of them quite harsh | the author of the pull request | Some of Viktor's comments are useful, some are just style preferences, and one ("This whole approach is wrong") feels unfair. Talk to him: thank him, ask questions about the big comment, and agree on what you are going to change. | Stay calm and professional, use gerunds and infinitives naturally (I'd like to understand…, I'm happy to change…, I suggest keeping…) and reach an agreement.
 WRITE: Write three code review comments for the same pull request: one "nit:", one "question:" and one "blocking:". => nit: consider renaming "data" to "orders" to make the code easier to read. question: is there a reason for loading all the users here? I'd like to understand the use case. blocking: the endpoint doesn't check if the user owns the order, so anyone could read other people's orders.
 
-## S57 | How developers keep learning | tech
+## S66 | How developers keep learning | tech
 READ:
 Technology changes so fast that, for developers, learning is not a phase of life; it is part of the job. But with thousands of courses, newsletters and videos, the real challenge is not finding information. It is choosing what to learn and actually remembering it.
 
@@ -92,7 +92,7 @@ GAP: I'm used to ___ the official documentation first. = reading, checking, usin
 SPEAK: interview | Kevin, an engineering manager at a remote company, in a cultural-fit interview | a developer candidate | Kevin asks how you keep up to date, what you have learned recently, how you learn a new technology quickly when a project needs it, and how you share knowledge with your team. | Give concrete examples and use gerunds and infinitives correctly (I enjoy learning…, I decided to…, I'm used to reading…).
 WRITE: Write your personal "learning plan" for the next three months (4–5 sentences). => In the next three months I want to improve my English and learn more about testing. I'm planning to spend 40 minutes a day practicing English. I also want to start writing integration tests in my side project. I'm interested in learning Docker better, so I'll build a small API with Docker Compose. I'll avoid starting new courses until I finish these goals.
 
-## S58 | Hobbies and free time | general
+## S67 | Hobbies and free time | general
 READ:
 At a company event or a networking dinner, the conversation usually starts with work, but the best conversations happen when people start talking about their lives outside the office. Hobbies are the perfect bridge.
 
@@ -123,7 +123,7 @@ GAP: She's passionate about ___, so she makes dinner for her friends every Frida
 SPEAK: conversation | Jenny and Rob, two colleagues from the US office, at the company's end-of-year party | yourself | At the party, the conversation moves from work to free time. Jenny loves rock climbing and Rob builds mechanical keyboards. Talk about your hobbies, ask about theirs and find something in common. | Use enjoy/love + -ing, would like + to, and the present perfect continuous for duration (I've been playing for…); ask follow-up questions and show real interest.
 WRITE: Write a short "About me (outside work)" paragraph for your team's wiki page (4–5 sentences). => Outside work, I enjoy cycling and cooking. I've been cycling on weekends for two years, and I'd like to do a 100 km route this year. I'm also passionate about Mexican food, so I love trying new recipes for my family. If you visit Puebla, I'm happy to recommend some places to eat!
 
-## S59 | Choosing a state management library | tech
+## S68 | Choosing a state management library | tech
 READ:
 "Which state management library should we use?" is a question that can start a long debate in any React team. The good news is that, today, the answer is often "less than you think".
 
@@ -154,7 +154,41 @@ GAP: Redux Toolkit is worth ___ for large apps. = considering, using, trying | c
 SPEAK: roleplay | Andrea, a frontend developer who wants to add Redux to a medium-size app "because everybody uses it" | a developer who thinks the app needs something simpler | The app has 25 screens, mostly forms and tables that load data from a NestJS API. Andrea wants Redux for everything. Discuss the state the app really has and agree on a solution (e.g. TanStack Query + Context or Zustand). | Compare options using gerunds and infinitives (I suggest using…, We need to decide…, It's worth trying…) and reach a decision together.
 WRITE: Write a short technical recommendation (4–5 sentences) about state management for a project you know. => I recommend using TanStack Query for all the data that comes from our API. It handles caching and loading states, so we can stop writing that logic by hand. For the small amount of global client state, like the theme and the current user, Context is enough. If the client state grows, we can consider adding Zustand later. I'd avoid adding Redux for now.
 
-## S60 | Review & mock: Behavioral interview | review
+## S69 | Pair programming with AI | ai
+READ:
+I started pair programming with an AI assistant two years ago, and I want to share what works for me.
+
+First, I avoid asking for a whole feature at once. Instead, I keep tasks small: write this function, add tests for these cases, explain this error. Small tasks are easier to review, and I can delegate them without losing control.
+
+Second, I never accept a suggestion just because it compiles. I am used to reading every line, and I always double-check the edge cases. AI code often looks clean, but it can hide subtle bugs, such as a wrong time zone or a missing await.
+
+Third, I decided to stay the human in the loop. The assistant suggests; I decide. Before merging, I run the tests and, for important changes, I ask a teammate to review them too.
+
+The biggest risk is over-reliance. Some junior developers stop thinking and keep copying answers they don't understand. I recommend trying the problem yourself for ten minutes before asking the AI. You learn more, and you get better at noticing its mistakes.
+
+Finally, I enjoy using AI for the boring parts: writing test data, converting formats and drafting documentation. That gives me more time for designing and discussing ideas with my team. I'm interested in learning how agents will change this workflow next year.
+READ-CHECK: 2 | Why does the writer read every line of AI code? | Because AI code can look clean but hide subtle bugs.
+Q: Why does the writer keep tasks small? | Because the AI cannot write long code | *Because small tasks are easier to review and delegate | Because the company requires it
+Q: What does the writer recommend to junior developers? | To use AI for every task | *To try the problem themselves for ten minutes before asking the AI | To stop using AI completely
+OPEN: Which tasks do you enjoy delegating to AI, and which tasks do you prefer to do yourself? => I enjoy delegating test data and documentation to AI, because they are repetitive. I prefer designing the database and reviewing security myself. I also want to keep practicing debugging without help.
+V: pair programming | programación en pareja | two programmers, or a programmer and an AI, working together on the same code | Pair programming with AI works best with small tasks.
+V: to delegate | delegar | to give a task to someone or something else | I delegate test data to the assistant.
+V: to accept (a suggestion) | aceptar (una sugerencia) | to agree to use code or an idea that someone proposes | Don't accept a suggestion you don't understand.
+V: to double-check | volver a revisar, verificar dos veces | to check something again to be sure it is correct | I always double-check the time zones.
+V: human in the loop | supervisión humana | a process where a person reviews or approves what an AI does | We keep a human in the loop for every deployment.
+V: over-reliance | dependencia excesiva | depending on something too much | Over-reliance on AI can make your debugging skills weaker.
+ERR: I avoid {to ask|asking} for a whole feature at once. // avoid + -ing
+ERR: I'm used to {read|reading} every line of AI code. // be used to + -ing
+ERR: We decided {staying|to stay} in control of every merge. // decide + to + verbo
+ERR: Thanks for {review|reviewing} the AI-generated tests. // después de preposición: -ing
+GAP: I enjoy ___ AI for the boring parts. = using | use
+GAP: I recommend ___ the problem yourself first. = trying | try
+GAP: We agreed ___ every AI change before merging. = to review, to test | review
+GAP: I'm interested in ___ how agents work. = learning, understanding | learn
+SPEAK: interview | Tom, a senior engineer interviewing you for a team that uses AI tools every day | a candidate for a fullstack role | Tom asks: "How do you use AI tools in your work? How do you make sure the code is good? What do you avoid doing?" Answer with real examples. | Use gerunds and infinitives correctly (I avoid …ing, I decided to…, I'm used to …ing), and show that you stay in control of the code.
+WRITE: Write 4–5 sentences describing your rules for working with an AI assistant. => I avoid accepting suggestions that I don't understand. I'm used to running the tests before every commit. I decided to delegate only small, clear tasks. I also keep practicing without AI, because I want to stay good at debugging.
+
+## S70 | Review & mock: Behavioral interview | review
 TALK: How you like working: your habits, what you enjoy doing, what you avoid and what you want to learn next.
 MOCK: Behavioral interview (STAR) | Jessica, a senior recruiter for a US company hiring Latin American developers | Tell me about a time you had to learn something new very quickly. ;; Describe a time you received difficult feedback. What did you do? ;; Tell me about a time you helped a teammate. ;; How do you prefer to communicate when you work remotely? ;; What do you enjoy most about your job, and what do you try to avoid?
 `;

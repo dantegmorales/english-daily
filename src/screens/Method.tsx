@@ -32,7 +32,7 @@ const PRINCIPLES: { title: string; body: string; source: string; href: string }[
   },
   {
     title: 'Interleaving',
-    body: 'Mezclar temas al practicar cuesta más en el momento, pero se retiene mejor. Los sábados el bloque Mixed practice combina la semana con algo de semanas anteriores.',
+    body: 'Mezclar temas al practicar cuesta más en el momento, pero se retiene mejor. En la sesión de repaso de cada semana, el bloque Mixed practice combina la semana con algo de semanas anteriores.',
     source: 'Pan et al. (2024)',
     href: 'https://sc-pan.github.io/pdf/PRKL_2024.pdf',
   },
@@ -50,7 +50,7 @@ const PRINCIPLES: { title: string; body: string; source: string; href: string }[
   },
   {
     title: 'When–then plans',
-    body: 'Decidir de antemano cuándo y dónde harás algo ("cuando termine de cenar, abro la app") aumenta mucho la probabilidad de hacerlo. Lo defines el día 1 y lo revisas cada sábado.',
+    body: 'Decidir de antemano cuándo y dónde harás algo ("cuando termine de cenar, abro la app") aumenta mucho la probabilidad de hacerlo. Lo defines el día 1 y lo revisas en cada sesión de repaso.',
     source: 'Implementation intentions',
     href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5730820',
   },
@@ -101,8 +101,8 @@ export function Method() {
           <Track blocks={blocksFor(2)} current={7} variant="big" animateIn />
         </div>
         <div className="stack">
-          <h3>A Saturday session</h3>
-          <Track blocks={blocksFor(6)} current={5} variant="big" animateIn />
+          <h3>A review session</h3>
+          <Track blocks={blocksFor(7)} current={5} variant="big" animateIn />
         </div>
         <div className="legend">
           {STRANDS.map((k) => (

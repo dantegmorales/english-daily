@@ -1,5 +1,5 @@
 export default String.raw`
-## S25 | Error handling in NestJS | tech
+## S29 | Error handling in NestJS | tech
 READ:
 Every API fails sometimes. A user sends invalid data, a record doesn't exist, or the database is down. Good error handling doesn't prevent these problems, but it makes sure that the client receives a clear and consistent answer.
 
@@ -30,7 +30,7 @@ GAP: If the database ___ down, the health check fails. = is, goes | be
 SPEAK: roleplay | Kenji, a senior developer reviewing your pull request | the author of the pull request | Kenji left comments on your PR: you catch errors in the service and return null, and you return a 200 with an error message instead of a proper status code. Discuss his comments, explain your reasons and agree on changes. | Use conditionals to explain consequences (If we return null, the frontend will…; If the user doesn't exist, we should…) and accept good feedback gracefully.
 WRITE: Write a code review comment (3–4 sentences) about bad error handling. Use at least two conditional sentences. => In this service, the error is caught and the method returns null. If the payment API fails, the controller will return a 200 and the user won't know that something went wrong. I suggest throwing a BadGatewayException here. If we do that, the global filter will log it and return a clear message.
 
-## S26 | Validating input with DTOs | tech
+## S30 | Validating input with DTOs | tech
 READ:
 "Never trust the client" is one of the first rules of backend development. Even if your frontend validates every form, someone can still send a request with curl or Postman. If the server doesn't validate the data, invalid records will end up in your database.
 
@@ -61,7 +61,7 @@ GAP: ___ you enable the ValidationPipe, the decorators do nothing. = unless | un
 SPEAK: roleplay | Martina, a QA tester who found a bug | the backend developer responsible for the orders API | Martina reports that she could create an order with quantity -5 and an empty address, and that the app showed a 500 error. Ask her questions to understand the bug, explain the cause (no validation) and tell her what you will do. | Ask clear questions, explain the cause with conditionals (If the DTO doesn't…, the database…) and promise a concrete fix.
 WRITE: Write a bug report (4–5 sentences) for invalid data that reached the database. Include steps to reproduce, expected and actual result. => Title: Orders with negative quantity are saved. Steps: send POST /orders with "quantity": -5 and an empty address. Expected result: the API returns a 400 error with validation messages. Actual result: the order is saved and the app shows a 500 error later. If a customer does this, the invoice will be wrong.
 
-## S27 | Feature flags | tech
+## S31 | Feature flags | tech
 READ:
 Imagine your team has finished a new checkout page, but the marketing team wants to launch it next month. Do you keep the code in a separate branch for four weeks? With feature flags, you don't need to.
 
@@ -92,7 +92,7 @@ GAP: Nobody needs to ___ back the deployment. = roll | roll
 SPEAK: roleplay | Daniel, a product manager who wants the new checkout ready by Friday | a developer who needs one more week | Daniel wants the new checkout live on Friday for a campaign. You think it is too risky: the payment tests are not finished. Propose a solution with a feature flag: release it on Friday to 5% of users, or move the date. Negotiate. | Explain consequences with first conditionals (If we release it on Friday, …), offer alternatives and reach an agreement politely.
 WRITE: Write a Slack message to your PM (4–5 sentences) proposing to release a feature behind a flag. => Hi Daniel! The new checkout is almost ready, but the payment tests are not finished yet. If we release it to everyone on Friday, a bug could affect all our sales. My proposal: we deploy it behind a feature flag and enable it for 5% of users on Friday. If everything looks good, we'll enable it for everyone on Monday.
 
-## S28 | Plans and the weather | general
+## S32 | Plans and the weather | general
 READ:
 In Vancouver, where my friend Lucía lives, people have a saying: "If you don't like the weather, wait five minutes." The weather changes so fast that people always have a plan B.
 
@@ -123,7 +123,7 @@ GAP: Either ___, we will have a good time. = way | way
 SPEAK: conversation | Mike, a friend from Canada who is visiting your city this weekend | yourself, his local friend | Mike arrives on Saturday and wants to see your city. You don't know what the weather will be like. Make plans together for Saturday and Sunday, with backup plans for rain. | Make plans with first conditionals (If it rains, we'll…; If you're tired, we can…) and give recommendations about places and food.
 WRITE: Write a message to a friend (4–5 sentences) with your plans for the weekend and a plan B. => Hey Mike! On Saturday we'll visit the historic center and have lunch at a market. If it rains, we'll go to a museum instead. On Sunday, if you aren't too tired, we can drive to Cholula. Either way, we'll eat a lot of good food!
 
-## S29 | Caching with Redis | tech
+## S33 | Caching with Redis | tech
 READ:
 A cache stores the result of an expensive operation so the next request can get it faster. If your product page needs five database queries and the data changes only once an hour, you don't need to run those queries for every visitor.
 
@@ -154,7 +154,39 @@ GAP: ___ you measure first, you won't know if the cache helps. = unless | unless
 SPEAK: roleplay | Olivia, a tech lead, in a technical discussion | a developer who has analyzed a slow endpoint | The /products endpoint takes 800 ms. A teammate wants to add Redis. You measured it: the problem is a missing index, not the lack of a cache. Discuss with Olivia whether to add a cache, an index or both. | Use conditionals to compare options (If we add a cache, … ; If we only add an index, …) and defend your recommendation with data.
 WRITE: Explain cache-aside to a junior developer in 4–5 sentences, including what happens on a hit and on a miss. => Cache-aside is a simple caching pattern. When a request arrives, the app looks for the data in Redis first. If it finds it, that is a cache hit and the data is returned immediately. If it doesn't, that is a cache miss: the app reads from the database and saves the result in Redis with a TTL. The next request will be much faster.
 
-## S30 | Review & mock: React technical screening | review
+## S34 | When AI gets it wrong: hallucinations | ai
+READ:
+AI models are impressive, but they make mistakes, and some mistakes are hard to notice. A hallucination is an answer that sounds confident but is false. If a model does not know something, it rarely says "I don't know". Instead, it often makes up an answer that looks correct.
+
+For developers, a common example is invented code. If you ask about a small library, the model may suggest a function that does not exist. The code looks perfect, but it fails when you run it. If the model invents a package name, the risk is even bigger, because an attacker can publish a malicious package with that name.
+
+How can you reduce hallucinations? First, give the model reliable sources. If you paste the official documentation into the prompt, the answer will be much more accurate. This technique is called grounding: the model answers from the text you provide, not only from memory.
+
+Second, ask for sources and check them. If the model cites a page, open the page and verify it. Third, add guardrails to your product: for example, if an answer does not include a source, the app shows a warning.
+
+The rule is simple: unless you verify an answer, you cannot trust it. If you treat AI as a smart junior teammate, you will review its work with the right attitude.
+READ-CHECK: 2 | Why is an invented package name especially dangerous? | Because an attacker can publish a malicious package with that name.
+Q: What is a hallucination? | *An answer that sounds confident but is false | An error message from the API | A very slow answer
+Q: According to the text, what happens if you paste the official documentation into the prompt? | The model refuses to answer | *The answer will be much more accurate | The model forgets the documentation
+OPEN: What do you do if an AI tool suggests a function that you have never seen? => If I have never seen the function, I check the official documentation first. If it does not exist, I give the model the docs and ask again. I don't merge the code unless the tests pass.
+V: hallucination | alucinación (de la IA) | an answer from an AI model that sounds confident but is false | The function in the answer was a hallucination; it does not exist.
+V: to make up | inventar | to invent something that is not true | When the model doesn't know, it sometimes makes up an answer.
+V: confident | seguro, convencido | sure that something is true or correct | The model sounded confident, but the answer was wrong.
+V: grounding | anclaje (en fuentes) | giving a model reliable sources so it answers from them, not from memory | Grounding with our docs reduced wrong answers.
+V: to verify | verificar, comprobar | to check that something is true or correct | Always verify the links that the model gives you.
+V: guardrail | barrera de seguridad, salvaguarda | a rule or check that stops an AI product from doing something wrong or unsafe | We added a guardrail that blocks answers without a source.
+ERR: If the model {will invent|invents} a package, the risk is bigger. // después de "if" no se usa will
+ERR: If you give it the docs, the answer {is being|will be} more accurate. // primer condicional: if + presente, will + verbo
+ERR: {Unless you don't verify|Unless you verify} it, you cannot trust the answer. // unless ya significa "if not": sin doble negación
+ERR: If the model {don't|doesn't} know the answer, it often makes one up. // 3ª persona singular: doesn't
+GAP: If the answer has no source, the app ___ a warning. = shows, displays | show (zero conditional)
+GAP: If you paste the docs, the model ___ more accurate answers. = will give, will write | give (first conditional)
+GAP: ___ you verify an answer, you cannot trust it. = Unless | if not
+GAP: If the code ___, I check the official documentation. = fails | fail
+SPEAK: roleplay | Mark, a confident teammate who copied an AI answer into production and now an endpoint fails | a developer helping him debug | Mark used a function that the AI suggested, but the library does not have that function. He is defensive: "The AI is usually right!" Explain what happened and agree on a process to avoid it next time. | Explain hallucinations with zero and first conditionals (if…, unless…, when…), and propose two concrete rules for the team.
+WRITE: Write 4–5 team rules for using AI-generated code. Use if, when or unless in each one. => If the AI suggests a new package, check that it exists and is maintained. Unless the tests pass, do not merge AI-generated code. If the answer cites documentation, open the link and verify it. When the model is not sure, ask it to say "I don't know".
+
+## S35 | Review & mock: React technical screening | review
 TALK: Explain how you handle errors and invalid data in an app you know (use if / when / unless).
 MOCK: Technical screening — React | Emily, a senior frontend engineer doing a 30-minute screening call | What is the difference between props and state? ;; When does useEffect run, and what is the dependency array for? ;; If a component re-renders too often, what will you check first? ;; How do you handle errors when you fetch data in React? ;; What happens if you forget a dependency in useEffect?
 `;

@@ -1,5 +1,5 @@
 // Breaks: optional 3/5/10-minute mini-routines built only from finished sessions.
-// They never touch the 78-session plan (records), only card schedules via review.
+// They never touch the session plan (records), only card schedules via review.
 import { SESSIONS, isSaturday } from '../content';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial, VocabItem } from '../content';
 import type { AppState, BreakLog } from './storage';

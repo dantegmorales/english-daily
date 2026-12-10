@@ -1,4 +1,4 @@
-import { TOTAL_SESSIONS } from '../content/weeks';
+import { TOTAL_SESSIONS, weekOf } from '../content/weeks';
 import type { AppState, Settings } from './storage';
 
 type Check = (value: unknown) => boolean;
@@ -25,7 +25,7 @@ const shape = (fields: Record<string, Check>): Check =>
   (value) => object(value) && Object.entries(fields).every(([key, check]) => check(value[key]));
 
 const sessionNumber = integer(1, TOTAL_SESSIONS);
-const weekNumber = integer(1, Math.ceil(TOTAL_SESSIONS / 6));
+const weekNumber = integer(1, weekOf(TOTAL_SESSIONS));
 const rating = integer(1, 5);
 const strings = array(string);
 const score: Check = (value) => Array.isArray(value) && value.length === 2

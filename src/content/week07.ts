@@ -1,5 +1,5 @@
 export default String.raw`
-## S37 | A backend glossary | tech
+## S43 | A backend glossary | tech
 READ:
 Every field has its own vocabulary, and backend development is no exception. Here are five terms that appear in almost every job description and technical interview.
 
@@ -32,7 +32,7 @@ GAP: A migration is a file ___ describes a change to the schema. = that, which |
 SPEAK: explain | Lisa, a recruiter who is preparing to hire backend developers and wants to understand common terms | a developer helping her | Lisa has a list of words from job descriptions: middleware, ORM, migration, queue, CI/CD and API. She asks you to define each one simply, so she can understand candidates better. | Define each term with a relative clause (It's a … that/which/where…) and give one simple example.
 WRITE: Write a mini glossary: define three technical terms you use at work, one sentence each, using that, which, who or where. => A controller is a class that receives requests and returns responses. A DTO is an object that defines the shape of the data we expect. A code reviewer is a teammate who checks your changes before they are merged.
 
-## S38 | Database migrations in practice | tech
+## S44 | Database migrations in practice | tech
 READ:
 Imagine a team where every developer changes the database by hand. One person adds a column on their laptop, another renames a table on staging, and nobody knows what production looks like. Migrations solve this problem.
 
@@ -61,7 +61,7 @@ GAP: The tool runs only the migrations ___ haven't run yet. = that, which | that
 SPEAK: roleplay | Felipe, a new backend developer on his first day | a developer onboarding him | Felipe has used databases but never migrations. Explain how your team manages database changes: what a migration is, how to create and run one, the rules the team follows, and what he should never do. | Explain clearly with relative clauses, give examples from your project and check his understanding with questions.
 WRITE: Write 4–5 "migration rules" for your team's wiki. Use at least two relative clauses. => Never edit a migration that has already run in production. Keep each migration small, which makes reviews easier. Every column that cannot be null needs a default value. Big changes that affect live code must be done in steps. The developer who writes a migration also writes the down function.
 
-## S39 | CI/CD pipelines | tech
+## S45 | CI/CD pipelines | tech
 READ:
 CI/CD stands for Continuous Integration and Continuous Delivery (or Deployment). Together, they describe a way of working where code changes are integrated, tested and released frequently and automatically.
 
@@ -92,7 +92,7 @@ GAP: Every push ___ a new pipeline run. = triggers, starts, launches, creates | 
 SPEAK: roleplay | Rosa, a project manager who sees that the release is blocked | the developer whose change broke the pipeline | The pipeline has been red for an hour, and the release can't go out. Rosa asks what happened. A test that depends on the current date started failing today. Explain the problem, what a pipeline does, and when it will be fixed. | Explain with relative clauses and clear steps, take responsibility and give a realistic time.
 WRITE: Describe the CI pipeline of a project you know (4–5 sentences). Use at least two relative clauses. => Our pipeline runs on GitHub Actions, which starts a new run on every push. The first job installs the dependencies and runs ESLint. The second job runs the tests that we wrote with Jest. If everything passes, a third job builds a Docker image, which is deployed to staging automatically.
 
-## S40 | People who changed computing | general
+## S46 | People who changed computing | general
 READ:
 Behind every technology we use, there are people whose ideas changed the world. Here are three of them.
 
@@ -121,7 +121,7 @@ GAP: Finland is the country ___ Linus Torvalds was born. = where, in which | whe
 SPEAK: conversation | Emma, a friend from England who loves history and technology | yourself | Over coffee, Emma asks who inspires you most: a famous person, a teacher, a family member or a colleague. Talk about this person, what they did and why they are important to you. Ask Emma about her inspiration too. | Describe the person with relative clauses (She's someone who…; It was a time when…), tell a short story about them and keep the conversation going.
 WRITE: Write a short paragraph (4–5 sentences) about a person who inspires you. Use at least three relative clauses. => My aunt Carmen is the person who inspires me most. She is an engineer who started her own company when she was 40. The company, which now has 30 employees, builds software for schools. She is someone who always finds time to help other people. She taught me that it is never too late to learn.
 
-## S41 | Docker: containers and images | tech
+## S47 | Docker: containers and images | tech
 READ:
 "It works on my machine" is probably the most famous sentence in software development. Docker was created to make it disappear.
 
@@ -152,7 +152,39 @@ GAP: Containers are much ___ than virtual machines. = lighter | light (comparati
 SPEAK: roleplay | Iván, a frustrated teammate whose local environment doesn't work | a developer who suggests using Docker | Iván says: "The API works on your machine but not on mine! I have a different Postgres version and Redis isn't installed." Explain how Docker and Docker Compose would solve this, and walk him through the first steps. | Explain images, containers and Compose with relative clauses and simple analogies, and give clear step-by-step instructions.
 WRITE: Explain the difference between an image and a container in 3–4 sentences, using an analogy. => An image is a read-only template that contains the app and everything it needs. A container is a running instance that is created from that image. It's like a class and an object: the class is the definition, and the object is the thing that actually runs. You can start many containers from one image.
 
-## S42 | Review & mock: Conflict with a teammate | review
+## S48 | What is an AI agent? | ai
+READ:
+A chatbot is a model that answers your messages. An AI agent is something more: it is a system that uses a model to reach a goal by itself, step by step.
+
+The key idea is tool calling. A tool is a function that the agent is allowed to use, such as "search the docs", "run the tests" or "create a ticket". The model, which cannot run code by itself, writes a request that says which tool to use and with which arguments. The application runs the tool and sends the result back to the model. This result is called an observation.
+
+Then the model decides the next step. This cycle, where the model thinks, acts and reads the observation, is called the agent loop. It continues until the goal is reached or a limit is hit.
+
+Coding agents are a good example. You give them a task, like "fix the failing test", and they read files, edit code and run commands. Some agents are almost autonomous, which means they work for many minutes without help. Others ask the user before every important action.
+
+Many tools are now shared through MCP servers. MCP, the Model Context Protocol, is a standard that lets any agent connect to tools like GitHub, databases or Slack. An MCP server is a program that exposes those tools.
+READ-CHECK: 2 | What is an observation? | It is the result of a tool that the application sends back to the model.
+Q: Who actually runs the tool? | The model | *The application | The user, every time
+Q: When does the agent loop stop? | After exactly three steps | *When the goal is reached or a limit is hit | When the model writes a tool request
+OPEN: Define "AI agent" in one or two sentences, using "that" or "which". => An AI agent is a system that uses a model and a set of tools to reach a goal step by step. It runs a loop in which the model chooses an action, reads the result and decides what to do next.
+V: AI agent | agente de IA | a system that uses a model and tools to reach a goal step by step | The AI agent fixed the test and opened a pull request.
+V: tool calling | llamada a herramientas | the ability of a model to ask the application to run a function for it | With tool calling, the model can search our docs.
+V: observation | observación (resultado) | the result that an agent receives after it uses a tool | The observation showed that two tests were failing.
+V: agent loop | ciclo del agente | the repeated cycle in which a model acts, reads the result and decides again | We limit the agent loop to 20 steps.
+V: autonomous | autónomo | able to work and make decisions without help | A fully autonomous agent can be risky in production.
+V: MCP server | servidor MCP | a program that exposes tools to AI agents through the Model Context Protocol | We installed an MCP server for our database.
+ERR: An agent is a system {what|that} uses a model to reach a goal. // para cosas: that / which, nunca "what"
+ERR: The engineer {which|who} built the agent left the company. // para personas: who
+ERR: The agent loop, {that|which} can run for minutes, needs a limit. // con comas (información extra) se usa which
+ERR: An observation is the result {who|that} the agent receives after a tool call. // para cosas: that / which, no who
+GAP: A tool is a function ___ the agent is allowed to use. = that, which | relative pronoun (thing)
+GAP: The user ___ wrote the task forgot to add the tests. = who, that | relative pronoun (person)
+GAP: A sandbox is a place ___ the agent can run code safely. = where | relative adverb (place)
+GAP: MCP is a standard ___ lets agents connect to tools. = that, which | relative pronoun
+SPEAK: interview | a recruiter at a startup who asks: "We build AI agents. What is an agent, in your own words?" | a developer in a job interview | In a first interview, the recruiter wants to know if you understand the basic concepts of AI agents. Explain what an agent is, how tool calling works and one risk. | Define terms with relative clauses (an agent is a system that…, a tool is a function which…), and give one concrete example.
+WRITE: Write a short glossary entry (one sentence each) for: AI agent, tool calling, agent loop and MCP server. => An AI agent is a system that uses a model and tools to reach a goal. Tool calling is the mechanism that lets a model ask the application to run a function. The agent loop is the cycle in which the model acts, reads the result and decides again. An MCP server is a program that exposes tools to agents through a standard protocol.
+
+## S49 | Review & mock: Conflict with a teammate | review
 TALK: Explain five technical terms you learned this week, using that / which / who / where.
 MOCK: Behavioral — teamwork | Sarah, an engineering manager, using the STAR method (Situation, Task, Action, Result) | Tell me about a time you disagreed with a teammate. What happened? ;; How did you handle it, and what was the result? ;; Describe a person who helped you grow as a developer. ;; Tell me about a time you made a mistake that affected the team. ;; What kind of team do you work best in?
 `;

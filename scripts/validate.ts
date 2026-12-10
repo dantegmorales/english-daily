@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseContent } from '../src/lib/parser';
-import { DIAGNOSTIC, TOTAL_SESSIONS } from '../src/content';
+import { DIAGNOSTIC, TOTAL_SESSIONS, weekOf, isSaturday, isAiDay } from '../src/content';
 import { termPattern } from '../src/lib/text';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '../src/content');
@@ -27,10 +27,12 @@ for (const f of files) {
   for (const s of sessions) {
     if (seenSessions.has(s.n)) problems.push(`S${s.n}: duplicate session`);
     seenSessions.add(s.n);
-    const expectedWeek = Math.ceil(s.n / 6);
+    const expectedWeek = weekOf(s.n);
     if (expectedWeek !== week) problems.push(`S${s.n} is in ${f} but belongs to week ${expectedWeek}`);
-    const sat = (s.n - 1) % 6 === 5;
+    const sat = isSaturday(s.n);
     const p = (m: string) => problems.push(`S${s.n} ${s.title}: ${m}`);
+    if (isAiDay(s.n) && s.tag !== 'ai') p('AI day must use the ai tag');
+    if (s.tag === 'ai' && !isAiDay(s.n)) p('ai sessions belong on the AI day');
     if (s.reference && (!s.reference.title || !s.reference.paragraphs.length)) p('REFERENCE needs a title and content');
     if (s.readCheck && (!Number.isInteger(s.readCheck.after) || s.readCheck.after < 1 || s.readCheck.after >= s.reading.length || !s.readCheck.prompt || !s.readCheck.answer)) {
       p('READ-CHECK needs a prompt and answer after a paragraph in the middle of the reading');

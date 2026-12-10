@@ -1,6 +1,6 @@
 // Ready-to-paste prompts for ChatGPT (Plus, no API). The project instructions
 // define the modes; each prompt also works on its own outside the project.
-import { SESSIONS, WEEKS, weekOf, TOTAL_SESSIONS } from '../content';
+import { SESSIONS, WEEKS, weekOf, firstOfWeek, TOTAL_SESSIONS } from '../content';
 import type { SessionContent } from '../content';
 import { phraseOfTheDay } from './chunks';
 
@@ -18,7 +18,7 @@ const vocabList = (s: SessionContent) => s.vocab.map((v) => v.term.replace(/^to 
 function weekVocab(n: number): string {
   const w = weekOf(n);
   const terms: string[] = [];
-  for (let k = (w - 1) * 6 + 1; k <= w * 6; k++) SESSIONS[k]?.vocab.forEach((v) => terms.push(v.term.replace(/^to /, '')));
+  for (let k = firstOfWeek(w); k < firstOfWeek(w + 1); k++) SESSIONS[k]?.vocab.forEach((v) => terms.push(v.term.replace(/^to /, '')));
   return terms.slice(0, 18).join(', ');
 }
 
@@ -201,7 +201,7 @@ export function syllabusMd(): string {
   const lines = ['# Syllabus — 13 weeks (Monday to Saturday, 40 minutes)', ''];
   for (const w of WEEKS) {
     lines.push(`## Week ${w.n}: ${w.theme}`, `Grammar: ${w.grammar}`);
-    for (let n = (w.n - 1) * 6 + 1; n <= Math.min(w.n * 6, TOTAL_SESSIONS); n++) {
+    for (let n = firstOfWeek(w.n); n < Math.min(firstOfWeek(w.n + 1), TOTAL_SESSIONS + 1); n++) {
       const s = SESSIONS[n];
       if (!s) continue;
       const vocab = s.vocab.length ? ` — words: ${s.vocab.map((v) => v.term).join(', ')}` : '';

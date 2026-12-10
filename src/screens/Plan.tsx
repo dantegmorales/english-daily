@@ -5,7 +5,7 @@ import { setState, useStore, type ScoreKey, type AppState } from '../lib/storage
 import { blocksFor, nextSession, kindLabel, sessionLabel } from '../lib/plan';
 import { sessionDraft, startSession } from '../lib/session';
 import { evalPacket, speakPrompt, mockPrompt } from '../lib/prompts';
-import { SESSIONS, WEEKS, dayIndexOf, DAY_NAMES, TOTAL_SESSIONS } from '../content';
+import { SESSIONS, WEEKS, dayIndexOf, firstOfWeek, DAY_NAMES, TOTAL_SESSIONS, SESSIONS_PER_WEEK } from '../content';
 import { Track } from '../components/Track';
 import { Icon } from '../components/ui';
 import { CoachPromptLink, FeedbackImport } from '../components/CoachFeedback';
@@ -144,11 +144,11 @@ export function Plan() {
     <div className="stack-lg">
       <div className="page-head">
         <h1>Your 13-week plan</h1>
-        <p className="es">78 sesiones de lunes a sábado. Avanzas por sesión, no por fecha: si faltas un día, sigues con la siguiente.</p>
+        <p className="es">{TOTAL_SESSIONS} sesiones de lunes a sábado: cada semana tiene 5 lecciones, 1 de inteligencia artificial y 1 de repaso. Avanzas por sesión, no por fecha: si faltas un día, sigues con la siguiente.</p>
       </div>
       <div>
         {WEEKS.map((w) => {
-          const ns = Array.from({ length: 6 }, (_, i) => (w.n - 1) * 6 + 1 + i).filter((n) => n <= TOTAL_SESSIONS);
+          const ns = Array.from({ length: SESSIONS_PER_WEEK }, (_, i) => firstOfWeek(w.n) + i).filter((n) => n <= TOTAL_SESSIONS);
           const openHere = open !== null && ns.includes(open);
           return (
             <motion.div

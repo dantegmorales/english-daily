@@ -1,5 +1,5 @@
 export default String.raw`
-## S43 | Sprint planning | tech
+## S50 | Sprint planning | tech
 READ:
 In Scrum, work is organized in sprints, which usually last two weeks. Every sprint starts with a planning meeting where the team decides what it is going to deliver.
 
@@ -30,7 +30,7 @@ GAP: The team usually ___ about 30 points per sprint. = completes, finishes | co
 SPEAK: roleplay | Natalia, the product owner, running sprint planning | a developer on the team | Natalia wants to include three big stories in the next sprint: saved cards, an export to Excel and a new onboarding screen. The team's velocity is 30 points, and the three stories add up to 45. Estimate, ask questions, and help decide what the team is going to commit to. | Use going to for plans, will for quick decisions and offers, and negotiate a realistic sprint goal.
 WRITE: Write a sprint goal and two user stories for an app you know. Use going to in the goal. => Sprint goal: this sprint we are going to let users export their reports. Story 1: As a manager, I want to export a report to Excel, so that I can share it with my boss. Story 2: As a user, I want to receive an email when the export is ready, so that I don't have to wait on the page.
 
-## S44 | Presenting a product roadmap | tech
+## S51 | Presenting a product roadmap | tech
 READ:
 A roadmap shows where a product is going over the next months. It is not a promise with exact dates; it is a plan that will change as the team learns more.
 
@@ -61,7 +61,7 @@ GAP: The roadmap ___ change as we learn more. = will, is going to, may, might, c
 SPEAK: roleplay | Mr. Harris, the sales director, in a roadmap presentation | a developer presenting the engineering part of the roadmap | You are presenting the roadmap for the next two quarters. Mr. Harris is unhappy because a feature that a big client wants ("custom reports") is in "Later". Present the plan, explain the reasons and handle his pushback. | Use future forms correctly (going to / will / present continuous / expect to), explain trade-offs and stay calm and professional.
 WRITE: Write a short roadmap update (4–5 sentences) for your team's channel using different future forms. => Roadmap update: this quarter we are going to focus on performance and stability. On Monday we are starting the migration to Postgres 16. Next quarter we are planning to build the mobile app, and we expect to start beta testing in May. Custom reports are in "Later" for now; we will review this in June.
 
-## S45 | Migrating a legacy application | tech
+## S52 | Migrating a legacy application | tech
 READ:
 Sooner or later, every developer has to work on a legacy system: an old application that still makes money but is difficult to change. Maybe it uses an old version of a framework, has no tests, and only one person understands it.
 
@@ -92,7 +92,7 @@ GAP: Next month we ___ moving the payments module. = are, will be | be (present 
 SPEAK: roleplay | Paula, your tech lead, in a planning session | a developer who has studied the legacy system | The company's billing system is ten years old, written in an old framework, with no tests. Management wants a full rewrite in six months. You think the strangler fig approach is safer. Plan the first three months with Paula. | Present a step-by-step plan with future forms (First we are going to…, then we will…), explain risks and agree on the first milestone.
 WRITE: Write a short migration plan (4–5 sentences) for a legacy app, with future forms and sequence words. => First, we are going to write characterization tests for the most important flows. Next month we are putting a proxy in front of the old app. Then we will move the reports module to a new NestJS service. If everything goes well, we will move payments in Q3. We expect to switch off the old system by the end of the year.
 
-## S46 | Moving to a new city | general
+## S53 | Moving to a new city | general
 READ:
 Next month Valeria is moving from Mexico City to Madrid. She got a job as a frontend developer at a startup, and she is starting on the first of March.
 
@@ -123,7 +123,7 @@ GAP: If I wait until I feel ready, I ___ never meet anyone. = will | will
 SPEAK: roleplay | Carmen, a landlady in Madrid, on the phone | someone who is moving to Madrid next month | You want to rent Carmen's apartment for one month. Ask about the price, what is included (Wi-Fi, bills), the neighborhood, the check-in time and the deposit. Tell her your arrival plans. | Ask clear questions, describe your plans with future forms (I'm arriving on…, I'm going to…) and confirm the booking.
 WRITE: Write a message to a future landlord (4–5 sentences) about your arrival plans and two questions. => Hi Carmen! I'm arriving in Madrid on Sunday, March 1st, at around 4 p.m. I'm going to take a taxi from the airport, so I will probably be at the apartment by 6. Could you tell me if the Wi-Fi password is in the apartment? Also, is there a supermarket near the building? Thank you!
 
-## S47 | A testing strategy | tech
+## S54 | A testing strategy | tech
 READ:
 "We are going to write tests later" is a sentence that every developer has heard, and "later" usually never comes. A clear testing strategy helps a team decide what to test, how and when.
 
@@ -154,7 +154,39 @@ GAP: There are ___ E2E tests than unit tests. = fewer | few (comparative)
 SPEAK: roleplay | Omar, your team lead, who wants 100% test coverage by next month | a developer who thinks the goal is unrealistic | Omar announces that the team is going to reach 100% coverage next month. You agree that tests are important, but you think 100% is not the right goal. Propose a realistic strategy: what you are going to test first, and how. | Discuss plans with future forms, compare types of tests and agree on a realistic strategy.
 WRITE: Write a short testing plan (4–5 sentences) for a feature you are building, with future forms. => For the new password reset flow, we are going to write unit tests for the token logic first. Then we will add integration tests for the reset endpoint with a real database. Next week, Ana is writing one E2E test with Playwright for the whole flow. We expect to finish everything before the release on Friday.
 
-## S48 | Review & mock: Your goals | review
+## S55 | Planning an AI feature with RAG | ai
+READ:
+Next quarter, our team is going to build an assistant that answers questions about our internal documentation. Right now, new developers ask the same questions in Slack every week, and the answers are hidden in hundreds of pages.
+
+We are going to use a technique called retrieval-augmented generation, or RAG. The idea is simple: before the model answers, the app finds the most relevant parts of the documentation and adds them to the prompt. The model will answer from our knowledge base, not from its memory.
+
+Here is the plan. First, we are going to split every document into chunks of about 300 words. Then we are going to turn each chunk into an embedding, a list of numbers that represents its meaning. The embeddings will be stored in a vector database; we are using pgvector, because we already run PostgreSQL.
+
+When a user asks a question, the app will run a semantic search: it will find the chunks whose meaning is closest to the question, even if they use different words.
+
+We are presenting the plan to the stakeholders on Monday, and we are starting a two-week prototype the day after. I think the hardest part will be keeping the documents up to date. Our team lead said: "Don't worry, I'll write the script that updates the embeddings every night."
+READ-CHECK: 2 | What does RAG do before the model answers? | The app finds the most relevant parts of the documentation and adds them to the prompt.
+Q: What problem is the assistant going to solve? | The documentation is too short | *New developers ask the same questions, and the answers are hidden in many pages | PostgreSQL is too slow
+Q: What is an embedding? | A chunk of 300 words | *A list of numbers that represents the meaning of a text | A type of PostgreSQL table
+OPEN: Describe the next steps of the project with "going to", and one decision you make now with "will". => First, we are going to split the documents into chunks. Then we are going to create embeddings and store them in a vector database. Nobody has written the test questions yet, so I will write them today.
+V: retrieval-augmented generation (RAG) | generación aumentada por recuperación | a technique that finds relevant documents and adds them to the prompt before the model answers | We used RAG so the assistant answers from our docs.
+V: knowledge base | base de conocimiento | a collection of documents and answers about a product or company | The knowledge base has 400 articles.
+V: chunk | fragmento | a small piece of a larger document | Each chunk has about 300 words.
+V: embedding | embedding (vector semántico) | a list of numbers that represents the meaning of a text | Similar sentences have similar embeddings.
+V: vector database | base de datos vectorial | a database that stores embeddings and finds the most similar ones quickly | We use pgvector as our vector database.
+V: semantic search | búsqueda semántica | a search that finds results by meaning, not by exact words | Semantic search found the answer even with different words.
+ERR: Next quarter we {going to build|are going to build} an assistant. // going to necesita el verbo be: we are going to
+ERR: Don't worry, {I'm going to write|I'll write} the script now. // decisión o promesa en el momento → will
+ERR: We {present|are presenting} the plan on Monday. // plan con fecha y hora → presente continuo
+ERR: The model {will answers|will answer} from our knowledge base. // will + verbo base, sin -s
+GAP: Next quarter we ___ an internal assistant. = are going to build, are going to create | build (plan)
+GAP: Nobody has tested the search yet? OK, I ___ it now. = will test, will do, 'll test | test (decision now)
+GAP: We ___ the prototype the day after the meeting. = are starting, are going to start | start (arrangement)
+GAP: I think keeping the docs up to date ___ the hardest part. = will be, is going to be | be (prediction)
+SPEAK: roleplay | Rachel, an engineering manager in a planning meeting | the developer who proposes the documentation assistant | Rachel asks about your plan: what you are going to build, the steps, the dates you have already set and the risks. In the middle of the meeting she asks for a volunteer to write the test questions. | Use going to for the plan, the present continuous for arranged dates, and will for an on-the-spot decision ("I'll do it").
+WRITE: Write a short project update (4–5 sentences) about an AI feature your team is going to build. => Next month we are going to add semantic search to our help center. We are going to split the articles into chunks and store their embeddings in pgvector. We are meeting the design team on Tuesday to review the interface. I will share the first results by Friday.
+
+## S56 | Review & mock: Your goals | review
 TALK: Your plans: what you are going to do next week at work, and your goals for the next three years.
 MOCK: Career goals | Laura, a hiring manager at a remote-first company | Where do you see yourself in three years? ;; What are you going to learn next, and why? ;; How do you plan and estimate your work? ;; Tell me about a time a plan changed. What did you do? ;; Why are you looking for a new job now?
 `;

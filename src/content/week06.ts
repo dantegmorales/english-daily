@@ -1,5 +1,5 @@
 export default String.raw`
-## S31 | SQL vs. NoSQL | tech
+## S36 | SQL vs. NoSQL | tech
 READ:
 "Which database should we use?" is one of the most common questions at the start of a project, and the honest answer is: it depends.
 
@@ -30,7 +30,7 @@ GAP: Complex reports are much ___ to write in SQL. = easier | easy (comparative)
 SPEAK: roleplay | Jorge, a startup founder who is not technical | the developer who will build his app | Jorge wants an app for gyms: members, monthly payments, classes and attendance. A friend told him that "MongoDB is faster and more modern". Help him choose a database and explain the trade-offs in simple words. | Compare the options with comparatives and superlatives, give a clear recommendation and justify it.
 WRITE: Compare PostgreSQL and MongoDB for a project you know in 4–5 sentences. Use at least three comparative or superlative forms. => For our inventory app, PostgreSQL is a better choice than MongoDB. Our data has many relations, and SQL makes reports much easier to write. MongoDB would be more flexible at the beginning, but we would need more validation in the code. PostgreSQL is also the most mature option, and our team knows it best.
 
-## S32 | REST vs. GraphQL | tech
+## S37 | REST vs. GraphQL | tech
 READ:
 REST has been the most popular style for web APIs for many years. Each resource has its own endpoint, and the server decides what data each endpoint returns. It is simple, it works well with HTTP caching, and almost every developer understands it.
 
@@ -59,7 +59,7 @@ GAP: REST has been the ___ popular style for many years. = most | most
 SPEAK: roleplay | Hannah, a frontend lead who wants to migrate the whole API to GraphQL | a backend developer who prefers to keep REST for now | In an architecture meeting, Hannah says that the mobile app needs six requests to load the home screen and that GraphQL will fix everything. You agree there is a problem, but you think a full migration is too expensive. Discuss options (a GraphQL layer, a new REST endpoint for the home screen). | Compare options with comparatives, accept good points and propose a balanced solution.
 WRITE: Write a short "decision record" (4–5 sentences): which API style your team will use for a new project and why. => Decision: we will use REST for the new billing service. The API has only two clients, and most endpoints are simple CRUD operations. REST is easier to cache and faster to build for our team. GraphQL would be more flexible, but it would also add more complexity than we need. We will review this decision if we add more clients.
 
-## S33 | Monolith vs. microservices | tech
+## S38 | Monolith vs. microservices | tech
 READ:
 A monolith is an application where all the features live in one codebase and are deployed together. Microservices split the system into small, independent services, each with its own database and its own deployment.
 
@@ -90,7 +90,7 @@ GAP: A network call is ___ reliable than a function call. = less | less
 SPEAK: roleplay | Mr. Brooks, the CTO of a growing company | a senior developer giving your opinion | Mr. Brooks read that microservices are "the best architecture" and wants to split your NestJS monolith into eight services. Your team has six developers. He asks for your honest opinion. | Compare the two options with data and comparatives, be respectful, and propose a middle path (modular monolith first).
 WRITE: Write an email to your CTO (4–5 sentences) recommending a modular monolith instead of microservices. => Hi Mr. Brooks, thank you for sharing the article. In my opinion, microservices would be more expensive and harder to operate for a team of six. A modular monolith would give us clear boundaries between modules with much less infrastructure. If one module needs to scale later, we can extract it into a service. I'd be happy to discuss it this week.
 
-## S34 | Choosing a phone plan | general
+## S39 | Choosing a phone plan | general
 READ:
 When Andrés moved to Toronto for a new job, one of the first things he needed was a phone plan. He thought it would be easy, but there were more options than he expected.
 
@@ -121,7 +121,7 @@ GAP: The coverage was a little ___ outside the city. = worse | bad (comparative)
 SPEAK: roleplay | a salesperson in an electronics store in Chicago | a customer who wants to buy new headphones for work calls and music | You need headphones for long video calls and for music on the bus. Your budget is 150 dollars. Ask the salesperson to compare three models: price, battery, comfort and microphone quality. | Ask comparison questions (Which one is lighter? Is this one better than…?), compare options and decide.
 WRITE: Compare two products you own or want to buy (phones, laptops, headphones…) in 4–5 sentences. => I am choosing between a MacBook Air and a MacBook Pro. The Air is lighter and cheaper, so it is better for traveling. The Pro has a bigger screen and a better battery, but it is much more expensive. For my work, the Air is the best value.
 
-## S35 | Fewer re-renders in React | tech
+## S40 | Fewer re-renders in React | tech
 READ:
 React is fast by default, but large apps sometimes feel slow. Often the reason is that components re-render more often than necessary.
 
@@ -154,7 +154,39 @@ GAP: useMemo uses a little ___ memory, but it saves time. = more | more
 SPEAK: roleplay | Chloe, a frontend developer who asks for your help | a developer reviewing performance with her | Chloe's dashboard is slow: when users type in the search box, the whole page freezes. The page has a big table with 3,000 rows and a chart. Ask questions, suggest how to measure, and compare possible solutions. | Ask diagnostic questions, compare solutions with comparatives (simpler, faster, fewer re-renders) and recommend a plan.
 WRITE: Write a short PR description (4–5 sentences) for a performance improvement in a React component. => This PR makes the orders table much faster. The table re-rendered on every keystroke in the search box. I moved the search state into the SearchBar component and added virtualization to the table. Now the page renders 40 rows instead of 3,000, and typing feels instant. The Profiler shows 90% fewer re-renders.
 
-## S36 | Review & mock: Backend technical screening | review
+## S41 | Choosing the right model | ai
+READ:
+There is no "best" AI model for everything. When my team chose a model for our support assistant, we compared four things: quality, speed, price and the size of the context window.
+
+The biggest models are usually the smartest. They write better code and follow complex instructions more reliably. However, they are also slower and more expensive. Smaller, lightweight models answer much faster, so their latency is lower, and they cost less. For simple tasks, such as classifying tickets, a small model is often good enough.
+
+Price is measured in tokens. A token is a small piece of text, roughly three quarters of a word. You pay for the tokens you send and for the tokens the model writes, so shorter prompts mean fewer tokens and less money.
+
+The context window is the maximum number of tokens a model can read at once. A larger window lets you send more documentation, but it is not free: more tokens mean higher costs and, often, slower answers.
+
+Benchmarks help, but they are not the whole story. The most useful test is your own data. In the end, we used two models: the cheapest one for most questions and the most capable one for the hardest five percent. Open-weight models were another option, because we could run them on our own servers, but we didn't have enough GPUs.
+READ-CHECK: 2 | What are the disadvantages of the biggest models? | They are slower and more expensive.
+Q: Why did the team use two models? | Because one model stopped working | *To use the cheapest model for most questions and the most capable one for the hardest | Because a benchmark told them to
+Q: What is a token? | A password for the API | *A small piece of text, roughly three quarters of a word | A type of GPU
+OPEN: Compare a small model and a large model. Which one is better for classifying tickets, and why? => A small model is better for classifying tickets, because it is faster and cheaper. The task is simple, so we don't need the smartest model. A large model is more expensive and has higher latency.
+V: lightweight | ligero | small and fast, using few resources | A lightweight model is enough for classifying tickets.
+V: latency | latencia | the time between a request and the start of the response | The small model has a latency of 300 ms.
+V: token | token (unidad de texto) | a small piece of text that models read and write, and that you pay for | This prompt uses about 2,000 tokens.
+V: context window | ventana de contexto | the maximum number of tokens a model can read at once | The document is too long for the context window.
+V: benchmark | prueba comparativa | a standard test used to compare the quality or speed of different systems | The new model scored higher on coding benchmarks.
+V: open-weight model | modelo de pesos abiertos | a model whose weights are published, so you can run it on your own servers | We tested an open-weight model on our own GPUs.
+ERR: The large model is {more smart|smarter} than the small one. // adjetivo corto: smarter
+ERR: Shorter prompts mean {less|fewer} tokens. // tokens es contable → fewer
+ERR: This is the {most cheap|cheapest} model in the list. // adjetivo corto: the cheapest
+ERR: Small models are {more fast|faster}, so their latency is lower. // fast → faster
+GAP: Small models cost ___ than large ones. = less | little (comparative)
+GAP: Long prompts use ___ tokens than short ones. = more | many (comparative)
+GAP: This is the ___ capable model we tested. = most | superlative
+GAP: The larger model is ___ than the small one: it takes four seconds. = slower | slow (comparative)
+SPEAK: roleplay | Helen, the CTO, who has to approve the monthly AI budget | the developer who tested three models | Helen asks which model you recommend for the new support assistant. She cares about cost, speed and quality. You tested a small, a medium and a large model. | Compare the three options with comparatives, superlatives and quantifiers (fewer, less, more), and give a clear recommendation.
+WRITE: Write 4–5 sentences comparing two AI models for a feature in your app. => For our search feature, the small model is faster and cheaper than the large one. Its latency is under one second, and it uses fewer tokens. The large model gives better answers, but it is the most expensive option. I suggest the small model for most requests and the large model only for complex questions.
+
+## S42 | Review & mock: Backend technical screening | review
 TALK: Compare two technologies you have used (frameworks, databases or tools): which is better for what, and why.
 MOCK: Technical screening — Node/NestJS | David, a backend lead at a fintech, in a technical screening | What is the difference between a controller and a service in NestJS? ;; How do you validate request data in a NestJS API? ;; When would you choose PostgreSQL over MongoDB? ;; How would you make a slow endpoint faster? ;; What are the pros and cons of microservices compared with a monolith?
 `;

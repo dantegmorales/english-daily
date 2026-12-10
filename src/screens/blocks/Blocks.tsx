@@ -13,8 +13,8 @@ import { pickDictation, wordCount, seededShuffle } from '../../lib/text';
 import { speakPrompt, mockPrompt, evalPacket } from '../../lib/prompts';
 import { importCoachFeedback } from '../../lib/feedback';
 import { weekInfo, blocksFor } from '../../lib/plan';
-import { SESSIONS, WEEKS, weekOf, dayIndexOf, isSaturday } from '../../content';
-import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial } from '../../content';
+import { SESSIONS, WEEKS, weekOf, dayIndexOf, firstOfWeek, isSaturday } from '../../content';
+import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial, SessionContent } from '../../content';
 import { mixedSituations, type MixedSituation } from '../../content/mixedPractice';
 import { Scale, Icon, useKey, isTyping, onControl } from '../../components/ui';
 import { CoachPromptDetails, CoachPromptLink, FeedbackImport } from '../../components/CoachFeedback';
@@ -180,10 +180,10 @@ export function Mixed({ n, step, update, done }: BlockProps) {
       c.errors.forEach((e) => add({ kind: 'err', e }, e.id));
       c.gaps.forEach((g) => add({ kind: 'gap', g }, g.id));
     };
-    for (let k = (w - 1) * 6 + 1; k < n; k++) push(k, false);
+    for (let k = firstOfWeek(w); k < n; k++) push(k, false);
     const thisWeek = seededShuffle(pool, `mix${n}`).sort((a, b) => b.weight - a.weight).slice(0, 12 - situations.length);
     const earlierPool: typeof pool = [];
-    for (let k = 2; k <= (w - 1) * 6; k++) {
+    for (let k = 2; k < firstOfWeek(w); k++) {
       const before = pool.length;
       push(k, true);
       earlierPool.push(...pool.splice(before));
@@ -316,11 +316,27 @@ export function Retell({ s, n, step, update, done }: BlockProps) {
 function weekTerms(n: number) {
   const w = weekOf(n);
   const out: string[] = [];
-  for (let k = (w - 1) * 6 + 1; k < n; k++) SESSIONS[k]?.vocab.slice(0, 2).forEach((v) => out.push(v.term));
+  for (let k = firstOfWeek(w); k < n; k++) SESSIONS[k]?.vocab.slice(0, 2).forEach((v) => out.push(v.term));
   return out.slice(0, 10);
 }
 
 /* ======================= Speak & Mock ======================= */
+// Speaking tasks run as three short turns so each dictation stays brief.
+const SPEAK_FINISH: Record<string, string> = {
+  roleplay: 'Finish: agree on a next step or close politely.',
+  conversation: 'Finish: ask one follow-up question.',
+  interview: 'Finish: sum up your answer in one sentence.',
+  explain: 'Finish: check that your listener understood.',
+};
+
+function speakParts(sp: NonNullable<SessionContent['speak']>) {
+  return [
+    'Start: say one or two sentences to open the conversation.',
+    `Main point: ${sp.goal}`,
+    SPEAK_FINISH[sp.kind] ?? 'Finish: close in one sentence.',
+  ];
+}
+
 export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
   const isMock = block.id === 'mock';
   const prompt = isMock ? mockPrompt(s) : speakPrompt(s);
@@ -328,11 +344,11 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
   const [promptIndex, setPromptIndex] = useScratch(step, 'speakingPrompt', 0);
   const [answers, setAnswers] = useScratch<Record<number, string>>(step, 'speakingDrafts', {});
   const sp = s.speak;
-  const questions = isMock && s.mock?.questions.length ? s.mock.questions : [sp?.goal ?? s.title];
+  const questions = isMock && s.mock?.questions.length ? s.mock.questions : sp ? speakParts(sp) : [s.title];
   const position = Math.min(promptIndex, questions.length - 1);
   const question = questions[position];
   const task = sp && !isMock
-    ? `${question}\nSituation: ${sp.situation}\nSpeaker: ${sp.userRole}\nListener: ${sp.aiRole}`
+    ? `This turn: ${question}\nOverall goal: ${sp.goal}\nSituation: ${sp.situation}\nSpeaker: ${sp.userRole}\nListener: ${sp.aiRole}`
     : question;
   const move = (next: number) => {
     stopSpeaking();
@@ -345,7 +361,7 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
       <PracticeCard className="study-card speaking-card" aria-label="Speaking practice">
         <div className="spread">
           <div className="study-card-header"><Icon name="mic" size={20} /><h2>{isMock && s.mock ? s.mock.kind : 'Speaking task'}</h2></div>
-          {questions.length > 1 && <span className="num small muted">Question {position + 1} of {questions.length}</span>}
+          {questions.length > 1 && <span className="num small muted">{isMock ? 'Question' : 'Part'} {position + 1} of {questions.length}</span>}
         </div>
         {sp && !isMock && (
           <div className="speaking-context stack">
@@ -359,14 +375,14 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
         {isMock && s.mock && <p className="small muted">Interviewer: {s.mock.interviewer}</p>}
         <AnimatePresence mode="wait" custom={1} initial={false}>
           <motion.div className="stack" key={position} custom={1} variants={slide} initial="enter" animate="center" exit="exit">
-            <SpeakingPractice question={question} task={task} session={n} answer={answers[position] ?? ''}
+            <SpeakingPractice question={question} task={task} session={n} seconds={isMock ? 40 : 30} answer={answers[position] ?? ''}
               onChange={(value) => setAnswers((previous) => ({ ...previous, [position]: value }))} />
           </motion.div>
         </AnimatePresence>
         {questions.length > 1 && (
           <div className="row">
-            {position > 0 && <button className="btn ghost" onClick={() => move(position - 1)}><Icon name="back" /> Previous question</button>}
-            {position < questions.length - 1 && <button className="btn primary" onClick={() => move(position + 1)}>Next question <Icon name="chevron" /></button>}
+            {position > 0 && <button className="btn ghost" onClick={() => move(position - 1)}><Icon name="back" /> {isMock ? 'Previous question' : 'Previous part'}</button>}
+            {position < questions.length - 1 && <button className="btn primary" onClick={() => move(position + 1)}>{isMock ? 'Next question' : 'Next part'} <Icon name="chevron" /></button>}
           </div>
         )}
       </PracticeCard>

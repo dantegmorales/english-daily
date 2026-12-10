@@ -132,7 +132,39 @@ GAP: I can't talk now. I ___ my English class. = am taking, am having, am attend
 SPEAK: conversation | Sam, a friendly coworker from the US, chatting before a meeting starts | yourself | It is Friday. Before the meeting starts, Sam asks about your week, your plans for the weekend and your hobbies. Keep it light and natural, like real small talk. | Keep the conversation going: answer with details, ask follow-up questions and use expressions like "These days I'm…" or "I usually…".
 WRITE: Describe your typical workday in 4–5 sentences. Use the present simple for routines and the present continuous for something that is happening these days. => I usually start work at nine and I check my messages first. Then I have a short meeting with my team. In the afternoon I focus on coding and I turn off notifications. These days I am learning NestJS, and I am also practicing English every evening.
 
-## S6 | Review & mock: Tell me about yourself | review
+## S6 | What is an AI model? | ai
+READ:
+Everybody talks about AI, but what is an AI model? A model is a program that learns patterns from many examples. It does not follow rules that a developer writes by hand; instead, it uses what it learned to make a guess about new input.
+
+A large language model, or LLM, is a model that works with text. It learns from a huge amount of training data: books, websites, documentation and code. When you send it a question, the model predicts the next small piece of text, then the next one, and so on, until the answer is complete. That is why it writes so fast and sounds so natural.
+
+The "large" in LLM refers to the number of parameters. A parameter is a number inside the model that changes during training. Modern models have billions of them.
+
+An LLM does not understand the world like a person does, and it does not search the internet unless a developer connects it to a search tool. It only knows what its training data contains, so its knowledge stops at a certain date.
+
+These days, my team is adding an LLM to our support app. Right now we are testing a feature that summarizes long customer tickets in three lines.
+READ-CHECK: 2 | How does an LLM write an answer? | It predicts the next small piece of text, again and again, until the answer is complete.
+Q: According to the text, how is a model different from a normal program? | *It learns patterns from examples instead of following rules written by hand | It always searches the internet before it answers | It only works with numbers, never with text
+Q: Why does an LLM's knowledge stop at a certain date? | Because it forgets old information every month | *Because it only knows what its training data contains | Because its parameters are deleted after training
+OPEN: Explain in your own words what "predicting the next piece of text" means. => It means that the model looks at the text it has so far and guesses which word, or piece of a word, comes next. It repeats this many times, so the answer grows one piece at a time.
+V: AI model | modelo de IA | a program that learns patterns from examples and uses them to make guesses | We use an AI model to classify support tickets.
+V: large language model (LLM) | modelo de lenguaje grande | an AI model trained on huge amounts of text that can read and write language | A large language model can summarize a long document.
+V: training data | datos de entrenamiento | the examples a model learns from | The training data includes books, websites and code.
+V: to predict | predecir | to say what will probably happen or come next | The model predicts the next word in the sentence.
+V: parameter | parámetro | a number inside a model that changes during training | Modern models have billions of parameters.
+V: to summarize | resumir | to say the main ideas of something in a few words | The feature summarizes long tickets in three lines.
+ERR: The model {predict|predicts} the next piece of text. // 3ª persona singular: predicts
+ERR: Right now we {test|are testing} a new AI feature. // "right now" pide presente continuo
+ERR: An LLM {is knowing|knows} only what its training data contains. // know es verbo de estado: no se usa en continuo
+ERR: {Is|It is} not a person; it is a program. // en inglés el sujeto "it" es obligatorio
+GAP: A model ___ patterns from many examples. = learns | learn
+GAP: These days my team ___ an LLM to our support app. = is adding, is integrating | add
+GAP: Why ___ the model make mistakes sometimes? = does | do
+GAP: Look, the model ___ the answer right now. = is writing, is generating | write
+SPEAK: explain | your aunt, who uses ChatGPT every day but has no idea how it works | yourself, a developer | At a family dinner, your aunt asks: "How does ChatGPT know everything? Is it searching Google?" Explain what an AI model is with simple words and an everyday comparison, like the autocomplete on her phone. | Explain what an LLM does with the present simple, correct the idea that it always searches the internet, and check that she understood.
+WRITE: Write 3–4 sentences explaining what an LLM is to a teammate who has never used one. => An LLM is an AI model that reads and writes text. It learns patterns from a huge amount of training data, like books and code. When you ask it something, it predicts the answer one small piece at a time. It does not search the internet unless you connect it to a search tool.
+
+## S7 | Review & mock: Tell me about yourself | review
 TALK: Your week: what you learned about READMEs, APIs and Git, and what your daily routine looks like.
 MOCK: First interview with HR | Ana, a friendly HR recruiter at a software company that works with US clients | Tell me about yourself. ;; What technologies do you work with? ;; What are you working on at the moment? ;; Why do you want to work with an international team? ;; How do you usually organize your workday?
 `;

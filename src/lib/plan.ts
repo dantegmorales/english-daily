@@ -23,11 +23,11 @@ const B: Record<BlockId, Omit<BlockDef, 'minutes'>> = {
   placement: { id: 'placement', title: 'Placement test', es: 'Prueba de ubicación: 24 preguntas, sin presión', strand: 'language' },
   setup: { id: 'setup', title: 'Set up your coach', es: 'Configura tu proyecto en ChatGPT', strand: 'setup' },
   recall: { id: 'recall', title: 'Recall', es: 'Repaso espaciado: recuerda antes de ver la respuesta', strand: 'language' },
-  words: { id: 'words', title: 'New words', es: 'Escucha la palabra, intenta recordar su significado y compara', strand: 'language' },
-  read: { id: 'read', title: 'Listen & read', es: 'Lee o escucha por partes y recuerda las ideas clave', strand: 'input' },
+  words: { id: 'words', title: 'New words', es: 'Repasa las palabras de la lectura: recuerda su significado y compara', strand: 'language' },
+  read: { id: 'read', title: 'Listen & read', es: 'Lee o escucha por partes; toca las palabras resaltadas para ver su significado', strand: 'input' },
   focus: { id: 'focus', title: 'Language focus', es: 'Gramática de la semana: errores, huecos y dictado', strand: 'language' },
   retell: { id: 'retell', title: 'Retell', es: 'Fluidez: cuenta lo mismo tres veces, cada vez más rápido', strand: 'fluency' },
-  speak: { id: 'speak', title: 'Speak', es: 'Responde en inglés y vuelve a intentarlo con una pista.', strand: 'output' },
+  speak: { id: 'speak', title: 'Speak', es: 'Responde en tres partes cortas y vuelve a intentarlo con una pista.', strand: 'output' },
   write: { id: 'write', title: 'Write', es: 'Escribe, compara y pide corrección', strand: 'output' },
   mixed: { id: 'mixed', title: 'Mixed practice', es: 'Práctica intercalada con lo de la semana', strand: 'language' },
   mock: { id: 'mock', title: 'Mock interview', es: 'Practica una entrevista en inglés, una pregunta a la vez.', strand: 'output' },
@@ -41,7 +41,7 @@ export function blocksFor(n: number): BlockDef[] {
   if (n === 1) return make([['intro', 3], ['placement', 15], ['write', 8], ['mock', 10], ['setup', 4]]);
   if (n === TOTAL_SESSIONS) return make([['recall', 5], ['placement', 15], ['write', 7], ['mock', 10], ['celebrate', 3]]);
   if (isSaturday(n)) return make([['recall', 8], ['mixed', 10], ['retell', 6], ['mock', 13], ['reflect', 3]]);
-  return make([['recall', 4], ['words', 3], ['read', 9], ['focus', 7], ['retell', 5], ['speak', 9], ['write', 3]]);
+  return make([['recall', 4], ['read', 9], ['words', 3], ['focus', 7], ['retell', 5], ['speak', 9], ['write', 3]]);
 }
 
 export const sessionOf = (n: number): SessionContent => SESSIONS[n];
@@ -59,7 +59,7 @@ export function doneToday(s: AppState): boolean {
   return Object.values(s.records).some((r) => r.finishedAt && today(new Date(r.finishedAt)) === t);
 }
 
-const DAY_FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DAY_FULL = ['day 1', 'day 2', 'day 3', 'day 4', 'day 5', 'AI day', 'review day'];
 
 export function sessionLabel(n: number) {
   return `Week ${weekOf(n)}, ${DAY_FULL[dayIndexOf(n)]}`;
@@ -74,6 +74,7 @@ export function kindLabel(n: number) {
   if (s.tag === 'review') return 'Review and mock interview';
   if (s.tag === 'general') return 'General English';
   if (s.tag === 'soft') return 'Soft skills';
+  if (s.tag === 'ai') return 'AI English';
   return 'Technical English';
 }
 

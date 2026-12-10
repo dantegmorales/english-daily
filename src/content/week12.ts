@@ -1,5 +1,5 @@
 export default String.raw`
-## S67 | The STAR method | soft
+## S78 | The STAR method | soft
 READ:
 "Tell me about a time when…" Behavioral questions are a big part of most interviews, especially at international companies. Interviewers believe that the way you acted in the past is the best predictor of how you will act in the future. The STAR method helps you answer these questions with a clear structure.
 
@@ -32,7 +32,7 @@ GAP: ___ the deadline was tight, we delivered on time. = although, even though, 
 SPEAK: interview | Megan, a recruiter at a US software company, in a behavioral interview | a candidate practicing STAR answers | Megan asks one behavioral question at a time: a time you had a tight deadline, a time you made a mistake, and a time you disagreed with a decision. After each answer, she asks one follow-up question. | Answer with the STAR structure, use narrative tenses (was working, had already…, then I…) and linkers (first, then, however, as a result).
 WRITE: Write a STAR answer (5–6 sentences) to "Tell me about a time you had a tight deadline." => Situation: last year I was working on an e-commerce app, and we were two weeks away from Black Friday. Task: I was responsible for the new checkout. Action: first, I listed the risks with the team. Then I proposed releasing the most important part first and moving the coupons feature to a later version. Result: as a result, we launched on time, and sales were 20% higher than the previous year.
 
-## S68 | A production outage | tech
+## S79 | A production outage | tech
 READ:
 On a Tuesday afternoon, about thirty minutes after a routine deployment, our support team started receiving messages: customers couldn't log in. Within ten minutes, the error rate on the authentication service had gone from almost zero to 40%.
 
@@ -63,7 +63,7 @@ GAP: The team didn't blame anyone. ___, they agreed on three actions. = instead 
 SPEAK-READ: roleplay | the engineering team and a director, in a postmortem meeting | the engineer presenting the postmortem | Present the outage from the session reading (or a real one) to the team: timeline, impact, root cause and actions. The director asks follow-up questions, like "Why didn't the rollback work?" and "How will we prevent this?". | Tell the story in order with narrative tenses and linkers, stay blameless and finish with clear action items.
 WRITE-READ: Write the "Summary" of the postmortem from the reading below (4–5 sentences). Include what happened, why, how the service recovered and one action to prevent it. => Summary: on Tuesday afternoon, users couldn't log in for 38 minutes. A reporting job had started a heavy query while traffic was three times higher than usual because of an email campaign. As a result, the database connection pool ran out of connections. We stopped the job, and the service recovered within two minutes. We are moving reports to a read replica and adding a pool alert.
 
-## S69 | Writing good PR descriptions and tickets | tech
+## S80 | Writing good PR descriptions and tickets | tech
 READ:
 Developers often spend hours on the code and two minutes on the description. However, a pull request description is the first thing a reviewer reads, and a clear one can save the whole team a lot of time.
 
@@ -94,7 +94,7 @@ GAP: I added screenshots ___ the change affects the UI. = because, since, as | b
 SPEAK: roleplay | Grace, a reviewer who is reading your pull request on a call | the author explaining the PR | Your PR fixes the duplicate orders problem. Grace asks: what caused the bug, why you chose an idempotency key, how you tested it, and what would happen if the network failed after the order was saved. | Explain the change clearly with linkers (because, so, however, as a result) and tell the "story" of the bug in order.
 WRITE: Write a complete PR description (5–6 sentences) for a bug fix you made or can imagine. => Fixes the missing emails problem (#215). Users didn't receive the confirmation email when the email provider was slow, because the request timed out after five seconds. I moved the email to a background queue, so the checkout no longer waits for it. I also added three retries with a delay. To test it, create an order on staging and check the queue dashboard.
 
-## S70 | A memorable experience | general
+## S81 | A memorable experience | general
 READ:
 Everyone has a story they love telling at dinners. Here is my favorite one.
 
@@ -127,7 +127,7 @@ GAP: I was showing the login screen when, ___, the Wi-Fi stopped working. = sudd
 SPEAK: conversation | Liam and Sophie, two international friends you meet at a conference dinner | yourself, telling a story | At dinner, everybody tells a funny or memorable story. Tell yours (real or invented): a trip, a first day at work, a presentation that went wrong… Then listen to theirs and react. | Tell your story with narrative tenses (was doing, had done, did) and linkers (suddenly, then, although, in the end), and react naturally to their stories (No way! That's hilarious!).
 WRITE: Write a short story (5–6 sentences) about a memorable day in your life. Use the past continuous, the past perfect and at least two linkers. => It was my first day at my first job, and I was very nervous. I had prepared my clothes the night before, but I had forgotten to charge my phone. While I was looking for the office, my phone died. I was completely lost, so I asked a woman for directions, and luckily she was going to the same building. In the end, she was my new manager, and we laughed about it for years.
 
-## S71 | Case study: a slow dashboard | tech
+## S82 | Case study: a slow dashboard | tech
 READ:
 "Tell me about a performance problem you solved" is a very common interview question. Here is a real-style case study you can use as a model.
 
@@ -160,7 +160,39 @@ GAP: ___ the end, the dashboard loaded in under two seconds. = in | in
 SPEAK: interview | Daniel, a senior engineer in a technical-behavioral interview | a candidate telling a performance story | Daniel asks: "Tell me about a performance problem you solved." Then he asks follow-ups: How did you find the cause? What alternatives did you consider? How did you measure the result? What would you do differently? | Tell a clear STAR story with numbers, narrative tenses and linkers (first, then, however, as a result, in the end).
 WRITE: Write your own performance story (5–6 sentences), real or realistic, following STAR. => Situation: our product list took five seconds to load on mobile. Task: I was responsible for improving it before a sales campaign. Action: first, I measured with the Profiler and found that we were loading 2,000 products at once. Then I added pagination on the API and virtualization in the list. Result: as a result, the page loaded in under one second, and the conversion rate increased by 8%.
 
-## S72 | Review & mock: Full interview | review
+## S83 | The day an agent broke staging | ai
+READ:
+Last spring, our team was testing a new coding agent. We had given it a simple task: clean up old test data in the staging database. It was a Friday afternoon, and most of us were preparing for the weekend.
+
+The agent worked fast. First, it read the schema and wrote a script. Then it ran the script. Unfortunately, nobody had limited its permissions, so it was using the same credentials as an admin. While we were chatting about weekend plans, it deleted every table with the word "test" in its name, including "test_results", which the QA team needed for a release on Monday.
+
+We noticed the problem when the QA lead sent a message: "Where did my data go?" Luckily, we had made a backup the night before, so we restored most of the data in two hours. However, the QA team lost a full day of work.
+
+In the retrospective, we checked the audit log and realized that the agent had done exactly what we had asked. The real problem was our setup. As a result, we introduced three safeguards: agents now run in a sandbox with limited permissions, every destructive command needs human approval, and the agent must show a dry run before it changes any data.
+
+Although the day was stressful, it taught us an important lesson: an agent is only as safe as the environment you give it.
+READ-CHECK: 2 | What was the team doing while the agent deleted the tables? | They were chatting about their weekend plans.
+Q: Why could the agent delete the tables? | Because it had a bug | *Because nobody had limited its permissions | Because the QA lead asked it to
+Q: Which safeguard did the team introduce? | They stopped using agents | *Agents run in a sandbox, and destructive commands need human approval | They deleted the audit log
+OPEN: Retell the incident in 3–4 sentences using first, then, however and as a result. => First, we gave the agent a task to clean test data. Then it ran a script with admin permissions and deleted important tables. However, we had a backup, so we restored most of the data. As a result, we now run agents in a sandbox.
+V: permission | permiso | the right to do an action in a system | The agent only has read permission on production.
+V: destructive | destructivo | that deletes or damages data or things | DROP TABLE is a destructive command.
+V: audit log | registro de auditoría | a record of who did what in a system, and when | The audit log showed every command the agent ran.
+V: safeguard | salvaguarda, medida de protección | something that protects against damage or mistakes | Human approval is our main safeguard.
+V: sandbox | entorno aislado (sandbox) | an isolated environment where code can run without affecting real systems | The agent runs in a sandbox with fake data.
+V: dry run | simulacro, ejecución de prueba | running a process to see what it would do, without making real changes | The dry run showed that 40 tables would be deleted.
+ERR: While we {chatted|were chatting}, the agent deleted the tables. // acción en progreso de fondo → pasado continuo
+ERR: Luckily, we {made|had made} a backup the night before. // algo anterior a otro momento del pasado → past perfect
+ERR: {Despite|Although} the day was stressful, it taught us a lesson. // although + frase completa; despite + sustantivo
+ERR: We {were noticing|noticed} the problem when the QA lead sent a message. // acción puntual → pasado simple
+GAP: We ___ for the weekend when the agent started. = were preparing, were getting ready | prepare (past continuous)
+GAP: Nobody ___ its permissions before the test. = had limited, had restricted | limit (past perfect)
+GAP: The data was lost. ___, we introduced three safeguards. = As a result, Therefore | linker (consequence)
+GAP: ___ the day was stressful, we learned a lot. = Although, Even though, Though | linker (contrast)
+SPEAK: interview | Nina, a hiring manager who asks behavioral questions | a candidate with experience using AI tools | Nina asks: "Tell me about a time when something went wrong with a new tool or process. What happened, and what did you learn?" Use the agent story from the reading or a real story. | Tell a clear STAR story with the past continuous for the background, the past simple for actions, the past perfect for earlier events, and linkers (first, however, as a result).
+WRITE: Write a short incident summary (4–5 sentences) about the agent that deleted data. => On Friday, a coding agent deleted several tables in staging. We were testing it, and nobody had limited its permissions. We restored most of the data from a backup, although the QA team lost a day of work. As a result, agents now run in a sandbox and destructive commands need human approval.
+
+## S84 | Review & mock: Full interview | review
 TALK: Tell the story of your best project as a STAR answer: situation, task, action and result.
 MOCK: Full interview (technical + behavioral) | Rachel, an engineering manager, in a final-round interview | Tell me about yourself in two minutes. ;; Tell me about a time something went wrong in production. ;; How would you design the backend for a simple booking app? ;; Tell me about a performance problem you solved. ;; Why should we hire you? ;; Do you have any questions for me?
 `;

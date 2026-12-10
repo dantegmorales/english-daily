@@ -1,4 +1,4 @@
-// Placement test used on Session 1 and repeated on Session 78 (same items, so
+// Placement test used on Session 1 and repeated on the final session (same items, so
 // you can compare). Items go roughly from A2 to B2.
 export default String.raw`
 ## S1 | Diagnostic: where you start | diagnostic

@@ -71,7 +71,7 @@ export interface ReadingMaterial {
 export interface SessionContent {
   n: number;
   title: string;
-  tag: 'tech' | 'general' | 'soft' | 'review' | 'checkpoint' | 'diagnostic' | 'final';
+  tag: 'tech' | 'ai' | 'general' | 'soft' | 'review' | 'checkpoint' | 'diagnostic' | 'final';
   reading: string[]; // paragraphs
   readCheck?: { after: number; prompt: string; answer: string };
   reference?: ReadingMaterial;
