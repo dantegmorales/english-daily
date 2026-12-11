@@ -136,6 +136,7 @@
 :root:not([data-theme="light"]) .bolt-arc { stroke: var(--bolt-core); }
 .bolt-orbit { stroke: var(--bolt-edge); opacity: 0.5; stroke-dasharray: 23 11 8 36; }
 .bolt-orbit-outer { stroke-dasharray: 2 8; }
+.bolt-electric-arc { fill: none; stroke: var(--bolt-highlight); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px var(--bolt-core)); pointer-events: none; }
 .streak-value { display: flex; align-items: baseline; gap: 5px; font-size: 17px; color: var(--streak-ink); letter-spacing: -0.025em; }
 .streak-value strong { font-size: 34px; font-weight: 830; line-height: 1.05; }
 .streak-charge { margin-top: 4px; color: var(--streak-ink); }

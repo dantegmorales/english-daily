@@ -15,7 +15,15 @@ const sparks = [
   { x: 24, y: 31, angle: 138 }, { x: -25, y: -33, angle: -27 },
 ];
 
-function Lightning({ charge }: { charge: number }) {
+// Short jagged arcs that leave the bolt and fade out. Drawn once per burst.
+const electricArcs = [
+  'M3 21 L12 25 L7 31 L17 35',
+  'M61 38 L52 42 L57 49 L47 54',
+  'M51 4 L45 11 L50 15 L41 22',
+  'M9 58 L18 53 L15 61 L25 64',
+];
+
+function Lightning({ charge, arcs }: { charge: number; arcs: boolean }) {
   const id = useId();
   return (
     <svg className="streak-bolt" viewBox="0 0 64 70" aria-hidden="true">
@@ -33,6 +41,13 @@ function Lightning({ charge }: { charge: number }) {
       <path className="bolt-detail" d="m36 8-16 22h12M28 51l14-18" />
       {charge >= 2 && <path className="bolt-arc" d="m6 19 5 1-4 6 6-1m41 14 5-1-4 7 5-1" />}
       {charge >= 3 && <path className="bolt-arc" d="m51 9 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4ZM11 48l1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4Z" />}
+      {arcs && electricArcs.map((d, index) => (
+        <motion.path key={d} className="bolt-electric-arc" d={d}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: [0, 1, 1], opacity: [0, 1, 0] }}
+          transition={{ duration: 0.5, delay: index * 0.07, times: [0, 0.45, 1], ease: 'easeOut' }}
+        />
+      ))}
     </svg>
   );
 }
@@ -45,6 +60,9 @@ export function StreakCard({ celebrate = false }: { celebrate?: boolean }) {
   const [date, setDate] = useState(today);
   const [burst, setBurst] = useState(0);
   const reduce = useReducedMotion();
+  useEffect(() => {
+    if (!reduce) setBurst(1);
+  }, [reduce]);
   const streak = useMemo(() => studyStreak(records, breaks, date), [records, breaks, date]);
   const charge = chargeDays.filter((days) => streak.current >= days).length - 1;
   const nextCharge = chargeDays[charge + 1];
@@ -79,9 +97,9 @@ export function StreakCard({ celebrate = false }: { celebrate?: boolean }) {
             key={`bolt-${burst}`}
             className="streak-bolt-shape"
             initial={{ scale: 1 }}
-            animate={burst && !reduce ? { scale: [1, 1.12, 1] } : undefined}
-            transition={{ duration: 0.44, ease: 'easeOut' }}
-          ><Lightning charge={charge} /></motion.span>
+            animate={burst && !reduce ? { scale: [1, 1.12, 1], filter: ['brightness(1)', 'brightness(2.1)', 'brightness(0.9)', 'brightness(1.5)', 'brightness(1)'] } : undefined}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+          ><Lightning charge={charge} arcs={burst > 0 && !reduce} /></motion.span>
           {burst > 0 && !reduce && (
             <span key={`sparks-${burst}`} className="streak-sparks" aria-hidden="true">
               {sparks.slice(0, 2 + charge * 2).map(({ x, y, angle }, index) => (
