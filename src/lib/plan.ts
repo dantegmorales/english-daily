@@ -41,7 +41,7 @@ export function blocksFor(n: number): BlockDef[] {
   if (n === 1) return make([['intro', 3], ['placement', 15], ['write', 8], ['mock', 10], ['setup', 4]]);
   if (n === TOTAL_SESSIONS) return make([['recall', 5], ['placement', 15], ['write', 7], ['mock', 10], ['celebrate', 3]]);
   if (isSaturday(n)) return make([['recall', 8], ['mixed', 10], ['retell', 6], ['mock', 13], ['reflect', 3]]);
-  return make([['speak', 9], ['recall', 4], ['read', 9], ['words', 3], ['focus', 7], ['retell', 5], ['write', 3]]);
+  return make([['read', 9], ['speak', 9], ['recall', 4], ['words', 3], ['focus', 7], ['retell', 5], ['write', 3]]);
 }
 
 export const sessionOf = (n: number): SessionContent => SESSIONS[n];

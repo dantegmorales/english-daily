@@ -27,9 +27,9 @@ Each week has 7 sessions: 5 lessons, 1 AI lesson and 1 review. You do one sessio
 
 | Block | Min | What you do |
 |---|---|---|
+| Listen & read | 9 | Listen to the text, read it and answer questions. New words are highlighted with their meaning |
 | Speak | 9 | A voice role-play with ChatGPT about the lesson: one button opens your English Coach project with the prompt. Without ChatGPT, practice in three short parts with hints from Claude |
 | Recall | 4 | Say or type the answer, flip the card and rate how well you remembered |
-| Listen & read | 9 | Listen to the text, read it and answer questions. New words are highlighted with their meaning |
 | New words | 3 | Review the 6 words from the text: remember the meaning and compare |
 | Language focus | 7 | The grammar of the week: find mistakes, fill in gaps, dictation |
 | Retell | 5 | Fluency: tell the text 3 times in shorter rounds (1:00 → 0:45 → 0:30; review: 1:30 → 1:00 → 0:45). Dictate in short turns to see your words per minute and key words, then get feedback |
