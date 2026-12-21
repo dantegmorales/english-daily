@@ -3,6 +3,7 @@ import type { BlockDef } from '../../lib/plan';
 import type { ScoreKey, SessionRecord } from '../../lib/storage';
 import { getState, setState } from '../../lib/storage';
 import { useStore } from '../../lib/storage';
+import { diffWords } from '../../lib/text';
 
 export interface BlockProps {
   n: number;
@@ -36,6 +37,17 @@ export function addScore(r: SessionRecord, key: ScoreKey, correct: boolean, id?:
     score: { ...r.score, [key]: [c + (correct ? 1 : 0), t + 1] },
     wrong: !correct && id && !r.wrong.includes(id) ? [...r.wrong, id] : r.wrong,
   };
+}
+
+/** Share of words in the right order (longest common sequence), like the old dictation score. */
+export function orderAccuracy(words: string[], order: number[]): number {
+  return diffWords(words.join(' '), order.map((index) => words[index]).join(' ')).accuracy;
+}
+
+/** Word order is saved as a percentage (100 points per sentence). */
+export function addOrderScore(r: SessionRecord, accuracy: number): SessionRecord {
+  const [c, t] = r.score.order ?? [0, 0];
+  return { ...r, score: { ...r.score, order: [c + Math.round(accuracy * 100), t + 100] } };
 }
 
 export const showTranslations = () => getState().settings.showTranslations;

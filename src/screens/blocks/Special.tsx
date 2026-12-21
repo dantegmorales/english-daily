@@ -7,8 +7,8 @@ import { MCItem, Dots } from './items';
 import { getState, setState, useStore } from '../../lib/storage';
 import { exportBackup } from '../../lib/storage';
 import { deckStats } from '../../lib/srs';
-import { doneCount } from '../../lib/plan';
-import { DIAGNOSTIC, TOTAL_SESSIONS } from '../../content';
+import { doneCount, finishLabel } from '../../lib/plan';
+import { DIAGNOSTIC, TOTAL_SESSIONS, FINAL_SESSION } from '../../content';
 import type { MCQuestion } from '../../content';
 import { CoachSetup } from '../CoachSetup';
 import { useKey, isTyping, onControl, Icon, CountUp } from '../../components/ui';
@@ -30,22 +30,22 @@ function Next({ onNext, label = 'Next block', disabled }: { onNext: () => void; 
 }
 
 /* ======================= Intro (Session 1) ======================= */
-export function Intro({ done }: BlockProps) {
+export function Intro({ practice, done }: BlockProps) {
   const settings = useStore((s) => s.settings);
   const [name, setName] = useState(settings.name);
   const [intention, setIntention] = useState(settings.intention);
   const save = () => {
-    setState((s) => ({ ...s, settings: { ...s.settings, name: name.trim() || s.settings.name, intention: intention.trim() || s.settings.intention } }));
+    if (!practice) setState((s) => ({ ...s, settings: { ...s.settings, name: name.trim() || s.settings.name, intention: intention.trim() || s.settings.intention } }));
     done();
   };
   return (
     <div className="stack-lg">
       <div className="stack">
         <p style={{ fontSize: 19 }}>
-          Every evening, Monday to Saturday, you follow the same 40-minute routine. The app tells you what to do, in order, with a timer. You only need to press Enter.
+          You do one session a day, Monday to Saturday: 78 sessions in 13 weeks. Each session has two parts. Part 1 · Desk is quiet keyboard work. Part 2 · Call is a voice call with ChatGPT. A session takes about 50 minutes. Take the time you need. The app tells you what to do, in order, with a timer. You only need to press Enter.
         </p>
         <p className="help">
-          Each session has timed blocks: review, new words, reading, grammar, fluency, a ChatGPT conversation and writing. Each week has one AI English session. It ends with a review session and a mock interview. Sunday is a rest day.
+          Most weeks have 4 lessons, 1 AI English session and 1 review session. Part 1 has review, reading, words, grammar and writing. Part 2 has a fluency warm-up, a ChatGPT conversation and feedback. If you cannot do the call, you can do Part 1 of the next session first. Sunday is a rest day.
         </p>
       </div>
       <div className="panel stack">
@@ -61,16 +61,16 @@ export function Intro({ done }: BlockProps) {
         <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
       </label>
       <label className="field">
-        <span>Your when–then plan (connect it to something you already do every evening)</span>
+        <span>Your when–then plan (connect it to something you already do every day)</span>
         <input type="text" value={intention} onChange={(e) => setIntention(e.target.value)} />
       </label>
-      <p className="help">Example: “When I finish dinner, I open English Daily and press Start.” A fixed trigger turns practice into a habit.</p>
+      <p className="help">Example: “When I finish dinner, I open English Daily and press Enter.” A fixed trigger turns practice into a habit.</p>
       <Next onNext={save} label="Start the placement test" />
     </div>
   );
 }
 
-/* ======================= Placement test (S1 & S78) ======================= */
+/* ======================= Placement test (S1 & S91) ======================= */
 export function bandFor(score: number) {
   if (score <= 10) return 'A2';
   if (score <= 15) return 'B1';
@@ -87,7 +87,7 @@ export function Placement({ n, step, update, done }: BlockProps) {
   const q = qs[idx];
   const isText = q?.prompt.startsWith('(Text)');
   const score = qs.filter((x) => answers[x.id] === x.answer).length;
-  const first = n === TOTAL_SESSIONS ? getState().records[1]?.score.placement : undefined;
+  const first = n === FINAL_SESSION ? getState().records[1]?.score.placement : undefined;
 
   if (finished) {
     const wrong = qs.filter((x) => answers[x.id] !== x.answer);
@@ -163,32 +163,41 @@ export function Placement({ n, step, update, done }: BlockProps) {
 }
 
 /* ======================= Setup coach (S1) ======================= */
-export function Setup({ done }: BlockProps) {
+export function Setup({ n, step, practice, done }: BlockProps) {
   const ready = useStore((s) => s.coachReady);
   return (
     <div className="stack-lg">
       <p className="muted">Your ChatGPT project grades your speaking and writing every day. Set it up once; it takes about four minutes.</p>
       <CoachSetup />
       <label className="row" style={{ cursor: 'pointer' }}>
-        <input type="checkbox" checked={!!ready} onChange={(e) => setState((s) => ({ ...s, coachReady: e.target.checked }))} />
+        <input type="checkbox" checked={!!ready} onChange={(e) => { if (!practice) setState((s) => ({ ...s, coachReady: e.target.checked })); }} />
         <span>My English Coach project is ready</span>
       </label>
-      <Next onNext={done} label="Finish session" />
+      <Next onNext={done} label={finishLabel(n, step)} />
     </div>
   );
 }
 
-/* ======================= Celebrate (S78) ======================= */
-export function Celebrate({ done }: BlockProps) {
+/* ======================= Celebrate (S91) ======================= */
+export function Celebrate({ practice, done }: BlockProps) {
   const st = getState();
   const first = st.records[1];
   const last = st.active?.rec;
   const deck = deckStats(st);
-  const speakScores = Object.values(st.records).filter((r) => r.speakScore).sort((a, b) => a.n - b.n);
-  const minutes = Math.round(Object.values(st.records).reduce((a, r) => a + r.seconds, 0) / 60);
+  const allScores = [...Object.values(st.records), ...(last ? [last] : [])].filter((r) => r.speakScore);
+  const seenSessions = new Set<number>();
+  const speakScores = allScores.filter((r) => {
+    if (seenSessions.has(r.n)) return false;
+    seenSessions.add(r.n);
+    return true;
+  }).sort((a, b) => a.n - b.n);
+  const active = st.active && !st.active.practice ? st.active : undefined;
+  const activeSeconds = active ? active.elapsed.reduce((a, b) => a + (b || 0), 0) : 0;
+  const savedSeconds = Object.values(st.records).reduce((a, r) => a + (active?.n === r.n ? 0 : r.seconds), 0);
+  const minutes = Math.round((savedSeconds + activeSeconds) / 60);
   const rows = useMemo(
     () => [
-      ['Sessions completed', `${doneCount(st) + 1} of ${TOTAL_SESSIONS}`],
+      ['Sessions completed', `${practice ? doneCount(st) : Math.min(TOTAL_SESSIONS, doneCount(st) + 1)} of ${TOTAL_SESSIONS}`],
       ['Minutes practiced', `${minutes}`],
       ['Placement test', `${first?.score.placement?.[0] ?? '—'} → ${last?.score.placement?.[0] ?? '—'} of 24`],
       ['Speaking score', `${speakScores[0]?.speakScore ?? '—'} → ${speakScores[speakScores.length - 1]?.speakScore ?? '—'} of 5`],

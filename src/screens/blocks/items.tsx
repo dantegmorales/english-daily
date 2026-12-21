@@ -1,11 +1,13 @@
 import { useMemo, useRef, useState, useEffect, useId, type ReactNode } from 'react';
 import { motion, AnimatePresence, useIsPresent, useReducedMotion, type Variants } from 'motion/react';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial } from '../../content';
-import { seededShuffle, matchAnswer, diffWords, type Match } from '../../lib/text';
-import { chime, speak, stopSpeaking } from '../../lib/speech';
-import { AnswerFeedback, Icon, isTyping, matchTone, useKey } from '../../components/ui';
+import { seededShuffle, matchAnswer, hintGivesAnswer, type Match } from '../../lib/text';
+import { chime } from '../../lib/speech';
+import { AnswerFeedback, isTyping, matchTone, useKey } from '../../components/ui';
 import { ReadingReference } from '../../components/ReadingReference';
-import { ease, dur, spring, stagger, fadeIn, reveal as revealV } from '../../lib/motion';
+import { WordTiles, phraseWords } from '../../components/WordTiles';
+import { orderAccuracy } from './types';
+import { ease, dur, spring, stagger, reveal as revealV } from '../../lib/motion';
 
 /* Motion targets kept as constants so re-renders never restart them. */
 const softPop = { scale: [1, 1.02, 1], transition: { duration: 0.24, ease } };
@@ -14,7 +16,6 @@ const optIn: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: dur.base, ease } },
 };
 const optsStagger = stagger(0.04);
-const wordsStagger = stagger(0.025, 0.08);
 const TINT = { scale: [1, 1.45, 1], transition: { duration: 0.3, ease } };
 const REST = { scale: 1 };
 
@@ -198,6 +199,7 @@ export function ErrorView({ e, picked, onPick }: { e: ErrorItem; picked?: { idx:
 /* ---------- Fill the gap ---------- */
 export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: string; match: Match }; onCheck: (value: string, match: Match) => void }) {
   const [val, setVal] = useState(result?.value ?? '');
+  const [hinted, setHinted] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   const answeredOnMount = useRef(!!result).current;
   useEffect(() => {
@@ -209,10 +211,16 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
     chime(matchTone[match]);
     onCheck(val, match);
   };
+  // Some hints contain the answer: they appear only after you check.
+  const hintHidden = useMemo(() => !g.hint || hintGivesAnswer(g.hint, g.answers), [g]);
+  const showHint = !!g.hint && (!!result || (hinted && !hintHidden));
   return (
     <div className="q">
       <p className="q-prompt">
-        Complete the sentence. <span className="faint" style={{ fontWeight: 400 }}>Hint: {g.hint}</span>
+        Complete the sentence.{' '}
+        {showHint
+          ? <span className="faint" style={{ fontWeight: 400 }}>Hint: {g.hint}</span>
+          : !result && !hintHidden && <button type="button" className="btn ghost sm" onClick={() => { setHinted(true); ref.current?.focus(); }}>Show hint</button>}
       </p>
       <p className="gap-sentence">
         {g.before}
@@ -250,75 +258,41 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
   );
 }
 
-/* ---------- Dictation ---------- */
-export function DictationView({ sentence, result, onCheck }: { sentence: string; result?: { value: string; accuracy: number }; onCheck: (value: string, accuracy: number) => void }) {
-  const [val, setVal] = useState(result?.value ?? '');
-  const [plays, setPlays] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [audioError, setAudioError] = useState(false);
-  const answeredOnMount = useRef(!!result).current;
-  const diff = result ? diffWords(sentence, result.value) : null;
-  const play = (rate?: number) => {
-    stopSpeaking();
-    setPlaying(true);
-    setAudioError(false);
-    setPlays((p) => p + 1);
-    speak(sentence, { rate, onEnd: () => setPlaying(false), onError: () => setAudioError(true) });
-  };
-  const check = () => {
-    const accuracy = diffWords(sentence, val).accuracy;
-    stopSpeaking();
-    chime(accuracy >= 0.85 ? 'correct' : 'retry');
-    onCheck(val, accuracy);
-  };
-  useEffect(() => () => stopSpeaking(), []);
+/* ---------- Word order (silent) ---------- */
+export function WordOrderView({ sentence, result, onCheck, saved }: {
+  sentence: string;
+  result?: { value: string; accuracy: number };
+  onCheck: (value: string, accuracy: number) => void;
+  /** Keeps the tiles in the session draft; without it the state stays local (breaks). */
+  saved?: { order: number[]; setOrder: (order: number[]) => void; firstTry: number | null; setFirstTry: (value: number) => void };
+}) {
+  const [localOrder, setLocalOrder] = useState<number[]>([]);
+  const [localFirst, setLocalFirst] = useState<number | null>(null);
+  const order = saved?.order ?? localOrder;
+  const setOrder = saved?.setOrder ?? setLocalOrder;
+  // The score is the first full try; later tries only finish the sentence.
+  const firstTry = saved ? saved.firstTry : localFirst;
+  const setFirstTry = saved?.setFirstTry ?? setLocalFirst;
+  const words = useMemo(() => phraseWords(sentence), [sentence]);
+  if (result) {
+    const percent = Math.round(result.accuracy * 100);
+    return (
+      <div className="q">
+        <p className="q-prompt">Word order: tap the words in the correct order.</p>
+        <div className="word-answer tile-line">{result.value}</div>
+        <AnswerFeedback tone={result.accuracy === 1 ? 'correct' : 'close'} announce={false}>
+          {result.accuracy === 1 ? 'Correct order.' : `Correct order now. First try: ${percent}% of the words in order.`}
+        </AnswerFeedback>
+      </div>
+    );
+  }
   return (
     <div className="q">
-      <p className="q-prompt">Dictation: listen and type what you hear.</p>
-      <p className="help">Listen as many times as you need. The slow version helps with linked words.</p>
-      <div className="row">
-        <button className="btn" onClick={() => play()}>
-          <Icon name="play" /> Play
-        </button>
-        <button className="btn" onClick={() => play(0.7)}>
-          <Icon name="turtle" /> Slower
-        </button>
-        {playing && <button className="btn ghost" onClick={stopSpeaking}><Icon name="stop" /> Stop audio</button>}
-        <span className="hint">{plays ? `Played ${plays}×` : ''}</span>
-      </div>
-      {audioError && <p className="small muted" role="status">Audio unavailable. Try another English voice in Settings.</p>}
-      <input
-        type="text"
-        value={val}
-        disabled={!!result}
-        onChange={(e) => setVal(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && !result && val.trim() && (e.preventDefault(), e.stopPropagation(), check())}
-        placeholder="Type the sentence…"
-        aria-label="Dictation answer"
-        autoComplete="off"
-        spellCheck={false}
-      />
-      {!result && (
-        <div className="row">
-          <button className="btn" disabled={!val.trim()} onClick={check}>
-            Check <span className="kbd">⏎</span>
-          </button>
-        </div>
-      )}
-      <Reveal show={!!diff} instant={answeredOnMount}>
-        {diff && (
-          <AnswerFeedback tone={diff.accuracy >= 0.85 ? 'correct' : 'retry'} instant={answeredOnMount} announce={false}>
-            <span>{Math.round(diff.accuracy * 100)}% of the words. Missing or wrong words are marked.</span>
-            <motion.p className="fixline" style={{ marginTop: 8, color: 'var(--ink)' }} variants={wordsStagger} initial={answeredOnMount ? false : 'hidden'} animate="show">
-              {diff.words.map((w, i) => (
-                <motion.span key={i} variants={fadeIn}>
-                  {w.ok ? w.w : <s style={{ color: 'var(--bad)', textDecoration: 'underline wavy' }}>{w.w}</s>}{' '}
-                </motion.span>
-              ))}
-            </motion.p>
-          </AnswerFeedback>
-        )}
-      </Reveal>
+      <p className="q-prompt">Word order: tap the words in the correct order.</p>
+      <p className="help">The sentence is from a reading you did. Tap “Check order” when it is complete.</p>
+      <WordTiles words={words} seed={sentence} order={order} onChange={setOrder}
+        onWrong={(attempt) => { if (firstTry === null) setFirstTry(orderAccuracy(words, attempt)); }}
+        onSolved={(answer) => onCheck(answer, firstTry ?? 1)} />
     </div>
   );
 }

@@ -108,6 +108,8 @@ html {
 body {
   font-family: var(--font-ui);
   font-size: 15px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   line-height: 1.5;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -501,6 +503,9 @@ button.timer { color: inherit; font: inherit; cursor: pointer; }
 table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.data th { text-align: left; font-weight: 560; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--hairline); }
 table.data td { padding: 8px 10px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+table.data.timing th.num, table.data.timing td.num { text-align: right; }
+.table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.table-scroll > table.data { min-width: 420px; }
 
 /* Plan */
 .plan-week { display: grid; grid-template-columns: 200px 1fr; gap: var(--space-5); padding: var(--space-5) 0; border-bottom: 1px solid var(--hairline); }
@@ -513,6 +518,8 @@ table.data td { padding: 8px 10px; border-bottom: 1px solid var(--hairline); ver
 .plan-s .n { font-family: var(--font-num); color: var(--ink-3); font-size: 13px; }
 .plan-s .dname { color: var(--ink-3); font-size: 13px; }
 .plan-s.next { background-color: var(--lamp-soft); }
+.plan-s.extra { opacity: 0.72; }
+.plan-s.extra .n { font-weight: 700; }
 .plan-s .st { font-size: 12.5px; color: var(--ink-3); }
 .plan-s .st.ok { color: var(--good); }
 
@@ -588,6 +595,30 @@ table.data td { padding: 8px 10px; border-bottom: 1px solid var(--hairline); ver
   .sheet .seg button { padding-inline: 7px; }
   .plan-s { grid-template-columns: 24px minmax(0, 1fr) auto; }
   .plan-s .dname { display: none; }
+  /* Notches and home bars, when the app is on the home screen. */
+  .topbar { padding-top: max(10px, env(safe-area-inset-top)); }
+  .sidebar { padding-top: max(12px, env(safe-area-inset-top)); }
+  .main, .stage { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  h1 { font-size: 32px; }
+  .block-head h1 { font-size: 30px; }
+  /* The next button stays in reach on a phone. */
+  .stage .block-foot {
+    position: sticky; bottom: 0; z-index: 10;
+    margin-inline: -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--glass); border-top: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .block-foot .btn { min-height: 44px; }
+  .track.big { flex-wrap: wrap; row-gap: 10px; }
+  .track.big .seg-t { flex-basis: 74px !important; }
+}
+
+/* Touch screens: 16px text in fields stops the phone from zooming in, and buttons are easy to tap. */
+@media (pointer: coarse) {
+  input, textarea, select { font-size: max(16px, 1em); }
+  .btn.sm { min-height: 40px; }
+  .opt, .plan-s { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

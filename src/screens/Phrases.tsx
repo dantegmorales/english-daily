@@ -3,8 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { CHUNKS, CHUNK_GROUPS, type Chunk, type ChunkGroup } from '../content/chunks';
 import { useStore, useTranslations, setState, getState } from '../lib/storage';
 import { chunkToCard, groupChunks, groupProgress, phraseOfTheDay } from '../lib/chunks';
-import { nextSession } from '../lib/plan';
-import { TOTAL_SESSIONS } from '../content';
+import { currentSession } from '../lib/plan';
 import { chime, speak, stopSpeaking } from '../lib/speech';
 import { seededShuffle } from '../lib/text';
 import { fadeUp, stagger, slide, reveal, press } from '../lib/motion';
@@ -12,13 +11,13 @@ import { AnswerFeedback, Icon, toast, useKey, isTyping, onControl } from '../com
 import { canBuildPhrase, phraseWords, WordTiles } from '../components/WordTiles';
 import { YourAnswer } from './blocks/items';
 
-const sessionNow = () => Math.min(nextSession(getState()), TOTAL_SESSIONS);
+const sessionNow = () => currentSession(getState());
 
 function addChunks(list: Chunk[]): number {
   let added = 0;
   setState((s) => {
     const cards = { ...s.cards };
-    const n = Math.min(nextSession(s), TOTAL_SESSIONS);
+    const n = currentSession(s);
     list.forEach((c) => {
       if (!cards[c.id]) {
         cards[c.id] = chunkToCard(c, n);

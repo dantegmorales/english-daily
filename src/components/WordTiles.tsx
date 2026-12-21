@@ -12,8 +12,9 @@ export function canBuildPhrase(words: string[]) {
   return words.length <= 12 && new Set(words).size > 1;
 }
 
-export function WordTiles({ words, seed, order, onChange, onSolved }: {
+export function WordTiles({ words, seed, order, onChange, onSolved, onWrong }: {
   words: string[]; seed: string; order: number[]; onChange: (order: number[]) => void; onSolved: (answer: string) => void;
+  onWrong?: (order: number[]) => void;
 }) {
   const [failedChecks, setFailedChecks] = useState(0);
   const shuffled = useMemo(() => {
@@ -48,6 +49,7 @@ export function WordTiles({ words, seed, order, onChange, onSolved }: {
           if (!order.every((index, i) => words[index] === words[i])) {
             chime('retry');
             setFailedChecks((count) => count + 1);
+            onWrong?.(order);
             return;
           }
           chime('correct');

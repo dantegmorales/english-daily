@@ -4,16 +4,19 @@ import type { Card, AppState } from './storage';
 import { addDays, today } from './storage';
 import type { VocabItem } from '../content/types';
 
-export const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days per box
+// Days until the next review, by box. A new card (box 0) comes back the next day;
+// each "good" moves it one box up, so a word is not reviewed two days in a row.
+export const INTERVALS = [1, 3, 7, 14, 30, 60];
+const LAST_BOX = INTERVALS.length - 1;
 
 export type Grade = 'again' | 'good' | 'easy';
 
 export function schedule(card: Card, grade: Grade): Card {
   const now = today();
   if (grade === 'again') {
-    return { ...card, box: 1, due: addDays(now, 1), reps: card.reps + 1, lapses: card.lapses + 1 };
+    return { ...card, box: 0, due: addDays(now, INTERVALS[0]), reps: card.reps + 1, lapses: card.lapses + 1 };
   }
-  const box = Math.min(INTERVALS.length - 1, card.box + (grade === 'easy' ? 2 : 1));
+  const box = Math.min(LAST_BOX, card.box + (grade === 'easy' ? 2 : 1));
   return { ...card, box, due: addDays(now, INTERVALS[box]), reps: card.reps + 1 };
 }
 
@@ -82,9 +85,10 @@ export function deckStats(s: AppState) {
   const cards = Object.values(s.cards);
   return {
     total: cards.length,
-    learning: cards.filter((c) => c.box <= 1).length,
-    familiar: cards.filter((c) => c.box >= 2 && c.box <= 3).length,
-    mastered: cards.filter((c) => c.box >= 4).length,
+    // Next review in 1 day / 3–7 days / 14 days or more.
+    learning: cards.filter((c) => c.box === 0).length,
+    familiar: cards.filter((c) => c.box >= 1 && c.box <= 2).length,
+    mastered: cards.filter((c) => c.box >= 3).length,
     due: cards.filter((c) => c.due <= today()).length,
   };
 }

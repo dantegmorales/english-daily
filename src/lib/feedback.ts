@@ -65,15 +65,23 @@ export function importCoachFeedback(text: string, { n, kind, step }: FeedbackTar
   const record = step === undefined ? state.records[n] : active?.n === n && active.step === step ? active.rec : undefined;
   if (!record) return false;
 
-  const review = { ...state.cards };
-  for (const card of cards) review[card.id] ??= card;
-  const updated = {
-    ...record,
+  // Practice repeats do not add cards to the deck.
+  const practice = step !== undefined && !!active?.practice;
+  const review = practice ? state.cards : { ...state.cards };
+  if (!practice) for (const card of cards) review[card.id] ??= card;
+  const patch = (base: typeof record) => ({
     ...(score === undefined ? {} : { [coachScoreKey[kind]]: score }),
-    coachFeedback: { ...record.coachFeedback, [kind]: { text: text.trim(), cardCount: cards.length } },
-  };
-  setState((s) => step === undefined
-    ? { ...s, cards: review, records: { ...s.records, [n]: updated } }
-    : { ...s, cards: review, active: { ...active!, rec: updated } });
+    coachFeedback: { ...base.coachFeedback, [kind]: { text: text.trim(), cardCount: cards.length } },
+  });
+  const updated = { ...record, ...patch(record) };
+  setState((s) => {
+    if (step !== undefined) return { ...s, cards: review, active: { ...active!, rec: updated } };
+    // Plan can import while Part 2 is paused; update the draft too so it does not overwrite this.
+    const sync = <T extends NonNullable<typeof s.active>>(draft: T | undefined): T | undefined =>
+      draft && draft.n === n && !draft.practice
+        ? { ...draft, rec: { ...draft.rec, ...patch(draft.rec) } }
+        : draft;
+    return { ...s, cards: review, records: { ...s.records, [n]: updated }, active: sync(s.active), pausedSession: sync(s.pausedSession) };
+  });
   return true;
 }

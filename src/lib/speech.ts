@@ -1,5 +1,6 @@
 // Browser text-to-speech and feedback tones.
 import { getState } from './storage';
+import { blockLayout, partOf } from './layouts';
 import { splitSentences } from './text';
 import { NEURAL_RATE, NEURAL_VOICE, neuralAvailable, neuralClip } from './neuralVoice';
 
@@ -204,8 +205,16 @@ const tones = {
   complete: { notes: [392, 523.25, 659.25, 784], spacing: 0.105, tail: 0.34, volume: 0.08 },
 } as const;
 
+/** True while a Part 1 · Desk block is open: you may be at work without headphones. */
+function atDesk() {
+  const active = getState().active;
+  const block = active ? blockLayout(active.n)[active.step] : undefined;
+  return !!block && partOf(block[0]) === 'desk';
+}
+
 export function chime(kind: keyof typeof tones = 'end') {
-  if (!getState().settings.sounds) return;
+  const { settings } = getState();
+  if (!settings.sounds || (settings.quietDesk !== false && atDesk())) return;
   try {
     const audio = getAudioContext();
     const { notes, spacing, tail, volume } = tones[kind];

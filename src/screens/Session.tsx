@@ -3,9 +3,10 @@ import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
 import { slide, reveal, fadeUp, stagger, ease } from '../lib/motion';
 import { getState, setState, useStore, type ActiveSession, type SessionRecord, type ScoreKey } from '../lib/storage';
-import { blocksFor, sessionOf, sessionLabel, STRAND_LABEL, type BlockId } from '../lib/plan';
+import { blocksFor, partBlocks, partStart, blockSecondsOf, sessionOf, sessionLabel, STRAND_LABEL, PART_LABEL, partPosition, type BlockId } from '../lib/plan';
 import { chime, stopSpeaking } from '../lib/speech';
-import { TOTAL_SESSIONS, SESSIONS } from '../content';
+import { finishRecord } from '../lib/session';
+import { SESSIONS, nextInPlan, positionOf, isExtra } from '../content';
 import { Track } from '../components/Track';
 import { ParkSheet } from '../components/ParkSheet';
 import { Icon, Scale, useKey, isTyping, onControl, CountUp, MotionButton } from '../components/ui';
@@ -13,6 +14,7 @@ import type { BlockProps } from './blocks/types';
 import { Recall, Focus, Retell, Speak, Write, Mixed, Reflect } from './blocks/Blocks';
 import { Read, Words } from './blocks/Study';
 import { Intro, Placement, Setup, Celebrate } from './blocks/Special';
+import { Prep, Feedback } from './blocks/Call';
 
 const COMPONENTS: Record<BlockId, ComponentType<BlockProps>> = {
   intro: Intro,
@@ -29,6 +31,8 @@ const COMPONENTS: Record<BlockId, ComponentType<BlockProps>> = {
   mock: Speak,
   reflect: Reflect,
   celebrate: Celebrate,
+  prep: Prep,
+  feedback: Feedback,
 };
 
 const EMPTY: ActiveSession = { n: 1, practice: false, step: 0, startedAt: '', elapsed: [], rec: { n: 1, startedAt: '', seconds: 0, score: {}, wrong: [] }, scratch: {} };
@@ -59,6 +63,7 @@ export function Session({ onExit }: { onExit: () => void }) {
   const [timerScope, runTimer] = useAnimate();
   const reduce = useReducedMotion();
   const blockId = block?.id;
+  const pp = partPosition(n, step);
 
   useEffect(() => {
     chimed.current = false;
@@ -126,9 +131,43 @@ export function Session({ onExit }: { onExit: () => void }) {
   const update = (fn: (r: SessionRecord) => SessionRecord) =>
     setState((st) => (st.active ? { ...st, active: { ...st.active, rec: fn(st.active.rec) } } : st));
 
+  /** Ends Part 1 at work: saves the keyboard work and returns to Today for Part 2. */
+  const completePart1 = () => {
+    setState((st) => {
+      if (!st.active) return st;
+      const elapsed = [...st.active.elapsed];
+      elapsed[st.active.step] = secs;
+      const rec: SessionRecord = {
+        ...st.active.rec,
+        part1FinishedAt: st.active.rec.part1FinishedAt ?? new Date().toISOString(),
+        seconds: elapsed.reduce((a, b) => a + (b || 0), 0),
+        blockSeconds: blockSecondsOf(n, elapsed),
+      };
+      return { ...st, records: { ...st.records, [n]: rec }, active: undefined };
+    });
+  };
+
+  /** Footer "next" button from a block. The Part 1 boundary saves and exits. */
+  const advance = () => {
+    const next = step + 1;
+    if (block?.part === 'desk' && blocks[next]?.part === 'call' && !active.practice && !active.rec.part1FinishedAt) {
+      completePart1();
+      chime('complete');
+      onExit();
+      return;
+    }
+    goTo(next);
+  };
+
   const Comp = block ? COMPONENTS[block.id] : null;
   if (!activeMaybe) return null;
   const totalPlanned = blocks.reduce((a, b) => a + b.minutes, 0);
+  // A Part 2 draft does not keep the Part 1 exercises, so the summary only links back to Part 2.
+  const trackPart = block?.part ?? (active.practice ? undefined : 'call');
+  const trackBlocks = trackPart ? partBlocks(n, trackPart) : blocks;
+  const trackStart = trackPart ? partStart(n, trackPart) : 0;
+  const trackCurrent = block ? step - trackStart : trackBlocks.length;
+  const jumpWithinPart = (i: number) => goTo(trackStart + i);
 
   return (
     <div className="focus">
@@ -144,8 +183,10 @@ export function Session({ onExit }: { onExit: () => void }) {
           <Icon name="close" /> Pause and exit
         </button>
         <div className="session-track">
-          <span className="session-track-title small muted">Session {n} · {s.title}</span>
-          <Track blocks={blocks} current={block ? step : blocks.length} progress={planned ? Math.min(1, secs / planned) : 0} onJump={goTo} />
+          <span className="session-track-title small muted">
+            {trackPart ? `${PART_LABEL[trackPart]} · ` : ''}{isExtra(n) ? 'Extra lesson' : `Session ${positionOf(n)}`} · {s.title}
+          </span>
+          <Track blocks={trackBlocks} current={trackCurrent} progress={planned ? Math.min(1, secs / planned) : 0} onJump={jumpWithinPart} />
         </div>
         <div className="top-actions">
           {block && (
@@ -161,7 +202,7 @@ export function Session({ onExit }: { onExit: () => void }) {
       </header>
 
       <main className="stage" inert={park}>
-        {active.practice && <div className="timeup">Practice mode: this repeat does not change your plan or your scores.</div>}
+        {active.practice && <div className="timeup">Practice mode: this repeat does not change your plan, your scores or your review cards.</div>}
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           {block && Comp ? (
             <motion.div key={`${n}-${step}`} custom={dir} variants={slide} initial="enter" animate="center" exit="exit">
@@ -169,7 +210,7 @@ export function Session({ onExit }: { onExit: () => void }) {
                 <div className="step">
                   <span className="dot" style={{ background: `var(--${block.strand})` }} />
                   <span>
-                    Block {step + 1} of {blocks.length}, {block.minutes} min, {STRAND_LABEL[block.strand].toLowerCase()}
+                    {pp ? `${PART_LABEL[pp.part]} · Block ${pp.index + 1} of ${pp.count}` : `Block ${step + 1} of ${blocks.length}`}, {block.minutes} min, {STRAND_LABEL[block.strand].toLowerCase()}
                   </span>
                 </div>
                 <h1>{block.title}</h1>
@@ -184,7 +225,7 @@ export function Session({ onExit }: { onExit: () => void }) {
                   </motion.div>
                 )}
               </AnimatePresence>
-              <Comp key={`${n}-${step}`} n={n} s={s} block={block} step={step} practice={active.practice} rec={active.rec} update={update} done={() => goTo(step + 1)} />
+              <Comp key={`${n}-${step}`} n={n} s={s} block={block} step={step} practice={active.practice} rec={active.rec} update={update} done={advance} />
             </motion.div>
           ) : (
             <motion.div key="close" custom={dir} variants={slide} initial="enter" animate="center" exit="exit">
@@ -205,6 +246,7 @@ const SCORE_LABEL: Record<ScoreKey, string> = {
   errors: 'Spot the error',
   gaps: 'Fill the gap',
   dictation: 'Dictation',
+  order: 'Word order',
   mixed: 'Mixed practice',
   placement: 'Placement test',
 };
@@ -218,14 +260,13 @@ function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () 
   const [rating, setRating] = useState<number | undefined>(rec.selfRating);
   const minutes = Math.round(active.elapsed.reduce((a, b) => a + (b || 0), 0) / 60);
   const open = parked.filter((p) => !p.done);
-  const nextN = n + 1;
+  const nextN = nextInPlan(n);
 
   const finish = () => {
     chime('complete');
     setState((st) => {
       if (!st.active) return st;
-      const seconds = st.active.elapsed.reduce((a, b) => a + (b || 0), 0);
-      const record: SessionRecord = { ...st.active.rec, selfRating: rating, seconds, finishedAt: new Date().toISOString() };
+      const record = finishRecord(st.active, rating, st.records[n]);
       return {
         ...st,
         records: st.active.practice ? st.records : { ...st.records, [n]: record },
@@ -243,7 +284,7 @@ function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () 
   return (
     <motion.div className="stack-lg" variants={stagger(0.08, 0.05)} initial="hidden" animate="show">
       <motion.div className="block-head" style={{ marginBottom: 0 }} variants={fadeUp}>
-        <div className="step">Session {n} complete</div>
+        <div className="step">{isExtra(n) ? 'Extra lesson' : `Session ${positionOf(n)}`} complete</div>
         <h1>{minutes > 0 ? `Nice work. That's ${minutes} minute${minutes === 1 ? '' : 's'} of English.` : 'Nice work.'}</h1>
         <p className="help">Plan: {totalPlanned} min. You do not need to be perfect. Just come back tomorrow.</p>
       </motion.div>
@@ -257,7 +298,7 @@ function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () 
                 <motion.tr key={k} variants={rowIn}>
                   <td className="muted">{SCORE_LABEL[k]}</td>
                   <td className="num">
-                    {k === 'dictation' ? (
+                    {k === 'dictation' || k === 'order' ? (
                       <CountUp to={Math.round((c / Math.max(1, t)) * 100)} format={(v) => `${Math.round(v)}%`} />
                     ) : (
                       <>
@@ -311,9 +352,9 @@ function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () 
         </motion.div>
       )}
 
-      {nextN <= TOTAL_SESSIONS && !active.practice && (
+      {nextN !== undefined && !active.practice && (
         <motion.p className="muted" variants={fadeUp}>
-          Next time: Session {nextN}, {SESSIONS[nextN]?.title} <span className="faint">({sessionLabel(nextN)})</span>
+          Next time: Session {positionOf(nextN)}, {SESSIONS[nextN]?.title} <span className="faint">({sessionLabel(nextN)})</span>
         </motion.p>
       )}
       <motion.div className="block-foot" variants={fadeUp}>

@@ -1,6 +1,6 @@
 // Ready-to-paste prompts for ChatGPT (Plus, no API). The project instructions
 // define the modes; each prompt also works on its own outside the project.
-import { SESSIONS, WEEKS, weekOf, firstOfWeek, TOTAL_SESSIONS } from '../content';
+import { SESSIONS, WEEKS, weekOf, weekSessions, positionOf, sessionName } from '../content';
 import type { SessionContent } from '../content';
 import { phraseOfTheDay } from './chunks';
 
@@ -18,7 +18,7 @@ const vocabList = (s: SessionContent) => s.vocab.map((v) => v.term.replace(/^to 
 function weekVocab(n: number): string {
   const w = weekOf(n);
   const terms: string[] = [];
-  for (let k = firstOfWeek(w); k < firstOfWeek(w + 1); k++) SESSIONS[k]?.vocab.forEach((v) => terms.push(v.term.replace(/^to /, '')));
+  for (const k of weekSessions(w)) SESSIONS[k]?.vocab.forEach((v) => terms.push(v.term.replace(/^to /, '')));
   return terms.slice(0, 18).join(', ');
 }
 
@@ -33,7 +33,7 @@ export function speakPrompt(s: SessionContent): string {
         : sp.kind === 'conversation'
           ? 'Keep it natural and friendly, share a bit about yourself too, and keep the conversation going.'
           : 'Stay in character the whole time and react realistically to what I say.';
-  return `[ROLEPLAY] Session ${s.n}: ${s.title}
+  return `[ROLEPLAY] ${sessionName(s.n)}: ${s.title}
 
 You are my English speaking partner. ${ME}
 
@@ -70,7 +70,7 @@ export function mockPrompt(s: SessionContent): string {
   const assessment = s.tag === 'diagnostic' || s.tag === 'checkpoint' || s.tag === 'final';
   const qs = m.questions.map((q, i) => `${i + 1}. ${q}`).join('\n');
   if (assessment) {
-    return `[ASSESSMENT] Session ${s.n}: ${m.kind}
+    return `[ASSESSMENT] ${sessionName(s.n)}: ${m.kind}
 
 You are ${m.interviewer}. ${ME}
 
@@ -85,7 +85,7 @@ FIXES: my 5 most important mistakes, one per line, exactly like this:
 PRIORITIES: the 3 things I should practice most in the next month
 Be honest and specific. Start now with question 1.`;
   }
-  return `[MOCK-INTERVIEW] Session ${s.n}: ${m.kind}
+  return `[MOCK-INTERVIEW] ${sessionName(s.n)}: ${m.kind}
 
 You are ${m.interviewer}. ${ME}
 
@@ -107,7 +107,7 @@ export function evalPacket(s: SessionContent, open: { q: string; a: string }[], 
   const wk = WEEKS[weekOf(s.n) - 1];
   const partA = open.filter((o) => o.a.trim());
   const lines = [
-    `[EVALUATE] Session ${s.n}: ${s.title}`,
+    `[EVALUATE] ${sessionName(s.n)}: ${s.title}`,
     `Grammar of the week: ${wk.grammar}`,
     s.vocab.length ? `Target words: ${vocabList(s)}` : '',
     '',
@@ -155,7 +155,7 @@ export function getCoachProjectUrl(value: unknown): string | undefined {
 export const PROJECT_INSTRUCTIONS = `You are my English coach. I'm Dante, a Spanish-speaking (Mexico) fullstack developer (React, NestJS, PostgreSQL), around B1 level.
 My goals: (1) technical English for documentation, meetings and code reviews; (2) job interviews in English; (3) fluency in everyday conversation.
 
-I practice 40 minutes a day, Monday to Saturday, with a local app. The app gives me messages that start with a tag. Use the matching mode:
+I practice one session a day (about 50 minutes), Monday to Saturday, with a local app. A session has two parts: Part 1 · Desk (quiet reading, writing and grammar) and Part 2 · Call (voice practice with you). The app gives me messages that start with a tag. Use the matching mode:
 [ROLEPLAY] Play the role described. Stay in character, short turns, one question at a time. No corrections until I say "feedback".
 [MOCK-INTERVIEW] Be the interviewer. One question at a time, one follow-up when an answer is vague. Feedback only at the end.
 [EVALUATE] Correct my written answers with the rubric in rubrics.md.
@@ -186,7 +186,7 @@ export const LEARNER_PROFILE_MD = `# Learner profile — Dante
   1. Pass job interviews in English (behavioral and technical).
   2. Read documentation and write PRs, tickets and messages with confidence.
   3. Be more fluent in everyday conversations (small talk, travel, social events).
-- Study routine: 40 minutes every evening, Monday to Saturday (Sunday off), following a 13-week plan.
+- Study routine: one session a day (about 50 minutes), Monday to Saturday (Sunday off), following a 13-week plan of 78 sessions. Part 1 is quiet keyboard work at my desk. Part 2 is a voice call with ChatGPT.
 - How I learn best: short, structured blocks with a clear order and timer; I get distracted easily, so keep instructions short and one step at a time.
 - Feedback I want: honest, specific, short. Always include the FIXES lines in the format ❌ … → ✅ … so I can turn them into flashcards.
 `;
@@ -216,14 +216,14 @@ Give one overall score from 1 to 5, and one short line for each criterion.
 `;
 
 export function syllabusMd(): string {
-  const lines = ['# Syllabus — 13 weeks (Monday to Saturday, 40 minutes)', ''];
+  const lines = ['# Syllabus — 13 weeks, 78 sessions (one a day, Monday to Saturday; each session has Part 1 Desk and Part 2 Call)', ''];
   for (const w of WEEKS) {
     lines.push(`## Week ${w.n}: ${w.theme}`, `Grammar: ${w.grammar}`);
-    for (let n = firstOfWeek(w.n); n < Math.min(firstOfWeek(w.n + 1), TOTAL_SESSIONS + 1); n++) {
+    for (const n of weekSessions(w.n)) {
       const s = SESSIONS[n];
       if (!s) continue;
       const vocab = s.vocab.length ? ` — words: ${s.vocab.map((v) => v.term).join(', ')}` : '';
-      lines.push(`- Session ${n}: ${s.title}${vocab}`);
+      lines.push(`- Session ${positionOf(n)}: ${s.title}${vocab}`);
     }
     lines.push('');
   }

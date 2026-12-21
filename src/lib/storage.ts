@@ -1,8 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import { isBackup, type Backup } from './backup';
 import { downloadText } from './clipboard';
+import type { BlockId } from './layouts';
+import { migrate, SCHEMA } from './migrate';
 
-export type ScoreKey = 'mc' | 'errors' | 'gaps' | 'dictation' | 'recall' | 'placement' | 'mixed';
+// 'dictation' is the old listening exercise (older sessions); 'order' is Word order.
+export type ScoreKey = 'mc' | 'errors' | 'gaps' | 'dictation' | 'order' | 'recall' | 'placement' | 'mixed';
 export type CoachFeedbackKind = 'speaking' | 'writing';
 
 export interface CoachFeedback {
@@ -18,7 +21,7 @@ export interface Card {
   es?: string;
   example?: string;
   session: number;
-  box: number; // 0 = new … 6 = mastered
+  box: number; // 0 = new … 5 = mastered (older backups may have 6)
   due: string; // YYYY-MM-DD
   reps: number;
   lapses: number;
@@ -28,8 +31,12 @@ export interface Card {
 export interface SessionRecord {
   n: number;
   startedAt: string;
-  finishedAt?: string;
+  part1FinishedAt?: string; // Part 1 Desk: silent keyboard work
+  part2FinishedAt?: string; // Part 2 Call: voice with ChatGPT
+  finishedAt?: string; // both parts done (old backups have only this)
   seconds: number;
+  blockSeconds?: Partial<Record<BlockId, number>>; // real time per block, to compare with the plan
+  briefing?: string; // plan written in Prepare the call, shown in Part 2
   score: Partial<Record<ScoreKey, [number, number]>>;
   wrong: string[];
   fluency?: number;
@@ -66,6 +73,7 @@ export interface ActiveSession {
   elapsed: number[]; // seconds spent per step
   rec: SessionRecord;
   scratch: Record<string, unknown>; // per-block UI progress so a reload resumes
+  layout?: number; // block order version (see layouts.ts); older drafts have none
 }
 
 /** A saved break attempt. Older backups may omit completed. */
@@ -126,6 +134,7 @@ export interface Settings {
   voiceURI: string;
   rate: number;
   sounds: boolean;
+  quietDesk: boolean; // no sounds during Part 1 (at work)
   showTranslations: boolean;
   reminderTime: string; // "HH:MM", local time, Mon–Sat
   reminderAlarm: number; // minutes before
@@ -157,6 +166,7 @@ export interface AppState {
   goalHints?: Record<string, boolean>;
   goalAttempts?: Record<string, GoalAttempt>;
   reminderExported?: string; // ISO date when the .ics was downloaded
+  schema?: number; // saved data version (see migrate.ts); older data has none
 }
 
 const KEY = 'english-daily:v1';
@@ -177,6 +187,7 @@ export const addDays = (iso: string, days: number) => {
 
 const fresh = (): AppState => ({
   v: 1,
+  schema: SCHEMA,
   created: new Date().toISOString(),
   settings: {
     name: 'Dante',
@@ -185,6 +196,7 @@ const fresh = (): AppState => ({
     voiceURI: '',
     rate: 0.95,
     sounds: true,
+    quietDesk: true,
     showTranslations: false,
     reminderTime: '20:00',
     reminderAlarm: 5,
@@ -200,8 +212,9 @@ const fresh = (): AppState => ({
   pronounce: {},
 });
 
-function withDefaults(backup: Backup): AppState {
+function withDefaults(saved: Backup): AppState {
   const base = fresh();
+  const backup = migrate(saved);
   const restored = { ...base, ...backup, settings: { ...base.settings, ...backup.settings } };
   for (const draft of [restored.active, restored.pausedSession]) {
     if (draft) draft.elapsed = draft.elapsed.map((seconds) => seconds ?? 0);

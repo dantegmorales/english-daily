@@ -69,6 +69,7 @@ export function RecallDeck({
   onEmptyDone,
   emptyText,
   sessionStep,
+  mic = true,
 }: {
   limit: number;
   queue: string[] | null;
@@ -77,6 +78,8 @@ export function RecallDeck({
   onEmptyDone: () => void;
   emptyText?: string;
   sessionStep?: number;
+  /** False in Part 1 Desk: no microphone options, keyboard only. */
+  mic?: boolean;
 }) {
   useEffect(() => {
     if (queue === null) setQueue(dueCards(getState(), limit).map((card) => card.id));
@@ -119,7 +122,9 @@ export function RecallDeck({
       const current = state.active;
       const stored = progressKey === undefined ? undefined : current?.scratch[progressKey] as RecallProgress | undefined;
       if (progressKey !== undefined && (!current || current.startedAt !== active?.startedAt || current.step !== sessionStep || stored?.pos !== pos)) return state;
-      const cards = { ...state.cards, [card.id]: schedule(state.cards[card.id] ?? card, value) };
+      // A practice repeat of a finished session must not change the review schedule.
+      const practice = progressKey !== undefined && !!current?.practice;
+      const cards = practice ? state.cards : { ...state.cards, [card.id]: schedule(state.cards[card.id] ?? card, value) };
       graded = true;
       if (progressKey === undefined || !current) return { ...state, cards };
       return {
@@ -167,15 +172,16 @@ export function RecallDeck({
     );
   }
 
-  return <RecallCard key={`${pos}:${card.id}`} card={card} progress={progress} total={ids.length} onAttempt={saveAttempt} onGrade={grade} />;
+  return <RecallCard key={`${pos}:${card.id}`} card={card} progress={progress} total={ids.length} onAttempt={saveAttempt} onGrade={grade} mic={mic} />;
 }
 
-function RecallCard({ card, progress, total, onAttempt, onGrade }: {
+function RecallCard({ card, progress, total, onAttempt, onGrade, mic }: {
   card: Card;
   progress: RecallProgress;
   total: number;
   onAttempt: (change: AttemptChange) => void;
   onGrade: (grade: Grade) => void;
+  mic: boolean;
 }) {
   const translations = useTranslations();
   const { attempt, match, pos, revealed, typedText, variant } = progress;
@@ -409,9 +415,9 @@ function RecallCard({ card, progress, total, onAttempt, onGrade }: {
               </div>
             </form>
           )}
-          {listening ? <p className="small muted" role="status">Listening…</p> : speechNote && <p className="small muted" role="status">{speechNote}</p>}
+          {listening ? <p className="small muted" role="status">Listening…</p> : mic && speechNote && <p className="small muted" role="status">{speechNote}</p>}
           <div className="row recall-options">
-            {writing && (
+            {writing && mic && (
               <>
                 <PracticeButton className="sm" onClick={() => void record()} disabled={generating}>
                   <Icon name={listening ? 'close' : 'mic'} /> {listening ? 'Cancel mic' : 'Use mic'}
@@ -452,7 +458,7 @@ function RecallCard({ card, progress, total, onAttempt, onGrade }: {
               {match === 'exact' ? (manualReview ? 'Correction complete.' : 'Correct.') : match === 'close' ? 'Almost. Check the spelling.' : hasAnswer ? `You answered “${typedText}”.` : 'Choose Again to bring this card back tomorrow.'}
             </AnswerFeedback>
           ) : null}
-          {card.kind === 'chunk' && <p className="small muted">Say it aloud in a sentence of your own.</p>}
+          {card.kind === 'chunk' && <p className="small muted">{mic ? 'Say it aloud in a sentence of your own.' : 'Think of a sentence of your own with it.'}</p>}
           <div className="recall-grading">
             <span className="small muted">How well did you remember?</span>
             <div className="row" role="group" aria-label="Grade your recall">

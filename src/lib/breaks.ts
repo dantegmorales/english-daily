@@ -5,7 +5,8 @@ import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial, VocabItem } from 
 import type { AppState, BreakLog } from './storage';
 import { today } from './storage';
 import { dueCards } from './srs';
-import { pickDictation, seededShuffle } from './text';
+import { pickWordOrder, seededShuffle } from './text';
+import { partDone } from './plan';
 
 export type BreakLength = 3 | 5 | 10;
 
@@ -13,19 +14,20 @@ export type BreakItem =
   | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial }
   | { kind: 'err'; e: ErrorItem }
   | { kind: 'gap'; g: GapItem }
-  | { kind: 'dict'; sentence: string }
+  | { kind: 'order'; sentence: string }
   | { kind: 'say'; v: VocabItem };
 
-export const BREAK_SPECS: Record<BreakLength, { cards: number; mixed: number; dict: boolean; say: number; title: string; desc: string; help: string }> = {
-  3: { cards: 6, mixed: 3, dict: false, say: 0, title: '3 minutes', desc: 'Due cards and 3 mixed questions.', help: 'For a short pause between tasks.' },
-  5: { cards: 8, mixed: 5, dict: true, say: 0, title: '5 minutes', desc: 'Due cards, 5 mixed questions and one dictation.', help: 'A normal break after a block of work.' },
-  10: { cards: 12, mixed: 8, dict: true, say: 3, title: '10 minutes', desc: 'Due cards, 8 mixed questions, a dictation and 3 words to say out loud.', help: 'For a long break or free time.' },
+// Breaks are silent: you can do them at work without headphones.
+export const BREAK_SPECS: Record<BreakLength, { cards: number; mixed: number; order: boolean; say: number; title: string; desc: string; help: string }> = {
+  3: { cards: 6, mixed: 3, order: false, say: 0, title: '3 minutes', desc: 'Due cards and 3 mixed questions.', help: 'For a short pause between tasks.' },
+  5: { cards: 8, mixed: 5, order: true, say: 0, title: '5 minutes', desc: 'Due cards, 5 mixed questions and one sentence to put in order.', help: 'A normal break after a block of work.' },
+  10: { cards: 12, mixed: 8, order: true, say: 3, title: '10 minutes', desc: 'Due cards, 8 mixed questions, one sentence to put in order and 3 words to use in a sentence.', help: 'For a long break or free time.' },
 };
 
-/** Weekday content sessions that are finished (diagnostic and Saturdays excluded). */
+/** Weekday content sessions whose Part 1 Desk is finished (diagnostic and Saturdays excluded). */
 export function finishedContentSessions(st: AppState): number[] {
   return Object.values(st.records)
-    .filter((r) => r.finishedAt && r.n > 1 && !isSaturday(r.n) && SESSIONS[r.n]?.reading.length)
+    .filter((r) => partDone(r, 'desk') && r.n > 1 && !isSaturday(r.n) && SESSIONS[r.n]?.reading.length)
     .map((r) => r.n)
     .sort((a, b) => a - b);
 }
@@ -77,10 +79,10 @@ export function buildBreak(st: AppState, minutes: BreakLength, seed: string): Br
   // Avoid two items of the same kind back to back when possible.
   const items: BreakItem[] = seededShuffle(mixed, `${seed}-mix`);
 
-  if (spec.dict && done.length) {
+  if (spec.order && done.length) {
     const n = seededShuffle(done, `${seed}-dict`)[0];
     const s = SESSIONS[n];
-    items.push({ kind: 'dict', sentence: pickDictation(s.reading, s.vocab.map((v) => v.term)) });
+    items.push({ kind: 'order', sentence: pickWordOrder(s.reading, s.vocab.map((v) => v.term)) });
   }
   if (spec.say) {
     const vocab = done.flatMap((n) => SESSIONS[n].vocab);

@@ -1,6 +1,6 @@
 # Plan: sesiones de 30 minutos sin tocar el temario
 
-Estado: pendiente de implementar. Fecha del plan: 2026-12-12.
+Estado: **reemplazado, no implementar.** El diseño actual (dos partes, Desk y Call, 6 sesiones por semana) está en README.md, `src/lib/layouts.ts` y `src/content/weeks.ts`. Fecha del plan: 2026-12-12.
 
 ## 0. Resumen (léelo completo antes de empezar)
 

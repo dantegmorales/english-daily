@@ -87,7 +87,10 @@
 
 .today-outline { padding: 15px; border-radius: var(--shape-medium); }
 .today-outline h2 { font-size: 17px; font-weight: 770; }
-.today-blocks { list-style: none; margin: 7px 0 0; padding: 0; }
+.outline-part + .outline-part { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hairline); }
+.outline-part-head strong { color: var(--ink-2); }
+.outline-part-help { margin: 2px 0 0 4px; font-size: 12px; }
+.today-blocks { list-style: none; margin: 5px 0 0; padding: 0; }
 .today-blocks li { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px; font-size: 14px; }
 .today-blocks li[aria-current="step"] { background: var(--lamp-soft); border-radius: var(--shape-small); }
 .outline-icon {
@@ -239,6 +242,16 @@
   color: white;
 }
 .btn.today-quick:hover { background: #ffffff35; }
+.btn.today-ahead {
+  border-radius: var(--shape-full);
+  border-color: #ffffffb0;
+  background: #ffffff22;
+  color: white;
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
+.btn.today-ahead:hover { background: #ffffff40; }
 .course-path { border-radius: var(--shape-extra-large); }
 .course-glyph { border-radius: var(--shape-medium); }
 .course-node.is-current .course-glyph { border-radius: var(--shape-full); }

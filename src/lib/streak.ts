@@ -16,7 +16,10 @@ export function studyStreak(records: AppState['records'], breaks: AppState['brea
     if (day <= date) days.add(day);
   };
   for (const record of Object.values(records)) {
-    if (record.finishedAt) add(record.finishedAt);
+    // Each finished part counts as a study day; old records only have finishedAt.
+    for (const stamp of [record.part1FinishedAt, record.part2FinishedAt, record.finishedAt]) {
+      if (stamp) add(stamp);
+    }
   }
   for (const attempt of breaks ?? []) {
     if (attempt.completed ?? (attempt.total > 0 && attempt.seconds >= attempt.minutes * 60)) add(attempt.date);

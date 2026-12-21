@@ -67,9 +67,9 @@ export function buildIcs(opts: IcsOptions): string {
   const {
     time,
     alarmMinutes,
-    durationMinutes = 40,
-    title = 'English Daily — 40 min',
-    description = 'Open English Daily.html and press Enter.',
+    durationMinutes = 55,
+    title = 'English Daily — today’s session',
+    description = 'Open English Daily.html. Part 1 Desk is quiet keyboard work. Part 2 Call is a voice call with ChatGPT.',
   } = opts;
   const zone = opts.timeZone ?? (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
   const useMx = zone === MX;

@@ -46,18 +46,16 @@ function StudyControls({ back, next, label, disabled, other }: {
   );
 }
 
-export function Words({ s, n, step, done }: BlockProps) {
+export function Words({ s, n, step, practice, done }: BlockProps) {
   const spanish = useStore((st) => st.settings.showTranslations);
   const [savedPosition, setPosition] = useScratch(step, 'wordPosition', 0);
   const [revealed, setRevealed] = useScratch<Record<string, boolean>>(step, 'wordReveal', {});
-  const [guesses] = useScratch<Record<string, string>>(step, 'wordGuesses', {});
   const [choices, setChoices] = useScratch<Record<string, string>>(step, 'wordChoices', {});
   const [direction, setDirection] = useState(1);
   const [justAnswered, setJustAnswered] = useState<string>();
   const position = Math.min(savedPosition, s.vocab.length - 1);
   const word = s.vocab[position];
   const visible = !!revealed[word.id];
-  const guess = guesses[word.id] ?? '';
   const choice = choices[word.id];
   const meaningQuestion = useMemo(() => {
     const definitions = [...new Set(s.vocab.map((item) => item.def))].filter((def) => def !== word.def);
@@ -80,11 +78,13 @@ export function Words({ s, n, step, done }: BlockProps) {
     } else if (!last) {
       move(1);
     } else {
-      setState((state) => {
-        const cards = { ...state.cards };
-        for (const item of s.vocab) cards[item.id] ??= vocabToCard(item, n);
-        return { ...state, cards };
-      });
+      if (!practice) {
+        setState((state) => {
+          const cards = { ...state.cards };
+          for (const item of s.vocab) cards[item.id] ??= vocabToCard(item, n);
+          return { ...state, cards };
+        });
+      }
       done();
     }
   };
@@ -103,7 +103,6 @@ export function Words({ s, n, step, done }: BlockProps) {
             </div>
             {visible ? (
               <motion.div className="stack" variants={fadeIn} initial="hidden" animate="show">
-                <YourAnswer value={guess} />
                 {choice && <AnswerFeedback tone={choice === word.def ? 'correct' : 'retry'} instant={justAnswered !== word.id}>
                   {choice === word.def ? 'Correct.' : 'Compare your choice with the meaning below.'}
                 </AnswerFeedback>}
@@ -251,7 +250,7 @@ export function Read({ s, step, update, done }: BlockProps) {
               <div className="study-card-header"><Icon name="quote" size={21} /><h2>Quick recall</h2></div>
               <p className="study-question">{current.prompt}</p>
               {!recalled ? (
-                <PracticeInput label="Write a short answer or say it aloud" value={recallText} onChange={setRecallText} onSubmit={next} />
+                <PracticeInput label="Write a short answer" value={recallText} onChange={setRecallText} onSubmit={next} />
               ) : (
                 <motion.div className="stack" variants={fadeIn} initial="hidden" animate="show">
                   <YourAnswer value={recallText} />
@@ -272,7 +271,6 @@ export function Read({ s, step, update, done }: BlockProps) {
                       placeholder="The main point is…" />
                   </label>
                   <div className="row">
-                    <PracticeButton onClick={() => compareMainIdea('aloud')}><Icon name="mic" /> I said it aloud</PracticeButton>
                     <PracticeButton className="ghost" onClick={() => compareMainIdea('skipped')}>I couldn’t recall it</PracticeButton>
                   </div>
                 </>

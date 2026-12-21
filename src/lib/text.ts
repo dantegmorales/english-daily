@@ -52,6 +52,16 @@ export function matchAnswer(input: string, accepted: string[]): Match {
   return best;
 }
 
+/** True when a gap hint already shows one of the answers, so the app keeps it hidden. */
+export function hintGivesAnswer(hint: string, answers: string[]): boolean {
+  const words = (text: string) => norm(text).replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const h = ` ${words(hint)} `;
+  return answers.some((answer) => {
+    const a = words(answer);
+    return !!a && h.includes(` ${a} `);
+  });
+}
+
 /** Word-level alignment for dictation (LCS). */
 export function diffWords(target: string, typed: string) {
   const clean = (s: string) => norm(s).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
@@ -117,6 +127,17 @@ export function termPattern(term: string): string {
     const pattern = alternate ? `(?:${regular}|${alternate})` : regular;
     return i === words.length - 1 ? pattern : pattern + '\\s+';
   }).join('');
+}
+
+/** Picks a sentence to put in order: 6–12 words (12 tiles fit on a phone), preferably with a target term. */
+export function pickWordOrder(paragraphs: string[], terms: string[]): string {
+  const sentences = paragraphs.flatMap(splitSentences).filter((s) => {
+    const n = wordCount(s);
+    return n >= 6 && n <= 12 && !/[:;(]|"/.test(s);
+  });
+  const res = terms.map((t) => new RegExp(`\\b${termPattern(t)}`, 'i'));
+  const shortest = paragraphs.flatMap(splitSentences).filter((s) => wordCount(s) >= 6).sort((a, b) => wordCount(a) - wordCount(b))[0];
+  return sentences.find((s) => res.some((r) => r.test(s))) ?? sentences[0] ?? shortest ?? pickDictation(paragraphs, terms);
 }
 
 /** Picks a dictation sentence: 7–18 words, preferably containing a target term. */

@@ -4,8 +4,8 @@ import { page, spring, dur, ease } from './lib/motion';
 import { useStore } from './lib/storage';
 import { useRoute, go, type Route } from './lib/route';
 import { loadVoices, stopSpeaking } from './lib/speech';
-import { nextSession, doneCount } from './lib/plan';
-import { TOTAL_SESSIONS } from './content';
+import { currentSession, doneCount } from './lib/plan';
+import { TOTAL_SESSIONS, positionOf } from './content';
 import { Icon, Toaster } from './components/ui';
 import { Today } from './screens/Today';
 import { Session } from './screens/Session';
@@ -72,7 +72,7 @@ export function App() {
   const inSession = route === 'session' && !!active;
   const pageKey: Exclude<Route, 'session'> = route === 'session' ? 'today' : route;
 
-  const n = Math.min(nextSession(st), TOTAL_SESSIONS);
+  const n = currentSession(st);
   const completed = doneCount(st);
   const pages: Record<Exclude<Route, 'session'>, ReactElement> = {
     today: <Today />,
@@ -139,7 +139,7 @@ export function App() {
               <button className="sidebar-foot" onClick={() => go('progress')}>
                 <span className="spread"><strong>Course progress</strong><span className="num">{completed}/{TOTAL_SESSIONS}</span></span>
                 <span className="sidebar-meter"><motion.span animate={{ scaleX: completed / TOTAL_SESSIONS }} transition={spring} /></span>
-                <span>{completed === TOTAL_SESSIONS ? 'Course completed' : `Next session · ${n}`}</span>
+                <span>{completed === TOTAL_SESSIONS ? 'Course completed' : `Next session · ${positionOf(n)}`}</span>
               </button>
             </aside>
             <main className="main">

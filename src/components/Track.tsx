@@ -53,7 +53,7 @@ function Segment({ b, i, state, pct, animateIn, onJump, label }: {
 }
 
 /**
- * The 40-minute session track: one segment per block, width proportional to
+ * The session track: one segment per block, width proportional to
  * its planned minutes, colored by learning strand.
  */
 export function Track({

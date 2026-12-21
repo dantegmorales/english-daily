@@ -1,4 +1,4 @@
-import { TOTAL_SESSIONS, weekOf } from '../content/weeks';
+import { CONTENT_SESSIONS, WEEKS } from '../content/weeks';
 import type { AppState, Settings } from './storage';
 
 type Check = (value: unknown) => boolean;
@@ -24,16 +24,18 @@ const map = (check: Check): Check => (value) => object(value) && Object.values(v
 const shape = (fields: Record<string, Check>): Check =>
   (value) => object(value) && Object.entries(fields).every(([key, check]) => check(value[key]));
 
-const sessionNumber = integer(1, TOTAL_SESSIONS);
-const weekNumber = integer(1, weekOf(TOTAL_SESSIONS));
+// Session numbers are content numbers (S1…S91), including the extra lessons.
+const sessionNumber = integer(1, CONTENT_SESSIONS);
+const weekNumber = integer(1, WEEKS.length);
 const rating = integer(1, 5);
 const strings = array(string);
 const score: Check = (value) => Array.isArray(value) && value.length === 2
   && value.every(count) && value[0] <= value[1];
 const feedback = shape({ text: string, cardCount: count });
 const sessionRecord = shape({
-  n: sessionNumber, startedAt: timestamp, finishedAt: optional(timestamp), seconds: range(0, Infinity),
-  score: map(score), wrong: strings, fluency: optional(rating), speakScore: optional(range(1, 5)),
+  n: sessionNumber, startedAt: timestamp, part1FinishedAt: optional(timestamp), part2FinishedAt: optional(timestamp),
+  finishedAt: optional(timestamp), seconds: range(0, Infinity), briefing: optional(string),
+  blockSeconds: optional(map(range(0, Infinity))), score: map(score), wrong: strings, fluency: optional(rating), speakScore: optional(range(1, 5)),
   writeScore: optional(range(1, 5)), writing: optional(string), open: optional(map(string)),
   selfRating: optional(rating), coachFeedback: optional(shape({ speaking: optional(feedback), writing: optional(feedback) })),
 });
@@ -51,7 +53,7 @@ const scratchFields: Record<string, Check> = {
   res: map(exerciseResult), mixedAnswers: map(exerciseResult),
   round: integer(0, 3), retellCues: string, rating, fixes: string,
   speakingPrompt: count, speakingDrafts: map(string), text: string, model: boolean,
-  wordPosition: count, wordReveal: map(boolean), wordGuesses: map(string), wordChoices: map(string),
+  wordPosition: count, wordReveal: map(boolean), wordGuesses: map(string), wordChoices: map(string), wordOrder: array(count), wordOrderFirst: nullable(range(0, 1)),
   readingPosition: count, readingStage: string, readingRecall: boolean, readingRecallText: string,
   readingMainIdea: string, readingMainIdeaAttempt: nullable(oneOf('written', 'aloud', 'skipped')),
   mc: map(count), open: map(string), shown: map(boolean),
@@ -68,8 +70,8 @@ const scratch: Check = (value) => object(value) && Object.entries(value).every((
 });
 
 const draftFields = shape({
-  n: sessionNumber, practice: boolean, step: integer(0, 7), startedAt: timestamp,
-  elapsed: array(nullable(range(0, Infinity))), rec: sessionRecord, scratch,
+  n: sessionNumber, practice: boolean, step: integer(0, 12), startedAt: timestamp,
+  elapsed: array(nullable(range(0, Infinity))), rec: sessionRecord, scratch, layout: optional(integer(1, 99)),
 });
 const draft: Check = (value) => object(value) && draftFields(value)
   && object(value.rec) && value.n === value.rec.n;
@@ -77,13 +79,13 @@ const draft: Check = (value) => object(value) && draftFields(value)
 const settings = shape({
   name: optional(string), coachProjectUrl: optional(string), intention: optional(string),
   theme: optional(oneOf('system', 'dark', 'light')), voiceURI: optional(string), rate: optional(range(0.1, 10)),
-  sounds: optional(boolean), showTranslations: optional(boolean),
+  sounds: optional(boolean), quietDesk: optional(boolean), showTranslations: optional(boolean),
   reminderTime: optional((value) => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)),
   reminderAlarm: optional(count),
 });
 
 const backupFields = shape({
-  v: (value) => value === 1, created: optional(timestamp), settings: optional(settings),
+  v: (value) => value === 1, schema: optional(integer(1, 99)), created: optional(timestamp), settings: optional(settings),
   records: (value) => object(value) && Object.entries(value).every(([key, record]) =>
     object(record) && sessionRecord(record) && key === String(record.n)),
   cards: optional(map(shape({

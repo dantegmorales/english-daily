@@ -8,7 +8,7 @@ const STRANDS: Strand[] = ['input', 'language', 'fluency', 'output', 'setup'];
 const PRINCIPLES: { title: string; body: string; source: string; href: string }[] = [
   {
     title: 'One part at a time',
-    body: 'In Listen & read, you go one paragraph at a time. In New words, you see one word per screen. You choose the speed. Mayer and Chandler tested this idea with multimedia lessons. People did better when they used the new ideas.',
+    body: 'In Read, you go one paragraph at a time. In New words, you see one word per screen. You choose the speed. Mayer and Chandler tested this idea with multimedia lessons. People did better when they used the new ideas.',
     source: 'Mayer and Chandler (2001)',
     href: 'https://tecfa.unige.ch/tecfa/teaching/methodo/Mayer_Chandler01.pdf',
   },
@@ -20,7 +20,7 @@ const PRINCIPLES: { title: string; body: string; source: string; href: string }[
   },
   {
     title: 'Four balanced strands',
-    body: 'A good course splits time into four parts: input (listen and read), language focus (words and grammar), fluency, and output (speak and write). That is why your 40 minutes have these four types of block.',
+    body: 'A good course splits time into four parts: input (reading and listening), language focus (words and grammar), fluency, and output (speak and write). That is why each session has these four types of block.',
     source: 'Nation, The Four Strands',
     href: 'https://core.ac.uk/download/357330216.pdf',
   },
@@ -38,7 +38,7 @@ const PRINCIPLES: { title: string; body: string; source: string; href: string }[
   },
   {
     title: 'Fluency through repetition',
-    body: 'You tell the same story three times, with less time each round. This makes you speak faster with words you already know. This is the 4/3/2 technique. The Retell block uses it.',
+    body: 'You tell the same story three times, with less time in each round. This makes you speak faster with words you already know. This is the 4/3/2 technique. The Retell block uses it as a warm-up for the call.',
     source: 'Nation, 4/3/2 technique',
     href: 'https://englishonline.tki.org.nz/content/download/7184/40816/file/Paul+Nation%5C%27s+4-3-2.doc',
   },
@@ -96,13 +96,14 @@ export function Method() {
       </div>
 
       <div className="panel stack-lg">
+        <p className="help">Each session has two parts: Part 1 · Desk (keyboard, at your desk) and Part 2 · Call (voice with ChatGPT). Do both in one day or on different days.</p>
         <div className="stack">
           <h3>A weekday session</h3>
-          <Track blocks={blocksFor(2)} current={7} variant="big" animateIn />
+          <Track blocks={blocksFor(2)} current={blocksFor(2).length} variant="big" animateIn />
         </div>
         <div className="stack">
           <h3>A review session</h3>
-          <Track blocks={blocksFor(7)} current={5} variant="big" animateIn />
+          <Track blocks={blocksFor(7)} current={blocksFor(7).length} variant="big" animateIn />
         </div>
         <div className="legend">
           {STRANDS.map((k) => (

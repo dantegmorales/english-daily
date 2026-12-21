@@ -3,8 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { reveal, fadeIn, ease, dur } from '../lib/motion';
 import { setState, useStore, useTranslations, uid, today, addDays, type Card } from '../lib/storage';
 import { deckStats, parseFixes } from '../lib/srs';
-import { nextSession } from '../lib/plan';
-import { TOTAL_SESSIONS } from '../content';
+import { currentSession } from '../lib/plan';
 import { RecallDeck } from './blocks/Recall';
 import { Icon, toast } from '../components/ui';
 
@@ -25,7 +24,7 @@ export function Notebook() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [recent, setRecent] = useState<string[]>([]);
-  const session = Math.min(nextSession(st), TOTAL_SESSIONS);
+  const session = currentSession(st);
 
   const addCustom = () => {
     if (!front.trim() || !back.trim()) return;

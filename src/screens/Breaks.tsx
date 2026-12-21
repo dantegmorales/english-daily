@@ -6,7 +6,7 @@ import { chime, stopSpeaking, speak } from '../lib/speech';
 import { takeQuickBreakRequest } from '../lib/route';
 import { fadeUp, stagger, slide, reveal, press } from '../lib/motion';
 import { RecallDeck } from './blocks/Recall';
-import { MCItem, ErrorView, GapView, DictationView, Dots, PracticeInput, YourAnswer } from './blocks/items';
+import { MCItem, ErrorView, GapView, WordOrderView, Dots, PracticeInput, YourAnswer } from './blocks/items';
 import { CountUp, Icon, useKey, isTyping, onControl } from '../components/ui';
 import { StreakCard } from '../components/StreakCard';
 import type { Match } from '../lib/text';
@@ -300,7 +300,7 @@ function ItemView({ it, r, record }: { it: BreakItem; r?: ItemResult; record: (o
   if (it.kind === 'mc') return <MCItem q={it.q} reading={it.reading} readingOpen={it.q.id.startsWith('starter-')} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i)} />;
   if (it.kind === 'err') return <ErrorView e={it.e} picked={r?.data as { idx: number; ok: boolean }} onPick={(i, ok) => record(ok, { idx: i, ok })} />;
   if (it.kind === 'gap') return <GapView g={it.g} result={r?.data as { value: string; match: Match }} onCheck={(value, match) => record(match !== 'wrong', { value, match })} />;
-  if (it.kind === 'dict') return <DictationView sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= 0.85, { value, accuracy })} />;
+  if (it.kind === 'order') return <WordOrderView sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= 0.85, { value, accuracy })} />;
   return <SayItem v={it.v} revealed={!!r} onReveal={() => record(undefined, true)} />;
 }
 
@@ -317,7 +317,7 @@ function SayItem({ v, revealed, onReveal }: { v: { term: string; es: string; def
   return (
     <div className="q">
       <p className="q-prompt">Use the word in a sentence</p>
-      <p className="help">Remember the word and use it in a sentence. Write it or say it out loud.</p>
+      <p className="help">Remember the word and write a sentence with it.</p>
       <div className="card-face">
         <p className="front">{v.def}</p>
         {translations && <p className="translation">{v.es}</p>}

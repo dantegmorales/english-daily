@@ -118,12 +118,37 @@ export const WEEKS: WeekInfo[] = [
   },
 ];
 
-// Each week has 7 sessions: 5 lessons, 1 AI lesson (day 6) and a review (day 7).
-export const SESSIONS_PER_WEEK = 7;
-export const weekOf = (session: number) => Math.ceil(session / SESSIONS_PER_WEEK);
-export const dayIndexOf = (session: number) => (session - 1) % SESSIONS_PER_WEEK; // 0 … 6
-export const firstOfWeek = (week: number) => (week - 1) * SESSIONS_PER_WEEK + 1;
-export const isSaturday = (session: number) => dayIndexOf(session) === SESSIONS_PER_WEEK - 1; // weekly review
-export const isAiDay = (session: number) => dayIndexOf(session) === SESSIONS_PER_WEEK - 2;
-export const DAY_NAMES = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'AI', 'Review'];
-export const TOTAL_SESSIONS = 13 * SESSIONS_PER_WEEK;
+// The content files keep 7 sessions per week (S1…S91): 5 lessons, 1 AI lesson and a review.
+// Session numbers are the content numbers everywhere (records, cards, exercise ids).
+const CONTENT_PER_WEEK = 7;
+export const CONTENT_SESSIONS = 13 * CONTENT_PER_WEEK; // 91
+export const FINAL_SESSION = CONTENT_SESSIONS;
+
+// The course plan has 6 sessions per week, Monday to Saturday: one lesson of each content
+// week is left out of the plan and stays available as an optional extra lesson.
+export const EXTRA_LESSONS: readonly number[] = [4, 11, 18, 25, 31, 40, 43, 54, 57, 65, 72, 80, 88];
+export const PLAN: readonly number[] = Array.from({ length: CONTENT_SESSIONS }, (_, i) => i + 1)
+  .filter((n) => !EXTRA_LESSONS.includes(n));
+export const SESSIONS_PER_WEEK = 6;
+export const TOTAL_SESSIONS = PLAN.length; // 78 plan sessions
+
+export const isExtra = (session: number) => EXTRA_LESSONS.includes(session);
+/** 1-based place of a session in the plan (0 for extra lessons). */
+export const positionOf = (session: number) => PLAN.indexOf(session) + 1;
+export const sessionAt = (position: number) => PLAN[position - 1];
+/** "Session 4" (place in the plan) or "Extra lesson". */
+export const sessionName = (session: number) => (isExtra(session) ? 'Extra lesson' : `Session ${positionOf(session)}`);
+/** The plan session after this one, or undefined after the last one. */
+export const nextInPlan = (session: number) => PLAN.find((n) => n > session);
+export const weekOf = (session: number) => Math.ceil(session / CONTENT_PER_WEEK);
+/** Plan sessions of a week, in order (6 per week). */
+export const weekSessions = (week: number) => PLAN.filter((n) => weekOf(n) === week);
+export const firstOfWeek = (week: number) => weekSessions(week)[0];
+/** Day of the session in its plan week: 0 … 5 (extra lessons use their content day). */
+export const dayIndexOf = (session: number) => {
+  const day = weekSessions(weekOf(session)).indexOf(session);
+  return day < 0 ? Math.min(SESSIONS_PER_WEEK - 2, (session - 1) % CONTENT_PER_WEEK) : day;
+};
+export const isSaturday = (session: number) => (session - 1) % CONTENT_PER_WEEK === CONTENT_PER_WEEK - 1; // weekly review
+export const isAiDay = (session: number) => (session - 1) % CONTENT_PER_WEEK === CONTENT_PER_WEEK - 2;
+export const DAY_NAMES = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'AI', 'Review'];

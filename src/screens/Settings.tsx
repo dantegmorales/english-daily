@@ -75,7 +75,7 @@ export function Settings() {
           <span>Your when–then plan</span>
           <input type="text" value={settings.intention} onChange={(e) => set('intention', e.target.value)} />
         </label>
-        <p className="help">Link practice to something you already do every evening: “When I finish dinner, I open English Daily.”</p>
+        <p className="help">Link practice to something you already do every day: “When I finish dinner, I open English Daily.”</p>
       </div>
 
       <div className="panel stack">
@@ -156,6 +156,13 @@ export function Settings() {
             Test sound
           </button>
         </div>
+        <label className="row" style={{ cursor: 'pointer' }}>
+          <input type="checkbox" checked={settings.quietDesk} disabled={!settings.sounds} onChange={(e) => set('quietDesk', e.target.checked)} />
+          <span>
+            Quiet Part 1 · Desk
+            <span className="help" style={{ display: 'block' }}>No sounds while you do Part 1 at work. Part 2 still has sounds.</span>
+          </span>
+        </label>
       </div>
 
       <div className="panel stack">

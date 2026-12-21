@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useIsPresent } from 'motion/react';
 import { useStore, setState, type PronounceLog } from '../lib/storage';
 import { PRON_WORDS, MINIMAL_PAIRS, SOUND_TIPS, type PronWord, type MinimalPair } from '../content/pronunciation';
-import { SESSIONS } from '../content';
+import { SESSIONS, sessionName } from '../content';
+import { partDone } from '../lib/plan';
 import { chime, speak, stopSpeaking } from '../lib/speech';
 import { splitSentences, wordCount, seededShuffle } from '../lib/text';
 import {
@@ -462,7 +463,7 @@ function useMySentences() {
     const out: { id: string; text: string; from: string }[] = [];
     const seen = new Set<string>();
     Object.values(records)
-      .filter((r) => r.finishedAt)
+      .filter((r) => partDone(r, 'desk'))
       .sort((a, b) => b.n - a.n)
       .forEach((r) => {
         const s = SESSIONS[r.n];
@@ -477,7 +478,7 @@ function useMySentences() {
           .forEach((t) => {
             if (seen.has(t)) return;
             seen.add(t);
-            out.push({ id: `sen:${hashId(t)}`, text: t, from: `Session ${r.n}: ${s.title}` });
+            out.push({ id: `sen:${hashId(t)}`, text: t, from: `${sessionName(r.n)}: ${s.title}` });
           });
       });
     Object.values(cards)

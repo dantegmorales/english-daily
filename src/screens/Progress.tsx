@@ -1,8 +1,8 @@
 import { WeeklyGoal } from '../components/WeeklyGoal';
 import { useStore, type ScoreKey } from '../lib/storage';
 import { deckStats } from '../lib/srs';
-import { doneCount, nextSession } from '../lib/plan';
-import { weekOf, TOTAL_SESSIONS } from '../content';
+import { doneCount, currentSession, blockTimings, partDone } from '../lib/plan';
+import { weekOf, TOTAL_SESSIONS, FINAL_SESSION, WEEKS, isExtra, positionOf } from '../content';
 import { LineChart, type Series } from '../components/LineChart';
 import { bandFor } from './blocks/Special';
 import { motion } from 'motion/react';
@@ -12,26 +12,27 @@ import { StreakCard } from '../components/StreakCard';
 
 const inView = { initial: 'hidden', whileInView: 'show', viewport: { once: true, amount: 0.08 }, variants: fadeUp } as const;
 
-const weeksForGoals = Array.from({ length: weekOf(TOTAL_SESSIONS) }, (_, index) => index + 1);
+const weeksForGoals = WEEKS.map((week) => week.n);
 
 const SKILLS: { key: ScoreKey; name: string; color: string }[] = [
   { key: 'mc', name: 'Reading questions', color: 'var(--series-1)' },
   { key: 'errors', name: 'Spot the error', color: 'var(--series-2)' },
   { key: 'gaps', name: 'Fill the gap', color: 'var(--series-3)' },
-  { key: 'dictation', name: 'Dictation', color: 'var(--series-4)' },
+  { key: 'order', name: 'Word order', color: 'var(--series-4)' },
+  { key: 'dictation', name: 'Dictation (older sessions)', color: 'var(--ink-3)' },
 ];
 
 export function Progress() {
   const st = useStore((s) => s);
-  const finished = Object.values(st.records)
-    .filter((r) => r.finishedAt)
+  const records = Object.values(st.records);
+  const finished = records
+    .filter((r) => partDone(r, 'desk'))
     .sort((a, b) => a.n - b.n);
   const done = doneCount(st);
-  const minutes = Math.round(finished.reduce((a, r) => a + (r.seconds || 0), 0) / 60);
+  const minutes = Math.round(records.reduce((a, r) => a + (r.seconds || 0), 0) / 60);
   const deck = deckStats(st);
   const bonusMinutes = Math.round((st.breaks ?? []).reduce((a, b) => a + b.seconds, 0) / 60);
-  const next = nextSession(st);
-  const currentWeek = Math.min(13, weekOf(Math.min(next, TOTAL_SESSIONS)));
+  const currentWeek = weekOf(currentSession(st));
 
   const weeks = Array.from({ length: Math.max(1, currentWeek) }, (_, i) => i + 1);
   const accuracy: Series[] = SKILLS.map((sk) => ({
@@ -49,7 +50,7 @@ export function Progress() {
       });
       return t ? (c / t) * 100 : null;
     }),
-  }));
+  })).filter((series) => series.name !== 'Dictation (older sessions)' || series.values.some((v) => v !== null));
 
   const scored = finished.filter((r) => r.speakScore || r.writeScore);
   const chat: Series[] = [
@@ -57,8 +58,10 @@ export function Progress() {
     { name: 'Writing', color: 'var(--series-2)', values: scored.map((r) => r.writeScore ?? null) },
   ];
 
+  const timings = blockTimings(st);
+  const fmtMin = (m: number) => (m >= 10 ? Math.round(m).toString() : m.toFixed(1));
   const p1 = st.records[1]?.score.placement;
-  const pF = st.records[TOTAL_SESSIONS]?.score.placement;
+  const pF = st.records[FINAL_SESSION]?.score.placement;
   const deckTotal = Math.max(1, deck.learning + deck.familiar + deck.mastered);
   const deckParts = [
     { label: 'Learning', count: deck.learning, color: 'color-mix(in srgb, var(--series-1) 35%, transparent)' },
@@ -113,7 +116,45 @@ export function Progress() {
         {finished.length ? (
           <LineChart title="Accuracy by week" labels={weeks.map((w) => `W${w}`)} series={accuracy} />
         ) : (
-          <p className="muted">Finish your first session to see data here.</p>
+          <p className="muted">Finish Part 1 of your first session to see data here.</p>
+        )}
+      </motion.div>
+
+      <motion.div className="panel stack" {...inView}>
+        <h2>Time per block</h2>
+        <p className="help">Average real minutes compared with the plan. Blocks that take longer than planned come first.</p>
+        {timings.length ? (
+          <div className="table-scroll">
+            <table className="data timing">
+              <thead>
+                <tr>
+                  <th>Block</th>
+                  <th className="num">Plan</th>
+                  <th className="num">Real</th>
+                  <th className="num">Difference</th>
+                  <th className="num">Sessions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {timings.map((t) => {
+                  const diff = t.realMinutes - t.plannedMinutes;
+                  return (
+                    <tr key={t.id}>
+                      <td>{t.title}</td>
+                      <td className="num">{fmtMin(t.plannedMinutes)} min</td>
+                      <td className="num">{fmtMin(t.realMinutes)} min</td>
+                      <td className="num" style={{ color: diff > 1 ? 'var(--bad)' : diff < -1 ? 'var(--good)' : undefined }}>
+                        {diff >= 0 ? '+' : '−'}{fmtMin(Math.abs(diff))}
+                      </td>
+                      <td className="num muted">{t.sessions}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="muted">Finish Part 1 of a session to see how long each block really takes.</p>
         )}
       </motion.div>
 
@@ -121,9 +162,9 @@ export function Progress() {
         <h2>ChatGPT scores</h2>
         <p className="help">Your scores from 1 to 5 after you speak or write with your ChatGPT project.</p>
         {scored.length ? (
-          <LineChart title="ChatGPT scores" labels={scored.map((r) => `S${r.n}`)} series={chat} min={0} max={5} unit="" ticks={[1, 3, 5]} />
+          <LineChart title="ChatGPT scores" labels={scored.map((r) => (isExtra(r.n) ? 'Extra' : `S${positionOf(r.n)}`))} series={chat} min={0} max={5} unit="" ticks={[1, 3, 5]} />
         ) : (
-          <p className="muted">Add a score in a Speak or Write block to see it here.</p>
+          <p className="muted">Add a score in a Write block or in Call feedback to see it here.</p>
         )}
       </motion.div>
 

@@ -3,17 +3,16 @@ import { Root as Collapsible, Trigger as CollapsibleTrigger, Content as Collapsi
 import { motion, AnimatePresence } from 'motion/react';
 import { fadeUp, slide, reveal as revealV, press, softSpring, dur, ease } from '../../lib/motion';
 import type { BlockProps } from './types';
-import { useScratch, addScore } from './types';
+import { useScratch, addScore, addOrderScore } from './types';
 import { RecallDeck } from './Recall';
-import { MCItem, ErrorView, GapView, DictationView, Dots } from './items';
+import { MCItem, ErrorView, GapView, Dots, WordOrderView } from './items';
 import { MixedSituationView } from './MixedSituation';
 import { getState, setState, useStore } from '../../lib/storage';
-import { speak, stopSpeaking, chime } from '../../lib/speech';
-import { pickDictation, wordCount, seededShuffle, termPattern } from '../../lib/text';
+import { stopSpeaking, chime } from '../../lib/speech';
+import { pickWordOrder, wordCount, seededShuffle, termPattern } from '../../lib/text';
 import { speakPrompt, mockPrompt, evalPacket } from '../../lib/prompts';
-import { importCoachFeedback } from '../../lib/feedback';
-import { weekInfo, blocksFor } from '../../lib/plan';
-import { SESSIONS, WEEKS, weekOf, dayIndexOf, firstOfWeek, isSaturday } from '../../content';
+import { weekInfo, finishLabel } from '../../lib/plan';
+import { SESSIONS, WEEKS, weekOf, dayIndexOf, weekSessions, PLAN, isSaturday } from '../../content';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial, SessionContent } from '../../content';
 import { mixedSituations, type MixedSituation } from '../../content/mixedPractice';
 import { Scale, Icon, useKey, isTyping, onControl } from '../../components/ui';
@@ -26,7 +25,7 @@ import { SpeechAnswerField } from '../../components/SpeechAnswerField';
 import { MAX_REVIEW_PROMPT, MAX_REVIEW_TEXT } from '../../lib/claudeReview';
 import type { Match } from '../../lib/text';
 
-const Foot = ({ onNext, label = 'Next block', disabled, note }: { onNext: () => void; label?: string; disabled?: boolean; note?: string }) => {
+export const Foot = ({ onNext, label = 'Next block', disabled, note }: { onNext: () => void; label?: string; disabled?: boolean; note?: string }) => {
   useKey((e) => {
     if (e.key === 'Enter' && !e.repeat && !isTyping(e) && !onControl(e) && !disabled && !e.defaultPrevented) onNext();
   }, [disabled, onNext]);
@@ -54,21 +53,22 @@ function RevealPanel({ show, children }: { show: boolean; children: ReactNode })
 }
 
 /* ======================= Recall ======================= */
-export function Recall({ step, done, n }: BlockProps) {
+export function Recall({ step, done, n, block }: BlockProps) {
   const [queue, setQueue] = useScratch<string[] | null>(step, 'queue', null);
   return (
     <RecallDeck
-      limit={isSaturday(n) ? 40 : 20}
+      limit={isSaturday(n) ? 60 : 30}
       queue={queue}
       setQueue={setQueue}
       sessionStep={step}
+      mic={block.part === 'call'}
       onEmptyDone={done}
     />
   );
 }
 
 /* ======================= Language focus ======================= */
-type FocusItem = { kind: 'err'; e: ErrorItem } | { kind: 'gap'; g: GapItem } | { kind: 'dict'; sentence: string } | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial } | { kind: 'situation'; situation: MixedSituation };
+type FocusItem = { kind: 'err'; e: ErrorItem } | { kind: 'gap'; g: GapItem } | { kind: 'order'; sentence: string } | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial } | { kind: 'situation'; situation: MixedSituation };
 type FocusResult = { ok: boolean; data: unknown };
 
 function GrammarTip({ n, open }: { n: number; open: boolean }) {
@@ -96,10 +96,21 @@ function GrammarTip({ n, open }: { n: number; open: boolean }) {
   );
 }
 
+function SavedWordOrder({ sentence, step, result, onCheck }: {
+  sentence: string;
+  step: number;
+  result?: { value: string; accuracy: number };
+  onCheck: (value: string, accuracy: number) => void;
+}) {
+  const [order, setOrder] = useScratch<number[]>(step, 'wordOrder', []);
+  const [firstTry, setFirstTry] = useScratch<number | null>(step, 'wordOrderFirst', null);
+  return <WordOrderView sentence={sentence} result={result} onCheck={onCheck} saved={{ order, setOrder, firstTry, setFirstTry }} />;
+}
+
 function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel, resultKey = 'res' }: {
   items: FocusItem[];
   step: number;
-  scoreKeyOf: (it: FocusItem) => 'errors' | 'gaps' | 'dictation' | 'mixed' | 'mc';
+  scoreKeyOf: (it: FocusItem) => 'errors' | 'gaps' | 'order' | 'mixed' | 'mc';
   update: BlockProps['update'];
   onFinish: () => void;
   finishLabel?: string;
@@ -113,13 +124,8 @@ function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel, re
     if (res[idx]) return;
     setRes((x) => ({ ...x, [idx]: { ok, data } }));
     const key = scoreKeyOf(it);
-    if (key === 'dictation') {
-      const acc = (data as { accuracy: number }).accuracy;
-      update((rec) => {
-        const [c, t] = rec.score.dictation ?? [0, 0];
-        return { ...rec, score: { ...rec.score, dictation: [c + Math.round(acc * 100), t + 100] } };
-      });
-    } else update((rec) => addScore(rec, key, ok, id));
+    if (key === 'order') update((rec) => addOrderScore(rec, (data as { accuracy: number }).accuracy));
+    else update((rec) => addScore(rec, key, ok, id));
   };
   const last = idx >= items.length - 1;
   if (!it) return <Foot onNext={onFinish} label={finishLabel} />;
@@ -131,7 +137,7 @@ function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel, re
       <motion.div key={idx} custom={1} variants={slide} initial="enter" animate="center" exit="exit">
         {it.kind === 'err' && <ErrorView e={it.e} picked={r?.data as { idx: number; ok: boolean }} onPick={(i, ok) => record(ok, { idx: i, ok }, it.e.id)} />}
         {it.kind === 'gap' && <GapView g={it.g} result={r?.data as { value: string; match: Match }} onCheck={(value, match) => record(match !== 'wrong', { value, match }, it.g.id)} />}
-        {it.kind === 'dict' && <DictationView sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= 0.85, { value, accuracy }, `dict`)} />}
+        {it.kind === 'order' && <SavedWordOrder step={step} sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= 0.85, { value, accuracy }, 'order')} />}
         {it.kind === 'mc' && <MCItem q={it.q} reading={it.reading} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i, it.q.id)} />}
         {it.kind === 'situation' && <MixedSituationView situation={it.situation} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i, it.situation.question.id)} />}
       </motion.div>
@@ -148,14 +154,14 @@ function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel, re
 
 export function Focus({ s, n, step, update, done }: BlockProps) {
   const items = useMemo<FocusItem[]>(() => {
-    const dict = pickDictation(s.reading, s.vocab.map((v) => v.term));
-    return [...s.errors.map((e) => ({ kind: 'err' as const, e })), ...s.gaps.map((g) => ({ kind: 'gap' as const, g })), { kind: 'dict' as const, sentence: dict }];
+    const sentence = pickWordOrder(s.reading, s.vocab.map((v) => v.term));
+    return [...s.errors.map((e) => ({ kind: 'err' as const, e })), ...s.gaps.map((g) => ({ kind: 'gap' as const, g })), { kind: 'order' as const, sentence }];
   }, [s]);
   const firstOfWeek = dayIndexOf(n) === 0 || n === 2;
   return (
     <div className="stack-lg">
       <GrammarTip n={n} open={firstOfWeek} />
-      <ItemRunner items={items} step={step} update={update} onFinish={done} scoreKeyOf={(it) => (it.kind === 'err' ? 'errors' : it.kind === 'gap' ? 'gaps' : 'dictation')} />
+      <ItemRunner items={items} step={step} update={update} onFinish={done} scoreKeyOf={(it) => (it.kind === 'err' ? 'errors' : it.kind === 'gap' ? 'gaps' : 'order')} />
     </div>
   );
 }
@@ -182,10 +188,11 @@ export function Mixed({ n, step, update, done }: BlockProps) {
       c.errors.forEach((e) => add({ kind: 'err', e }, e.id));
       c.gaps.forEach((g) => add({ kind: 'gap', g }, g.id));
     };
-    for (let k = firstOfWeek(w); k < n; k++) push(k, false);
+    for (const k of weekSessions(w)) if (k < n) push(k, false);
     const thisWeek = seededShuffle(pool, `mix${n}`).sort((a, b) => b.weight - a.weight).slice(0, 12 - situations.length);
     const earlierPool: typeof pool = [];
-    for (let k = 2; k < firstOfWeek(w); k++) {
+    for (const k of PLAN) {
+      if (k < 2 || weekOf(k) >= w) continue;
       const before = pool.length;
       push(k, true);
       earlierPool.push(...pool.splice(before));
@@ -241,7 +248,7 @@ function RoundSummary({ index, round, previous, keywords }: { index: number; rou
 }
 
 export function Retell({ s, n, step, update, done }: BlockProps) {
-  // Short rounds: browser speech recognition struggles with long monologues.
+  // Three shorter rounds (4/3/2): the warm-up for the call.
   const rounds = isSaturday(n) ? [90, 60, 45] : [60, 45, 30];
   const [round, setRound] = useScratch(step, 'round', 0);
   const [left, setLeft] = useState<number | null>(null);
@@ -275,7 +282,7 @@ export function Retell({ s, n, step, update, done }: BlockProps) {
   const assignedReference = s.talk ? s.reference : undefined;
   const keywords = s.vocab.length ? s.vocab.map((v) => v.term) : weekTerms(n);
   const readings: ReadingMaterial[] = isSaturday(n)
-    ? Array.from({ length: 6 }, (_, i) => SESSIONS[n - 6 + i])
+    ? weekSessions(weekOf(n)).filter((k) => k < n).map((k) => SESSIONS[k])
         .filter((session) => session?.tag !== 'diagnostic' && session?.reading.length)
         .map(({ title, reading }) => ({ title, paragraphs: reading }))
     : [assignedReference ?? { title: s.title, paragraphs: s.reading }];
@@ -366,7 +373,7 @@ export function Retell({ s, n, step, update, done }: BlockProps) {
           </div>
         </motion.section>
       )}
-      {(finished || round > 0) && <Foot onNext={done} label="Next block" note={finished ? undefined : 'You can skip the remaining rounds'} />}
+      {(finished || round > 0) && <Foot onNext={done} label={finishLabel(n, step)} note={finished ? undefined : 'You can skip the remaining rounds'} />}
     </div>
   );
 }
@@ -374,7 +381,7 @@ export function Retell({ s, n, step, update, done }: BlockProps) {
 function weekTerms(n: number) {
   const w = weekOf(n);
   const out: string[] = [];
-  for (let k = firstOfWeek(w); k < n; k++) SESSIONS[k]?.vocab.slice(0, 2).forEach((v) => out.push(v.term));
+  for (const k of weekSessions(w)) if (k < n) SESSIONS[k]?.vocab.slice(0, 2).forEach((v) => out.push(v.term));
   return out.slice(0, 10);
 }
 
@@ -395,10 +402,9 @@ function speakParts(sp: NonNullable<SessionContent['speak']>) {
   ];
 }
 
-export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
+export function Speak({ s, n, step, rec, done, block }: BlockProps) {
   const isMock = block.id === 'mock';
   const prompt = isMock ? mockPrompt(s) : speakPrompt(s);
-  const [previousFixes] = useScratch(step, 'fixes', '');
   const [promptIndex, setPromptIndex] = useScratch(step, 'speakingPrompt', 0);
   const [answers, setAnswers] = useScratch<Record<number, string>>(step, 'speakingDrafts', {});
   const sp = s.speak;
@@ -416,6 +422,12 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
   return (
     <div className="stack-lg">
       {sp?.usesReading && <ReadingReference material={{ title: s.title, paragraphs: s.reading }} />}
+      {rec.briefing?.trim() && (
+        <details className="panel tight coach-details" open>
+          <summary>Your plan for the call</summary>
+          <p style={{ whiteSpace: 'pre-wrap', marginTop: 8 }}>{rec.briefing}</p>
+        </details>
+      )}
       <PracticeCard className="study-card speaking-card" aria-label="Conversation with AI">
         <div className="study-card-header"><Icon name="coach" size={20} /><h2>{isMock ? 'Mock interview with AI' : 'Conversation with AI'}</h2></div>
         {sp && !isMock && (
@@ -436,17 +448,10 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
         <ol className="help stack" style={{ margin: 0, paddingLeft: 20 }}>
           <li>The button opens your English Coach project with the prompt in the message box. Press send.</li>
           <li>Tap the voice button in ChatGPT and talk. Your phone works best for voice.</li>
-          <li>Say “feedback” when you finish. Paste the answer below.</li>
+          <li>Say “feedback” when you finish. Then paste the answer in Call feedback.</li>
         </ol>
         <CoachPromptDetails prompt={prompt} summary="Empty message box? Copy the prompt and paste it in ChatGPT" />
         {isMock && s.tag !== 'review' && <p className="help">Save your estimated CEFR level. Compare it with your other tests later.</p>}
-        <FeedbackImport
-          target={{ n, step, kind: 'speaking' }}
-          entry={rec.coachFeedback?.speaking}
-          score={rec.speakScore}
-          initialText={rec.coachFeedback?.speaking ? '' : previousFixes}
-          onScore={(value) => update((r) => ({ ...r, speakScore: value }))}
-        />
       </PracticeCard>
       <Collapsible className="panel tight coach-panel speaking-external">
         <CollapsibleTrigger asChild>
@@ -473,10 +478,7 @@ export function Speak({ s, n, step, rec, update, done, block }: BlockProps) {
           )}
         </CollapsibleContent>
       </Collapsible>
-      <Foot onNext={() => {
-        if (previousFixes && !rec.coachFeedback?.speaking) importCoachFeedback(previousFixes, { n, step, kind: 'speaking' });
-        done();
-      }} label="Next block" />
+      <Foot onNext={done} label={finishLabel(n, step)} />
     </div>
   );
 }
@@ -537,13 +539,13 @@ export function Write({ s, n, step, rec, update, done }: BlockProps) {
           onScore={(value) => update((r) => ({ ...r, writeScore: value }))}
         />
       </section>
-      <Foot onNext={done} label={step === blocksFor(n).length - 1 ? 'Finish session' : 'Next block'} />
+      <Foot onNext={done} label={finishLabel(n, step)} />
     </div>
   );
 }
 
 /* ======================= Reflect (Saturday) ======================= */
-export function Reflect({ n, done }: BlockProps) {
+export function Reflect({ n, step, practice, done }: BlockProps) {
   const w = weekOf(n);
   const existing = useStore((st) => st.reflections[w]);
   const intention = useStore((st) => st.settings.intention);
@@ -551,6 +553,10 @@ export function Reflect({ n, done }: BlockProps) {
   const [improve, setImprove] = useState(existing?.improve ?? '');
   const [plan, setPlan] = useState(existing?.intention ?? intention);
   const save = () => {
+    if (practice) {
+      done();
+      return;
+    }
     setState((st) => ({
       ...st,
       settings: { ...st.settings, intention: plan || st.settings.intention },
@@ -573,7 +579,8 @@ export function Reflect({ n, done }: BlockProps) {
         <input type="text" value={plan} onChange={(e) => setPlan(e.target.value)} />
       </label>
       <p className="help">A "when X, then Y" plan helps you build the habit most. Link it to something you already do, like dinner or closing your work laptop.</p>
-      <Foot onNext={save} label="Save and finish" />
+      {practice && <p className="help">Practice mode: your saved reflection does not change.</p>}
+      <Foot onNext={save} label={finishLabel(n, step)} />
     </div>
   );
 }

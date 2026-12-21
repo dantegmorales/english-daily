@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseContent } from '../src/lib/parser';
-import { DIAGNOSTIC, TOTAL_SESSIONS, weekOf, isSaturday, isAiDay } from '../src/content';
-import { termPattern } from '../src/lib/text';
+import { DIAGNOSTIC, CONTENT_SESSIONS, TOTAL_SESSIONS, SESSIONS_PER_WEEK, SESSIONS, WEEKS, EXTRA_LESSONS, weekOf, weekSessions, isSaturday, isAiDay } from '../src/content';
+import { termPattern, hintGivesAnswer } from '../src/lib/text';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '../src/content');
 const files = readdirSync(dir).filter((f) => /^week\d+\.ts$/.test(f)).sort();
@@ -13,6 +13,8 @@ const warnings: string[] = [];
 const seenTerms = new Map<string, number>();
 const seenSessions = new Set([DIAGNOSTIC.n]);
 const words: number[] = [];
+let leakingHints = 0;
+let missingReadCheck = 0;
 if (DIAGNOSTIC.questions.filter((q) => q.kind === 'mc' && q.answer >= 0).length !== 24) problems.push('S1: expected 24 placement questions');
 if (!DIAGNOSTIC.reading.length || !DIAGNOSTIC.write?.model || !DIAGNOSTIC.mock?.questions.length) problems.push('S1: missing reading, writing model or interview questions');
 
@@ -69,18 +71,38 @@ for (const f of files) {
     if (s.errors.length !== 4) p(`errors=${s.errors.length}`);
     for (const e of s.errors) if (!e.why) p(`error without why: ${e.wrong}`);
     if (s.gaps.length !== 4) p(`gaps=${s.gaps.length}`);
-    for (const g of s.gaps) if (!g.hint) p(`gap without hint: ${g.before}___`);
+    for (const g of s.gaps) {
+      if (!g.hint) p(`gap without hint: ${g.before}___`);
+      else if (hintGivesAnswer(g.hint, g.answers)) leakingHints++;
+    }
+    if (!s.readCheck) missingReadCheck++;
     if (!s.speak || !s.speak.kind || !s.speak.aiRole || !s.speak.userRole || !s.speak.situation || !s.speak.goal) p('incomplete SPEAK');
     if (!s.write || !s.write.model) p('missing WRITE');
   }
 }
 
-for (let n = 1; n <= TOTAL_SESSIONS; n++) {
+for (let n = 1; n <= CONTENT_SESSIONS; n++) {
   if (!seenSessions.has(n)) problems.push(`S${n}: missing session`);
+}
+
+// The plan: 6 sessions a week, ending with the review, with one AI lesson and one extra lesson per week.
+if (TOTAL_SESSIONS !== WEEKS.length * SESSIONS_PER_WEEK) problems.push(`plan has ${TOTAL_SESSIONS} sessions`);
+for (const w of WEEKS) {
+  const plan = weekSessions(w.n);
+  if (plan.length !== SESSIONS_PER_WEEK) problems.push(`week ${w.n}: ${plan.length} plan sessions`);
+  if (!isSaturday(plan[plan.length - 1])) problems.push(`week ${w.n}: the last session is not the review`);
+  if (plan.filter(isAiDay).length !== 1) problems.push(`week ${w.n}: needs one AI lesson`);
+  const extras = EXTRA_LESSONS.filter((n) => weekOf(n) === w.n);
+  if (extras.length !== 1) problems.push(`week ${w.n}: needs one extra lesson`);
+}
+for (const n of EXTRA_LESSONS) {
+  if (n === 1 || isSaturday(n) || isAiDay(n) || !['tech', 'general', 'soft'].includes(SESSIONS[n]?.tag)) problems.push(`S${n}: only regular lessons can be extra lessons`);
 }
 console.log(`files=${files.length + 1} sessions=${seenSessions.size} terms=${seenTerms.size}`);
 if (words.length) console.log(`reading words: min=${Math.min(...words)} max=${Math.max(...words)} avg=${Math.round(words.reduce((a, b) => a + b, 0) / words.length)}`);
 if (warnings.length) console.log('warnings:\n- ' + warnings.join('\n- '));
+// Content notes (the app handles them: hints that give the answer stay hidden; readings without READ-CHECK use the last paragraph).
+console.log(`notes: ${leakingHints} gap hints show the answer (hidden until you check), ${missingReadCheck} lessons without READ-CHECK`);
 if (problems.length) {
   console.log(`\n${problems.length} problem(s):\n- ` + problems.join('\n- '));
   process.exit(1);

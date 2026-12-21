@@ -1,7 +1,6 @@
 import { setState, useStore } from '../lib/storage';
-import { nextSession } from '../lib/plan';
+import { currentSession } from '../lib/plan';
 import { EXTRA_PROMPTS, weekVocab } from '../lib/prompts';
-import { TOTAL_SESSIONS } from '../content';
 import { CoachSetup } from './CoachSetup';
 import { motion } from 'motion/react';
 import { CopyButton } from '../components/ui';
@@ -9,7 +8,7 @@ import { stagger, fadeUp } from '../lib/motion';
 
 export function Coach() {
   const st = useStore((s) => s);
-  const n = Math.min(nextSession(st), TOTAL_SESSIONS);
+  const n = currentSession(st);
 
   return (
     <div className="stack-lg">

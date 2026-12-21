@@ -1,6 +1,6 @@
 # English Daily
 
-Your guided English routine: **40 minutes every evening, Monday to Saturday, for 13 weekly themes (91 sessions)**. It is made for a fullstack developer (React, NestJS, PostgreSQL). You practice technical English, English for AI, job interviews and everyday conversation.
+Your guided English routine: **one session a day in two parts, Monday to Saturday: 78 sessions in 13 weeks**. It is made for a fullstack developer (React, NestJS, PostgreSQL). You practice technical English, English for AI, job interviews and everyday conversation.
 
 The app tells you what to do, in what order and for how long, like a workout app. You only press **Enter**.
 
@@ -21,36 +21,53 @@ The app is all in English. Instructions use simple words. You can turn on Spanis
 
 ## The routine
 
-Each week has 7 sessions: 5 lessons, 1 AI lesson and 1 review. You do one session a day, Monday to Saturday. The plan moves by session, not by date, so one course week takes a little more than one calendar week.
+You do **one session a day, Monday to Saturday**: 6 sessions a week, 78 in total. Each week has 4 lessons, 1 AI lesson and 1 review. The plan moves by session, not by date.
 
-**Lessons and the AI lesson (40 min)**
+Each week also has **1 extra lesson** (13 in total). They are not part of the plan. Open them in *Plan* when you want more practice.
 
-| Block | Min | What you do |
-|---|---|---|
-| Listen & read | 9 | Listen to the text, read it and answer questions. New words are highlighted with their meaning |
-| Speak | 9 | A voice role-play with ChatGPT about the lesson: one button opens your English Coach project with the prompt. Without ChatGPT, practice in three short parts with hints from Claude |
-| Recall | 4 | Say or type the answer, flip the card and rate how well you remembered |
-| New words | 3 | Review the 6 words from the text: remember the meaning and compare |
-| Language focus | 7 | The grammar of the week: find mistakes, fill in gaps, dictation |
-| Retell | 5 | Fluency: tell the text 3 times in shorter rounds (1:00 → 0:45 → 0:30; review: 1:30 → 1:00 → 0:45). Dictate in short turns to see your words per minute and key words, then get feedback |
-| Write | 3 | Write, compare with a model and ask for feedback on structure, natural English and mistakes |
+Every session has two parts:
 
-**Review, the last session of each week (40 min):** Recall (8) · Mixed practice (10) · Retell the week (6) · Mock interview (13) · Reflect (3).
+- **Part 1 · Desk (about 36 min):** quiet keyboard work. No microphone or headphones. With **Settings → Quiet Part 1 · Desk** (on by default) the app makes no sounds in this part.
+- **Part 2 · Call (about 19 min):** a voice call with ChatGPT. Use your phone or computer.
+
+The minutes are a guide, not a limit. Take the time you need; the timer only shows how long each block usually takes.
+
+When you finish Part 1, the app saves your work and Today shows **Start Part 2 · Call**. You can do Part 2 the same day or later. If you cannot do the call, you can start Part 1 of the next session (**At your desk? Start Part 1**). Only one call can wait: do it before the next Part 1.
+
+**Lessons and the AI lesson (about 55 min)**
+
+| Part | Block | Min | What you do |
+|---|---|---|---|
+| 1 · Desk | Recall | 6 | Review due cards: type the answer, flip the card and rate how well you remembered |
+| 1 · Desk | Read | 9 | Read the text one paragraph at a time and answer questions. New words are highlighted with their meaning. The speaker button is optional |
+| 1 · Desk | New words | 4 | Review the 6 words from the text: choose the meaning and compare |
+| 1 · Desk | Language focus | 8 | The grammar of the week: find mistakes, fill in gaps and put a sentence in order (Word order) |
+| 1 · Desk | Write | 7 | Write, compare with a model and ask for feedback on structure, natural English and mistakes |
+| 1 · Desk | Prepare the call | 2 | Read the situation for Part 2 and write a few ideas for what you will say |
+| 2 · Call | Retell | 4 | Fluency warm-up: tell the text three times in shorter rounds (1:00 → 0:45 → 0:30) |
+| 2 · Call | Speak | 12 | A voice role-play with ChatGPT about the lesson: one button opens your English Coach project with the prompt |
+| 2 · Call | Call feedback | 3 | Paste the feedback from ChatGPT. The score is saved and the corrections become review cards for your next Desk part |
+
+**Review, the last session of each week (about 55 min):** Part 1 · Desk: Recall (12) · Mixed practice (15) · Reflect (4). Part 2 · Call: Retell the week (6) · Mock interview (15) · Call feedback (3).
+
+**First and last sessions (about 50 min):**
+- **Session 1, Diagnostic:** Part 1 · Desk: Welcome (3) · Placement test (15) · Set up your coach (5) · Write (10). Part 2 · Call: Mock interview (13) · Call feedback (3).
+- **Session 78, Final:** Part 1 · Desk: Recall (6) · Placement test (15) · Write (10). Part 2 · Call: Mock interview (13) · Call feedback (3) · Your three months (4). Write has the same time as in session 1, so you can compare the two texts.
 
 **Sunday:** rest.
 
-**English for AI.** Session 6 of each week is about artificial intelligence, with that week's grammar: models and LLMs, prompts, how AI changed work, training and fine-tuning, hallucinations, choosing a model (tokens, latency, context window), agents and MCP, RAG and embeddings, context and memory, pair programming with AI, risks and responsible use, an incident with an agent, and evals.
+**English for AI.** Session 5 of each week is about artificial intelligence, with that week's grammar: models and LLMs, prompts, how AI changed work, training and fine-tuning, hallucinations, choosing a model (tokens, latency, context window), agents and MCP, RAG and embeddings, context and memory, pair programming with AI, risks and responsible use, an incident with an agent, and evals.
 
-When an activity needs a text or an example, the block shows **Reference material**. Session 2 includes **Taskly README.md** in *Listen & read*, *Retell* and *Write*.
+When an activity needs a text or an example, the block shows **Reference material**. Session 2 includes **Taskly README.md** in *Read*, *Retell* and *Write*.
 
-**Listen & read** shows the text one paragraph at a time, with a short memory question in the middle. At the end, try to say the main idea in one sentence. Then go back to the text and compare. **Mixed practice** mixes review exercises with situations like asking about a requirement, telling someone about a delay and choosing the right verb tense.
+**Read** shows the text one paragraph at a time, with a short memory question in the middle. At the end, write the main idea in one sentence. Then go back to the text and compare. **Mixed practice** mixes review exercises with situations like asking about a requirement, telling someone about a delay and choosing the right verb tense.
 
-**Streak.** A day counts when you finish a course session or a break with answered exercises. Many practices on the same day count once. You can rest on Sunday and keep your streak on Monday. With old backups, the app counts breaks that reached their planned time and saved answers.
+**Streak.** A day counts when you finish a session part (Part 1 or Part 2) or a break with answered exercises. Both parts of a session on the same day count once. You can rest on Sunday and keep your streak on Monday. With old backups, the app counts breaks that reached their planned time and saved answers.
 
 **Special sessions**
-- **S1**: diagnostic. A 24-question placement test, a writing sample, an interview and the ChatGPT coach setup.
-- **S28 and S63**: monthly checkpoints with a speaking test (estimated CEFR level).
-- **S91**: final test. It repeats the test from session 1 so you can compare.
+- **Session 1**: diagnostic. Part 1 has the 24-question placement test, a writing sample and the ChatGPT coach setup. Part 2 has the diagnostic interview.
+- **Sessions 24 and 54**: monthly checkpoints with a speaking test (estimated CEFR level). They follow the review plan.
+- **Session 78**: final test. It repeats the placement test from session 1 so you can compare, then celebrates your three months.
 
 If you miss a day, it is OK: the plan moves **by session, not by date**. You just continue with the next one.
 
@@ -72,9 +89,9 @@ Click the timer (top right) to pause it. When time is up, a bell rings, but you 
 
 ---
 
-## Extra features (outside the 40 minutes)
+## Extra features (outside the sessions)
 
-They are optional and **do not move your 91-session plan**.
+They are optional and **do not move your 78-session plan**.
 
 - **Breaks**: 3, 5 or 10-minute breaks with things you already studied: due cards, mixed exercises (the ones you missed come first), a dictation and, in the 10-minute break, words to say out loud. Use them between work tasks or in free time. The minutes show as extra time in Progress.
 - **Interview prep**: 50 real interview questions (behavioral, React, NestJS, PostgreSQL, system design, closing), your STAR stories and speaking practice with a 2-minute timer. Paste a real job post and copy the prompt so ChatGPT prepares you for that job. Good for weekends.
@@ -113,7 +130,7 @@ Set it up once on the **ChatGPT coach** page of the app (it also appears in sess
 
 1. In *Speak* or *Mock interview*, press **Start the conversation in ChatGPT**. It opens your English Coach project with a role-play prompt about today's lesson (situation, main ideas of the reading, new words and grammar) already in the message box, and it also copies the prompt. Press send. If the box is empty, paste the prompt (⌘V) or copy it from **Empty message box?** below the button. In *Write*, the button is under **Get writing feedback**.
 2. Tap the voice button in ChatGPT and talk. Your phone works best for voice. Say **"feedback"** at the end.
-3. Paste the full answer into **Feedback from English Coach**. The app saves the score and turns the corrections into cards. To import later, open **English Coach feedback** from *Plan*.
+3. Paste the full answer into **Call feedback** at the end of Part 2. The app saves the score and turns the corrections into cards for your next Desk part. To import later, open **English Coach feedback** from *Plan*.
 
 ## Voice and sounds
 
@@ -128,8 +145,8 @@ Turn the timer bells and the sounds for start, next, answer, save and finish on 
 - **Nation's four strands**: each session balances input (reading and listening), language practice, fluency and output (speaking and writing).
 - **Spaced repetition**: cards come back after 1, 3, 7, 14, 30 and 60 days. Remembering with effort makes memory stronger.
 - **Interleaved practice**: the review session mixes exercise types and topics from the week (and some older ones). The ones you missed come first.
-- **4/3/2 technique (here 2/1.5/1)**: telling the same thing three times with less time builds fluency.
-- **Task-based learning cycle (Willis)**: prepare (reading and words) → task (role-play with ChatGPT) → focus on form (corrections).
+- **4/3/2 technique (here 1:00 → 0:45 → 0:30)**: telling the same thing three times with less time builds fluency. The Retell block is the warm-up for Part 2.
+- **Task-based learning cycle (Willis)**: Part 1 · Desk prepares the language (reading, words, grammar and a short plan) → Part 2 · Call is the task (role-play or mock interview with ChatGPT) → Call feedback turns the corrections into cards for the next Desk part.
 - **Implementation intentions + "Park a thought"**: a "when X, then Y" plan builds the habit. Writing down distracting ideas (and when to deal with them) frees your attention.
 
 The sources are on the **Method** page of the app.
@@ -159,7 +176,7 @@ Review sessions (day 7 of each week) use `TALK: topic` and `MOCK: type | intervi
 
 `READ-CHECK: paragraph number | question | answer` adds a short memory question between two paragraphs.
 
-Rules: do not use backticks (`` ` ``) or `${` in the text. Session 6 of each week is the AI lesson and uses the `ai` tag. Each lesson has 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` and 4 `GAP`. A vocabulary term appears only once in the whole course. All text is in English, except the Spanish translation in `V:` lines.
+Rules: do not use backticks (`` ` ``) or `${` in the text. In the content files each week still has 7 sessions (S1…S91): session 6 of each content week is the AI lesson and uses the `ai` tag. The plan leaves out one lesson per week (`EXTRA_LESSONS` in `src/content/weeks.ts`), so the course has 78 sessions. Each lesson has 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` and 4 `GAP`. A vocabulary term appears only once in the whole course. All text is in English, except the Spanish translation in `V:` lines.
 
 After you edit, validate:
 

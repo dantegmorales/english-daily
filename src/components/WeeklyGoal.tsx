@@ -95,8 +95,9 @@ export function PedagogyReview() {
   const now = today();
   const grammarDays = new Map<string, string>();
   for (const record of Object.values(records)) {
-    if (!record.finishedAt) continue;
-    const date = today(new Date(record.finishedAt));
+    const stamp = record.part1FinishedAt ?? record.finishedAt;
+    if (!stamp) continue;
+    const date = today(new Date(stamp));
     for (const id of record.wrong ?? []) {
       const match = /^s(\d+)-[eg]/.exec(id);
       if (!match) continue;

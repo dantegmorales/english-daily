@@ -15,7 +15,7 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
     case 'read': {
       const steps = readingSteps(lesson);
       const item = steps[readingStepIndex(steps, scratch[`${step}:readingStage`], index('readingPosition'))];
-      if (item.kind === 'read') return { label: `Reading · paragraph ${item.part} of ${lesson.reading.length}`, cue: 'Read or listen to this paragraph.' };
+      if (item.kind === 'read') return { label: `Reading · paragraph ${item.part} of ${lesson.reading.length}`, cue: 'Read this paragraph at your own speed.' };
       if (item.kind === 'recall') return { label: 'Reading · recall', cue: 'Remember one idea from the text. Compare it with the example.' };
       if (item.kind === 'main-idea') return { label: 'Reading · main idea', cue: 'Write the main idea again. Compare it with the reading.' };
       const question = lesson.questions.findIndex(({ id }) => id === item.id) + 1;
@@ -26,6 +26,8 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
     case 'focus':
     case 'mixed': return { label: `${block.title} · exercise ${index('idx') + 1}`, cue: 'Continue the exercise you left open.' };
     case 'write': return { label: 'Writing', cue: 'Keep writing, or check your draft.' };
+    case 'prep': return { label: 'Prepare the call', cue: 'Plan what you will say in Part 2. No microphone needed.' };
+    case 'feedback': return { label: 'Call feedback', cue: 'Paste the feedback from ChatGPT. It becomes review cards for your next Desk part.' };
     default: return { label: block?.title ?? 'Session summary', cue: block?.help ?? 'Check your progress and save the session.' };
   }
 }

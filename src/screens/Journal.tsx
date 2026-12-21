@@ -3,11 +3,10 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useStore, useSaveFailure, setState, getState, today, type JournalEntry } from '../lib/storage';
 import { MOODS, moodWord, moodColor, TAGS, startersFor, WORD_TARGET, longDate, shortDate, journalPrompt, journalMarkdown, journalStats } from '../lib/journal';
 import { parseFixes } from '../lib/srs';
-import { nextSession } from '../lib/plan';
+import { currentSession } from '../lib/plan';
 import { downloadText } from '../lib/clipboard';
 import { go } from '../lib/route';
 import { wordCount } from '../lib/text';
-import { TOTAL_SESSIONS } from '../content';
 import { fadeUp, stagger, reveal, dur, ease } from '../lib/motion';
 import { CopyButton, CountUp, Icon, MotionButton, toast } from '../components/ui';
 import { LineChart } from '../components/LineChart';
@@ -102,7 +101,7 @@ function Editor({ date }: { date: string }) {
   };
   const words = wordCount(text);
   const tags = entry?.tags ?? [];
-  const parsed = parseFixes(fixes, Math.min(nextSession(getState()), TOTAL_SESSIONS));
+  const parsed = parseFixes(fixes, currentSession(getState()));
 
   const addFixes = () => {
     if (!parsed.length) return;
@@ -214,7 +213,7 @@ function Editor({ date }: { date: string }) {
         <p id="journal-hint" className="help">Write freely. Mistakes are OK. 4–6 sentences are enough.</p>
         <ClaudeReview
           request={{ kind: 'journal', text: selectedText || text }}
-          session={Math.min(nextSession(getState()), TOTAL_SESSIONS)}
+          session={currentSession(getState())}
           selection={!!selectedText}
         />
         <div className="row" role="group" aria-label="Tags">
