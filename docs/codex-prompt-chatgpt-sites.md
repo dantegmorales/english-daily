@@ -1,10 +1,10 @@
-# Prompt para Codex: publicar English Daily en ChatGPT Sites con contraseña y sincronización
+# Prompt para Codex: publicar English Daily en ChatGPT Sites con contraseña, sincronización y conector para Muse
 
 Copia todo lo que está debajo de la línea en Codex, con el repositorio abierto.
 
 ---
 
-Quiero publicar esta app (English Daily) en **ChatGPT Sites** para usarla desde la computadora y el celular, con el progreso sincronizado entre dispositivos. La página debe estar **protegida con contraseña**. Trabaja en una rama nueva `deploy-sites` y no cambies el contenido del curso.
+Quiero publicar esta app (English Daily) en **ChatGPT Sites** para usarla desde la computadora y el celular, con el progreso sincronizado entre dispositivos. La página debe estar **protegida con contraseña**. Además quiero practicar desde **Muse** (Meta) y que ese progreso se guarde en la app (sección 6). Haz las secciones en orden y verifica cada una antes de pasar a la siguiente. Trabaja en una rama nueva `deploy-sites` y no cambies el contenido del curso.
 
 ## Antes de escribir código
 
@@ -60,6 +60,41 @@ Quiero publicar esta app (English Daily) en **ChatGPT Sites** para usarla desde 
 - Actualiza `README.md` con: cómo crear el hash, qué secretos configurar, cómo desplegar, cómo migrar mi progreso y cómo cambiar la contraseña.
 - Entrégame un resumen con la URL, los secretos que debo configurar yo y cualquier límite de Sites que hayas encontrado.
 
-## 6. Opcional, solo si lo anterior funciona
+## 6. Conector para Muse (Meta): descansos cortos guardados en la app
 
-Un plugin MCP hospedado en Sites para que ChatGPT, al terminar la llamada de voz, envíe el feedback (`SCORE: n/5` y líneas `❌ … → ✅ …`) directamente a la sesión pendiente, con el mismo formato que hoy importa `src/lib/feedback.ts` (`importCoachFeedback`). Debe exigir la misma autenticación. Si no es posible, dime por qué y deja el pegado manual como está.
+Quiero practicar desde **Muse** (el agente de Meta, también en WhatsApp) con descansos cortos de texto, como el botón "Tengo 3 min" de la app, y que **todo quede guardado en mi progreso**: tarjetas repasadas, descanso registrado y racha. Muse funciona en la nube: necesita una URL pública HTTPS, no puede usar `localhost` ni el archivo local.
+
+### Servidor MCP
+
+- Endpoint `/mcp` en el mismo sitio, transporte **Streamable HTTP**.
+- Inicio de sesión **OAuth 2.1 con PKCE y registro dinámico de clientes** (Muse registra su propio cliente; si no lo permites, pide un client ID). La pantalla de autorización es **la misma página de contraseña**, con el texto "Muse wants to use English Daily" y los botones "Allow" / "Cancel".
+- Tokens: acceso de 1 hora y renovación de 30 días, guardados solo como hash en la base de datos. En Settings, la sección "Connected apps" muestra los conectores con permiso y tiene el botón "Remove".
+- Verifica en la documentación de Muse (platform.muse.ai y la ayuda de conectores) qué exige a un conector personalizado y ajústate a eso.
+
+### Herramientas (en inglés, respuestas cortas y sin las respuestas correctas por adelantado)
+
+| Herramienta | Qué hace |
+|---|---|
+| `get_today` | Qué parte toca, número de sesión, tarjetas por repasar, racha y si hay una llamada pendiente. |
+| `start_break({ minutes: 3 \| 5 \| 10 })` | Crea un descanso con la misma lógica que `buildBreak` (`src/lib/breaks.ts`): tarjetas por repasar, preguntas mixtas y una oración para ordenar. Devuelve `breakId` y los ejercicios uno a uno, **sin** las respuestas. |
+| `check_answer({ breakId, itemId, answer })` | Corrige con las funciones de la app (`matchAnswer` en `src/lib/text.ts`, `orderAccuracy` para ordenar palabras) y devuelve `correct` / `close` / `wrong`, la respuesta correcta y una explicación breve. Para tarjetas, aplica `schedule` (`src/lib/srs.ts`) con `good` si acierta y `again` si falla. |
+| `finish_break({ breakId })` | Guarda un `BreakLog` (`minutes`, `seconds`, `correct`, `total`, `completed`) para que cuente en la racha y aparezca en Breaks. |
+| `save_correction({ wrong, right })` | Crea una tarjeta de corrección con `fixToCard`, como el feedback de ChatGPT. |
+
+Reglas: reutiliza el código de `src/lib` (no lo copies ni lo reescribas); un descanso sin terminar caduca a las 2 horas; los descansos de Muse se marcan con `source: 'muse'` (campo opcional nuevo en `BreakLog`, validado en `backup.ts`); nada de micrófono ni audio: es práctica silenciosa por texto.
+
+### Que nada se pierda ni choque con la app
+
+Muse escribe mientras la app puede tener cambios sin subir. No uses el aviso de conflicto para esto. Diseño recomendado:
+
+- Tabla `events` de solo añadir (`id`, `created_at`, `source`, `type`, `payload`). Cada acción de Muse es un evento (`card_graded`, `break_finished`, `card_added`).
+- Lo que lee el servidor = la copia guardada + los eventos aún no incluidos, aplicados en memoria con las mismas funciones.
+- La app, al sincronizar, descarga los eventos nuevos, los aplica a su estado local (idempotente: guarda el último `eventId` aplicado en el estado, con migración en `migrate.ts` si hace falta) y sube el estado; el servidor marca esos eventos como incluidos.
+- Pruebas: Muse repasa tarjetas mientras la app tiene cambios sin subir → al sincronizar están las dos cosas; aplicar el mismo evento dos veces no cambia nada; un descanso de Muse cuenta en la racha.
+
+### Al terminar, dame
+
+1. La URL del conector (`https://…/mcp`).
+2. El mensaje exacto para pegar en Muse para añadir el conector.
+3. Unas instrucciones cortas para Muse, por ejemplo: "When I say 'Tengo 3 min', use English Daily to start a 3-minute break. Ask one item at a time in simple English. Check each answer with English Daily, then finish the break. Never show the answer before I try."
+4. Confirmación de si los conectores personalizados funcionan también en Muse dentro de WhatsApp o solo en la app de Muse.
