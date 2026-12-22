@@ -5,7 +5,7 @@ import { slide, reveal, fadeUp, stagger, ease } from '../lib/motion';
 import { getState, setState, useStore, type ActiveSession, type SessionRecord, type ScoreKey } from '../lib/storage';
 import { blocksFor, partBlocks, partStart, blockSecondsOf, sessionOf, sessionLabel, STRAND_LABEL, PART_LABEL, partPosition, type BlockId } from '../lib/plan';
 import { chime, stopSpeaking } from '../lib/speech';
-import { finishRecord } from '../lib/session';
+import { finishRecord, secondsBetween, HIDDEN_LIMIT } from '../lib/session';
 import { SESSIONS, nextInPlan, positionOf, isExtra } from '../content';
 import { Track } from '../components/Track';
 import { ParkSheet } from '../components/ParkSheet';
@@ -93,16 +93,34 @@ export function Session({ onExit }: { onExit: () => void }) {
 
   useEffect(() => {
     if (paused || park || !blockId) return;
-    const t = setInterval(() => {
+    // Chrome runs the timers of a hidden tab once a minute, so each tick adds the real time since the last one.
+    let last = Date.now();
+    let away = 0; // seconds counted since this tab was hidden
+    const count = (hidden: boolean) => {
+      const now = Date.now();
+      const passed = secondsBetween(last, now);
+      // Less than half a second waits for the next tick. After a sleep, the clock starts again from now.
+      last = passed ? last + passed * 1000 : Math.abs(now - last) < 1000 ? last : now;
       const savedNow = getState().active?.elapsed[step] ?? 0;
-      if (document.hidden && onScreen.current !== `${place}:${savedNow}`) return;
-      setCounted((c) => ({ block: place, secs: timeIn(place, c, savedNow) + 1 }));
-    }, 1000);
-    return () => clearInterval(t);
+      if (hidden && onScreen.current !== `${place}:${savedNow}`) return;
+      const add = Math.min(passed, HIDDEN_LIMIT - away);
+      away = document.hidden ? away + add : 0;
+      if (add) setCounted((c) => ({ block: place, secs: timeIn(place, c, savedNow) + add }));
+    };
+    const t = setInterval(() => count(document.hidden), 1000);
+    // Back on screen: this adds the time since the last tick, which was in the hidden tab.
+    const onShow = () => {
+      if (!document.hidden) count(true);
+    };
+    document.addEventListener('visibilitychange', onShow);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', onShow);
+    };
   }, [paused, park, place, step, blockId]);
 
   // Saves the clock every 5 s, and when this tab leaves the screen. A hidden tab counts (in Part 2 the call can be in
-  // another tab), but it does not save: only the tab that the learner uses changes the saved data.
+  // another tab), but it saves only when it closes: only the tab that the learner uses changes the saved data.
   useEffect(() => {
     const saveClock = () => {
       if (secs <= saved) return;
@@ -114,12 +132,20 @@ export function Session({ onExit }: { onExit: () => void }) {
         return { ...st, active: { ...st.active, elapsed } };
       });
     };
-    if (secs % SAVE_EVERY === 0 && !document.hidden) saveClock();
+    if (Math.floor(secs / SAVE_EVERY) > Math.floor(saved / SAVE_EVERY) && !document.hidden) saveClock();
     const onHide = () => {
       if (document.hidden) saveClock();
     };
+    const onClose = () => {
+      const savedNow = getState().active?.elapsed[step] ?? 0;
+      if (onScreen.current === `${place}:${savedNow}`) saveClock();
+    };
     document.addEventListener('visibilitychange', onHide);
-    return () => document.removeEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', onClose);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', onClose);
+    };
   }, [secs, saved, place, step]);
 
   const planned = (block?.minutes ?? 0) * 60;

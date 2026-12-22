@@ -12,7 +12,7 @@ registerHooks({
 
 Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => null, setItem() {}, removeItem() {} } });
 
-const { createDraft, sessionDraft, finishRecord } = await import('../src/lib/session');
+const { createDraft, sessionDraft, finishRecord, secondsBetween } = await import('../src/lib/session');
 const { partStart } = await import('../src/lib/plan');
 const { addOrderScore, orderAccuracy } = await import('../src/screens/blocks/types');
 const { getState, setState } = await import('../src/lib/storage');
@@ -177,4 +177,13 @@ test('word order scores the first try by the words in the right order', () => {
   assert.equal(orderAccuracy(words, [5, 4, 3, 2, 1, 0]), 1 / 6);
   const repeated = ['the', 'app', 'and', 'the', 'API'];
   assert.equal(orderAccuracy(repeated, [3, 1, 2, 0, 4]), 1, 'the same word in two places is still correct');
+});
+
+test('the session clock counts the real time between two ticks, also when Chrome slows a hidden tab', () => {
+  assert.equal(secondsBetween(0, 1000), 1);
+  assert.equal(secondsBetween(0, 998), 1);
+  assert.equal(secondsBetween(0, 400), 0);
+  assert.equal(secondsBetween(0, 60_020), 60);
+  assert.equal(secondsBetween(0, 8 * 3_600_000), 0, 'the computer was asleep');
+  assert.equal(secondsBetween(5000, 1000), 0, 'the clock of the computer went back');
 });

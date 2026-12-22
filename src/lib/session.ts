@@ -4,6 +4,17 @@ import { LAYOUT_VERSION } from './layouts';
 import { go } from './route';
 import { chime } from './speech';
 
+/** Chrome can stop the timers of a hidden tab for a minute. A longer stop means that the computer was asleep. */
+const LONGEST_STOP = 90;
+/** A hidden tab counts for an hour at most, so a session that stays open all night does not count the night. */
+export const HIDDEN_LIMIT = 60 * 60;
+
+/** The whole seconds between two ticks of the session clock (in ms). The time that the computer was asleep does not count. */
+export function secondsBetween(last: number, now: number): number {
+  const seconds = Math.round((now - last) / 1000);
+  return seconds < 0 || seconds > LONGEST_STOP ? 0 : seconds;
+}
+
 export function sessionDraft(state: AppState, practice = false): ActiveSession | undefined {
   if (state.active?.practice === practice) return state.active;
   if (state.pausedSession?.practice === practice) return state.pausedSession;
