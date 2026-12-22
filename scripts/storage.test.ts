@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ABOUT_MAX, countsInWords, isBackup, recoverBackup } from '../src/lib/backup';
+import { blockLayout } from '../src/lib/layouts';
 import { migrate, SCHEMA } from '../src/lib/migrate';
 import { getState, importBackup, previousBackup, setState } from '../src/lib/storage';
 
@@ -216,6 +217,49 @@ test('data from version 2 keeps its cards, and an open final session starts its 
   assert.equal(later.active?.step, 5, 'Part 2 continues where it was');
   assert.deepEqual(later.active?.rec.score, call.rec.score, 'the result of the finished test stays');
   assert.deepEqual(later.active?.scratch, call.scratch);
+
+  // A repeat of the final session never marks the end of Part 1. In Part 2 it stays where it was; in Part 1 it goes back to the test.
+  const repeat = draft(91, true);
+  const update = (value: unknown) => {
+    assert.ok(isBackup(value));
+    return migrate(value);
+  };
+  for (const step of [3, 4, 5]) {
+    const paused = { ...repeat, step };
+    assert.deepEqual(update({ ...old, active: undefined, pausedSession: paused }).pausedSession, paused, `a repeat at step ${step} stays in Part 2`);
+  }
+  const early = update({ ...old, active: undefined, pausedSession: repeat });
+  assert.equal(early.pausedSession?.step, 1, 'a repeat in Part 1 goes back to the test');
+  assert.deepEqual(early.pausedSession?.scratch, { '0:queue': ['a'], '2:text': 'My text' });
+});
+
+test('an extra lesson that was open as practice goes back to New words, so its words become cards', () => {
+  const words = blockLayout(4).findIndex(([id]) => id === 'words');
+  assert.ok(words > 0);
+  const draft = (n: number, step: number) => ({ ...savedDraft(true), n, step, rec: { ...savedDraft(true).rec, n }, scratch: { [`${words + 1}:idx`]: 2, [`${words + 2}:text`]: 'My text' } });
+  const old = (active: ReturnType<typeof draft>, records = {}) => ({ ...savedData(), v: 1 as const, schema: 2, records: { 2: savedRecord(2), ...records }, active, pausedSession: undefined });
+
+  const update = (value: unknown) => {
+    assert.ok(isBackup(value));
+    return migrate(value);
+  };
+
+  // S4 is an extra lesson. Its draft is past New words, and the old version made no card there.
+  const past = old(draft(4, words + 2));
+  const now = update(past);
+  assert.equal(now.active?.step, words, 'back to New words');
+  assert.deepEqual(now.active?.scratch, past.active.scratch, 'the answers of the later blocks stay');
+  assert.equal(migrate(now), now);
+
+  // Before New words, or in it, nothing moves.
+  for (const step of [0, words]) assert.equal(update(old(draft(4, step))).active?.step, step);
+  // A repeat of a finished extra lesson, and a repeat of a plan session, stay where they are: they make no card.
+  assert.equal(update(old(draft(4, words + 2), { 4: savedRecord(4) })).active?.step, words + 2);
+  assert.equal(update(old(draft(3, words + 2), { 3: savedRecord(3) })).active?.step, words + 2);
+  // A paused draft moves in the same way, and data of this version is not touched.
+  assert.equal(update({ ...past, active: undefined, pausedSession: past.active }).pausedSession?.step, words);
+  const current = update({ ...past, schema: SCHEMA });
+  assert.equal(current.active?.step, words + 2);
 });
 
 test('saved results and open sessions of the library are valid, and numbers out of its ranges are not', () => {

@@ -96,11 +96,11 @@ function Links({ topic }: { topic: TopicId }) {
   const shown = links.filter((link) => !kind || link.kind === kind);
   if (!links.length) return null;
   return (
-    <section className="panel stack" aria-label="Blogs and videos">
+    <section className="panel stack" aria-label="Extra: blogs and videos">
       <div>
-        <h2>Blogs and videos</h2>
+        <h2>Extra: blogs and videos</h2>
         <p className="help">
-          Real English from other sites. Each link opens in a new tab.
+          Optional: the lessons above are complete without these links. Real English from other sites; each link opens in a new tab.
           {shown.some((link) => link.kind === 'video') && ' YouTube can play a video with Spanish audio: if you hear Spanish, open the settings of the video (the gear) and choose the English audio track.'}
         </p>
       </div>

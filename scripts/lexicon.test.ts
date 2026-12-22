@@ -71,6 +71,14 @@ test('matchGap, the check of the gap screen, uses the hint and the words of the 
   for (const [id, typed] of [['s17-g2', 'deploye'], ['s15-g2', 'have fixe'], ['s3-g1', 'fetche'], ['s27-g2', 'wa trained']]) {
     assert.equal(matchGap(byId(id), typed), 'close', `${id}: ${typed}`);
   }
+  // A form of an irregular verb that no text has is a wrong form, not a typo: "you sung" for "you sang".
+  const sang = { id: 'x', before: 'The song ', after: ' at the wedding was beautiful.', answers: ['you sang'], hint: 'you / sing (past)' };
+  assert.equal(matchGap(sang, 'you sung'), 'wrong');
+  assert.equal(matchGap(sang, 'you sanng'), 'close');
+  for (const word of ['sung', 'swum', 'brought', 'flew', 'withdrew']) assert.equal(isKnownWord(word), true, word);
+  // A short form cannot end a clause: "Yes, there's." is not "Yes, there is.".
+  const there = { id: 'y', before: '“Is there a bus?” “Yes, ', after: '. It stops here.”', answers: ['there is'], hint: 'there / be' };
+  assert.deepEqual(["there's", 'there is'].map((typed) => matchGap(there, typed)), ['wrong', 'exact']);
   // The app knows this from the verb of the answer. If a new gap fails here, add its verb to MORE_FORMS in lexicon.ts,
   // or here when the text without the last letter is a real verb (retrieve).
   let cut = 0;

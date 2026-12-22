@@ -517,3 +517,17 @@ test('quiet zones are counted, and each one closes only once', () => {
   next();
   assert.equal(plays(), true);
 });
+
+test('a break never asks for the same word twice, and its draft comes back', () => {
+  // A short text uses words of other lessons again: S101 and S203 both have "scope".
+  const shared = SESSIONS[101].vocab.filter((v) => SESSIONS[203].vocab.some((w) => w.id === v.id));
+  assert.ok(shared.length > 0, 'the two sessions share a word');
+  const st = learner({ records: { 101: record(101), 203: record(203) }, cards: {} });
+  for (let seed = 0; seed < 300; seed++) {
+    const plan = buildBreak(st, 10, `seed-${seed}`);
+    const words = plan.items.flatMap((it) => (it.kind === 'say' ? [it.v.id] : []));
+    assert.equal(new Set(words).size, words.length, `seed ${seed}: ${words.join(', ')}`);
+    const draft: BreakDraft = { minutes: 10, plan, started: now, open: true, idx: 0, res: {}, queue: [], cardScore: [0, 0], secs: 0, firstTry: null };
+    assert.deepEqual(readDraft(writeDraft(draft, now), st, now), draft, `seed ${seed}: the open break comes back after a reload`);
+  }
+});

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, useEffect, useId, type ReactNode } from 'react';
 import { motion, AnimatePresence, useIsPresent, useReducedMotion, type Variants } from 'motion/react';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial } from '../../content';
-import { seededShuffle, isFormSlip, closeAnswer, hintGivesAnswer, shownAnswers, wrongNegativeOrder, type Match } from '../../lib/text';
+import { seededShuffle, isFormSlip, closeAnswer, errorTokens, hintGivesAnswer, shortFormAtEnd, shownAnswers, wrongNegativeOrder, type Match } from '../../lib/text';
 import { gapWords, matchGap } from '../../lib/lexicon';
 import { chime } from '../../lib/speech';
 import { AnswerFeedback, isTyping, matchTone, useKey } from '../../components/ui';
@@ -131,8 +131,6 @@ export function MCItem({
 }
 
 /* ---------- Spot the error ---------- */
-const split = (s: string) => s.split(/(\s+)/).filter((x) => x !== '');
-
 /** The corrected words get a short left-to-right highlight sweep. */
 function Sweep({ children, instant }: { children: ReactNode; instant?: boolean }) {
   const reduce = useReducedMotion();
@@ -149,13 +147,7 @@ function Sweep({ children, instant }: { children: ReactNode; instant?: boolean }
 }
 
 export function ErrorView({ e, picked, onPick }: { e: ErrorItem; picked?: { idx: number; ok: boolean }; onPick: (idx: number, ok: boolean) => void }) {
-  const tokens = useMemo(() => {
-    const list: { t: string; err: boolean }[] = [];
-    split(e.before).forEach((t) => list.push({ t, err: false }));
-    split(e.wrong).forEach((t) => list.push({ t, err: true }));
-    split(e.after).forEach((t) => list.push({ t, err: false }));
-    return list;
-  }, [e]);
+  const tokens = useMemo(() => errorTokens(e), [e]);
   const answered = !!picked;
   const answeredOnMount = useRef(answered).current;
   return (
@@ -222,6 +214,8 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
   const formSlip = result?.match === 'wrong' && isFormSlip(result.value, g.answers, gapWords(g));
   // "Did not you call?": the words are right, but "not" cannot go before the subject.
   const notFirst = result?.match === 'wrong' && wrongNegativeOrder(result.value, gapWords(g));
+  // "Yes, there's.": the words are right, but a short form cannot end a clause.
+  const shortEnd = result?.match === 'wrong' && shortFormAtEnd(result.value, g.answers, gapWords(g));
   return (
     <div className="q">
       <p className="q-prompt">
@@ -258,7 +252,7 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
           <AnswerFeedback tone={matchTone[result.match]} instant={answeredOnMount} announce={false}>
             {result.match === 'exact' && 'Correct.'}
             {result.match === 'close' && `Almost. Watch the spelling: ${closeAnswer(result.value, g.answers, gapWords(g)) ?? g.answers[0]}`}
-            {result.match === 'wrong' && `${notFirst ? 'In a question, use the short form (n’t) before the subject, or put “not” after it. ' : formSlip ? 'Check the form of the word. ' : ''}The answer is: ${shownAnswers(result.value, g.answers, gapWords(g))}`}
+            {result.match === 'wrong' && `${notFirst ? 'In a question, use the short form (n’t) before the subject, or put “not” after it. ' : shortEnd ? 'At the end of a sentence or before a comma, use the full form: “Yes, I am”, not “Yes, I’m”. ' : formSlip ? 'Check the form of the word. ' : ''}The answer is: ${shownAnswers(result.value, g.answers, gapWords(g))}`}
           </AnswerFeedback>
         )}
       </Reveal>

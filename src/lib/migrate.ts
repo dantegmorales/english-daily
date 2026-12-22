@@ -1,6 +1,6 @@
 import type { Backup } from './backup';
-import { FINAL_SESSION } from '../content/weeks';
-import { blockLayout, legacyLayout, LAYOUT_VERSION } from './layouts';
+import { FINAL_SESSION, PLAN } from '../content/weeks';
+import { blockLayout, legacyLayout, LAYOUT_VERSION, partOf } from './layouts';
 
 /** Increase with each change to saved data, and add the step to migrate(). */
 export const SCHEMA = 3;
@@ -47,7 +47,10 @@ export function migrateDraft(draft: Draft): Draft {
  */
 function restartFinalTest(draft: Draft): Draft {
   if (draft.n !== FINAL_SESSION || draft.rec.part1FinishedAt) return draft;
-  const test = blockLayout(FINAL_SESSION).findIndex(([id]) => id === 'placement');
+  const blocks = blockLayout(FINAL_SESSION);
+  // A repeat never marks the end of Part 1: its place tells that it is in Part 2.
+  if (draft.practice && draft.step >= blocks.findIndex(([id]) => partOf(id) === 'call')) return draft;
+  const test = blocks.findIndex(([id]) => id === 'placement');
   const { placement: _old, ...score } = draft.rec.score;
   return {
     ...draft,
@@ -55,6 +58,18 @@ function restartFinalTest(draft: Draft): Draft {
     rec: { ...draft.rec, score },
     scratch: Object.fromEntries(Object.entries(draft.scratch).filter(([key]) => key !== `${test}:idx` && key !== `${test}:answers`)),
   };
+}
+
+/**
+ * The first time in an extra lesson keeps its result now, and New words is the block that makes its review cards.
+ * In an older version this draft was only practice and made no card, so it goes back to New words.
+ */
+function backToNewWords(draft: Draft, records: Backup['records']): Draft {
+  const rec = records[draft.n];
+  const done = !!rec && (!!rec.finishedAt || (!!rec.part1FinishedAt && !!rec.part2FinishedAt));
+  if (!draft.practice || PLAN.includes(draft.n) || done) return draft;
+  const words = blockLayout(draft.n).findIndex(([id]) => id === 'words');
+  return words >= 0 && draft.step > words ? { ...draft, step: words } : draft;
 }
 
 /** Brings saved data or a backup from an older version up to date. Runs once. */
@@ -69,8 +84,8 @@ export function migrate(state: Backup): Backup {
     active = active && migrateDraft(active);
     pausedSession = pausedSession && migrateDraft(pausedSession);
   }
-  // Version 3: other questions in the final test.
-  active = active && restartFinalTest(active);
-  pausedSession = pausedSession && restartFinalTest(pausedSession);
+  // Version 3: other questions in the final test, and the first time in an extra lesson keeps its result.
+  active = active && backToNewWords(restartFinalTest(active), state.records);
+  pausedSession = pausedSession && backToNewWords(restartFinalTest(pausedSession), state.records);
   return { ...state, schema: SCHEMA, ...(cards ? { cards } : {}), active, pausedSession };
 }

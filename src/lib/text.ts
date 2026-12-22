@@ -157,6 +157,21 @@ const lacksApostrophe = (input: string, answer: string, opts?: MatchOptions) => 
   return fixed !== plain(input) && readings(fixed, opts?.after).includes(norm(answer));
 };
 
+const END_MARKS = /[\s.,!?;:"”’)…]+$/;
+const SHORT_FORM = /'(?:s|re|m|ve|ll|d)$/;
+
+/**
+ * A short form of be, have, will or would cannot end a clause: people say "Yes, there is" and "I know who he is",
+ * never "Yes, there's" or "I know who he's". norm() reads the two as the same words, so this check comes before it.
+ * An answer of the key that ends this way is another thing, like "Ana's" or "let's", and it stays right.
+ */
+export function shortFormAtEnd(input: string, accepted: string[], opts?: MatchOptions): boolean {
+  if (opts?.after === undefined || !/^\s*(?:[.,!?;:"”’)…]|$)/.test(opts.after)) return false;
+  const end = (text: string) => text.trim().replace(END_MARKS, '');
+  const typed = [end(plain(input)), end(withApostrophe(input))];
+  return typed.some((t) => SHORT_FORM.test(t)) && !accepted.some((answer) => typed.includes(end(plain(answer))));
+}
+
 /** One edit away from an accepted answer that is long enough to allow a typo. */
 const isNear = (typed: string, answer: string) => answer.length > 4 && levenshtein(typed, answer) <= 1;
 
@@ -169,6 +184,7 @@ const isNear = (typed: string, answer: string) => answer.length > 4 && levenshte
 export function matchAnswer(input: string, accepted: string[], opts?: MatchOptions): Match {
   if (!norm(input)) return 'wrong';
   if (wrongNegativeOrder(input, opts) && !accepted.some((answer) => plain(answer).trim() === plain(input).trim())) return 'wrong';
+  if (shortFormAtEnd(input, accepted, opts)) return 'wrong';
   const typed = readings(input, opts?.after);
   let best: Match = 'wrong';
   for (const acc of accepted) {
@@ -181,7 +197,7 @@ export function matchAnswer(input: string, accepted: string[], opts?: MatchOptio
 
 /** True when a wrong answer is another form of an accepted answer: explain for explains, write for wrote. */
 export function isFormSlip(input: string, accepted: string[], opts: MatchOptions): boolean {
-  if (matchAnswer(input, accepted, opts) !== 'wrong' || wrongNegativeOrder(input, opts)) return false;
+  if (matchAnswer(input, accepted, opts) !== 'wrong' || wrongNegativeOrder(input, opts) || shortFormAtEnd(input, accepted, opts)) return false;
   return readings(input, opts.after).some((a) => accepted.map(norm).some((b) => isNear(a, b) && otherWord(a, b, opts) === 'form'));
 }
 
@@ -254,19 +270,38 @@ export function diffWords(target: string, typed: string) {
 
 /** A sentence can go on after these: "after 4 p.m. if you can", "“Is it ready?” is a good question". */
 const CAN_GO_ON = /(?:\b(?:[ap]\.m|e\.g|i\.e|etc|vs)\.|[.!?]+["”')\]]+)$/;
+/** A title goes with the name that follows: "Dear Ms. Novak". */
+const TITLE = /\b(?:Mr|Mrs|Ms|Dr|Prof)\.$/;
 
 export function splitSentences(text: string): string[] {
   const parts = text.trim().match(/.+?(?:[.!?]+["”')\]]*(?=\s|$)|$)/gs)?.map((s) => s.trim()).filter(Boolean) ?? [];
   const sentences: string[] = [];
   for (const part of parts) {
     const last = sentences.at(-1);
-    if (last && /^[a-z]/.test(part) && CAN_GO_ON.test(last)) sentences[sentences.length - 1] = `${last} ${part}`;
+    if (last && ((/^[a-z]/.test(part) && CAN_GO_ON.test(last)) || TITLE.test(last))) sentences[sentences.length - 1] = `${last} ${part}`;
     else sentences.push(part);
   }
   return sentences;
 }
 
 export const wordCount = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
+
+/**
+ * The pieces of a sentence with a mistake, in the order of the page: words and the spaces between them.
+ * A mark that touches the wrong words, like the period after them or the quote before them, looks like a part of the
+ * same word, so a tap on it is right too. Every piece keeps its own place: a saved answer points to a place.
+ */
+export function errorTokens(e: { before: string; wrong: string; after: string }): { t: string; err: boolean }[] {
+  const cut = (text: string) => text.split(/(\s+)/).filter((piece) => piece !== '');
+  const mark = (piece: string) => !/[\p{L}\p{N}\s]/u.test(piece);
+  const before = cut(e.before);
+  const after = cut(e.after);
+  return [
+    ...before.map((t, i) => ({ t, err: i === before.length - 1 && mark(t) && !/^\s/.test(e.wrong) })),
+    ...cut(e.wrong).map((t) => ({ t, err: true })),
+    ...after.map((t, i) => ({ t, err: i === 0 && mark(t) && !/\s$/.test(e.wrong) })),
+  ];
+}
 
 /** Deterministic shuffle so options keep their order after a reload. */
 export function seededShuffle<T>(arr: T[], seedStr: string): T[] {

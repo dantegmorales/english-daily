@@ -27,10 +27,18 @@ function englishTexts(s: SessionContent): string[] {
 }
 
 // Words that no text of the course has. The first ones are one letter from an accepted answer: begin for began, spoken for spoke.
-// The others are the verb of an answer in -ed: with "land", the app sees that "lande" is a typo of "landed" and not a form.
+// The next ones are the verb of an answer in -ed: with "land", the app sees that "lande" is a typo of "landed" and not a form.
+// The last ones are forms of irregular verbs: "you sung" for "you sang" is a wrong form, not a typo.
 const MORE_FORMS = [
   'begin', 'begun', 'spoken', 'learnt', 'known', 'rise', 'rises',
   'assure', 'carry', 'detect', 'develop', 'discover', 'display', 'earn', 'inform', 'land', 'pick', 'rebook', 'remind', 'respond', 'restrict',
+  'arise', 'arose', 'arisen', 'awoke', 'awoken', 'bear', 'bore', 'borne', 'beaten', 'bend', 'bent', 'bet', 'bite', 'bitten', 'bleed', 'bled',
+  'blow', 'blew', 'blown', 'breed', 'bred', 'brought', 'burnt', 'cling', 'clung', 'crept', 'dealt', 'dug', 'drew', 'drawn', 'dreamed', 'dreamt',
+  'fallen', 'feed', 'fed', 'fight', 'fought', 'flee', 'fled', 'fly', 'flew', 'forbid', 'forbade', 'forgive', 'forgave', 'forgiven', 'froze',
+  'grind', 'ground', 'hid', 'kneel', 'knelt', 'lay', 'laid', 'lent', 'lie', 'lain', 'lit', 'rung', 'rose', 'seek', 'sought', 'shake', 'shaken',
+  'shone', 'shoot', 'shrank', 'shrunk', 'sung', 'sank', 'sunk', 'slid', 'spin', 'spun', 'sprang', 'sprung', 'sting', 'stung', 'struck',
+  'swear', 'swore', 'sworn', 'sweep', 'swept', 'swam', 'swum', 'swing', 'swung', 'tear', 'tore', 'torn', 'woken', 'worn', 'wept', 'wound',
+  'withdraw', 'withdrew', 'withdrawn',
 ];
 
 let words: Set<string> | undefined;

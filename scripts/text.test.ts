@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { closeAnswer, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, shownAnswers, splitSentences, termAnswers, usesTerm, wordCount, wrongNegativeOrder } from '../src/lib/text';
+import { closeAnswer, errorTokens, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, shortFormAtEnd, shownAnswers, splitSentences, termAnswers, usesTerm, wordCount, wrongNegativeOrder } from '../src/lib/text';
 import { SESSIONS, PLAN, isSaturday } from '../src/content';
 import { sentenceWords } from '../src/lib/chunks';
 
@@ -192,6 +192,48 @@ test('a sentence does not end after "p.m." or after a question in quotes, if it 
   assert.deepEqual(splitSentences('"Is it ready?" is a good question. "Yes!" Ana said.'), ['"Is it ready?" is a good question.', '"Yes!"', 'Ana said.']);
   assert.deepEqual(splitSentences('We use hooks. useMemo saves a value.'), ['We use hooks.', 'useMemo saves a value.']);
   assert.deepEqual(splitSentences(''), []);
+  // A title goes with its name.
+  assert.deepEqual(splitSentences('Dear Ms. Novak, I will arrive at ten. Dr. Lee and Mr. Ito are coming too.'), ['Dear Ms. Novak, I will arrive at ten.', 'Dr. Lee and Mr. Ito are coming too.']);
+  assert.deepEqual(splitSentences('I asked the Dr. She said yes.'), ['I asked the Dr. She said yes.'], 'a title at the end of a sentence is rare, and the text stays whole');
+});
+
+test('a short form cannot end a clause', () => {
+  const yes = { before: '“Is there a bank near here?” “Yes, ', after: '.”' };
+  assert.equal(matchAnswer('there is', ['there is'], yes), 'exact');
+  for (const typed of ["there's", 'There’s', "there's.", 'theres']) {
+    assert.equal(matchAnswer(typed, ['there is'], yes), 'wrong', typed);
+    assert.equal(shortFormAtEnd(typed, ['there is'], yes), true, typed);
+    assert.equal(isFormSlip(typed, ['there is'], yes), false, 'it is not a wrong form of a word');
+  }
+  assert.equal(matchAnswer("he's", ['he is', 'that is'], { before: 'I have no idea who ', after: '.' }), 'wrong');
+  assert.equal(matchAnswer("I've", ['I have'], { before: '“Have you finished?” “Yes, ', after: ',” she said.' }), 'wrong');
+  assert.equal(matchAnswer("I'd", ['I would'], { before: '“Would you go?” “Yes, ', after: '' }), 'wrong');
+  assert.equal(matchAnswer("it's", ['it is'], { before: 'Do you know what time ', after: '?' }), 'wrong');
+  // The negative short form is right at the end, and so is a short form when the clause goes on.
+  assert.equal(matchAnswer("there isn't", ['there is not'], { before: '“No, ', after: '.”' }), 'exact');
+  assert.equal(matchAnswer("there's", ['there is'], { before: 'Look, ', after: ' a bank on the corner.' }), 'exact');
+  assert.equal(matchAnswer("he's", ['he is'], { before: 'I think ', after: ' right.' }), 'exact');
+  // An answer of the key that ends this way is another thing: a name with 's, or let's.
+  assert.equal(matchAnswer("Ana's", ["Ana's"], { before: 'This laptop is ', after: '.' }), 'exact');
+  assert.equal(matchAnswer("ana´s", ["Ana's"], { before: 'This laptop is ', after: '.' }), 'exact');
+  assert.equal(matchAnswer("let's", ["let's", 'we should'], { before: '“Should we start?” “Yes, ', after: '.”' }), 'exact');
+  assert.equal(shortFormAtEnd("Ana's", ["Ana's"], { before: 'This laptop is ', after: '.' }), false);
+  // A recall card has no sentence around the answer, so nothing changes there.
+  assert.equal(matchAnswer("there's", ['there is']), 'exact');
+  assert.equal(shortFormAtEnd("there's", ['there is']), false);
+});
+
+test('a mark that touches the wrong words can be tapped like them', () => {
+  const marks = (before: string, wrong: string, after: string) => errorTokens({ before, wrong, after }).filter((tk) => tk.err && tk.t.trim()).map((tk) => tk.t);
+  assert.deepEqual(marks('', 'Are you agree', '?'), ['Are', 'you', 'agree', '?']);
+  assert.deepEqual(marks('She said, “', 'Is', ' important to read it.”'), ['“', 'Is']);
+  assert.deepEqual(marks('We ', 'use', ' to deploy by hand, but now we have a pipeline.'), ['use']);
+  assert.deepEqual(marks('I went ', 'to home', '. Then I slept.'), ['to', 'home', '.']);
+  assert.deepEqual(marks('It is ', 'child', "'s toy."), ['child'], 'letters after the mistake are another piece');
+  // The places stay as they were: one piece for each word and each space.
+  const pieces = errorTokens({ before: 'We ', wrong: 'was late', after: '. Sorry!' });
+  assert.deepEqual(pieces.map((tk) => tk.t), ['We', ' ', 'was', ' ', 'late', '.', ' ', 'Sorry!']);
+  assert.deepEqual(pieces.map((tk) => tk.err), [false, false, true, true, true, true, false, false]);
 });
 
 test('Word order shows a complete sentence, with only one right order when the reading has one', () => {

@@ -116,7 +116,8 @@ export function buildBreak(st: AppState, minutes: BreakLength, seed: string): Br
 
   if (spec.order && done.length) items.push(orderItem(seededShuffle(done, `${seed}-dict`)[0]));
   if (spec.say) {
-    const vocab = done.flatMap((n) => SESSIONS[n].vocab);
+    // A short text uses words of other lessons again: each word is asked once.
+    const vocab = [...new Map(done.flatMap((n) => SESSIONS[n].vocab).map((v) => [v.id, v] as const)).values()];
     seededShuffle(vocab, `${seed}-say`)
       .slice(0, spec.say)
       .forEach((v) => items.push({ kind: 'say', v }));

@@ -165,7 +165,7 @@ export function Progress() {
         {scored.length ? (
           <LineChart
             title="ChatGPT scores"
-            labels={scored.map((r) => (PLAN.includes(r.n) ? `S${positionOf(r.n)}` : 'Extra'))}
+            labels={scored.map((r) => (PLAN.includes(r.n) ? `S${positionOf(r.n)}` : isLibrary(r.n) ? 'Lib' : 'Extra'))}
             names={scored.map((r) => `${PLAN.includes(r.n) ? `S${positionOf(r.n)}` : isLibrary(r.n) ? 'Library' : 'Extra'} · ${SESSIONS[r.n]?.title ?? ''}`)}
             series={chat}
             min={0}
