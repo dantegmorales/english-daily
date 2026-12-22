@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
+import type { TopicId } from '../content/types';
 
-export type Route = 'today' | 'plan' | 'progress' | 'notebook' | 'coach' | 'method' | 'settings' | 'breaks' | 'interview' | 'journal' | 'phrases' | 'pronounce' | 'session';
+export type Route = 'today' | 'plan' | 'library' | 'progress' | 'notebook' | 'coach' | 'method' | 'settings' | 'breaks' | 'interview' | 'journal' | 'phrases' | 'pronounce' | 'session';
 
 let route: Route = 'today';
 const subs = new Set<() => void>();
@@ -20,6 +21,17 @@ export function useRoute(): Route {
     () => route,
   );
 }
+
+let topic: TopicId | undefined;
+
+/** Opens the library, at one topic if you give it. */
+export function openLibrary(at?: TopicId) {
+  topic = at ?? topic;
+  go('library');
+}
+
+/** The topic that was open the last time. */
+export const libraryTopic = () => topic;
 
 let quickBreakRequested = false;
 

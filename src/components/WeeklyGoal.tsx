@@ -103,7 +103,8 @@ export function PedagogyReview() {
       if (!match) continue;
       const session = SESSIONS[Number(match[1])];
       if (!session) continue;
-      const week = weekOf(session.n);
+      const week = session.grammarWeek ?? weekOf(session.n);
+      if (!week) continue; // a lesson of the library with its own grammar
       const group = `grammar:${week}`;
       const exercise = session.gaps.find((item) => item.id === id) ?? session.errors.find((item) => item.id === id);
       const sentence = exercise ? exercise.before + ' ' + exercise.after : '';

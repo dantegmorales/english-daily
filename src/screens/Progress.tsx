@@ -1,8 +1,8 @@
 import { WeeklyGoal } from '../components/WeeklyGoal';
 import { useStore, type ScoreKey } from '../lib/storage';
 import { deckStats } from '../lib/srs';
-import { doneCount, currentSession, blockTimings, partDone } from '../lib/plan';
-import { weekOf, TOTAL_SESSIONS, FINAL_SESSION, WEEKS, isExtra, positionOf } from '../content';
+import { byStart, doneCount, currentSession, blockTimings, isSessionDone, partDone } from '../lib/plan';
+import { weekOf, PLAN, TOTAL_SESSIONS, FINAL_SESSION, WEEKS, positionOf } from '../content';
 import { LineChart, type Series } from '../components/LineChart';
 import { bandFor, DECK_LABEL } from './blocks/Special';
 import { motion } from 'motion/react';
@@ -27,8 +27,9 @@ export function Progress() {
   const records = Object.values(st.records);
   const finished = records
     .filter((r) => partDone(r, 'desk'))
-    .sort((a, b) => a.n - b.n);
+    .sort(byStart);
   const done = doneCount(st);
+  const extra = records.filter((r) => isSessionDone(r) && !PLAN.includes(r.n)).length;
   const minutes = Math.round(records.reduce((a, r) => a + (r.seconds || 0), 0) / 60);
   const deck = deckStats(st);
   const bonusMinutes = Math.round((st.breaks ?? []).reduce((a, b) => a + b.seconds, 0) / 60);
@@ -88,7 +89,7 @@ export function Progress() {
             <CountUp to={done} />
             <span className="faint" style={{ fontSize: 18 }}> / {TOTAL_SESSIONS}</span>
           </div>
-          <div className="l">Sessions done</div>
+          <div className="l">Sessions done{extra ? `, plus ${extra} extra` : ''}</div>
         </motion.div>
         <motion.div className="stat panel tight" variants={fadeUp}>
           <div className="v">
@@ -162,7 +163,7 @@ export function Progress() {
         <h2>ChatGPT scores</h2>
         <p className="help">Your scores from 1 to 5 after you speak or write with your ChatGPT project.</p>
         {scored.length ? (
-          <LineChart title="ChatGPT scores" labels={scored.map((r) => (isExtra(r.n) ? 'Extra' : `S${positionOf(r.n)}`))} series={chat} min={0} max={5} unit="" ticks={[1, 3, 5]} />
+          <LineChart title="ChatGPT scores" labels={scored.map((r) => (PLAN.includes(r.n) ? `S${positionOf(r.n)}` : 'Extra'))} series={chat} min={0} max={5} unit="" ticks={[1, 3, 5]} />
         ) : (
           <p className="muted">Add a score in a Write block or in Call feedback to see it here.</p>
         )}
@@ -207,7 +208,7 @@ export function Progress() {
 
       <motion.div className="panel stack" {...inView}>
         <h2>Placement test</h2>
-        <p className="help">The same test in session 1 and in the last session, so the comparison is fair.</p>
+        <p className="help">Session 1 and the last session have different questions about the same skills, so you can compare the two results.</p>
         <div className="two-col">
           <div className="stat">
             <div className="v">{p1 ? `${p1[0]} / ${p1[1]}` : '—'}</div>

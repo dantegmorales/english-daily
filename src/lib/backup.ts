@@ -1,4 +1,4 @@
-import { CONTENT_SESSIONS, WEEKS } from '../content/weeks';
+import { CONTENT_SESSIONS, isLibrary, SESSIONS, WEEKS } from '../content';
 import type { AppState, Settings } from './storage';
 
 type Check = (value: unknown) => boolean;
@@ -26,8 +26,8 @@ const map = (check: Check): Check => (value) => object(value) && Object.values(v
 const shape = (fields: Record<string, Check>): Check =>
   (value) => object(value) && Object.entries(fields).every(([key, check]) => check(value[key]));
 
-// Session numbers are content numbers (S1…S91), including the extra lessons.
-const sessionNumber = integer(1, CONTENT_SESSIONS);
+// Session numbers are content numbers: S1…S91 with the extra lessons, and the ranges of the library.
+const sessionNumber: Check = (value) => integer(1)(value) && ((value as number) <= CONTENT_SESSIONS || isLibrary(value as number));
 const weekNumber = integer(1, WEEKS.length);
 const rating = integer(1, 5);
 const strings = array(string);
@@ -54,7 +54,7 @@ const scratchFields: Record<string, Check> = {
   idx: count, answers: map(count), queue: nullable(strings),
   res: map(exerciseResult), mixedAnswers: map(exerciseResult),
   round: integer(0, 3), retellCues: string, rating, fixes: string,
-  speakingPrompt: count, speakingDrafts: map(string), text: string, model: boolean,
+  speakingPrompt: count, speakingDrafts: map(string), text: string, model: boolean, checked: boolean,
   wordPosition: count, wordReveal: map(boolean), wordGuesses: map(string), wordChoices: map(string), wordOrder: array(count), wordOrderFirst: nullable(range(0, 1)),
   readingPosition: count, readingStage: string, readingRecall: boolean, readingRecallText: string,
   readingMainIdea: string, readingMainIdeaAttempt: nullable(oneOf('written', 'aloud', 'skipped')),
@@ -75,8 +75,9 @@ const draftFields = shape({
   n: sessionNumber, practice: boolean, step: integer(0, 12), startedAt: timestamp,
   elapsed: array(nullable(range(0, Infinity))), rec: sessionRecord, scratch, layout: optional(integer(1, 99)),
 });
+// An open session needs its content. A saved result does not.
 const draft: Check = (value) => object(value) && draftFields(value)
-  && object(value.rec) && value.n === value.rec.n;
+  && object(value.rec) && value.n === value.rec.n && !!SESSIONS[value.n as number];
 
 // "HH:MM" on the 24-hour clock: the two reminder times follow the same rule.
 const clockTime: Check = (value) => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);

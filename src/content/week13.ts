@@ -199,6 +199,36 @@ SPEAK: roleplay | Omar, your team lead, who missed the talk about AI evals | a d
 WRITE: Write a short message (4–5 sentences) to your team reporting what was said in a meeting about an AI feature. => Hi team, here is a summary of today's meeting about the support assistant. Ana said that the new prompt had improved the answers, but Carlos told us that the evals showed a regression on billing questions. The PM asked whether we could fix it before Friday. We agreed to add 50 billing questions to the golden dataset.
 
 ## S91 | Final assessment & celebration | final
+READ:
+Our team maintains an app for delivery drivers. Last winter the app was not stable, and many drivers complained because it closed without warning in the middle of a route. We have made it much more reliable since then.
+
+First, we read the error reports. The problem was not the network, as we had expected, but a map that was loaded again after every small change of position. After we fixed it, the errors almost disappeared.
+
+In spring we are going to launch a chat between drivers and customers. If the test goes well, customers will be able to send a message before their package arrives. However, some drivers told us that they did not want to read messages on the road, so the chat will be optional.
+Q: This service ___ an email when a payment fails. | send | *sends | sending | is send
+Q: Sorry, I can't talk now. We ___ a new version. | deploy | *are deploying | deploys | have deploy
+Q: Last Monday I ___ the release notes for version 3. | write | have written | *wrote | writed
+Q: Ana ___ in this company since March. | works | worked | *has worked | is working
+Q: API keys ___ to the repository. | must never commit | *must never be committed | never must committing | must never committed
+Q: If the disk ___ full, the database stops. | will be | *is | was | be
+Q: The new server is slow. It is ___ than the old one. | more bad | badder | *worse | more worse
+Q: The developer ___ wrote this module left last year. | which | what | *who | whose
+Q: Is the build broken? No problem, I ___ it before lunch. | fix | *will fix | am fix | fixed
+Q: Do you have ___ about the new API? | an information | informations | *any information | a informations
+Q: I'm looking forward to ___ the new team. | meet | *meeting | met | to meet
+Q: If the documentation ___ better, new people would learn faster. | is | will be | *were | would be
+Q: The client said that they ___ a dark mode, but then they changed their mind. | want | *wanted | has wanted | will want
+Q: Could you ___ where the logs are? | say me | *tell me | tell to me | saying me
+Q: A "legacy" system is: | *old and hard to change, but still in use | new, and only for a few test users | deleted, but with a copy of its data
+Q: An "outage" is: | a server that is outside the office | *a period when a service is not working | a payment that arrives too late
+Q: "To opt out" of a feature means: | *to choose not to use it | to be the first to test it | to ask for more details about it
+Q: "Could you walk me through it?" means: | Please come to the meeting with me | *Please explain it to me step by step | Please send it to me before the meeting
+Q: The "root cause" of a problem is: | the fastest way to solve it | the first person who reported it | *the original reason why it happened
+Q: (Text) What was the real cause of the errors? | The network | *A map that was loaded too often | The messages from customers
+Q: (Text) What was the first thing that the team did? | They fixed the map | *They read the error reports | They talked to the customers
+Q: (Text) What is the team going to launch in spring? | A map for customers | *A chat for drivers and customers | A new service to send packages
+Q: (Text) Why will the chat be optional? | Because the test of the chat did not go well | *Because some drivers don't want to read on the road | Because customers prefer to call the drivers
+Q: (Text) "We have made it much more reliable since then" means: | *It got better after last winter, and it is better now | It was better last winter than it is at the moment | It is going to get better after next winter
 WRITE: In 80–120 words, introduce yourself professionally: your current job, the technologies you use, one project or problem you worked on, and your goals for the next year. => I'm a fullstack developer with five years of experience. I work with React on the frontend and NestJS with PostgreSQL on the backend. Recently, I worked on a booking system for gyms, where I improved the performance of the main calendar: it used to take four seconds to load, and now it takes less than one. Over the next year, I want to work in an international team, improve my English for meetings and interviews, and learn more about system design.
 TALK: Your three months: where you started, what you have learned, what changed in your English, and what you are going to do next.
 MOCK: Final speaking assessment | an experienced English examiner who also knows software development | Walk me through your CV. ;; Explain how an app you built works, from the request to the database. ;; Tell me about a time something went wrong and what you did (STAR). ;; What would you do if your API suddenly received ten times more traffic? ;; Tell me what a client or manager said to you recently and how you responded. ;; What are your goals for the next year?

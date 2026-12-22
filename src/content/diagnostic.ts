@@ -1,5 +1,6 @@
-// Placement test used on Session 1 and repeated on the final session (same items, so
-// you can compare). Items go roughly from A2 to B2.
+// The placement test of session 1. Items go roughly from A2 to B2. The final session (S91, in week13.ts) has another test
+// with the same size: the same skills in the same order, with other questions. So the two results compare fairly, and
+// nobody can answer the second one from memory.
 export default String.raw`
 ## S1 | Diagnostic: where you start | diagnostic
 READ:
@@ -22,16 +23,16 @@ Q: I'm used to ___ remotely. | work | *working | worked | to work
 Q: If I ___ more time, I would write more tests. | have | will have | *had | would have
 Q: Last week she told me that the release ___ delayed, but now it's back on schedule. | is | *was | has | will
 Q: I need to ___ how this endpoint works. | explain you | *explain to you | explain to you it | explaining you
-Q: "Deprecated" means: | *still available but not recommended, because it may be removed in the future | brand new and experimental | deleted and no longer available
-Q: A "bottleneck" is: | a type of database | *the part of a system that limits its performance | a tool for testing
+Q: "Deprecated" means: | *still available, but it may be removed in the future | new and experimental, so it may change in the future | deleted from the project, and no longer available
+Q: A "bottleneck" is: | a type of database that keeps its data in memory | *the part of a system that limits its performance | a tool that tests the performance of a system
 Q: "To roll back" a deployment means: | *to go back to the previous version | to deploy it to more servers | to delete the repository
-Q: "I'm afraid that won't be possible" is: | rude | *a polite way to give bad news | a question
+Q: "I'm afraid that won't be possible" is: | a rude way to say no | *a polite way to give bad news | a way to say that you feel fear
 Q: A "tight deadline" is: | *a deadline with very little time | a deadline that was cancelled | a very flexible deadline
-Q: (Text) What was the real cause of the slow calendar? | The frontend | *A query that was run for every appointment | The online payments
+Q: (Text) What was the real cause of the slow calendar? | A frontend that loaded too many images | *A query that was run for every appointment | A server that received too many payments
 Q: (Text) What did the team do first? | Added payments | *Measured everything | Rewrote the frontend
 Q: (Text) What is the team going to add next month? | A new calendar | *Online payments | A new front desk
-Q: (Text) Why will online payments be optional? | Because the integration is not ready | *Because some clinics prefer to keep taking payments at the front desk | Because patients don't trust online payments
-Q: (Text) "We have improved it a lot since then" means: | They will improve it in the future | *They improved it after last year, and the result is visible now | They improved it only last year
+Q: (Text) Why will online payments be optional? | Because the team has no time to finish the integration | *Because some clinics prefer payments at the front desk | Because many patients don't trust online payments
+Q: (Text) "We have improved it a lot since then" means: | They are going to improve it a lot in the future | *They improved it after last year, and it is better now | They improved it last year, but it is slow again now
 WRITE: In 80–120 words, introduce yourself professionally: your current job, the technologies you use, one project or problem you worked on, and your goals for the next year. => I'm a fullstack developer with five years of experience. I work with React on the frontend and NestJS with PostgreSQL on the backend. Recently, I worked on a booking system for gyms, where I improved the performance of the main calendar: it used to take four seconds to load, and now it takes less than one. Over the next year, I want to work in an international team, improve my English for meetings and interviews, and learn more about system design.
 TALK: Introduce yourself: who you are, what you do and why you want to improve your English.
 MOCK: Diagnostic speaking assessment | an experienced English examiner who also knows software development | Tell me about yourself and your job. ;; Describe your typical workday. ;; Tell me about a problem you solved at work. ;; Explain one technology you use to someone who isn't a developer. ;; What are your plans for the next year?

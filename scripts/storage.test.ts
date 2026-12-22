@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ABOUT_MAX, countsInWords, isBackup, recoverBackup } from '../src/lib/backup';
+import { migrate, SCHEMA } from '../src/lib/migrate';
 import { getState, importBackup, previousBackup, setState } from '../src/lib/storage';
 
 const storage = new Map<string, string>();
@@ -48,7 +49,7 @@ const savedDraft = (practice: boolean) => ({
 });
 /** Saved data with a bit of everything. Each test damages one part of it. */
 const savedData = () => ({
-  v: 1, schema: 2, created: stamp,
+  v: 1, schema: SCHEMA, created: stamp,
   settings: { name: 'Ana', theme: 'light', rate: 1.1, reminderTime: '07:30' },
   records: { 2: savedRecord(2), 3: savedRecord(3) },
   cards: { a: savedCard('a'), b: savedCard('b'), c: savedCard('c') },
@@ -114,7 +115,7 @@ test('a backup keeps two-part progress, briefings and word-order drafts', async 
   };
   assert.equal(await importBackup(backup({
     v: 1,
-    schema: 2,
+    schema: SCHEMA,
     records: { 2: { ...record, part1FinishedAt: now, briefing: 'Say hello, then ask a question.' } },
     active,
   })), null);
@@ -175,7 +176,7 @@ test('an old backup moves card boxes to the new intervals and old drafts to the 
   };
   assert.equal(await importBackup(backup(old)), null);
   const state = getState();
-  assert.equal(state.schema, 2);
+  assert.equal(state.schema, SCHEMA);
   assert.deepEqual([state.cards.a.box, state.cards.b.box, state.cards.c.box], [0, 0, 5]);
   const draft = state.active!;
   assert.equal(draft.layout, 2);
@@ -188,6 +189,33 @@ test('an old backup moves card boxes to the new intervals and old drafts to the 
   assert.equal(await importBackup(backup(state)), null);
   assert.equal(getState().cards.c.box, 5);
   assert.equal(getState().active?.step, 0);
+});
+
+test('data from version 2 keeps its cards, and an open final session starts its new test again', () => {
+  const draft = (n: number, practice: boolean) => ({
+    ...savedDraft(practice), n, step: 2,
+    rec: { n, startedAt: stamp, seconds: 0, score: { placement: [3, 5] as [number, number], recall: [2, 4] as [number, number] }, wrong: [] },
+    scratch: { '0:queue': ['a'], '1:idx': 5, '1:answers': { 's1-q1': 0 }, '2:text': 'My text' },
+  });
+  const old = { ...savedData(), v: 1 as const, schema: 2, active: draft(91, false), pausedSession: draft(1, true) };
+  assert.ok(isBackup(old));
+  const now = migrate(old);
+  assert.equal(now.schema, SCHEMA);
+  assert.deepEqual(now.cards, old.cards, 'the boxes moved in version 2 already');
+  assert.equal(now.active?.step, 1, 'back to the test');
+  assert.deepEqual(now.active?.scratch, { '0:queue': ['a'], '2:text': 'My text' });
+  assert.deepEqual(now.active?.rec.score, { recall: [2, 4] });
+  assert.deepEqual(now.pausedSession, old.pausedSession, 'the test of session 1 did not change');
+  assert.equal(migrate(now), now);
+});
+
+test('saved results and open sessions of the library are valid, and numbers out of its ranges are not', () => {
+  const record = (n: number) => ({ v: 1, records: { [n]: savedRecord(n) } });
+  for (const n of [1, 91, 101, 199, 201, 299]) assert.ok(isBackup(record(n)), `S${n}`);
+  for (const n of [0, 92, 100, 200, 300, 1.5]) assert.ok(!isBackup(record(n)), `S${n}`);
+  const open = (n: number) => ({ v: 1, records: {}, active: { ...savedDraft(true), n, rec: { ...savedDraft(true).rec, n } } });
+  assert.ok(isBackup(open(101)) && isBackup(open(201)));
+  assert.ok(!isBackup(open(199)), 'an open session needs its content');
 });
 
 test('corrupt saved data: the app starts fresh, keeps the text in a copy, and saves again', async () => {
@@ -412,7 +440,7 @@ test('recovered data always passes the strict check, and a backup file is still 
 
 test('a damaged version number does not move the cards a second time', async () => {
   const app = await openWith(JSON.stringify({ ...savedData(), schema: 'two' }));
-  assert.equal(app.getState().schema, 2);
+  assert.equal(app.getState().schema, SCHEMA);
   assert.equal(app.getState().cards.a.box, 1);
   assert.deepEqual(app.getUnreadable()[0].facts?.lost, { schema: 1 });
 });
@@ -571,7 +599,7 @@ test('the notice names what was kept and lost in plain words, not field names', 
 
 test('data from a newer version that this version cannot read is left in place', async () => {
   const data = savedData();
-  const raw = JSON.stringify({ ...data, schema: 3, cards: { ...data.cards, z: { ...savedCard('z'), kind: 'idiom' } } });
+  const raw = JSON.stringify({ ...data, schema: SCHEMA + 1, cards: { ...data.cards, z: { ...savedCard('z'), kind: 'idiom' } } });
   const app = await openWith(raw);
   assert.equal(storage.get(progressKey), raw);
   assert.deepEqual([...storage.keys()], [progressKey], 'no copy is needed while the data stays');
@@ -591,14 +619,14 @@ test('data from a newer version that this version cannot read is left in place',
   assert.deepEqual(files, [`english-daily-unreadable-${app.today(new Date(notice.id))}.json`]);
   assert.equal(app.replaceUnreadable(), true);
   assert.equal(storage.get(keysWith(copyKey)[0]), raw);
-  assert.equal(savedState().schema, 3, 'the newer version will not migrate the data again');
+  assert.equal(savedState().schema, SCHEMA + 1, 'the newer version will not migrate the data again');
   assert.deepEqual(Object.keys(savedState().cards), ['a', 'b', 'c']);
   assert.equal(app.getUnreadable()[0].waiting, undefined);
   assert.equal(app.getUnreadable()[0].facts?.newer, true);
 
   // Newer data that passes the checks loads as before, with its version number.
-  const valid = await openWith(JSON.stringify({ ...data, schema: 3, later: { any: 1 } }));
-  assert.equal(valid.getState().schema, 3);
+  const valid = await openWith(JSON.stringify({ ...data, schema: SCHEMA + 1, later: { any: 1 } }));
+  assert.equal(valid.getState().schema, SCHEMA + 1);
   assert.equal(valid.getSaveFailure(), false);
   assert.deepEqual(valid.getUnreadable(), []);
 });
@@ -765,7 +793,7 @@ test('after the saved data is deleted, a tab that was open does not bring its da
 test('data from a newer version in another tab is protected', async () => {
   const data = savedData();
   const tab = await openWith(JSON.stringify(data));
-  const newer = (more: object = {}) => JSON.stringify({ ...data, schema: 3, saves: 7, cards: { ...data.cards, z: { ...savedCard('z'), kind: 'idiom' } }, ...more });
+  const newer = (more: object = {}) => JSON.stringify({ ...data, schema: SCHEMA + 1, saves: 7, cards: { ...data.cards, z: { ...savedCard('z'), kind: 'idiom' } }, ...more });
   const save = (raw: string) => {
     storage.set(progressKey, raw);
     tab.syncFromOtherTab({ key: progressKey, newValue: raw });

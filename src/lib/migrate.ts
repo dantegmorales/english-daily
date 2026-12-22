@@ -1,8 +1,9 @@
 import type { Backup } from './backup';
+import { FINAL_SESSION } from '../content/weeks';
 import { blockLayout, legacyLayout, LAYOUT_VERSION } from './layouts';
 
 /** Increase with each change to saved data, and add the step to migrate(). */
-export const SCHEMA = 2;
+export const SCHEMA = 3;
 
 /** True for saved data from a newer version of the app: this version may not read all of it. */
 export function fromNewerVersion(saved: unknown): boolean {
@@ -40,19 +41,33 @@ export function migrateDraft(draft: Draft): Draft {
   return { ...draft, step: first < 0 ? newIds.length : first, scratch, elapsed, layout: LAYOUT_VERSION };
 }
 
+/** The final session has its own test now. A draft that is open there goes back to the start of the test. */
+function restartFinalTest(draft: Draft): Draft {
+  if (draft.n !== FINAL_SESSION) return draft;
+  const test = blockLayout(FINAL_SESSION).findIndex(([id]) => id === 'placement');
+  const { placement: _old, ...score } = draft.rec.score;
+  return {
+    ...draft,
+    step: Math.min(draft.step, test),
+    rec: { ...draft.rec, score },
+    scratch: Object.fromEntries(Object.entries(draft.scratch).filter(([key]) => key !== `${test}:idx` && key !== `${test}:answers`)),
+  };
+}
+
 /** Brings saved data or a backup from an older version up to date. Runs once. */
 export function migrate(state: Backup): Backup {
-  if ((state.schema ?? 1) >= SCHEMA) return state;
-  // Version 2: the review intervals lost their first box (0 days), so each card moves down one box
-  // and keeps the same gap before its next review.
-  const cards = state.cards && Object.fromEntries(
-    Object.entries(state.cards).map(([id, card]) => [id, { ...card, box: Math.max(0, card.box - 1) }]),
-  );
-  return {
-    ...state,
-    schema: SCHEMA,
-    ...(cards ? { cards } : {}),
-    active: state.active && migrateDraft(state.active),
-    pausedSession: state.pausedSession && migrateDraft(state.pausedSession),
-  };
+  const from = state.schema ?? 1;
+  if (from >= SCHEMA) return state;
+  let { cards, active, pausedSession } = state;
+  if (from < 2) {
+    // Version 2: the review intervals lost their first box (0 days), so each card moves down one box
+    // and keeps the same gap before its next review. The blocks also have another order.
+    cards = cards && Object.fromEntries(Object.entries(cards).map(([id, card]) => [id, { ...card, box: Math.max(0, card.box - 1) }]));
+    active = active && migrateDraft(active);
+    pausedSession = pausedSession && migrateDraft(pausedSession);
+  }
+  // Version 3: other questions in the final test.
+  active = active && restartFinalTest(active);
+  pausedSession = pausedSession && restartFinalTest(pausedSession);
+  return { ...state, schema: SCHEMA, ...(cards ? { cards } : {}), active, pausedSession };
 }

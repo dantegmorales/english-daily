@@ -1,4 +1,4 @@
-import { FINAL_SESSION, isSaturday } from '../content/weeks';
+import { FINAL_SESSION, isSaturday, isShortText, isTopicLesson } from '../content/weeks';
 
 export type Part = 'desk' | 'call';
 
@@ -17,6 +17,9 @@ export const LAYOUT_VERSION = 2;
 // Minutes are a guide, not a limit: a session takes the time it needs (about 50–55 min).
 // The first and the final session give Write the same time, so the two texts compare fairly.
 export function blockLayout(n: number): [BlockId, number][] {
+  // The library is keyboard work only. The voice practice of a lesson is optional: its prompt is in the Library screen.
+  if (isTopicLesson(n)) return [['read', 9], ['words', 4], ['focus', 9], ['write', 8]];
+  if (isShortText(n)) return [['read', 6], ['write', 9]];
   if (n === 1) return [
     ['intro', 3], ['placement', 15], ['setup', 5], ['write', 10],
     ['mock', 13], ['feedback', 3],

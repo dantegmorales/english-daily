@@ -66,12 +66,47 @@ export interface WriteTask {
 export interface ReadingMaterial {
   title: string;
   paragraphs: string[];
+  code?: CodeSample; // the code that the text talks about (library)
 }
+
+/** One tense in its three forms, for the grammar note. */
+export interface TenseForm {
+  name: string;
+  yes: string;
+  no: string;
+  question: string;
+}
+
+/** A few lines of code that a library lesson talks about. */
+export interface CodeSample {
+  title: string;
+  code: string;
+}
+
+/** What Language focus explains. Each week has one, and so has each lesson about the verb tenses. */
+export interface GrammarNote {
+  grammar: string;
+  tip: string; // explanation in basic English
+  examples: string[]; // English examples
+  watchOut: string; // typical Spanish-speaker trap
+  forms?: TenseForm[];
+  signals?: string; // words that often go with the tense: "yesterday, last week, in 2024"
+}
+
+/** The topics of the library (see library.ts). */
+export type TopicId = 'javascript' | 'typescript' | 'react' | 'node' | 'postgres' | 'tenses' | 'ai' | 'work';
 
 export interface SessionContent {
   n: number;
   title: string;
-  tag: 'tech' | 'ai' | 'general' | 'soft' | 'review' | 'checkpoint' | 'diagnostic' | 'final';
+  tag: 'tech' | 'ai' | 'general' | 'soft' | 'review' | 'checkpoint' | 'diagnostic' | 'final' | 'library';
+  topic?: TopicId; // library only
+  unit?: string; // library only: the level, or the group of tenses
+  code?: CodeSample; // library only
+  grammar?: GrammarNote; // library only: this lesson has its own grammar note
+  grammarWeek?: number; // library only: it practices the grammar of a week of the plan
+  grammarLesson?: number; // library only: it practices the grammar of another library lesson
+  reuse?: string[]; // library only: terms of other lessons. index.ts puts them in vocab
   reading: string[]; // paragraphs
   readCheck?: { after: number; prompt: string; answer: string };
   reference?: ReadingMaterial;

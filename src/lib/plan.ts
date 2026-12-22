@@ -1,6 +1,6 @@
-import { SESSIONS, WEEKS, weekOf, dayIndexOf, PLAN, FINAL_SESSION, isExtra, positionOf } from '../content';
+import { SESSIONS, weekOf, dayIndexOf, PLAN, FINAL_SESSION, isExtra, positionOf, topicOf, unitName } from '../content';
 import type { SessionContent } from '../content';
-import type { AppState, SessionRecord } from './storage';
+import type { ActiveSession, AppState, SessionRecord } from './storage';
 import { today } from './storage';
 import { blockLayout, partOf, type BlockId, type Part } from './layouts';
 
@@ -58,6 +58,9 @@ export const sessionMinutes = (n: number) => blocksFor(n).reduce((sum, block) =>
 export function partBlocks(n: number, part: Part): BlockDef[] {
   return blocksFor(n).filter((block) => block.part === part);
 }
+
+/** False when a session has only one part, so the screens do not name its parts (the library). */
+export const hasTwoParts = (n: number) => partBlocks(n, 'call').length > 0;
 
 /** Index in blocksFor(n) of the first block of a part. */
 export function partStart(n: number, part: Part): number {
@@ -119,6 +122,9 @@ export function isSessionDone(rec: SessionRecord | undefined): boolean {
   return partDone(rec, 'desk') && partDone(rec, 'call');
 }
 
+/** Sorts records by the day they started. The numbers of the library do not follow the order of the course. */
+export const byStart = (a: SessionRecord, b: SessionRecord) => Date.parse(a.startedAt) - Date.parse(b.startedAt);
+
 /** The next unfinished part of a session, or null when both are done. */
 export function pendingPart(rec: SessionRecord | undefined): Part | null {
   if (!partDone(rec, 'desk')) return 'desk';
@@ -162,7 +168,13 @@ export function blockTimings(s: AppState): BlockTiming[] {
 }
 
 export const sessionOf = (n: number): SessionContent => SESSIONS[n];
-export const weekInfo = (n: number) => WEEKS[weekOf(n) - 1];
+
+/**
+ * False in a repeat: it changes no record, no score and no review card. The first time in an extra lesson or in the
+ * library is not a repeat, although its draft is not the draft of the plan (practice).
+ */
+export const keepsResult = (s: AppState, draft: ActiveSession): boolean =>
+  !draft.practice || (!PLAN.includes(draft.n) && !isSessionDone(s.records[draft.n]));
 
 /** The first plan session with a part still to do. FINAL_SESSION + 1 when the course is done. */
 export function nextSession(s: AppState): number {
@@ -207,16 +219,18 @@ export function doneToday(s: AppState): boolean {
   return Object.values(s.records).some((r) => isToday(r.finishedAt) || isToday(r.part1FinishedAt) || isToday(r.part2FinishedAt));
 }
 
-/** True when a complete session (both parts) was finished today. */
+/** True when a complete session of the plan (both parts) was finished today. */
 export function sessionDoneToday(s: AppState): boolean {
   const t = today();
   const isToday = (iso?: string) => !!iso && today(new Date(iso)) === t;
-  return Object.values(s.records).some((r) => isSessionDone(r) && (isToday(r.finishedAt) || isToday(r.part2FinishedAt)));
+  return Object.values(s.records).some((r) => PLAN.includes(r.n) && isSessionDone(r) && (isToday(r.finishedAt) || isToday(r.part2FinishedAt)));
 }
 
 const DAY_FULL = ['day 1', 'day 2', 'day 3', 'day 4', 'AI day', 'review day'];
 
 export function sessionLabel(n: number) {
+  const { topic, unit } = SESSIONS[n] ?? {};
+  if (topic && unit) return `${topicOf(topic).name}, ${unitName(topic, unit).toLowerCase()}`;
   return `Week ${weekOf(n)}, ${isExtra(n) ? 'extra lesson' : DAY_FULL[dayIndexOf(n)]}`;
 }
 

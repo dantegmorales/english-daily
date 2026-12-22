@@ -450,6 +450,13 @@ button.timer { color: inherit; font: inherit; cursor: pointer; }
   background: rgba(0, 0, 0, 0.22); border: 1px solid var(--hairline); color: var(--ink-2);
 }
 :root[data-theme="light"] .prompt-box { background: rgba(20, 33, 58, 0.05); }
+.code-sample { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.code-sample pre {
+  margin: 0; padding: var(--space-4); overflow-x: auto; border-radius: var(--shape-medium);
+  font-family: var(--font-code); font-size: 13.5px; line-height: 1.6; tab-size: 2;
+  background: var(--surface); border: 1px solid var(--glass-border);
+}
+.code-sample code { font-size: inherit; }
 .coach-panel { border-color: var(--glass-border); }
 .coach-panel h2 { font-size: 21px; }
 .coach-details summary, .manual-score summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
@@ -522,6 +529,27 @@ table.data.timing th.num, table.data.timing td.num { text-align: right; }
 .plan-s.extra .n { font-weight: 700; }
 .plan-s .st { font-size: 12.5px; color: var(--ink-3); }
 .plan-s .st.ok { color: var(--good); }
+
+/* Library */
+.library-item { border-bottom: 1px solid var(--hairline); }
+.library-item:last-child { border-bottom: 0; }
+.library-item > .list-row { border-bottom: 0; }
+.library-glyph { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--shape-small); color: var(--lamp); background: var(--lamp-soft); }
+.library-glyph.is-done { color: var(--good); background: var(--good-soft); }
+.library-results { padding: 4px 4px var(--space-4); }
+.library-link { color: inherit; text-decoration: none; }
+.library-link .grow { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.library-link > svg { flex: none; color: var(--ink-3); }
+.library-link:hover strong { text-decoration: underline; }
+.tenses .group th { padding-top: var(--space-4); color: var(--lamp); }
+/* On a phone, each tense is a small block, so its example is not out of the screen. */
+@media (max-width: 620px) {
+  .tenses, .tenses tbody { display: block; }
+  .tenses thead { display: none; }
+  .tenses tr { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+  .tenses tr :is(td, th) { padding: 0; border: 0; }
+  .tenses .group { border-bottom: 0; padding-bottom: 0; }
+}
 
 /* Progress */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }

@@ -11,12 +11,12 @@ import { matchAnswer, type Match, type MatchOptions } from './text';
 const wordsOf = (text: string) => (text.toLowerCase().replace(/’/g, "'").match(/[\p{L}\d]+(?:'[\p{L}\d]+)*/gu) ?? [])
   .filter((token) => !/\d/.test(token) && (token.length > 1 || token === 'a' || token === 'i'));
 
-/** Every English text of a session. The Spanish translations and the wrong version of error items stay out. */
+/** Every English text of a session. The Spanish translations, the wrong version of error items and the wrong forms of a test ("writed") stay out. */
 function englishTexts(s: SessionContent): string[] {
   return [
     s.title, ...s.reading, s.readCheck?.prompt, s.readCheck?.answer,
     s.reference?.title, ...(s.reference?.paragraphs ?? []),
-    ...s.questions.flatMap((q) => (q.kind === 'mc' ? [q.prompt, ...q.options] : [q.prompt, q.model])),
+    ...s.questions.flatMap((q) => (q.kind === 'open' ? [q.prompt, q.model] : [q.prompt, ...(q.prompt.includes('___') ? [q.options[q.answer]] : q.options)])),
     ...s.vocab.flatMap((v) => [v.term, v.def, v.example]),
     ...s.errors.flatMap((e) => [e.before, e.right, e.after, e.why]),
     ...s.gaps.flatMap((g) => [g.before, g.after, ...g.answers, g.hint]),

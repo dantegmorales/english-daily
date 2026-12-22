@@ -8,7 +8,7 @@ import { getState, setState, useStore } from '../../lib/storage';
 import { exportBackup } from '../../lib/storage';
 import { deckStats } from '../../lib/srs';
 import { doneCount, finishLabel, LESSON_MINUTES } from '../../lib/plan';
-import { DIAGNOSTIC, TOTAL_SESSIONS, FINAL_SESSION } from '../../content';
+import { PLAN, TOTAL_SESSIONS, FINAL_SESSION } from '../../content';
 import type { MCQuestion } from '../../content';
 import { CoachSetup } from '../CoachSetup';
 import { useKey, isTyping, onControl, Icon, CountUp } from '../../components/ui';
@@ -79,8 +79,8 @@ export function bandFor(score: number) {
   return 'B2+';
 }
 
-export function Placement({ n, step, update, done }: BlockProps) {
-  const qs = DIAGNOSTIC.questions.filter((q): q is MCQuestion => q.kind === 'mc');
+export function Placement({ n, s, step, update, done }: BlockProps) {
+  const qs = s.questions.filter((q): q is MCQuestion => q.kind === 'mc');
   const [idx, setIdx] = useScratch(step, 'idx', 0);
   const [answers, setAnswers] = useScratch<Record<string, number>>(step, 'answers', {});
   const finished = idx >= qs.length;
@@ -128,7 +128,7 @@ export function Placement({ n, step, update, done }: BlockProps) {
       <p className="help">No pressure. If you do not know, choose your best guess. You will see the answers at the end.</p>
       {isText && (
         <div className="reading inset" style={{ fontSize: 17 }}>
-          {DIAGNOSTIC.reading.map((p, i) => (
+          {s.reading.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
@@ -187,7 +187,7 @@ export function Celebrate({ practice, done }: BlockProps) {
   const first = st.records[1];
   const last = st.active?.rec;
   const deck = deckStats(st);
-  const allScores = [...Object.values(st.records), ...(last ? [last] : [])].filter((r) => r.speakScore);
+  const allScores = [...Object.values(st.records), ...(last ? [last] : [])].filter((r) => r.speakScore && PLAN.includes(r.n));
   const seenSessions = new Set<number>();
   const speakScores = allScores.filter((r) => {
     if (seenSessions.has(r.n)) return false;

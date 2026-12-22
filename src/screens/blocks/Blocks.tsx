@@ -9,18 +9,20 @@ import { MCItem, ErrorView, GapView, Dots, WordOrderView } from './items';
 import { MixedSituationView } from './MixedSituation';
 import { getState, setState, useStore } from '../../lib/storage';
 import { stopSpeaking, chime } from '../../lib/speech';
-import { pickWordOrder, wordCount, seededShuffle, termPattern } from '../../lib/text';
+import { pickWordOrder, wordCount, seededShuffle, usesTerm } from '../../lib/text';
 import { speakPrompt, mockPrompt, evalPacket } from '../../lib/prompts';
-import { weekInfo, finishLabel } from '../../lib/plan';
-import { SESSIONS, WEEKS, weekOf, dayIndexOf, weekSessions, PLAN, isSaturday } from '../../content';
+import { finishLabel } from '../../lib/plan';
+import { SESSIONS, grammarOf, weekOf, dayIndexOf, weekSessions, PLAN, isLibrary, isSaturday, isShortText } from '../../content';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial, SessionContent } from '../../content';
 import { mixedSituations, type MixedSituation } from '../../content/mixedPractice';
 import { Scale, Icon, useKey, isTyping, onControl } from '../../components/ui';
 import { CoachPromptDetails, CoachPromptLink, FeedbackImport } from '../../components/CoachFeedback';
 import { ClaudeReview } from '../../components/ClaudeReview';
+import { CodeView } from '../../components/CodeView';
 import { PracticeButton, PracticeCard, PracticeTextarea } from '../../components/practice-ui';
 import { ReadingReference } from '../../components/ReadingReference';
 import { SpeakingPractice } from './SpeakingPractice';
+import { WritingCheck } from './WritingCheck';
 import { SpeechAnswerField } from '../../components/SpeechAnswerField';
 import { MAX_REVIEW_PROMPT, MAX_REVIEW_TEXT } from '../../lib/claudeReview';
 import type { Match } from '../../lib/text';
@@ -71,26 +73,39 @@ export function Recall({ step, done, n, block }: BlockProps) {
 type FocusItem = { kind: 'err'; e: ErrorItem } | { kind: 'gap'; g: GapItem } | { kind: 'order'; sentence: string } | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial } | { kind: 'situation'; situation: MixedSituation };
 type FocusResult = { ok: boolean; data: unknown };
 
-function GrammarTip({ n, open }: { n: number; open: boolean }) {
-  const w = WEEKS[weekOf(n) - 1];
+function GrammarTip({ s, open }: { s: SessionContent; open: boolean }) {
+  const { grammar, tip, forms, signals, examples, watchOut } = grammarOf(s);
   return (
     <motion.details className="panel tight tip" open={open} variants={fadeUp} initial="hidden" animate="show">
       <summary>
         <span>
-          <span className="small faint">Grammar of the week</span>
+          <span className="small faint">{isLibrary(s.n) ? 'Grammar to practice here' : 'Grammar of the week'}</span>
           <br />
-          <b>{w.grammar}</b>
+          <b>{grammar}</b>
         </span>
         <span className="small faint">show / hide</span>
       </summary>
       <div className="stack" style={{ marginTop: 12 }}>
-        <p>{w.tip}</p>
+        <p>{tip}</p>
+        {forms && (
+          <div className="table-scroll">
+            <table className="data">
+              <thead><tr><th>Tense</th><th>+</th><th>−</th><th>?</th></tr></thead>
+              <tbody>
+                {forms.map((form) => (
+                  <tr key={form.name}><td className="muted">{form.name}</td><td>{form.yes}</td><td>{form.no}</td><td>{form.question}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {signals && <p className="small"><span className="muted">Words that often go with it:</span> {signals}</p>}
         <div className="stack" style={{ gap: 4 }}>
-          {w.examples.map((x) => (
+          {examples.map((x) => (
             <p key={x} className="ex">{x}</p>
           ))}
         </div>
-        <p className="watch">{w.watchOut}</p>
+        <p className="watch">{watchOut}</p>
       </div>
     </motion.details>
   );
@@ -157,10 +172,10 @@ export function Focus({ s, n, step, update, done }: BlockProps) {
     const sentence = pickWordOrder(s.reading, s.vocab.map((v) => v.term));
     return [...s.errors.map((e) => ({ kind: 'err' as const, e })), ...s.gaps.map((g) => ({ kind: 'gap' as const, g })), { kind: 'order' as const, sentence }];
   }, [s]);
-  const firstOfWeek = dayIndexOf(n) === 0 || n === 2;
+  const newGrammar = dayIndexOf(n) === 0 || n === 2 || isLibrary(n);
   return (
     <div className="stack-lg">
-      <GrammarTip n={n} open={firstOfWeek} />
+      <GrammarTip s={s} open={newGrammar} />
       <ItemRunner items={items} step={step} update={update} onFinish={done} scoreKeyOf={(it) => (it.kind === 'err' ? 'errors' : it.kind === 'gap' ? 'gaps' : 'order')} />
     </div>
   );
@@ -219,8 +234,6 @@ export function Mixed({ n, step, update, done }: BlockProps) {
 /* ======================= Retell (fluency) ======================= */
 interface RetellRound { text: string; seconds: number }
 
-const usedTerm = (term: string, text: string) => new RegExp(`\\b${termPattern(term)}`, 'i').test(text);
-
 function retellSource(readings: ReadingMaterial[], topic: string) {
   // One reading is sent in full; for a week review, the first sentence of each paragraph keeps it short.
   const body = readings.length === 1
@@ -232,7 +245,7 @@ function retellSource(readings: ReadingMaterial[], topic: string) {
 function RoundSummary({ index, round, previous, keywords }: { index: number; round: RetellRound; previous?: RetellRound; keywords: string[] }) {
   const words = wordCount(round.text);
   const wpm = round.seconds > 0 && words ? Math.round((words / round.seconds) * 60) : 0;
-  const used = keywords.filter((k) => usedTerm(k, round.text)).length;
+  const used = keywords.filter((k) => usesTerm(k, round.text)).length;
   const before = previous && wordCount(previous.text) && previous.seconds ? Math.round((wordCount(previous.text) / previous.seconds) * 60) : 0;
   return (
     <div className="inset spread small">
@@ -299,7 +312,7 @@ export function Retell({ s, n, step, update, done }: BlockProps) {
         <p className="help">Tell the same story three times. Each round is shorter. Don't stop to fix mistakes. Dictate one or two sentences at a time to keep a transcript, or just speak out loud.</p>
         <div className="chips" aria-label="Key words">
           {keywords.map((k) => {
-            const used = usedTerm(k, allText);
+            const used = usesTerm(k, allText);
             return <span className={`chip${used ? ' used' : ''}`} key={k}>{used && <Icon name="check" size={13} />} {k}</span>;
           })}
         </div>
@@ -492,12 +505,23 @@ export function Write({ s, n, step, rec, update, done }: BlockProps) {
   const packet = evalPacket(s, opens, text);
   const words = wordCount(text);
   const target = n === 1 || s.tag === 'final' ? 80 : 30;
+  const terms = s.vocab.map((v) => v.term);
   return (
     <div className="stack-lg">
       <div className="stack">
         <p style={{ fontSize: 19, fontFamily: 'var(--font-read)', lineHeight: 1.5 }}>{task.prompt}</p>
-        <p className="help">Do not translate word by word. Use today’s words and grammar.</p>
+        <p className="help">Do not translate word by word. {terms.length ? 'Use some of these words, and the grammar of the lesson.' : 'Use the grammar you know.'}</p>
+        {terms.length > 0 && (
+          <div className="chips" aria-label="Words to use">
+            {terms.map((term) => {
+              const used = usesTerm(term, text);
+              return <span className={`chip${used ? ' used' : ''}`} key={term}>{used && <Icon name="check" size={13} />} {term}</span>;
+            })}
+          </div>
+        )}
       </div>
+      {isShortText(n) && <GrammarTip s={s} open={false} />}
+      {s.code && <CodeView sample={s.code} />}
       {s.reference && <ReadingReference material={s.reference} initiallyOpen />}
       {task.usesReading && <ReadingReference material={{ title: s.title, paragraphs: s.reading }} initiallyOpen />}
       <div className="stack">
@@ -526,10 +550,11 @@ export function Write({ s, n, step, rec, update, done }: BlockProps) {
           <p style={{ fontFamily: 'var(--font-read)', fontSize: 17 }}>{task.model}</p>
         </div>
       </RevealPanel>
+      <WritingCheck step={step} text={text} target={target} terms={terms} />
       <section className="panel stack coach-panel">
         <h2>Get writing feedback</h2>
         <ClaudeReview request={{ kind: 'writing', text, prompt: task.prompt }} session={n} />
-        <p className="muted">Send the correction prompt in English Coach. You can also return to this session from Plan.</p>
+        <p className="muted">Send the correction prompt in English Coach. You can also return to this session from {s.topic ? 'the Library' : 'Plan'}.</p>
         <div className="row"><CoachPromptLink prompt={packet} label="Copy writing & open English Coach" /></div>
         <CoachPromptDetails prompt={packet} />
         <FeedbackImport
@@ -584,5 +609,3 @@ export function Reflect({ n, step, practice, done }: BlockProps) {
     </div>
   );
 }
-
-export { weekInfo };

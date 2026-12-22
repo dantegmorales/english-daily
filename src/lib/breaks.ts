@@ -1,7 +1,7 @@
 // Breaks: optional 3/5/10-minute mini-routines built only from finished sessions.
 // They never touch the session plan (records), only card schedules via review.
 import { SESSIONS, isSaturday } from '../content';
-import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial, VocabItem } from '../content';
+import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial, SessionContent, VocabItem } from '../content';
 import type { AppState, BreakLog } from './storage';
 import { today } from './storage';
 import { dueCards } from './srs';
@@ -52,6 +52,8 @@ const starterQuestions: MCQuestion[] = [
 
 const starterItem = (q: MCQuestion): BreakItem => ({ kind: 'mc', q, reading: starterReading });
 
+const readingOf = (s: SessionContent): ReadingMaterial => ({ title: s.title, paragraphs: s.reading, code: s.code });
+
 const orderItem = (n: number): BreakItem => {
   const s = SESSIONS[n];
   return { kind: 'order', n, sentence: pickWordOrder(s.reading, s.vocab.map((v) => v.term)) };
@@ -96,7 +98,7 @@ export function buildBreak(st: AppState, minutes: BreakLength, seed: string): Br
     const wrong = new Set(st.records[n]?.wrong ?? []);
     const list: BreakItem[] = [];
     const add = (it: BreakItem, id: string) => (wrong.has(id) ? wrongFirst.push(it) : list.push(it));
-    const reading = { title: s.title, paragraphs: s.reading };
+    const reading = readingOf(s);
     s.questions.forEach((q) => q.kind === 'mc' && add({ kind: 'mc', q, reading }, q.id));
     s.errors.forEach((e) => add({ kind: 'err', e }, e.id));
     s.gaps.forEach((g) => add({ kind: 'gap', g }, g.id));
@@ -145,7 +147,7 @@ export function itemFromKey(key: string, done: number[]): BreakItem | undefined 
     if (key === `order:${n}`) return orderItem(n);
     const s = SESSIONS[n];
     const q = s.questions.find((x) => x.id === key);
-    if (q?.kind === 'mc') return { kind: 'mc', q, reading: { title: s.title, paragraphs: s.reading } };
+    if (q?.kind === 'mc') return { kind: 'mc', q, reading: readingOf(s) };
     const e = s.errors.find((x) => x.id === key);
     if (e) return { kind: 'err', e };
     const g = s.gaps.find((x) => x.id === key);

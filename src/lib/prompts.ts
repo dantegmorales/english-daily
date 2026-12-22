@@ -1,6 +1,6 @@
 // Ready-to-paste prompts for ChatGPT (Plus, no API). The project instructions
 // define the modes; each prompt also works on its own outside the project.
-import { SESSIONS, WEEKS, weekOf, weekSessions, positionOf, sessionName } from '../content';
+import { SESSIONS, WEEKS, grammarOf, isLibrary, weekOf, weekSessions, positionOf, sessionName } from '../content';
 import type { SessionContent } from '../content';
 import { phraseOfTheDay } from './chunks';
 import { LESSON_MINUTES } from './plan';
@@ -63,9 +63,11 @@ function weekVocab(n: number): string {
   return terms.slice(0, 18).join(', ');
 }
 
+const grammarLine = (s: SessionContent) => `${isLibrary(s.n) ? 'Grammar to practice' : 'Grammar of the week'}: ${grammarOf(s).grammar}`;
+const codeLines = (s: SessionContent) => (s.code ? [`Code in the lesson (${s.code.title}):`, s.code.code] : []);
+
 export function speakPrompt(s: SessionContent): string {
   const sp = s.speak!;
-  const wk = WEEKS[weekOf(s.n) - 1];
   const kindLine =
     sp.kind === 'explain'
       ? 'Ask me to explain, react like a real person, and ask natural follow-up questions when something is not clear.'
@@ -90,7 +92,7 @@ Rules
 2. Speak a little above my level. Keep your turns short (1–3 sentences) and ask one question at a time.
 3. Don't correct me during the conversation. If I get stuck, give me a hint, not the answer.
    We may use voice mode: keep each turn short and easy to answer out loud.
-4. Help me use these words: ${vocabList(s)}. Grammar of the week: ${wk.grammar}.${phraseRule()}
+4. Help me use these words: ${vocabList(s)}. ${grammarLine(s)}.${phraseRule()}
 5. After about 12 exchanges, or when I say "feedback", stop and reply with:
 ${FEEDBACK_FORMAT}${phraseFeedback()}`;
 }
@@ -145,18 +147,17 @@ Start now with question 1.`;
 }
 
 export function evalPacket(s: SessionContent, open: { q: string; a: string }[], writing: string): string {
-  const wk = WEEKS[weekOf(s.n) - 1];
   const partA = open.filter((o) => o.a.trim());
   const lines = [
     `[EVALUATE] ${sessionName(s.n)}: ${s.title}`,
-    `Grammar of the week: ${wk.grammar}`,
+    grammarLine(s),
     s.vocab.length ? `Target words: ${vocabList(s)}` : '',
     '',
   ];
   partA.forEach((o, i) => {
     lines.push(`PART A${partA.length > 1 ? i + 1 : ''} — comprehension question`, `Question: ${o.q}`, `My answer: """${o.a.trim()}"""`, '');
   });
-  if ((partA.length || s.write?.usesReading) && s.reading.length) lines.push('REFERENCE READING', ...s.reading, '');
+  if ((partA.length || s.write?.usesReading) && s.reading.length) lines.push('REFERENCE READING', ...s.reading, ...codeLines(s), '');
   if (s.write) lines.push('PART B — writing task', `Task: ${s.write.prompt}`, `My answer: """${writing.trim()}"""`, '');
   if (s.reference) lines.push(`Reference material: ${s.reference.title}`, ...s.reference.paragraphs, '');
   lines.push(
@@ -185,7 +186,8 @@ export function chatgptLaunch(prompt: string, projectUrl: unknown): { url: strin
 function lessonTopics(s: SessionContent): string {
   if (!s.reading.length) return '';
   const ideas = s.reading.map((p) => `- ${p.split(/(?<=[.!?])\s/)[0]}`).join('\n');
-  return `\nToday's lesson: "${s.title}". Main ideas I read:\n${ideas}\nBring these ideas into the conversation when it feels natural.\n`;
+  const code = s.code ? `\n${codeLines(s).join('\n')}` : '';
+  return `\nToday's lesson: "${s.title}". Main ideas I read:\n${ideas}${code}\nBring these ideas into the conversation when it feels natural.\n`;
 }
 
 export function getCoachProjectUrl(value: unknown): string | undefined {

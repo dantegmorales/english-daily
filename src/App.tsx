@@ -2,14 +2,15 @@ import { useEffect, type ReactElement } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { page, spring, dur, ease } from './lib/motion';
 import { useStore } from './lib/storage';
-import { useRoute, go, type Route } from './lib/route';
+import { useRoute, go, openLibrary, type Route } from './lib/route';
 import { loadVoices, stopSpeaking } from './lib/speech';
 import { currentSession, doneCount } from './lib/plan';
-import { TOTAL_SESSIONS, positionOf } from './content';
+import { SESSIONS, TOTAL_SESSIONS, positionOf } from './content';
 import { Icon, Toaster } from './components/ui';
 import { RecoveryNotice } from './components/RecoveryNotice';
 import { Today } from './screens/Today';
 import { Session } from './screens/Session';
+import { Library } from './screens/Library';
 import { Plan } from './screens/Plan';
 import { Progress } from './screens/Progress';
 import { Notebook } from './screens/Notebook';
@@ -29,6 +30,7 @@ const navigation: { title: string; items: { id: Exclude<Route, 'session'>; label
     { id: 'progress', label: 'Progress', icon: 'progress' },
   ] },
   { title: 'Practice', items: [
+    { id: 'library', label: 'Library', icon: 'library' },
     { id: 'breaks', label: 'Breaks', icon: 'cup' },
     { id: 'notebook', label: 'Notebook', icon: 'notebook' },
     { id: 'pronounce', label: 'Pronunciation', icon: 'mic' },
@@ -78,6 +80,7 @@ export function App() {
   const pages: Record<Exclude<Route, 'session'>, ReactElement> = {
     today: <Today />,
     plan: <Plan />,
+    library: <Library />,
     progress: <Progress />,
     notebook: <Notebook />,
     coach: <Coach />,
@@ -102,7 +105,7 @@ export function App() {
             animate={{ opacity: 1, scale: 1, transition: { duration: 0.3, ease } }}
             exit={{ opacity: 0, scale: 0.99, transition: { duration: dur.fast, ease } }}
           >
-            <Session onExit={() => go('today')} />
+            <Session onExit={(n) => (SESSIONS[n].topic ? openLibrary(SESSIONS[n].topic) : go('today'))} />
           </motion.div>
         ) : (
           <motion.div

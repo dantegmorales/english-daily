@@ -1,3 +1,4 @@
+import { keepsResult } from './plan';
 import { parseFixes } from './srs';
 import { getState, setState, type CoachFeedbackKind } from './storage';
 
@@ -65,10 +66,10 @@ export function importCoachFeedback(text: string, { n, kind, step }: FeedbackTar
   const record = step === undefined ? state.records[n] : active?.n === n && active.step === step ? active.rec : undefined;
   if (!record) return false;
 
-  // Practice repeats do not add cards to the deck.
-  const practice = step !== undefined && !!active?.practice;
-  const review = practice ? state.cards : { ...state.cards };
-  if (!practice) for (const card of cards) review[card.id] ??= card;
+  // Repeats do not add cards to the deck.
+  const repeat = step !== undefined && !!active && !keepsResult(state, active);
+  const review = repeat ? state.cards : { ...state.cards };
+  if (!repeat) for (const card of cards) review[card.id] ??= card;
   const patch = (base: typeof record) => ({
     ...(score === undefined ? {} : { [coachScoreKey[kind]]: score }),
     coachFeedback: { ...base.coachFeedback, [kind]: { text: text.trim(), cardCount: cards.length } },

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
 import { motion, useIsPresent } from 'motion/react';
 import { fadeUp } from '../../lib/motion';
 import { getState, setState, useStore, useTranslations, type Card } from '../../lib/storage';
+import { keepsResult } from '../../lib/plan';
 import { dueCards, schedule, type Grade } from '../../lib/srs';
 import { matchAnswer, norm, levenshtein, type Match } from '../../lib/text';
 import { cleanPhrase } from '../../lib/chunks';
@@ -122,9 +123,9 @@ export function RecallDeck({
       const current = state.active;
       const stored = progressKey === undefined ? undefined : current?.scratch[progressKey] as RecallProgress | undefined;
       if (progressKey !== undefined && (!current || current.startedAt !== active?.startedAt || current.step !== sessionStep || stored?.pos !== pos)) return state;
-      // A practice repeat of a finished session must not change the review schedule.
-      const practice = progressKey !== undefined && !!current?.practice;
-      const cards = practice ? state.cards : { ...state.cards, [card.id]: schedule(state.cards[card.id] ?? card, value) };
+      // A repeat of a finished session must not change the review schedule.
+      const repeat = progressKey !== undefined && !!current && !keepsResult(state, current);
+      const cards = repeat ? state.cards : { ...state.cards, [card.id]: schedule(state.cards[card.id] ?? card, value) };
       graded = true;
       if (progressKey === undefined || !current) return { ...state, cards };
       return {

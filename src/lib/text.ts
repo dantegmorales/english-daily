@@ -207,11 +207,35 @@ export function termPattern(term: string): string {
     if (word.startsWith('(')) return "(?:[\\w’'-]+\\s+){0,3}";
     const inflected = (verb && i === 0) || i === words.length - 1;
     const stem = inflected && word.length > 4 && word.endsWith('e') ? word.slice(0, -1) : word;
-    const regular = escapeRe(stem) + (inflected ? "[\\w'-]*" : '');
+    // A final -y can change: priority → priorities, to apply → applied. "Application" is another word.
+    const changesY = inflected && /[^aeiou]y$/i.test(word);
+    const regular = changesY
+      ? `${escapeRe(word.slice(0, -1))}(?:y[\\w'-]*|ie[sd]\\b)`
+      : escapeRe(stem) + (inflected ? "[\\w'-]*" : '');
     const alternate = verb && i === 0 ? alternateVerbForms[word.toLowerCase()] : undefined;
     const pattern = alternate ? `(?:${regular}|${alternate})` : regular;
     return i === words.length - 1 ? pattern : pattern + '\\s+';
   }).join('');
+}
+
+/** True when a text uses a vocabulary term, in any form that termPattern() knows. */
+export const usesTerm = (term: string, text: string) => new RegExp(`\\b${termPattern(term)}`, 'i').test(text);
+
+/** A text cut into plain parts and the first use of each vocabulary term. The longest terms go first: "partial index" before "index". */
+export function highlightTerms<T extends { term: string }>(text: string, vocab: readonly T[]): (string | { hit: string; word: T })[] {
+  let parts: (string | { hit: string; word: T })[] = [text];
+  for (const word of [...vocab].sort((a, b) => b.term.length - a.term.length)) {
+    const pattern = new RegExp(`\\b(${termPattern(word.term)})`, 'i');
+    let found = false;
+    parts = parts.flatMap((part) => {
+      if (found || typeof part !== 'string') return [part];
+      const match = pattern.exec(part);
+      if (!match) return [part];
+      found = true;
+      return [part.slice(0, match.index), { hit: match[0], word }, part.slice(match.index + match[0].length)];
+    });
+  }
+  return parts;
 }
 
 /** Picks a sentence to put in order: 6–12 words (12 tiles fit on a phone), preferably with a target term. */

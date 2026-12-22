@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import type { ReadingMaterial } from '../content/types';
 import { reveal } from '../lib/motion';
 import { speak, stopSpeaking } from '../lib/speech';
+import { CodeView } from './CodeView';
 import { Icon, toast } from './ui';
 
 export function ReadingReference({ material, initiallyOpen = false }: { material: ReadingMaterial; initiallyOpen?: boolean }) {
@@ -39,6 +40,7 @@ export function ReadingReference({ material, initiallyOpen = false }: { material
                 <div className="reading">
                   {material.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
                 </div>
+                {material.code && <CodeView sample={material.code} />}
                 <button className="btn sm" type="button" onClick={() => {
                   if (playing) {
                     stopSpeaking();

@@ -1,14 +1,11 @@
 // Week-level plan: theme + grammar focus. Grammar tips are written in very basic
 // English, with English examples.
+import type { GrammarNote } from './types';
 
-export interface WeekInfo {
+export interface WeekInfo extends GrammarNote {
   n: number;
   month: 1 | 2 | 3;
   theme: string;
-  grammar: string;
-  tip: string; // explanation in basic English
-  examples: string[]; // English examples
-  watchOut: string; // typical Spanish-speaker trap
 }
 
 export const WEEKS: WeekInfo[] = [
@@ -132,23 +129,31 @@ export const PLAN: readonly number[] = Array.from({ length: CONTENT_SESSIONS }, 
 export const SESSIONS_PER_WEEK = 6;
 export const TOTAL_SESSIONS = PLAN.length; // 78 plan sessions
 
+// The library is not part of the plan or of a week. Its numbers start far from the plan, and a number never changes:
+// saved results, cards and exercise ids use it. Some numbers have no content.
+/** S101…S199: a full lesson about one topic. */
+export const isTopicLesson = (session: number) => session > 100 && session < 200;
+/** S201…S299: a short text to read and write about. */
+export const isShortText = (session: number) => session > 200 && session < 300;
+export const isLibrary = (session: number) => isTopicLesson(session) || isShortText(session);
+
 export const isExtra = (session: number) => EXTRA_LESSONS.includes(session);
-/** 1-based place of a session in the plan (0 for extra lessons). */
+/** 1-based place of a session in the plan (0 for extra lessons and the library). */
 export const positionOf = (session: number) => PLAN.indexOf(session) + 1;
 export const sessionAt = (position: number) => PLAN[position - 1];
-/** "Session 4" (place in the plan) or "Extra lesson". */
-export const sessionName = (session: number) => (isExtra(session) ? 'Extra lesson' : `Session ${positionOf(session)}`);
 /** The plan session after this one, or undefined after the last one. */
 export const nextInPlan = (session: number) => PLAN.find((n) => n > session);
-export const weekOf = (session: number) => Math.ceil(session / CONTENT_PER_WEEK);
+/** The content week of a session: 1 … 13, or 0 in the library. */
+export const weekOf = (session: number) => (isLibrary(session) ? 0 : Math.ceil(session / CONTENT_PER_WEEK));
 /** Plan sessions of a week, in order (6 per week). */
 export const weekSessions = (week: number) => PLAN.filter((n) => weekOf(n) === week);
 export const firstOfWeek = (week: number) => weekSessions(week)[0];
-/** Day of the session in its plan week: 0 … 5 (extra lessons use their content day). */
+/** Day of the session in its plan week: 0 … 5 (extra lessons use their content day), or -1 in the library. */
 export const dayIndexOf = (session: number) => {
   const day = weekSessions(weekOf(session)).indexOf(session);
-  return day < 0 ? Math.min(SESSIONS_PER_WEEK - 2, (session - 1) % CONTENT_PER_WEEK) : day;
+  return day < 0 ? Math.min(SESSIONS_PER_WEEK - 2, contentDay(session)) : day;
 };
-export const isSaturday = (session: number) => (session - 1) % CONTENT_PER_WEEK === CONTENT_PER_WEEK - 1; // weekly review
-export const isAiDay = (session: number) => (session - 1) % CONTENT_PER_WEEK === CONTENT_PER_WEEK - 2;
+const contentDay = (session: number) => (isLibrary(session) ? -1 : (session - 1) % CONTENT_PER_WEEK);
+export const isSaturday = (session: number) => contentDay(session) === CONTENT_PER_WEEK - 1; // weekly review
+export const isAiDay = (session: number) => contentDay(session) === CONTENT_PER_WEEK - 2;
 export const DAY_NAMES = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'AI', 'Review'];

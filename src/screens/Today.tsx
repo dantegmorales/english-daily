@@ -4,15 +4,17 @@ import { JournalTodayCard } from './Journal';
 import { PhraseOfTheDay } from './Phrases';
 import { useStore, exportBackup, setState } from '../lib/storage';
 import { exportReminder, reminderTimes, reminderSummary } from '../lib/ics';
-import { blocksFor, currentSession, courseDone, startOptions, sessionMinutes, doneToday, sessionDoneToday, doneCount, kindLabel, isSessionDone, partDone, pendingPart, partMinutes, PART_LABEL, PART_HELP, PARTS, type BlockId, type BlockDef, type Part } from '../lib/plan';
+import { blocksFor, currentSession, courseDone, keepsResult, startOptions, sessionMinutes, doneToday, sessionDoneToday, doneCount, kindLabel, isSessionDone, partDone, pendingPart, partMinutes, PART_LABEL, PART_HELP, PARTS, type BlockId, type BlockDef, type Part } from '../lib/plan';
 import { startSession, discardDraft, sessionDraft } from '../lib/session';
-import { go, openQuickBreak } from '../lib/route';
+import { go, openLibrary, openQuickBreak } from '../lib/route';
 import { resumePoint } from '../lib/resume';
 import { deckStats } from '../lib/srs';
-import { SESSIONS, TOTAL_SESSIONS, positionOf, weekSessions, weekOf, WEEKS } from '../content';
+import { SESSIONS, TOTAL_SESSIONS, positionOf, sessionName, topicOf, unitName, weekSessions, weekOf, WEEKS } from '../content';
 import { StreakCard } from '../components/StreakCard';
+import { startPractice } from '../components/startPractice';
+import { moreForToday } from '../lib/library';
 import art from '../assets/practice-notebook.webp';
-import { Icon, useKey, isTyping, onControl, MotionButton, toast } from '../components/ui';
+import { ask, Icon, useKey, isTyping, onControl, MotionButton, toast } from '../components/ui';
 import { motion } from 'motion/react';
 import { fadeUp, stagger } from '../lib/motion';
 
@@ -27,6 +29,33 @@ const greeting = () => {
   const h = new Date().getHours();
   return h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening';
 };
+
+/** Short texts to read and write, for the time that is left when the session of the day is done. */
+function MoreForToday() {
+  const st = useStore((s) => s);
+  const texts = moreForToday(st);
+  if (!texts.length) return null;
+  return (
+    <section className="panel stack" aria-label="More for today">
+      <div>
+        <h2>More for today</h2>
+        <p className="help">Your session is done. If you want more, read a short text, answer 4 questions and write a few sentences.</p>
+      </div>
+      <div className="list">
+        {texts.map((s) => (
+          <div className="list-row" key={s.n}>
+            <div className="grow">
+              <strong>{s.title}</strong>
+              <p className="small muted">{topicOf(s.topic!).name} · {unitName(s.topic!, s.unit!)} · about {sessionMinutes(s.n)} min</p>
+            </div>
+            <button className="btn sm" onClick={() => void startPractice(s.n)}><Icon name="play" /> Start</button>
+          </div>
+        ))}
+      </div>
+      <button className="btn ghost sm" onClick={() => openLibrary()}>See all the topics <Icon name="chevron" /></button>
+    </section>
+  );
+}
 
 export function Today() {
   const st = useStore((s) => s);
@@ -71,12 +100,16 @@ export function Today() {
     if (e.key === 'Enter' && !isTyping(e) && !onControl(e) && !finishedAll && !relaxed) startSession(heroN);
   }, [heroN, relaxed, finishedAll]);
 
+  const counts = practice && keepsResult(st, practice); // not a repeat: the answers are the first ones
+  const discardPractice = async () => {
+    if (practice && (!counts || (await ask(`Discard your answers in “${SESSIONS[practice.n].title}”?`)))) discardDraft(practice);
+  };
   const pendingPractice = practice && (
     <motion.div className="panel tight spread" variants={fadeUp} initial="hidden" animate="show">
-      <span>Practice session {positionOf(practice.n) || 'extra'}, {SESSIONS[practice.n]?.title}.</span>
+      <span>{counts ? 'Open' : 'Practice'}: {sessionName(practice.n)}, {SESSIONS[practice.n].title}.</span>
       <span className="row">
-        <button className="btn sm" onClick={() => startSession(practice.n, true)}>Resume practice · {resumePoint(practice).label}</button>
-        <button className="btn sm ghost" onClick={() => discardDraft(practice)}>Discard practice</button>
+        <button className="btn sm" onClick={() => startSession(practice.n, true)}>Resume · {resumePoint(practice).label}</button>
+        <button className="btn sm ghost" onClick={() => void discardPractice()}>Discard</button>
       </span>
     </motion.div>
   );
@@ -90,6 +123,7 @@ export function Today() {
         </div>
         {pendingPractice}
         <div className="progress-streak"><StreakCard celebrate /></div>
+        <MoreForToday />
         <PedagogyReview />
         <div className="row">
           <button className="btn" onClick={openQuickBreak}>Tengo 3 min</button>
@@ -139,6 +173,7 @@ export function Today() {
             <motion.img className="today-art" src={art} alt="" width={550} height={537} draggable={false} variants={fadeUp} />
           </motion.section>
 
+          {sessionToday && <MoreForToday />}
           <WeeklyGoal key={week} week={week} />
           <section className="course-path" aria-label={`Week ${week} lesson path`}>
             <div className="spread course-path-header">
@@ -216,6 +251,11 @@ export function Today() {
             <button className="today-shortcut" onClick={() => go('breaks')}>
               <span className="shortcut-icon break-icon"><Icon name="cup" size={20} /></span>
               <span className="grow">Practice break<small>3, 5 or 10 min</small></span>
+              <Icon name="chevron" />
+            </button>
+            <button className="today-shortcut" onClick={() => openLibrary()}>
+              <span className="shortcut-icon"><Icon name="library" size={20} /></span>
+              <span className="grow">Library<small>Lessons, short texts and links by topic</small></span>
               <Icon name="chevron" />
             </button>
           </div>

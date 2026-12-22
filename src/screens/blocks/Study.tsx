@@ -4,13 +4,14 @@ import { readingStepIndex, readingSteps } from '../../lib/readingSteps';
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useIsPresent } from 'motion/react';
 import type { SessionContent, VocabItem } from '../../content';
+import { CodeView } from '../../components/CodeView';
 import { ReadingReference } from '../../components/ReadingReference';
 import { AnswerFeedback, Icon, MotionButton, isTyping, onControl, toast, useKey } from '../../components/ui';
 import { slide, fadeIn } from '../../lib/motion';
 import { chime, speak, stopSpeaking } from '../../lib/speech';
 import { vocabToCard } from '../../lib/srs';
 import { setState, useStore } from '../../lib/storage';
-import { seededShuffle, termPattern } from '../../lib/text';
+import { highlightTerms, seededShuffle } from '../../lib/text';
 import { MCItem, PracticeInput, YourAnswer } from './items';
 import { addScore, useScratch, type BlockProps } from './types';
 
@@ -134,21 +135,7 @@ export function Words({ s, n, step, practice, done }: BlockProps) {
 function Highlighted({ text, vocab, selected, onSelect, definitionId }: {
   text: string; vocab: VocabItem[]; selected?: VocabItem; onSelect: (word: VocabItem) => void; definitionId: string;
 }) {
-  const parts = useMemo(() => {
-    let result: (string | { hit: string; word: VocabItem })[] = [text];
-    for (const word of vocab) {
-      const pattern = new RegExp(`\\b(${termPattern(word.term)})`, 'i');
-      let found = false;
-      result = result.flatMap((part) => {
-        if (found || typeof part !== 'string') return [part];
-        const match = pattern.exec(part);
-        if (!match) return [part];
-        found = true;
-        return [part.slice(0, match.index), { hit: match[0], word }, part.slice(match.index + match[0].length)];
-      });
-    }
-    return result;
-  }, [text, vocab]);
+  const parts = useMemo(() => highlightTerms(text, vocab), [text, vocab]);
   return parts.map((part, i) => typeof part === 'string'
     ? <span key={i}>{part}</span>
     : <button className="term" key={i} aria-expanded={selected?.id === part.word.id} aria-controls={definitionId}
@@ -322,6 +309,7 @@ export function Read({ s, step, update, done }: BlockProps) {
           />
         </motion.div>
       </AnimatePresence>
+      {s.code && !rebuilding && !(isRecall && !recalled) && <CodeView sample={s.code} />}
       {!isMainIdea && (
         <div className="reference-list" key={current.id}>
           {s.reference && <ReadingReference material={s.reference} />}

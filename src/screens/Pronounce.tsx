@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useIsPresent } from 'motion/react';
 import { useStore, setState, type PronounceLog } from '../lib/storage';
 import { PRON_WORDS, MINIMAL_PAIRS, SOUND_TIPS, type PronWord, type MinimalPair } from '../content/pronunciation';
 import { SESSIONS, sessionName } from '../content';
-import { partDone } from '../lib/plan';
+import { byStart, partDone } from '../lib/plan';
 import { chime, speak, stopSpeaking } from '../lib/speech';
 import { splitSentences, wordCount, seededShuffle } from '../lib/text';
 import {
@@ -464,7 +464,7 @@ function useMySentences() {
     const seen = new Set<string>();
     Object.values(records)
       .filter((r) => partDone(r, 'desk'))
-      .sort((a, b) => b.n - a.n)
+      .sort((a, b) => byStart(b, a))
       .forEach((r) => {
         const s = SESSIONS[r.n];
         if (!s?.reading.length) return;
