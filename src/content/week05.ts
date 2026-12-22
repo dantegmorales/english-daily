@@ -19,7 +19,7 @@ V: consistent | coherente, uniforme | always the same, following the same rules 
 V: generic | genérico | general, not specific | Unknown errors return a generic message.
 V: to log | registrar (en logs) | to write information about events into a log | Always log unexpected errors.
 V: unless | a menos que | except if | Don't catch errors unless you can handle them.
-ERR: If the order {won't exist|doesn't exist}, the API returns a 404. // After "if", don't use "will"
+ERR: If the order {won't exist|doesn't exist}, the API returns a 404. // A real condition: after "if", use the present, not "will"
 ERR: If you throw a TypeError, Nest {return|returns} a 500 error. // He, she, it: add -s → returns
 ERR: If you {will catch|catch} an error and do nothing, you will hide bugs. // If + present, will in the other part
 ERR: Don't catch the error {if not|unless} you can handle it. // "If not" here → say "unless"
@@ -51,7 +51,7 @@ V: pipe | pipe (en NestJS) | a class that transforms or validates input before t
 V: to reach | llegar a, alcanzar | to arrive at a place | Invalid requests never reach the controller.
 V: mysterious | misterioso | strange and difficult to understand | The frontend got a mysterious 500 error.
 ERR: If the email is invalid, the request {will never reaches|will never reach} the controller. // After will, use the base verb: reach
-ERR: If you {will enable|enable} the pipe globally, you won't forget it. // After "if", use the present: enable
+ERR: If you {will enable|enable} the pipe globally, you won't forget it. // A possible future: after "if", use the present, not "will" → enable
 ERR: I don't {trust in|trust} data that comes from the client. // Say "trust data", not "trust in data"
 ERR: If a property {are|is} not in the DTO, it is removed. // "A property" is one thing → is
 GAP: With forbidNonWhitelisted, if you send an extra field, the request always ___. = fails | fail (zero conditional)
@@ -81,8 +81,8 @@ V: otherwise | de lo contrario, si no | if not | Enable the flag; otherwise, use
 V: risky | arriesgado | dangerous; something could go wrong | Big releases are risky.
 V: to roll back | revertir | to go back to a previous version | We rolled back the deployment in five minutes.
 V: owner | responsable, dueño | the person who is responsible for something | Every flag needs an owner.
-ERR: If the flag {will be|is} enabled, users see the new page. // After "if", use the present: is
-ERR: If we {forgot|forget} to remove the old flags next month, the code will be hard to read. // After "if", use the present: forget
+ERR: If the flag {will be|is} enabled, users see the new page. // A real condition: after "if", use the present, not "will" → is
+ERR: If we {forgot|forget} to remove the old flags next month, the code will be hard to read. // A possible future: after "if", use the present → forget
 ERR: Each flag {add|adds} a new path to the code. // He, she, it: add -s → adds
 ERR: Flags are useful. {Otherwise|However}, they have a cost. // For a contrast, use "however"
 GAP: If the error rate increases, we always ___ the flag off. = turn, switch | the verb you use with "off" for a light or a TV
@@ -112,7 +112,7 @@ V: chance of rain | probabilidad de lluvia | how likely it is that it will rain 
 V: indoor | bajo techo, en interiores | inside a building | Let's make indoor plans.
 V: backup plan | plan de respaldo | a second plan in case the first one fails | We always have a backup plan.
 V: either way | de cualquier forma | in both cases | Either way, we will have fun.
-ERR: If it {will rain|rains} on Saturday, we will go to the gym. // After "if", use the present: rains
+ERR: If it {will rain|rains} on Saturday, we will go to the gym. // A possible future: after "if", use the present, not "will" → rains
 ERR: If the weather is nice on Sunday, she {take|will take} them to the park. // Future result (Sunday) → will + verb
 ERR: I always check the {prognostic|forecast} before I go hiking. // Weather report = forecast
 ERR: Unless there {isn't|is} a storm, they never cancel. // "Unless" already means "if not": unless there is a storm
@@ -143,7 +143,7 @@ V: in-memory | en memoria | stored in RAM, not on disk | Redis is an in-memory d
 V: cache hit | acierto de caché | when the data you need is found in the cache | We have a 90% cache hit rate.
 V: stale | desactualizado, viejo | old and no longer correct | Users saw stale prices for ten minutes.
 V: to measure | medir | to find the size or amount of something | Measure the response time before you optimize.
-ERR: If the app {will find|finds} the data in Redis, it returns it immediately. // After "if", use the present: finds
+ERR: If the app {will find|finds} the data in Redis, it returns it immediately. // A real condition: after "if", use the present, not "will" → finds
 ERR: If the price changes tomorrow, users {see|will see} the old price until the TTL expires. // Future result (tomorrow) → will + verb
 ERR: Redis is very fast {because of|because} it stores data in memory. // Because + sentence. Because of + noun
 ERR: Caching {sound|sounds} easy, but it isn't. // He, she, it: add -s → sounds
@@ -175,7 +175,7 @@ V: confident | seguro, convencido | sure that something is true or correct | The
 V: grounding | anclaje (en fuentes) | giving a model reliable sources so it answers from them, not from memory | Grounding with our docs reduced wrong answers.
 V: to verify | verificar, comprobar | to check that something is true or correct | Always verify the links that the model gives you.
 V: guardrail | barrera de seguridad, salvaguarda | a rule or check that stops an AI product from doing something wrong or unsafe | We added a guardrail that blocks answers without a source.
-ERR: If the model {will invent|invents} a package, the risk is bigger. // After "if", don't use "will"
+ERR: If the model {will invent|invents} a package, the risk is bigger. // A real condition: after "if", use the present, not "will"
 ERR: If you give it the docs, the answer {is being|will be} more accurate. // If + present, then will + verb
 ERR: {Unless you don't verify|Unless you verify} it, you cannot trust the answer. // "Unless" already means "if not": unless you verify it
 ERR: If the model {don't|doesn't} know the answer, it sometimes makes one up. // He, she, it: use doesn't

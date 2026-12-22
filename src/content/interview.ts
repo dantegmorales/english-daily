@@ -183,7 +183,7 @@ export const QUESTIONS: InterviewQuestion[] = [
     q: 'How do you communicate with a team that works in different time zones?',
     focus: 'Async and remote communication in English.',
     tip: 'Give concrete habits: complete async messages, written updates, clear PR descriptions, overlapping hours for calls.',
-    followUp: 'Tell me about a misunderstanding in a remote team and how you solved it.',
+    followUp: 'Tell me about a misunderstanding on a remote team and how you solved it.',
     tags: ['communication', 'teamwork'],
   },
   {
@@ -345,7 +345,7 @@ export const QUESTIONS: InterviewQuestion[] = [
   },
   {
     id: 'db-5', category: 'database',
-    q: 'How do you handle database migrations in a team?',
+    q: 'How do you handle database migrations on a team?',
     focus: 'Safe schema changes in production.',
     tip: 'Versioned migrations in the repository, never edit applied ones, small changes, and multi-step changes for renames on big tables.',
   },
@@ -366,7 +366,7 @@ export const QUESTIONS: InterviewQuestion[] = [
   },
   {
     id: 'sys-2', category: 'system',
-    q: 'How would you design a notifications system that sends emails and push messages?',
+    q: 'How would you design a notification system that sends emails and push messages?',
     focus: 'Queues, retries and external providers.',
     tip: 'Use a queue, separate workers per channel, retries with backoff, user preferences, and idempotency to avoid duplicates.',
     followUp: 'What happens if the email provider is down for an hour?',

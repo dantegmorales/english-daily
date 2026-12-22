@@ -10,7 +10,7 @@ During planning, the team discusses each story and estimates it. Many teams use 
 Then the team looks at its velocity, the number of points it usually completes in a sprint, and commits to a realistic amount of work. If the team usually completes 30 points, it is not going to promise 50.
 
 At the end of the meeting, everyone knows the sprint goal. For example: "This sprint we are going to release saved cards to 10% of users." Two weeks later, in the sprint review, the team will show what it has built.
-Q: Why do many teams use story points instead of hours? | Because points measure time better than hours | *Because points measure complexity, not time | Because points show who works faster in the team
+Q: Why do many teams use story points instead of hours? | Because points measure time better than hours | *Because points measure complexity, not time | Because points show who works faster on the team
 Q: What happens in planning poker if the estimates are very different? | The team calculates the average of all the numbers | *The people with the highest and lowest numbers explain why | The product owner chooses the number that the team uses
 OPEN: What is velocity, and how does the team use it in planning? => Velocity is the number of points the team usually completes in a sprint. The team uses it to commit to a realistic amount of work, so they don't promise more than they can deliver.
 V: sprint | sprint (iteración) | a short, fixed period of work, usually two weeks | This sprint we are going to finish the checkout.

@@ -11,7 +11,7 @@ import {
 import type { MCQuestion, SessionContent } from '../src/content';
 import { LINKS, linksOf, type LinkKind } from '../src/content/links';
 import { mixedSituations } from '../src/content/mixedPractice';
-import { highlightTerms, hintGivesAnswer, splitSentences, usesTerm, wordCount } from '../src/lib/text';
+import { highlightTerms, hintGivesAnswer, optionOrder, splitSentences, usesTerm, wordCount } from '../src/lib/text';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '../src/content');
 const files = readdirSync(dir).filter((f) => /^week\d+\.ts$/.test(f)).sort();
@@ -53,6 +53,16 @@ function checkPlacement(s: SessionContent) {
   if (mc.filter((q) => q.prompt.startsWith('(Text)')).length !== 5) p('expected 5 questions about the text');
   if (!s.reading.length || !s.write?.model || !s.mock?.questions.length) p('missing reading, writing model or interview questions');
   for (const q of mc) checkOptions(q, p);
+  // On the page each question has its own order of options (optionOrder). In a test, the place of the right one must not help.
+  const sure = mc.filter((q) => q.options[q.answer] !== undefined);
+  const places = sure.map((q) => optionOrder(q.options.length, q.id).indexOf(q.answer));
+  const whatToDo = 'move the right option in the file in some of these questions, or change ORDER_SEED in src/lib/text.ts';
+  for (let place = 0; place < 4; place++) {
+    const times = places.filter((x) => x === place).length;
+    const expected = sure.reduce((sum, q) => sum + (place < q.options.length ? 1 / q.options.length : 0), 0);
+    if (times > expected + 2.5) p(`on the page, the right option is in place ${place + 1} in ${times} of ${places.length} questions: ${whatToDo}`);
+  }
+  if (places.some((place, i) => i >= 3 && places.slice(i - 3, i).every((x) => x === place))) p(`on the page, the right option is in the same place four times in a row: ${whatToDo}`);
 }
 
 /** Each word of a session shows its meaning in the reading, and the model text uses two of them or more. */

@@ -336,13 +336,20 @@ function hash(text: string): number {
 }
 
 /**
+ * With this number, the right option of the two tests of 24 questions (S1 and S91) shows in every place about as
+ * often, and never more than two times in a row. "pnpm validate" checks it. Any other number works too: a saved
+ * answer does not depend on it.
+ */
+const ORDER_SEED = 206;
+
+/**
  * The order of the options of a question on the page: the places of the options of the file, shuffled. It is the same
  * after a reload, like seededShuffle. But seededShuffle gives one order to ids that differ only at the end
  * (s1-q20, s1-q21), so in a test of 24 questions the right option was in the same place too often.
  * Here each id gets an order of its own. A saved answer is the place of the option in the file, so it stays right.
  */
 export function optionOrder(count: number, id: string): number[] {
-  let seed = hash(id);
+  let seed = hash(id) ^ ORDER_SEED;
   const rand = () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);

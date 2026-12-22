@@ -186,7 +186,7 @@ GAP: You ___ never paste passwords into a prompt. = should, must | modal verb fo
 GAP: If your code parses the answer, you need ___ for JSON. = to ask | ask
 GAP: ___ the model a role, for example: "You are a senior React reviewer." = Give, Assign | imperative: the opposite of "take"
 SPEAK: roleplay | Diego, a junior developer on your team who says "AI gives me bad answers" | a fullstack developer who uses AI tools every day | Diego shows you his prompt: "make login". He is frustrated because the code from the AI does not work with your project. Give him practical advice to write better prompts. | Give at least four pieces of advice with imperatives and modals (be specific, you should…, you need to…, don't…), and help Diego rewrite his prompt.
-WRITE: Write a system prompt (3–5 sentences) for an assistant that reviews pull requests in your team. => You are a senior reviewer for a React and NestJS project. Read the diff and point out bugs, security problems and unclear names. Output format: short bullet points, most important first. Constraints: use at most 100 words, and do not rewrite the code. If something is fine, you don't need to mention it.
+WRITE: Write a system prompt (3–5 sentences) for an assistant that reviews pull requests for your team. => You are a senior reviewer for a React and NestJS project. Read the diff and point out bugs, security problems and unclear names. Output format: short bullet points, most important first. Constraints: use at most 100 words, and do not rewrite the code. If something is fine, you don't need to mention it.
 
 ## S14 | Review & mock: Strengths and weaknesses | review
 TALK: Explain how to set up a project you know: tools, steps and rules (use imperatives and should/must).
