@@ -1,10 +1,11 @@
 import { useMemo, useRef, useState, useEffect, useId, type ReactNode } from 'react';
 import { motion, AnimatePresence, useIsPresent, useReducedMotion, type Variants } from 'motion/react';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial } from '../../content';
-import { seededShuffle, isFormSlip, closeAnswer, hintGivesAnswer, type Match } from '../../lib/text';
+import { seededShuffle, isFormSlip, closeAnswer, hintGivesAnswer, shownAnswers, wrongNegativeOrder, type Match } from '../../lib/text';
 import { gapWords, matchGap } from '../../lib/lexicon';
 import { chime } from '../../lib/speech';
 import { AnswerFeedback, isTyping, matchTone, useKey } from '../../components/ui';
+import { Marked } from '../../components/GrammarNote';
 import { ReadingReference } from '../../components/ReadingReference';
 import { WordTiles } from '../../components/WordTiles';
 import { sentenceWords } from '../../lib/chunks';
@@ -190,7 +191,7 @@ export function ErrorView({ e, picked, onPick }: { e: ErrorItem; picked?: { idx:
               <s>{e.wrong}</s> <Sweep instant={answeredOnMount}>{e.right}</Sweep>
               {e.after}
             </p>
-            {e.why && <span className="why">{e.why}</span>}
+            {e.why && <span className="why"><Marked text={e.why} /></span>}
           </AnswerFeedback>
         )}
       </Reveal>
@@ -219,6 +220,8 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
   const showHint = !!g.hint && (!!result || (hinted && !hintHidden));
   // The saved result is only the value and the match, so the wrong form is found again from the value.
   const formSlip = result?.match === 'wrong' && isFormSlip(result.value, g.answers, gapWords(g));
+  // "Did not you call?": the words are right, but "not" cannot go before the subject.
+  const notFirst = result?.match === 'wrong' && wrongNegativeOrder(result.value, gapWords(g));
   return (
     <div className="q">
       <p className="q-prompt">
@@ -255,7 +258,7 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
           <AnswerFeedback tone={matchTone[result.match]} instant={answeredOnMount} announce={false}>
             {result.match === 'exact' && 'Correct.'}
             {result.match === 'close' && `Almost. Watch the spelling: ${closeAnswer(result.value, g.answers, gapWords(g)) ?? g.answers[0]}`}
-            {result.match === 'wrong' && `${formSlip ? 'Check the form of the word. ' : ''}The answer is: ${g.answers.join(' / ')}`}
+            {result.match === 'wrong' && `${notFirst ? 'In a question, use the short form (n’t) before the subject, or put “not” after it. ' : formSlip ? 'Check the form of the word. ' : ''}The answer is: ${shownAnswers(result.value, g.answers, gapWords(g))}`}
           </AnswerFeedback>
         )}
       </Reveal>
@@ -264,8 +267,9 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
 }
 
 /* ---------- Word order (silent) ---------- */
-export function WordOrderView({ sentence, result, onCheck, saved }: {
+export function WordOrderView({ sentence, es, result, onCheck, saved }: {
   sentence: string;
+  es?: string; // what it means, in the lessons where the sentence is not from the reading
   result?: { value: string; accuracy: number };
   onCheck: (value: string, accuracy: number) => void;
   /** The session draft or the break keeps these. The score is the first full try; later tries only finish the sentence. */
@@ -273,11 +277,13 @@ export function WordOrderView({ sentence, result, onCheck, saved }: {
 }) {
   const { order, setOrder, firstTry, setFirstTry } = saved;
   const words = useMemo(() => sentenceWords(sentence), [sentence]);
+  const prompt = es ? 'Say it in English: tap the words in the correct order.' : 'Word order: tap the words in the correct order.';
   if (result) {
     const percent = Math.round(result.accuracy * 100);
     return (
       <div className="q">
-        <p className="q-prompt">Word order: tap the words in the correct order.</p>
+        <p className="q-prompt">{prompt}</p>
+        {es && <p className="order-meaning" lang="es">{es}</p>}
         <div className="word-answer tile-line">{result.value}</div>
         <AnswerFeedback tone={result.accuracy === 1 ? 'correct' : 'close'} announce={false}>
           {result.accuracy === 1 ? 'Correct order.' : `Correct order now. First try: ${percent}% of the words in order.`}
@@ -287,8 +293,9 @@ export function WordOrderView({ sentence, result, onCheck, saved }: {
   }
   return (
     <div className="q">
-      <p className="q-prompt">Word order: tap the words in the correct order.</p>
-      <p className="help">The sentence is from a reading you did. Tap “Check order” when it is complete.</p>
+      <p className="q-prompt">{prompt}</p>
+      {es && <p className="order-meaning" lang="es">{es}</p>}
+      <p className="help">{es ? '' : 'The sentence is from a reading you did. '}Tap “Check order” when it is complete.</p>
       <WordTiles words={words} seed={sentence} order={order} onChange={setOrder}
         onWrong={(attempt) => { if (firstTry === null) setFirstTry(orderAccuracy(words, attempt)); }}
         onSolved={(answer) => onCheck(answer, firstTry ?? 1)} />

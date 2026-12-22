@@ -17,6 +17,7 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
     case 'read': {
       const steps = readingSteps(lesson);
       const item = steps[readingStepIndex(steps, scratch[`${step}:readingStage`], index('readingPosition'))];
+      if (item.kind === 'read' && lesson.marked) return { label: 'Reading · the text', cue: isNew ? block.help : 'Read the text at your own speed.' };
       if (item.kind === 'read') return { label: `Reading · paragraph ${item.part} of ${lesson.reading.length}`, cue: 'Read this paragraph at your own speed.' };
       if (item.kind === 'recall') return { label: 'Reading · recall', cue: 'Remember one idea from the text. Compare it with the example.' };
       if (item.kind === 'main-idea') return { label: 'Reading · main idea', cue: 'Write the main idea again. Compare it with the reading.' };

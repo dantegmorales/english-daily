@@ -14,7 +14,7 @@ export type BreakItem =
   | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial }
   | { kind: 'err'; e: ErrorItem }
   | { kind: 'gap'; g: GapItem }
-  | { kind: 'order'; sentence: string; n: number } // n: the session the sentence comes from
+  | { kind: 'order'; sentence: string; es?: string; n: number } // n: the session the sentence comes from
   | { kind: 'say'; v: VocabItem };
 
 // You can do a break at work without headphones. While the Breaks screen is open and the quiet
@@ -56,6 +56,7 @@ const readingOf = (s: SessionContent): ReadingMaterial => ({ title: s.title, par
 
 const orderItem = (n: number): BreakItem => {
   const s = SESSIONS[n];
+  if (s.orders) return { kind: 'order', n, sentence: s.orders[0].sentence, es: s.orders[0].es };
   return { kind: 'order', n, sentence: pickWordOrder(s.reading, s.vocab.map((v) => v.term)) };
 };
 

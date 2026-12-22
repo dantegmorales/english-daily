@@ -1,4 +1,4 @@
-import { SESSIONS, weekOf, dayIndexOf, PLAN, FINAL_SESSION, isExtra, positionOf, topicOf, unitName } from '../content';
+import { SESSIONS, weekOf, dayIndexOf, PLAN, FINAL_SESSION, isExtra, isGrammarLesson, isLibrary, positionOf, topicOf, unitName } from '../content';
 import type { SessionContent } from '../content';
 import type { ActiveSession, AppState, SessionRecord } from './storage';
 import { today } from './storage';
@@ -49,8 +49,13 @@ export const PART_HELP: Record<Part, string> = {
 
 const make = (list: [BlockId, number][]): BlockDef[] => list.map(([id, minutes]) => ({ ...B[id], part: partOf(id), minutes }));
 
+/** In the library, the grammar is not the one of a week, and a grammar lesson has no words to tap. */
+const LIBRARY_HELP: Partial<Record<BlockId, string>> = { focus: 'The grammar of this lesson: word order, errors and gaps' };
+const GRAMMAR_HELP: Partial<Record<BlockId, string>> = { ...LIBRARY_HELP, read: 'Read the text first. The words in color show the grammar of this lesson.' };
+
 export function blocksFor(n: number): BlockDef[] {
-  return make(blockLayout(n));
+  const help = isGrammarLesson(n) ? GRAMMAR_HELP : isLibrary(n) ? LIBRARY_HELP : {};
+  return make(blockLayout(n)).map((block) => ({ ...block, help: help[block.id] ?? block.help }));
 }
 
 export const sessionMinutes = (n: number) => blocksFor(n).reduce((sum, block) => sum + block.minutes, 0);
@@ -230,7 +235,8 @@ const DAY_FULL = ['day 1', 'day 2', 'day 3', 'day 4', 'AI day', 'review day'];
 
 export function sessionLabel(n: number) {
   const { topic, unit } = SESSIONS[n] ?? {};
-  if (topic && unit) return `${topicOf(topic).name}, ${unitName(topic, unit).toLowerCase()}`;
+  // Only the first letter changes: "Basic (A1–A2)" keeps its levels in capitals.
+  if (topic && unit) return `${topicOf(topic).name}, ${unitName(topic, unit).replace(/^./, (letter) => letter.toLowerCase())}`;
   return `Week ${weekOf(n)}, ${isExtra(n) ? 'extra lesson' : DAY_FULL[dayIndexOf(n)]}`;
 }
 

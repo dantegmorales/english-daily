@@ -22,7 +22,7 @@
   place-items: center;
   border-radius: var(--shape-medium);
   background: var(--lamp-soft);
-  color: var(--lamp);
+  color: var(--lamp-text);
 }
 
 .mixed-situation-context {
@@ -36,7 +36,7 @@
 }
 
 .mixed-situation .opt:enabled:hover {
-  border-color: var(--lamp);
+  border-color: var(--lamp-text);
 }
 
 .mixed-situation .opt:enabled:active {

@@ -8,6 +8,7 @@ const CONTRACTIONS: [RegExp, string][] = [
   [/n't\b/g, ' not'],
   [/'m\b/g, ' am'],
   [/'re\b/g, ' are'],
+  [/'s(?= been\b)/g, ' has'], // it's been = it has been
   [/'s\b/g, ' is'],
   [/'ve\b/g, ' have'],
   [/'ll\b/g, ' will'],
@@ -17,15 +18,20 @@ const CONTRACTIONS: [RegExp, string][] = [
 export function norm(s: string): string {
   let t = s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"');
   for (const [re, rep] of CONTRACTIONS) t = t.replace(re, rep);
-  return t.replace(/\s+/g, ' ').replace(/^[\s.,!?;:"]+|[\s.,!?;:"]+$/g, '').trim();
+  return t.replace(/\s+/g, ' ').replace(/^[\s.,!?;:"…]+|[\s.,!?;:"…]+$/g, '').trim();
 }
+
+/** A word that can follow "has" or "had": finished, been, already. */
+const AFTER_HAVE = /^\s*(?:\w+ed|been|done|gone|seen|written|taken|made|found|sent|told|got|gotten|read|put|run|built|left|met|lost|kept|begun|broken|chosen|come|become|given|known|shown|spoken|thought|bought|brought|taught|felt|forgotten|understood|won|held|paid|spent|heard|sold|led|grown|risen|fallen|set|cut|already|just|never|ever|always|also|not|still)\b/i;
 
 /**
  * What a typed answer can mean. norm() reads "'s" as "is" and "'d" as "would", but they are also the short forms
- * of "has" and "had": 's finished = has finished, 'd left = had left.
+ * of "has" and "had": 's finished = has finished, 'd left = had left. This is true before another verb: in the answer,
+ * or in the sentence after the gap. "Every function 's its own scope" is not "has".
  */
-function readings(input: string): string[] {
-  const other = norm(input.replace(/['’‘`´]s\b/gi, ' has').replace(/['’‘`´]d\b/gi, ' had'));
+function readings(input: string, after = ''): string[] {
+  const other = norm(input.replace(/['’‘`´]([sd])\b(?=(.*)$)/gis, (all, letter: string, rest: string) =>
+    (/\S/.test(rest) || AFTER_HAVE.test(after) ? (letter.toLowerCase() === 's' ? ' has' : ' had') : all)));
   return [...new Set([norm(input), other])];
 }
 
@@ -52,6 +58,8 @@ export type Match = 'exact' | 'close' | 'wrong';
 export interface MatchOptions {
   hint?: string;
   isWord?: (word: string) => boolean;
+  before?: string; // the sentence before the gap
+  after?: string; // the sentence after the gap
 }
 
 /** A word is letters with optional inner apostrophes. */
@@ -112,6 +120,43 @@ function otherWord(typed: string, answer: string, { hint = '', isWord }: MatchOp
   return hinted.includes(typedWord) ? 'form' : 'word';
 }
 
+const plain = (text = '') => text.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ');
+const NEGATIVE_FIRST = /\b(do|does|did|have|has|had|will|would|can|could|should|must|is|are|was|were) not (?:i|you|he|she|it|we|they)\b/g;
+
+/**
+ * "Did not you call?" and "Why do not we go?" have the wrong order: people say "Didn't you call?", and the full form
+ * is "Did you not call?". norm() reads "didn't" and "did not" as the same words, so this check comes before it.
+ * After "be" the same words can be right ("The problem is not it"), so there the question must start with them.
+ */
+export function wrongNegativeOrder(input: string, opts?: MatchOptions): boolean {
+  const typed = plain(input).trim();
+  const before = plain(opts?.before).trimEnd();
+  const start = before ? before.length + 1 : 0;
+  const whole = `${before ? `${before} ` : ''}${typed} ${plain(opts?.after).trimStart()}`;
+  for (const found of whole.matchAll(NEGATIVE_FIRST)) {
+    const not = found.index + found[1].length + 1;
+    if (not < start || not >= start + typed.length) continue; // the learner did not type this "not"
+    const lead = whole.slice(0, found.index).trimEnd();
+    if (/^(?:is|are|was|were)$/.test(found[1]) && lead && !/(?:[,.?!;:]|\b(?:why|what|where|when|who|how|which|whose))$/.test(lead)) continue;
+    return true;
+  }
+  return false;
+}
+
+/** "dont" for "don't" and "im" for "I'm": only the apostrophe is missing. Short forms that are also other words (its, were, well, ill, id) stay as they are. */
+const withApostrophe = (input: string) => plain(input)
+  .replace(/\b(do|does|did|is|are|was|were|have|has|had|wo|would|ca|could|should|must)nt\b/g, "$1n't")
+  .replace(/\bim\b/g, "i'm")
+  .replace(/\b(i|you|we|they)ve\b/g, "$1've")
+  .replace(/\b(you|they)(re|ll)\b/g, "$1'$2")
+  .replace(/\b(that|what|there|here|who)s\b/g, "$1's");
+
+/** True when the answer is right, but for an apostrophe that is missing. */
+const lacksApostrophe = (input: string, answer: string, opts?: MatchOptions) => {
+  const fixed = withApostrophe(input);
+  return fixed !== plain(input) && readings(fixed, opts?.after).includes(norm(answer));
+};
+
 /** One edit away from an accepted answer that is long enough to allow a typo. */
 const isNear = (typed: string, answer: string) => answer.length > 4 && levenshtein(typed, answer) <= 1;
 
@@ -123,34 +168,52 @@ const isNear = (typed: string, answer: string) => answer.length > 4 && levenshte
  */
 export function matchAnswer(input: string, accepted: string[], opts?: MatchOptions): Match {
   if (!norm(input)) return 'wrong';
-  const typed = readings(input);
+  if (wrongNegativeOrder(input, opts) && !accepted.some((answer) => plain(answer).trim() === plain(input).trim())) return 'wrong';
+  const typed = readings(input, opts?.after);
   let best: Match = 'wrong';
   for (const acc of accepted) {
     const b = norm(acc);
     if (typed.includes(b)) return 'exact';
-    if (typed.some((a) => isNear(a, b) && !(opts && otherWord(a, b, opts)))) best = 'close';
+    if (typed.some((a) => isNear(a, b) && !(opts && otherWord(a, b, opts))) || lacksApostrophe(input, acc, opts)) best = 'close';
   }
   return best;
 }
 
 /** True when a wrong answer is another form of an accepted answer: explain for explains, write for wrote. */
 export function isFormSlip(input: string, accepted: string[], opts: MatchOptions): boolean {
-  if (matchAnswer(input, accepted, opts) !== 'wrong') return false;
-  return readings(input).some((a) => accepted.map(norm).some((b) => isNear(a, b) && otherWord(a, b, opts) === 'form'));
+  if (matchAnswer(input, accepted, opts) !== 'wrong' || wrongNegativeOrder(input, opts)) return false;
+  return readings(input, opts.after).some((a) => accepted.map(norm).some((b) => isNear(a, b) && otherWord(a, b, opts) === 'form'));
+}
+
+/**
+ * The answers that the feedback of a wrong gap shows. A gap can accept many answers, and a long list is hard to read:
+ * the first three are the most usual ones. The answer that the learner almost wrote comes first.
+ */
+export function shownAnswers(input: string, accepted: string[], opts: MatchOptions): string {
+  const almost = accepted.find((answer) => isFormSlip(input, [answer], opts));
+  const list = almost ? [almost, ...accepted.filter((answer) => answer !== almost)] : accepted;
+  return list.length <= 3 ? list.join(' / ') : `${list.slice(0, 3).join(' / ')}. Other answers are right too.`;
 }
 
 /** The accepted answer that a "close" answer almost spells, to show the right one of several. */
 export function closeAnswer(input: string, accepted: string[], opts?: MatchOptions): string | undefined {
-  return accepted.find((acc) => readings(input).some((a) => isNear(a, norm(acc)) && !(opts && otherWord(a, norm(acc), opts))));
+  return accepted.find((acc) => lacksApostrophe(input, acc, opts))
+    ?? accepted.find((acc) => readings(input, opts?.after).some((a) => isNear(a, norm(acc)) && !(opts && otherWord(a, norm(acc), opts))));
 }
 
+const OBJECTS = ['me', 'you', 'him', 'her', 'it', 'us', 'them'];
+const OWNERS = ['my', 'your', 'his', 'her', 'its', 'our', 'their'];
+
 /**
- * The ways to type a term of the deck. "to keep (someone) posted" is also "keep someone posted" and "keep posted",
- * and "large language model (LLM)" is also "LLM".
+ * The ways to type a term of the deck. "to keep (someone) posted" is also "keep someone posted", "keep me posted" and
+ * "keep posted", and "large language model (LLM)" is also "LLM".
  */
 export function termAnswers(term: string): string[] {
-  const short = /^(?!to )[^()]+\(([^()]+)\)$/.exec(term)?.[1];
-  const forms = [term, term.replace(/[()]/g, ''), term.replace(/\s*\([^()]*\)/g, ''), ...(short ? [short] : [])];
+  const short = shortName(term);
+  // A person or a thing of the term can be a pronoun in the answer: walk (someone) through → walk me through.
+  const slot = /\((someone|something|someone's|her)\)/.exec(term);
+  const filled = slot ? (/^some\w+$/.test(slot[1]) ? OBJECTS : OWNERS).map((word) => term.replace(slot[0], word)) : [];
+  const forms = [term, term.replace(/[()]/g, ''), term.replace(/\s*\([^()]*\)/g, ''), ...(short ? [short] : []), ...filled];
   return [...new Set(forms.flatMap((form) => [form, form.replace(/^to /, '')]))];
 }
 
@@ -223,7 +286,21 @@ export function seededShuffle<T>(arr: T[], seedStr: string): T[] {
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const alternateVerbForms: Record<string, string> = { catch: 'caught', face: 'facing', lead: 'led', run: 'ran' };
+/** The forms of a verb that do not start with its base: "stood out" uses "to stand out". "Facing" is here because "face" is short. */
+const alternateVerbForms: Record<string, string> = {
+  be: 'am|is|are|was|were', bear: 'bore|borne', begin: 'began|begun', bend: 'bent', bind: 'bound', bite: 'bit|bitten', blow: 'blew', break: 'broke|broken', bring: 'brought',
+  build: 'built', buy: 'bought', catch: 'caught', choose: 'chose|chosen', come: 'came', deal: 'dealt', dig: 'dug', do: 'did', draw: 'drew', drink: 'drank|drunk', drive: 'drove',
+  eat: 'ate', face: 'facing', fall: 'fell', feed: 'fed', feel: 'felt', fight: 'fought', find: 'found', fly: 'flew|flown', forget: 'forgot|forgotten', freeze: 'froze|frozen',
+  get: 'got|gotten', give: 'gave', go: 'went', grow: 'grew', hang: 'hung', have: 'had|has', hear: 'heard', hide: 'hid|hidden', hold: 'held', keep: 'kept', know: 'knew', lay: 'laid',
+  lead: 'led', leave: 'left', lend: 'lent', lose: 'lost', make: 'made', mean: 'meant', meet: 'met', pay: 'paid', rebuild: 'rebuilt', rewrite: 'rewrote|rewritten', ride: 'rode|ridden',
+  ring: 'rang|rung', rise: 'rose|risen', run: 'ran', say: 'said', see: 'saw', seek: 'sought', sell: 'sold', send: 'sent', shake: 'shook', shrink: 'shrank|shrunk', sing: 'sang|sung',
+  sink: 'sank|sunk', sit: 'sat', sleep: 'slept', speak: 'spoke|spoken', spend: 'spent', stand: 'stood', steal: 'stole|stolen', stick: 'stuck', strike: 'struck', swim: 'swam|swum',
+  take: 'took', teach: 'taught', tear: 'tore|torn', tell: 'told', think: 'thought', throw: 'threw', understand: 'understood', undo: 'undid|undone', wake: 'woke|woken',
+  wear: 'wore|worn', win: 'won', write: 'wrote|written',
+};
+/** After these words, the object of a phrasal verb can stand before them: throw it away, call you back. */
+const PARTICLE = /^(?:away|back|out|up|down|off|over|on|in|through|apart|aside)$/i;
+const OBJECT = "(?:[\\w’'-]+\\s+){0,3}";
 
 /** Builds a forgiving regex for a vocab term so inflected forms match (rotate → rotated). */
 export function termPattern(term: string): string {
@@ -231,22 +308,34 @@ export function termPattern(term: string): string {
   const words = term.replace(/^to /i, '').replace(/…|\.\.\./g, '').match(/\([^)]*\)|\S+/g) ?? [];
   if (words.at(-1)?.startsWith('(')) words.pop();
   return words.map((word, i) => {
-    if (word.startsWith('(')) return "(?:[\\w’'-]+\\s+){0,3}";
+    if (word.startsWith('(')) return OBJECT;
+    // "To do your homework" is also "I did my homework".
+    if (i > 0 && /^(?:your|one['’]s)$/i.test(word)) return "(?:your|my|his|her|its|our|their|one['’]s)\\s+";
     const inflected = (verb && i === 0) || i === words.length - 1;
     const stem = inflected && word.length > 4 && word.endsWith('e') ? word.slice(0, -1) : word;
     // A final -y can change: priority → priorities, to apply → applied. "Application" is another word.
     const changesY = inflected && /[^aeiou]y$/i.test(word);
+    // "On-call" is also "on call".
+    const letters = (text: string) => escapeRe(text).replace(/-/g, '[-\\s]?');
     const regular = changesY
-      ? `${escapeRe(word.slice(0, -1))}(?:y[\\w'-]*|ie[sd]\\b)`
-      : escapeRe(stem) + (inflected ? "[\\w'-]*" : '');
+      ? `${letters(word.slice(0, -1))}(?:y[\\w'-]*|ie[sd]\\b)`
+      : letters(stem) + (inflected ? "[\\w'-]*" : '');
     const alternate = verb && i === 0 ? alternateVerbForms[word.toLowerCase()] : undefined;
-    const pattern = alternate ? `(?:${regular}|${alternate})` : regular;
-    return i === words.length - 1 ? pattern : pattern + '\\s+';
+    const pattern = alternate ? `(?:${regular}|(?:${alternate})\\b)` : regular;
+    if (i === words.length - 1) return pattern;
+    return `${pattern}\\s+${verb && i === 0 && PARTICLE.test(words[1]) ? OBJECT : ''}`;
   }).join('');
 }
 
-/** True when a text uses a vocabulary term, in any form that termPattern() knows. */
-export const usesTerm = (term: string, text: string) => new RegExp(`\\b${termPattern(term)}`, 'i').test(text);
+/** The short name at the end of a term: "large language model (LLM)" → LLM. A verb has an object there, not a name. */
+const shortName = (term: string) => /^(?!to )[^()]+\(([^()]+)\)$/.exec(term)?.[1];
+
+/** True when a text uses a vocabulary term, in any form that termPattern() knows, or with its short name. */
+export function usesTerm(term: string, text: string): boolean {
+  if (new RegExp(`\\b${termPattern(term)}`, 'i').test(text)) return true;
+  const short = shortName(term);
+  return !!short && new RegExp(`(?<![\\w-])${escapeRe(short)}(?:s|['’]s)?(?![\\w-])`, 'i').test(text);
+}
 
 /** A text cut into plain parts and the first use of each vocabulary term. The longest terms go first: "partial index" before "index". */
 export function highlightTerms<T extends { term: string }>(text: string, vocab: readonly T[]): (string | { hit: string; word: T })[] {

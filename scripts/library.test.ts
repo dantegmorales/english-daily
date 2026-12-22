@@ -17,6 +17,9 @@ const { SESSIONS, TOPICS, WEEKS, PLAN, EXTRA_LESSONS, grammarOf, sessionName, to
 const { blocksFor, hasTwoParts, isSessionDone, keepsResult, nextSession, doneCount, sessionDoneToday, sessionLabel, sessionMinutes } = await import('../src/lib/plan');
 const { doneInTopic, moreForToday, nextInTopic } = await import('../src/lib/library');
 const { createDraft, finishRecord } = await import('../src/lib/session');
+const { readingSteps, readingStepIndex } = await import('../src/lib/readingSteps');
+const { resumePoint } = await import('../src/lib/resume');
+const { buildBreak, itemKey, itemFromKey } = await import('../src/lib/breaks');
 
 const now = new Date().toISOString();
 const finished = (n: number, extra: Partial<SessionRecord> = {}): SessionRecord => ({ n, startedAt: now, finishedAt: now, seconds: 60, score: {}, wrong: [], ...extra });
@@ -118,4 +121,104 @@ test('after the session of the day, the app offers short texts of different topi
   const next = moreForToday(state(first[0].n));
   assert.ok(!next.some((s) => s.n === first[0].n));
   assert.deepEqual(moreForToday(state(...topics.flatMap((id) => topicTexts(id).map((s) => s.n)))), []);
+});
+
+test('the parser reads a grammar lesson: its Spanish name, the marked text, the table, the pairs, the sentences to order and the key words', () => {
+  const [s, plain] = parseContent(String.raw`
+## S306 | Past simple and used to | library | grammar/basic | pasado simple y hábitos del pasado
+READ:
+Lucía *worked* at a bank. She *used to take* two buses.
+
+Now she works from home.
+Q: What is true? | *She worked at a bank | She works at a bank
+TIP: Use *used to* for a habit of the past.
+TABLE: Form | Past simple | Used to
+ROW: + | I *worked* there. | I *used to work* there.
+ROW: − | I *did not work* there. | I *did not use to work* there.
+EXAMPLE: I *used to work* at a bank.
+PAIR: Antes tomaba dos camiones. | I *used to take* two buses.
+WATCH: "I use to work there" ✗ → "I *used to* work there" ✓
+ORDER: We used to print every report. | Antes imprimíamos todos los reportes.
+ORDER: Did you use to work with Marco? | ¿Antes trabajabas con Marco?
+KEYS: used to; did not use to ; ago
+## S101 | A lesson | library | javascript/basic
+READ:
+A text with one *star*.
+`);
+  assert.equal(s.es, 'pasado simple y hábitos del pasado');
+  assert.deepEqual([s.topic, s.unit], ['grammar', 'basic']);
+  assert.deepEqual(s.marked, ['Lucía *worked* at a bank. She *used to take* two buses.', 'Now she works from home.']);
+  assert.deepEqual(s.reading, ['Lucía worked at a bank. She used to take two buses.', 'Now she works from home.'], 'the plain text has no asterisks');
+  assert.equal(s.grammar?.grammar, 'Past simple and used to', 'the title of the lesson names its grammar');
+  assert.deepEqual(s.grammar?.table, {
+    head: ['Form', 'Past simple', 'Used to'],
+    rows: [['+', 'I *worked* there.', 'I *used to work* there.'], ['−', 'I *did not work* there.', 'I *did not use to work* there.']],
+  });
+  assert.deepEqual(s.grammar?.pairs, [{ es: 'Antes tomaba dos camiones.', en: 'I *used to take* two buses.' }]);
+  assert.deepEqual(s.orders, [
+    { id: 's306-o1', sentence: 'We used to print every report.', es: 'Antes imprimíamos todos los reportes.' },
+    { id: 's306-o2', sentence: 'Did you use to work with Marco?', es: '¿Antes trabajabas con Marco?' },
+  ]);
+  assert.deepEqual(s.keys, ['used to', 'did not use to', 'ago']);
+  // Only a grammar lesson marks its text.
+  assert.deepEqual([plain.marked, plain.reading, plain.es], [undefined, ['A text with one *star*.'], undefined]);
+  // A row needs as many cells as the head of its table. A pair and a sentence to order need their two parts.
+  const lesson = (line: string) => `## S306 | T | library | grammar/basic | t\nTABLE: A | B\n${line}`;
+  assert.throws(() => parseContent(lesson('ROW: only one')), /bad ROW/);
+  assert.throws(() => parseContent('## S306 | T | library | grammar/basic | t\nROW: no | table'), /bad ROW/);
+  assert.throws(() => parseContent(lesson('PAIR: solo español')), /bad PAIR/);
+  assert.throws(() => parseContent(lesson('ORDER: No Spanish here.')), /bad ORDER/);
+});
+
+test('a grammar lesson takes 20 minutes: the text, the practice and the writing', () => {
+  assert.deepEqual(blocksFor(306).map((b) => [b.id, b.minutes]), [['read', 3], ['focus', 11], ['write', 6]]);
+  assert.equal(sessionMinutes(306), 20);
+  assert.equal(hasTwoParts(306), false);
+  assert.equal(weekOf(306), 0);
+  assert.equal(sessionName(306), 'Grammar lesson');
+  assert.equal(sessionName(347), 'Questions lesson');
+  assert.equal(sessionLabel(306), 'Grammar, basic (A1–A2)', 'the levels stay in capitals');
+  assert.equal(sessionLabel(347), 'Questions, order and structure');
+  // The help of a block does not name a week or words to tap, because a grammar lesson has neither.
+  const help = Object.fromEntries(blocksFor(306).map((b) => [b.id, b.help]));
+  assert.match(help.read, /words in color/);
+  assert.doesNotMatch(help.focus, /week/i);
+  assert.doesNotMatch(Object.fromEntries(blocksFor(101).map((b) => [b.id, b.help])).focus, /week/i);
+  assert.match(Object.fromEntries(blocksFor(9).map((b) => [b.id, b.help])).focus, /of the week/);
+  for (const n of [306, 333, 347]) {
+    assert.equal(keepsResult(state(), draft(n, true)), true, `S${n}, first time`);
+    assert.equal(keepsResult(state(n), draft(n, true)), false, `S${n}, repeat`);
+    assert.equal(grammarOf(SESSIONS[n]), SESSIONS[n].grammar);
+  }
+});
+
+test('the text of a grammar lesson is one page with its questions, and the saved place stays valid', () => {
+  const s = SESSIONS[306];
+  const steps = readingSteps(s);
+  assert.deepEqual(steps.map((step) => step.kind), ['read', ...s.questions.map((q) => q.kind)]);
+  assert.deepEqual(steps[0], { kind: 'read', id: 'text', paragraphs: s.marked, part: 1 });
+  assert.ok(s.marked!.some((paragraph) => paragraph.includes('*')) && !s.reading.some((paragraph) => paragraph.includes('*')));
+  assert.equal(readingStepIndex(steps, undefined, undefined), 0);
+  assert.equal(readingStepIndex(steps, s.questions[1].id, 0), 2, 'the saved step wins');
+  assert.equal(readingStepIndex(steps, 'a step that is gone', 1), 1, 'an old position is not moved: there is no main idea step');
+  assert.equal(readingStepIndex(steps, undefined, 99), steps.length - 1);
+  // A lesson of a topic still reads paragraph by paragraph.
+  const topic = readingSteps(SESSIONS[101]);
+  assert.deepEqual(topic[0], { kind: 'read', id: 'paragraph-0', paragraphs: [SESSIONS[101].reading[0]], part: 1 });
+  assert.ok(topic.some((step) => step.kind === 'main-idea'));
+
+  const open = draft(306, true);
+  assert.equal(resumePoint(open).label, 'Reading · the text');
+  assert.equal(resumePoint({ ...open, scratch: { '0:readingStage': s.questions[0].id } }).label, `Reading · question 1 of ${s.questions.length}`);
+  assert.equal(resumePoint({ ...open, step: 1 }).label, 'Language focus · exercise 1');
+});
+
+test('a break takes the sentence to order of a grammar lesson with its Spanish, and finds it again by its key', () => {
+  const st = { ...state(306), parked: [], breakLogs: [], settings: {} } as unknown as AppState;
+  const orders = ['a', 'b', 'c', 'd'].flatMap((seed) => buildBreak(st, 10, seed).items).filter((item) => item.kind === 'order');
+  assert.ok(orders.length > 0, 'a long break has a sentence to order');
+  for (const item of orders) {
+    assert.deepEqual(item, { kind: 'order', n: 306, sentence: SESSIONS[306].orders![0].sentence, es: SESSIONS[306].orders![0].es });
+    assert.deepEqual(itemFromKey(itemKey(item), [306]), item);
+  }
 });

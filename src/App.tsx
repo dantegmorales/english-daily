@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactElement } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { page, spring, dur, ease } from './lib/motion';
 import { useStore } from './lib/storage';
+import { showTheme } from './lib/showTheme';
 import { useRoute, go, openLibrary, type Route } from './lib/route';
 import { loadVoices, stopSpeaking } from './lib/speech';
 import { currentSession, doneCount } from './lib/plan';
@@ -47,16 +48,15 @@ const navigation: { title: string; items: { id: Exclude<Route, 'session'>; label
 
 function useTheme() {
   const theme = useStore((s) => s.settings.theme);
+  const palette = useStore((s) => s.settings.palette);
+  const ownColors = useStore((s) => s.settings.ownColors);
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: light)');
-    const apply = () => {
-      const t = theme === 'system' ? (mq.matches ? 'light' : 'dark') : theme;
-      document.documentElement.dataset.theme = t;
-    };
+    const apply = () => showTheme({ theme, palette, ownColors });
     apply();
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
-  }, [theme]);
+  }, [theme, palette, ownColors]);
 }
 
 function Menu({ current }: { current: Route }) {

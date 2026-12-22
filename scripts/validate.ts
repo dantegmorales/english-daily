@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { parseContent } from '../src/lib/parser';
 import {
   DIAGNOSTIC, FINAL_SESSION, CONTENT_SESSIONS, TOTAL_SESSIONS, SESSIONS_PER_WEEK, SESSIONS, WEEKS, EXTRA_LESSONS, TOPICS, TENSES,
-  isAiDay, isSaturday, isShortText, isTopicLesson, topicOf, weekOf, weekSessions,
+  isAiDay, isGrammarLesson, isSaturday, isShortText, isTopicLesson, topicOf, weekOf, weekSessions,
 } from '../src/content';
 import type { MCQuestion, SessionContent } from '../src/content';
 import { LINKS, linksOf, type LinkKind } from '../src/content/links';
@@ -91,7 +91,38 @@ function checkLesson(s: SessionContent, p: (m: string) => void, size = { mc: 2, 
   if (!s.speak || !s.speak.kind || !s.speak.aiRole || !s.speak.userRole || !s.speak.situation || !s.speak.goal) p('incomplete SPEAK');
 }
 
-/** The rules of the library: full lessons (S101…) and short texts (S201…) about a topic. */
+/** One point of grammar (S301…): a short text with the grammar in color, the explanation, 17 exercises and a text to write. */
+function checkGrammar(s: SessionContent, p: (m: string) => void) {
+  const { grammar: note, orders = [], keys = [], marked = [] } = s;
+  if (!s.es) p('the header needs the name in Spanish at the end');
+  if (marked.length < 2 || marked.length > 12) p(`the reading has ${marked.length} paragraphs (2 to 12)`);
+  if (marked.join('*').split('*').length < 8 || marked.some((text) => text.split('*').length % 2 === 0)) p('mark the grammar of the reading with *asterisks*, four times or more, and in pairs');
+  const mc = s.questions.filter(isMc);
+  if (mc.length !== 2 || s.questions.length !== 2) p(`questions=${s.questions.length} (2 with options)`);
+  for (const q of mc) checkOptions(q, p);
+  if (!note?.tip || !note.watchOut || note.examples.length < 3) return p('the note needs TIP, WATCH and three or more EXAMPLE lines');
+  const tip = wordCount(note.tip);
+  if (tip < 30 || tip > 90) p(`TIP has ${tip} words (30 to 90)`);
+  if (!note.table || note.table.head.length > 3 || note.table.rows.length < 3 || note.table.rows.length > 9) p('TABLE needs 2 or 3 columns, and 3 to 9 rows');
+  if (!note.pairs || note.pairs.length < 3) p('three or more PAIR lines');
+  if (!note.examples[0].includes('*') || wordCount(note.examples[0]) > 9) p('the first EXAMPLE is in the list of the Library: 9 words at most, with the grammar between *asterisks*');
+  const noted = [note.tip, note.watchOut, ...note.examples, ...(note.table?.rows.flat() ?? []), ...(note.pairs ?? []).map((pair) => pair.en)];
+  for (const text of noted) if (text.split('*').length % 2 === 0) p(`an asterisk without its pair: "${text}"`);
+  if (s.errors.length !== 6 || s.errors.some((e) => !e.why || wordCount(e.why) > 14)) p(`errors=${s.errors.length} (6, each with a reason of 14 words at most)`);
+  if (s.gaps.length !== 8) p(`gaps=${s.gaps.length} (8)`);
+  for (const g of s.gaps) if (!g.hint || hintGivesAnswer(g.hint, g.answers)) p(`a gap needs a hint that does not give the answer: ${g.before}___${g.after} = ${g.answers.join(', ')} | ${g.hint}`);
+  if (orders.length !== 3) p(`orders=${orders.length} (3)`);
+  for (const o of orders) {
+    const size = o.sentence.split(/\s+/).length;
+    if (size < 5 || size > 12 || !/[.!?]$/.test(o.sentence) || splitSentences(o.sentence).length > 1) p(`ORDER needs one sentence of 5 to 12 words: "${o.sentence}"`);
+  }
+  if (!s.speak?.kind || !s.speak.aiRole || !s.speak.userRole || !s.speak.situation || !s.speak.goal) p('incomplete SPEAK');
+  if (keys.length < 3 || keys.length > 6) p('KEYS needs 3 to 6 words or phrases');
+  const used = keys.filter((key) => usesTerm(key, s.write?.model ?? ''));
+  if (used.length < 2) p(`the model text uses ${used.length} of the KEYS (2 at least)`);
+}
+
+/** The rules of the library: full lessons (S101…), short texts (S201…) and points of grammar (S301…) about a topic. */
 function checkLibrary(s: SessionContent, file: string, p: (m: string) => void) {
   if (s.tag !== 'library' || s.topic !== file || !topicOf(s.topic)?.units.some((u) => u.id === s.unit)) {
     return p(`the header needs "library | ${file}/<unit>", with a unit of the topic`);
@@ -108,9 +139,11 @@ function checkLibrary(s: SessionContent, file: string, p: (m: string) => void) {
     if (missing.length) p(`WORDS has terms that no lesson teaches: ${missing.join(', ')}`);
     if (!s.reuse || s.reuse.length < 4 || s.reuse.length > 5) p('WORDS needs 4 or 5 terms');
     checkWords(s, p);
-  } else p('a library session is S101…S199 or S201…S299');
+  } else if (isGrammarLesson(s.n)) {
+    checkGrammar(s, p);
+  } else p('a library session is S101…S199, S201…S299 or S301…S399');
 
-  const [least, most] = isShortText(s.n) ? [100, 220] : [130, 290];
+  const [least, most] = isShortText(s.n) ? [100, 220] : isGrammarLesson(s.n) ? [80, 180] : [130, 290];
   const size = wordCount(s.reading.join(' '));
   if (size < least || size > most) p(`the reading has ${size} words (${least} to ${most})`);
   for (const sentence of s.reading.flatMap(splitSentences)) if (wordCount(sentence) > 30) p(`a sentence with more than 30 words: "${sentence.slice(0, 60)}…"`);
@@ -120,6 +153,7 @@ function checkLibrary(s: SessionContent, file: string, p: (m: string) => void) {
     p('CODE needs a title, and 16 lines of 64 characters at most');
   }
   const own = s.grammar;
+  if (isGrammarLesson(s.n)) return;
   if (own ? !own.grammar || !own.tip || own.examples.length < 3 || !own.watchOut || !own.forms || !own.signals
     : s.grammarLesson ? !SESSIONS[s.grammarLesson]?.grammar : !WEEKS[(s.grammarWeek ?? 0) - 1]) p('GRAMMAR needs "week N", a lesson with its own grammar note ("S151"), or a complete note');
 }
@@ -180,7 +214,8 @@ for (const topic of TOPICS) {
   }
   for (const unit of topic.units) {
     const here = sessions.filter((s) => s.unit === unit.id);
-    if (!here.some((s) => isTopicLesson(s.n)) || !here.some((s) => isShortText(s.n))) problems.push(`${f}: "${unit.name}" needs a lesson and a short text`);
+    const complete = here.some((s) => isGrammarLesson(s.n)) || (here.some((s) => isTopicLesson(s.n)) && here.some((s) => isShortText(s.n)));
+    if (!complete) problems.push(`${f}: "${unit.name}" needs a lesson and a short text, or a lesson of grammar`);
   }
   checkLengths(f, sessions.flatMap((s) => s.questions.filter(isMc)));
 }

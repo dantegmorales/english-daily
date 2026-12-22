@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { SESSIONS, TENSES, TOPICS, grammarOf, isShortText, topicLessons, topicOf, topicTexts, unitName } from '../content';
-import type { SessionContent, Topic, TopicId } from '../content';
+import { SESSIONS, TENSES, TOPICS, grammarOf, isGrammarLesson, isShortText, topicLessons, topicOf, topicTexts, unitName } from '../content';
+import type { SessionContent, TenseRow, Topic, TopicId } from '../content';
 import { linksOf, type LinkKind, type TopicLink } from '../content/links';
+import { GrammarExplanation, Marked } from '../components/GrammarNote';
 import { CoachLinks, SessionResults } from '../components/SessionResults';
 import { startPractice } from '../components/startPractice';
 import { Icon } from '../components/ui';
@@ -24,30 +25,43 @@ const KINDS: Record<LinkKind, { name: string; one: string; icon: string }> = {
 function Row({ s }: { s: SessionContent }) {
   const record = useStore((state) => state.records[s.n]);
   const open = useStore((state) => sessionDraft(state, true)?.n === s.n);
-  const [details, setDetails] = useState(false);
+  const [details, setDetails] = useState<'results' | 'grammar'>();
+  const toggle = (part: 'results' | 'grammar') => setDetails(details === part ? undefined : part);
   const done = isSessionDone(record);
   const text = isShortText(s.n);
   const answers = record?.score.mc;
+  const start = open ? 'Continue' : done ? 'Practice again' : 'Start';
   return (
     <div className="library-item">
       <div className="list-row">
         <span className={`library-glyph${done ? ' is-done' : ''}`}><Icon name={done ? 'check' : text ? 'pen' : 'notebook'} size={17} /></span>
         <div className="grow">
           <strong>{s.title}</strong>
-          <p className="small muted">
-            {text ? 'Read and write' : 'Lesson'} · about {sessionMinutes(s.n)} min · {grammarOf(s).grammar}
-          </p>
+          {s.grammar && isGrammarLesson(s.n) ? <>
+            <p className="small"><Marked text={s.grammar.examples[0]} /></p>
+            <p className="small muted"><span lang="es">{s.es}</span> · about {sessionMinutes(s.n)} min</p>
+          </> : (
+            <p className="small muted">
+              {text ? 'Read and write' : 'Lesson'} · about {sessionMinutes(s.n)} min · {grammarOf(s).grammar}
+            </p>
+          )}
           {done && <p className="small" style={{ color: 'var(--good)' }}>
             Done{answers ? ` · ${answers[0]} of ${answers[1]} right` : ''}{record.writeScore ? ` · writing ${record.writeScore}/5` : ''}
           </p>}
         </div>
-        {done && <button className="btn sm ghost" aria-expanded={details} onClick={() => setDetails(!details)}>Results</button>}
-        <button className={`btn sm${done || open ? '' : ' primary'}`} onClick={() => void startPractice(s.n)}>
-          <Icon name="play" /> {open ? 'Continue' : done ? 'Practice again' : 'Start'}
+        {s.grammar && <button className="btn sm ghost" aria-label={`Explanation: ${s.title}`} aria-expanded={details === 'grammar'} onClick={() => toggle('grammar')}>Explanation</button>}
+        {done && <button className="btn sm ghost" aria-label={`Results: ${s.title}`} aria-expanded={details === 'results'} onClick={() => toggle('results')}>Results</button>}
+        <button className={`btn sm${done || open ? '' : ' primary'}`} aria-label={`${start}: ${s.title}`} onClick={() => void startPractice(s.n)}>
+          <Icon name="play" /> {start}
         </button>
       </div>
       <AnimatePresence initial={false}>
-        {done && details && (
+        {s.grammar && details === 'grammar' && (
+          <motion.div key="grammar" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
+            <div className="library-results"><GrammarExplanation note={s.grammar} /></div>
+          </motion.div>
+        )}
+        {done && details === 'results' && (
           <motion.div key="results" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
             <div className="stack library-results">
               <SessionResults n={s.n} />
@@ -85,7 +99,10 @@ function Links({ topic }: { topic: TopicId }) {
     <section className="panel stack" aria-label="Blogs and videos">
       <div>
         <h2>Blogs and videos</h2>
-        <p className="help">Real English from other sites. Each link opens in a new tab.</p>
+        <p className="help">
+          Real English from other sites. Each link opens in a new tab.
+          {shown.some((link) => link.kind === 'video') && ' YouTube can play a video with Spanish audio: if you hear Spanish, open the settings of the video (the gear) and choose the English audio track.'}
+        </p>
       </div>
       {kinds.length > 1 && (
         <div className="seg library-kinds" role="group" aria-label="Type of link">
@@ -98,23 +115,30 @@ function Links({ topic }: { topic: TopicId }) {
   );
 }
 
-/** All the tenses by what the learner wants to say: the same groups as the lessons. */
-function TensesTable({ topic }: { topic: Topic }) {
+const TENSE_TABLES: Partial<Record<TopicId, { title: string; head: string[]; cells: (row: TenseRow) => string[] }>> = {
+  tenses: { title: 'All the tenses in one table', head: ['Use it for', 'Form', 'Example'], cells: (row) => [row.use, row.form, row.example] },
+  questions: { title: 'Questions in all the tenses in one table', head: ['Yes or no', 'With a question word'], cells: (row) => [row.ask, row.wh] },
+};
+
+/** All the tenses by what the learner wants to say: the same groups as the lessons about tenses. */
+function TensesTable({ topic }: { topic: TopicId }) {
+  const table = TENSE_TABLES[topic];
+  if (!table) return null;
   return (
-    <details className="panel">
-      <summary><strong>All the tenses in one table</strong></summary>
-      <table className="data tenses">
-        <thead><tr><th>Tense</th><th>Use it for</th><th>Form</th><th>Example</th></tr></thead>
-        {topic.units.filter((unit) => TENSES.some((row) => row.unit === unit.id)).map((unit) => (
+    <motion.details className="panel" variants={fadeUp}>
+      <summary><strong>{table.title}</strong></summary>
+      <table className="data stacks tenses">
+        <thead><tr><th>Tense</th>{table.head.map((name) => <th key={name}>{name}</th>)}</tr></thead>
+        {topicOf('tenses').units.filter((unit) => TENSES.some((row) => row.unit === unit.id)).map((unit) => (
           <tbody key={unit.id}>
-            <tr className="group"><th colSpan={4} scope="rowgroup">{unit.name}</th></tr>
+            <tr className="group"><th colSpan={table.head.length + 1} scope="rowgroup">{unit.name}</th></tr>
             {TENSES.filter((row) => row.unit === unit.id).map((row) => (
-              <tr key={row.name}><td><b>{row.name}</b></td><td>{row.use}</td><td className="muted">{row.form}</td><td>{row.example}</td></tr>
+              <tr key={row.name}><td><b>{row.name}</b></td>{table.cells(row).map((cell) => <td key={cell}>{cell}</td>)}</tr>
             ))}
           </tbody>
         ))}
       </table>
-    </details>
+    </motion.details>
   );
 }
 
@@ -130,7 +154,7 @@ function TopicPage({ topic }: { topic: Topic }) {
         </div>
         <p className="muted">{topic.about}</p>
       </motion.section>
-      {topic.id === 'tenses' && <motion.div variants={fadeUp}><TensesTable topic={topic} /></motion.div>}
+      <TensesTable topic={topic.id} />
       {topic.units.map((unit) => (
         <motion.section className="panel" key={unit.id} variants={fadeUp} aria-label={unit.name}>
           <h3>{unit.name}</h3>
@@ -156,7 +180,7 @@ export function Library() {
         {TOPICS.map((topic) => {
           const on = topic.id === id;
           return (
-            <button key={topic.id} className="btn sm" aria-pressed={on} style={on ? { background: 'var(--lamp-soft)', borderColor: 'var(--lamp)' } : undefined}
+            <button key={topic.id} className="btn sm" aria-pressed={on} style={on ? { background: 'var(--lamp-soft)', borderColor: 'var(--lamp-text)' } : undefined}
               onClick={() => {
                 setId(topic.id);
                 openLibrary(topic.id);

@@ -1,4 +1,4 @@
-import { FINAL_SESSION, isSaturday, isShortText, isTopicLesson } from '../content/weeks';
+import { FINAL_SESSION, isGrammarLesson, isSaturday, isShortText, isTopicLesson } from '../content/weeks';
 
 export type Part = 'desk' | 'call';
 
@@ -20,6 +20,7 @@ export function blockLayout(n: number): [BlockId, number][] {
   // The library is keyboard work only. The voice practice of a lesson is optional: its prompt is in the Library screen.
   if (isTopicLesson(n)) return [['read', 9], ['words', 4], ['focus', 9], ['write', 8]];
   if (isShortText(n)) return [['read', 6], ['write', 9]];
+  if (isGrammarLesson(n)) return [['read', 3], ['focus', 11], ['write', 6]];
   if (n === 1) return [
     ['intro', 3], ['placement', 15], ['setup', 5], ['write', 10],
     ['mock', 13], ['feedback', 3],

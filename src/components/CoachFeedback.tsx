@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { copyText } from '../lib/clipboard';
 import { importCoachFeedback, type FeedbackTarget } from '../lib/feedback';
+import { keepsResult } from '../lib/plan';
 import { press, reveal } from '../lib/motion';
 import { CHATGPT_URL, chatgptLaunch, getCoachProjectUrl } from '../lib/prompts';
 import { chime } from '../lib/speech';
@@ -41,6 +42,8 @@ interface FeedbackImportProps {
 export function FeedbackImport({ target, entry, score, initialText = '', onScore }: FeedbackImportProps) {
   const [draft, setDraft] = useState(initialText);
   const [error, setError] = useState(false);
+  // In a repeat of a finished session the score and the corrections are shown, but not saved.
+  const repeat = useStore((st) => target.step !== undefined && !!st.active && !keepsResult(st, st.active));
   const importText = (value: string) => {
     if (importCoachFeedback(value, target)) {
       setDraft('');
@@ -56,7 +59,7 @@ export function FeedbackImport({ target, entry, score, initialText = '', onScore
     <div className="feedback-import stack">
       <div>
         <h3>Import {target.kind} feedback</h3>
-        <p className="small muted">Paste the full reply. The score and corrections are saved as soon as you paste.</p>
+        <p className="small muted">{repeat ? 'Paste the full reply to see the score and the corrections. This repeat does not save them.' : 'Paste the full reply. The score and corrections are saved as soon as you paste.'}</p>
       </div>
       <label className="field">
         <span>Feedback from English Coach</span>
@@ -90,14 +93,14 @@ export function FeedbackImport({ target, entry, score, initialText = '', onScore
             </motion.p>
           ) : entry ? (
             <motion.div key="saved" className="feedback ok coach-result" variants={reveal} initial="hidden" animate="show" exit="exit">
-              <span className="row"><Icon name="check" /> <strong>Feedback saved</strong></span>
-              <span>{[score === undefined ? undefined : `Score ${score}/5`, `${entry.cardCount} review card${entry.cardCount === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}</span>
+              <span className="row"><Icon name="check" /> <strong>{repeat ? 'Feedback read' : 'Feedback saved'}</strong></span>
+              <span>{[score === undefined ? undefined : `Score ${score}/5`, repeat ? 'not saved: this is a repeat' : `${entry.cardCount} review card${entry.cardCount === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}</span>
             </motion.div>
           ) : null}
         </AnimatePresence>
       </div>
       {entry && <details className="coach-details">
-        <summary>View saved feedback</summary>
+        <summary>{repeat ? 'View the feedback' : 'View saved feedback'}</summary>
         <p className="coach-transcript">{entry.text}</p>
       </details>}
     </div>

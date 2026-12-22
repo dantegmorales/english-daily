@@ -281,7 +281,7 @@ function Words({ mode, log, focusId }: { mode: AsrMode; log: Record<string, Pron
             <div className="stack" style={{ gap: 6 }}>
               <div className="row" style={{ alignItems: 'baseline', gap: 16 }}>
                 <span style={{ fontFamily: 'var(--font-display)', fontSize: 44, fontWeight: 650, letterSpacing: '-0.02em' }}>{w.word}</span>
-                <span className="num" style={{ fontSize: 20, color: 'var(--lamp)' }}>{w.soundsLike}</span>
+                <span className="num" style={{ fontSize: 20, color: 'var(--lamp-text)' }}>{w.soundsLike}</span>
                 <span className="faint" style={{ fontFamily: 'var(--font-read)', fontSize: 18 }}>{w.ipa}</span>
               </div>
               <p className="help" style={{ fontSize: 15 }}>{w.tip}</p>

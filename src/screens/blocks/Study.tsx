@@ -5,6 +5,7 @@ import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useIsPresent } from 'motion/react';
 import type { SessionContent, VocabItem } from '../../content';
 import { CodeView } from '../../components/CodeView';
+import { Marked } from '../../components/GrammarNote';
 import { ReadingReference } from '../../components/ReadingReference';
 import { AnswerFeedback, Icon, MotionButton, isTyping, onControl, toast, useKey } from '../../components/ui';
 import { slide, fadeIn } from '../../lib/motion';
@@ -142,12 +143,12 @@ function Highlighted({ text, vocab, selected, onSelect, definitionId }: {
         onClick={() => onSelect(part.word)}>{part.hit}</button>);
 }
 
-function ReadingPart({ text, part, s }: { text: string; part: number; s: SessionContent }) {
+function ReadingPart({ paragraphs, part, s }: { paragraphs: string[]; part: number; s: SessionContent }) {
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<VocabItem>();
   const spanish = useStore((st) => st.settings.showTranslations);
   const definitionId = useId();
-  const listen = (rate?: number) => speak(text, {
+  const listen = (rate?: number) => speak(s.marked ? s.reading : paragraphs, {
     rate,
     onPending: () => setPlaying(true),
     onIndex: () => setPlaying(true),
@@ -156,9 +157,15 @@ function ReadingPart({ text, part, s }: { text: string; part: number; s: Session
   });
   return (
     <article className="study-card read-study-card"><ActiveEdge />
-      <div className="study-card-header"><Icon name="notebook" size={21} /> <h2>Read part {part} of {s.reading.length}</h2></div>
-      <p className="reading"><Highlighted text={text} vocab={s.vocab} selected={selected} definitionId={definitionId}
-        onSelect={(word) => setSelected((previous) => previous?.id === word.id ? undefined : word)} /></p>
+      <div className="study-card-header"><Icon name="notebook" size={21} /> <h2>{s.marked ? 'Read the text' : `Read part ${part} of ${s.reading.length}`}</h2></div>
+      <div className="reading">
+        {paragraphs.map((text) => (
+          <p key={text}>
+            {s.marked ? <Marked text={text} /> : <Highlighted text={text} vocab={s.vocab} selected={selected} definitionId={definitionId}
+              onSelect={(word) => setSelected((previous) => previous?.id === word.id ? undefined : word)} />}
+          </p>
+        ))}
+      </div>
       <div id={definitionId} aria-live="polite" className="reading-definition">
         {selected && (
           <div className="word-answer">
@@ -170,7 +177,7 @@ function ReadingPart({ text, part, s }: { text: string; part: number; s: Session
         {playing
           ? <button className="btn" onClick={stopSpeaking}><Icon name="stop" /> Stop audio</button>
           : <>
-              <button className="btn" onClick={() => listen()}><Icon name="speaker" /> Listen to this part</button>
+              <button className="btn" onClick={() => listen()}><Icon name="speaker" /> {s.marked ? 'Listen to the text' : 'Listen to this part'}</button>
               <button className="btn ghost" onClick={() => listen(0.8)}><Icon name="turtle" /> Slower</button>
             </>}
       </div>
@@ -231,7 +238,7 @@ export function Read({ s, step, update, done }: BlockProps) {
       <StudyProgress label={s.title} position={position} count={stages.length} />
       <AnimatePresence mode="wait" custom={direction} initial={false}>
         <motion.div className="study-slide" key={current.id} custom={direction} variants={slide} initial="enter" animate="center" exit="exit">
-          {current.kind === 'read' && <ReadingPart text={current.text} part={current.part} s={s} />}
+          {current.kind === 'read' && <ReadingPart paragraphs={current.paragraphs} part={current.part} s={s} />}
           {current.kind === 'recall' && (
             <article className="study-card recall-study-card"><ActiveEdge />
               <div className="study-card-header"><Icon name="quote" size={21} /><h2>Quick recall</h2></div>

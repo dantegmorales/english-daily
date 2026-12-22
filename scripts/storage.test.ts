@@ -207,6 +207,15 @@ test('data from version 2 keeps its cards, and an open final session starts its 
   assert.deepEqual(now.active?.rec.score, { recall: [2, 4] });
   assert.deepEqual(now.pausedSession, old.pausedSession, 'the test of session 1 did not change');
   assert.equal(migrate(now), now);
+
+  // Part 1 is done and Part 2 is open: the finished test and its result stay.
+  const call = draft(91, false);
+  const inPart2 = { ...old, active: { ...call, step: 5, rec: { ...call.rec, part1FinishedAt: stamp } }, pausedSession: undefined };
+  assert.ok(isBackup(inPart2));
+  const later = migrate(inPart2);
+  assert.equal(later.active?.step, 5, 'Part 2 continues where it was');
+  assert.deepEqual(later.active?.rec.score, call.rec.score, 'the result of the finished test stays');
+  assert.deepEqual(later.active?.scratch, call.scratch);
 });
 
 test('saved results and open sessions of the library are valid, and numbers out of its ranges are not', () => {

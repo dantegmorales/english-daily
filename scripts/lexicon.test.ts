@@ -119,3 +119,20 @@ test('with the course words, a wrong form is wrong and a misspelling is close', 
   // "droped" is the wrong version of an error item, so it is still a spelling slip here.
   assert.equal(matchAnswer('droped', ['removed', 'deleted', 'dropped'], real('remove')), 'close');
 });
+
+test("a short form alone is \"has\" or \"had\" only when a verb follows the gap", () => {
+  // "A teammate ___ added a heavy job": 'd is "had".
+  assert.equal(matchGap(byId('s79-g3'), "'d"), 'exact');
+  assert.equal(matchGap(byId('s81-g1'), '’d'), 'exact');
+  // "Every function ___ its own scope" and "If I ___ more money": the short form is not the main verb.
+  assert.equal(matchGap(byId('s101-g1'), "'s"), 'wrong');
+  assert.equal(matchGap(byId('s74-g1'), "'d"), 'wrong');
+  assert.equal(matchGap(byId('s101-g1'), 'has'), 'exact');
+});
+
+test('another form of the verb is not a typing slip', () => {
+  assert.equal(matchGap(byId('s151-g4'), 'did not known'), 'wrong');
+  assert.equal(matchGap(byId('s20-g1'), 'has rise'), 'wrong');
+  assert.equal(matchGap(byId('s20-g1'), 'has risen'), 'exact');
+});
+

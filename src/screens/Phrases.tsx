@@ -239,7 +239,7 @@ export function Phrases() {
               key={x.id}
               className="btn sm"
               aria-pressed={on}
-              style={on ? { background: 'var(--lamp-soft)', borderColor: 'var(--lamp)' } : undefined}
+              style={on ? { background: 'var(--lamp-soft)', borderColor: 'var(--lamp-text)' } : undefined}
               onClick={() => setGroup(x.id)}
             >
               {x.title}

@@ -365,7 +365,7 @@ function ItemView({ it, r, record, tiles }: { it: BreakItem; r?: ItemResult; rec
   if (it.kind === 'mc') return <MCItem q={it.q} reading={it.reading} readingOpen={it.q.id.startsWith('starter-')} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i)} />;
   if (it.kind === 'err') return <ErrorView e={it.e} picked={r?.data as { idx: number; ok: boolean }} onPick={(i, ok) => record(ok, { idx: i, ok })} />;
   if (it.kind === 'gap') return <GapView g={it.g} result={r?.data as { value: string; match: Match }} onCheck={(value, match) => record(match !== 'wrong', { value, match })} />;
-  if (it.kind === 'order') return <WordOrderView sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= ORDER_PASS, { value, accuracy })} saved={tiles} />;
+  if (it.kind === 'order') return <WordOrderView sentence={it.sentence} es={it.es} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= ORDER_PASS, { value, accuracy })} saved={tiles} />;
   return <SayItem v={it.v} answer={(r?.data as { value: string } | undefined)?.value} onReveal={(value) => record(undefined, { value })} />;
 }
 

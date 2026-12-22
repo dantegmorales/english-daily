@@ -12,13 +12,14 @@ import { stopSpeaking, chime } from '../../lib/speech';
 import { pickWordOrder, wordCount, seededShuffle, usesTerm } from '../../lib/text';
 import { speakPrompt, mockPrompt, evalPacket } from '../../lib/prompts';
 import { finishLabel } from '../../lib/plan';
-import { SESSIONS, grammarOf, weekOf, dayIndexOf, weekSessions, PLAN, isLibrary, isSaturday, isShortText } from '../../content';
+import { SESSIONS, grammarOf, weekOf, dayIndexOf, weekSessions, PLAN, isGrammarLesson, isLibrary, isSaturday, isShortText } from '../../content';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial, SessionContent } from '../../content';
 import { mixedSituations, type MixedSituation } from '../../content/mixedPractice';
 import { Scale, Icon, useKey, isTyping, onControl } from '../../components/ui';
 import { CoachPromptDetails, CoachPromptLink, FeedbackImport } from '../../components/CoachFeedback';
 import { ClaudeReview } from '../../components/ClaudeReview';
 import { CodeView } from '../../components/CodeView';
+import { GrammarExplanation } from '../../components/GrammarNote';
 import { PracticeButton, PracticeCard, PracticeTextarea } from '../../components/practice-ui';
 import { ReadingReference } from '../../components/ReadingReference';
 import { SpeakingPractice } from './SpeakingPractice';
@@ -70,56 +71,38 @@ export function Recall({ step, done, n, block }: BlockProps) {
 }
 
 /* ======================= Language focus ======================= */
-type FocusItem = { kind: 'err'; e: ErrorItem } | { kind: 'gap'; g: GapItem } | { kind: 'order'; sentence: string } | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial } | { kind: 'situation'; situation: MixedSituation };
+type FocusItem = { kind: 'err'; e: ErrorItem } | { kind: 'gap'; g: GapItem } | { kind: 'order'; id: string; sentence: string; es?: string } | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial } | { kind: 'situation'; situation: MixedSituation };
 type FocusResult = { ok: boolean; data: unknown };
 
 function GrammarTip({ s, open }: { s: SessionContent; open: boolean }) {
-  const { grammar, tip, forms, signals, examples, watchOut } = grammarOf(s);
+  const note = grammarOf(s);
   return (
     <motion.details className="panel tight tip" open={open} variants={fadeUp} initial="hidden" animate="show">
       <summary>
         <span>
           <span className="small faint">{isLibrary(s.n) ? 'Grammar to practice here' : 'Grammar of the week'}</span>
           <br />
-          <b>{grammar}</b>
+          <b>{note.grammar}</b>
         </span>
         <span className="small faint">show / hide</span>
       </summary>
-      <div className="stack" style={{ marginTop: 12 }}>
-        <p>{tip}</p>
-        {forms && (
-          <div className="table-scroll">
-            <table className="data">
-              <thead><tr><th>Tense</th><th>+</th><th>−</th><th>?</th></tr></thead>
-              <tbody>
-                {forms.map((form) => (
-                  <tr key={form.name}><td className="muted">{form.name}</td><td>{form.yes}</td><td>{form.no}</td><td>{form.question}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        {signals && <p className="small"><span className="muted">Words that often go with it:</span> {signals}</p>}
-        <div className="stack" style={{ gap: 4 }}>
-          {examples.map((x) => (
-            <p key={x} className="ex">{x}</p>
-          ))}
-        </div>
-        <p className="watch">{watchOut}</p>
-      </div>
+      <div style={{ marginTop: 12 }}><GrammarExplanation note={note} /></div>
     </motion.details>
   );
 }
 
-function SavedWordOrder({ sentence, step, result, onCheck }: {
+function SavedWordOrder({ id, sentence, es, step, result, onCheck }: {
+  id: string;
   sentence: string;
+  es?: string;
   step: number;
   result?: { value: string; accuracy: number };
   onCheck: (value: string, accuracy: number) => void;
 }) {
-  const [order, setOrder] = useScratch<number[]>(step, 'wordOrder', []);
-  const [firstTry, setFirstTry] = useScratch<number | null>(step, 'wordOrderFirst', null);
-  return <WordOrderView sentence={sentence} result={result} onCheck={onCheck} saved={{ order, setOrder, firstTry, setFirstTry }} />;
+  // A grammar lesson has several sentences, and each one keeps its own tiles.
+  const [order, setOrder] = useScratch<number[]>(step, `wordOrder${id}`, []);
+  const [firstTry, setFirstTry] = useScratch<number | null>(step, `wordOrderFirst${id}`, null);
+  return <WordOrderView sentence={sentence} es={es} result={result} onCheck={onCheck} saved={{ order, setOrder, firstTry, setFirstTry }} />;
 }
 
 function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel, resultKey = 'res' }: {
@@ -152,7 +135,7 @@ function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel, re
       <motion.div key={idx} custom={1} variants={slide} initial="enter" animate="center" exit="exit">
         {it.kind === 'err' && <ErrorView e={it.e} picked={r?.data as { idx: number; ok: boolean }} onPick={(i, ok) => record(ok, { idx: i, ok }, it.e.id)} />}
         {it.kind === 'gap' && <GapView g={it.g} result={r?.data as { value: string; match: Match }} onCheck={(value, match) => record(match !== 'wrong', { value, match }, it.g.id)} />}
-        {it.kind === 'order' && <SavedWordOrder step={step} sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= 0.85, { value, accuracy }, 'order')} />}
+        {it.kind === 'order' && <SavedWordOrder step={step} id={it.id} sentence={it.sentence} es={it.es} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= 0.85, { value, accuracy }, 'order')} />}
         {it.kind === 'mc' && <MCItem q={it.q} reading={it.reading} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i, it.q.id)} />}
         {it.kind === 'situation' && <MixedSituationView situation={it.situation} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i, it.situation.question.id)} />}
       </motion.div>
@@ -169,8 +152,11 @@ function ItemRunner({ items, step, scoreKeyOf, update, onFinish, finishLabel, re
 
 export function Focus({ s, n, step, update, done }: BlockProps) {
   const items = useMemo<FocusItem[]>(() => {
-    const sentence = pickWordOrder(s.reading, s.vocab.map((v) => v.term));
-    return [...s.errors.map((e) => ({ kind: 'err' as const, e })), ...s.gaps.map((g) => ({ kind: 'gap' as const, g })), { kind: 'order' as const, sentence }];
+    const errors = s.errors.map((e) => ({ kind: 'err' as const, e }));
+    const gaps = s.gaps.map((g) => ({ kind: 'gap' as const, g }));
+    // A new point of grammar goes from help to no help: build a sentence, find a mistake, type the answer.
+    if (s.orders) return [...s.orders.map((o) => ({ kind: 'order' as const, ...o })), ...errors, ...gaps];
+    return [...errors, ...gaps, { kind: 'order' as const, id: '', sentence: pickWordOrder(s.reading, s.vocab.map((v) => v.term)) }];
   }, [s]);
   const newGrammar = dayIndexOf(n) === 0 || n === 2 || isLibrary(n);
   return (
@@ -505,12 +491,12 @@ export function Write({ s, n, step, rec, update, done }: BlockProps) {
   const packet = evalPacket(s, opens, text);
   const words = wordCount(text);
   const target = n === 1 || s.tag === 'final' ? 80 : 30;
-  const terms = s.vocab.map((v) => v.term);
+  const terms = s.keys ?? s.vocab.map((v) => v.term);
   return (
     <div className="stack-lg">
       <div className="stack">
         <p style={{ fontSize: 19, fontFamily: 'var(--font-read)', lineHeight: 1.5 }}>{task.prompt}</p>
-        <p className="help">Do not translate word by word. {terms.length ? 'Use some of these words, and the grammar of the lesson.' : 'Use the grammar you know.'}</p>
+        <p className="help">Do not translate word by word. {s.keys ? 'Use the grammar of the lesson. These words help you.' : terms.length ? 'Use some of these words, and the grammar of the lesson.' : 'Use the grammar you know.'}</p>
         {terms.length > 0 && (
           <div className="chips" aria-label="Words to use">
             {terms.map((term) => {
@@ -520,7 +506,7 @@ export function Write({ s, n, step, rec, update, done }: BlockProps) {
           </div>
         )}
       </div>
-      {isShortText(n) && <GrammarTip s={s} open={false} />}
+      {(isShortText(n) || isGrammarLesson(n)) && <GrammarTip s={s} open={false} />}
       {s.code && <CodeView sample={s.code} />}
       {s.reference && <ReadingReference material={s.reference} initiallyOpen />}
       {task.usesReading && <ReadingReference material={{ title: s.title, paragraphs: s.reading }} initiallyOpen />}

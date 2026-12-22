@@ -42,9 +42,11 @@ function Segment({ b, i, state, pct, animateIn, onJump, label }: {
   );
   const style = { flexGrow: b.minutes, flexBasis: 0, ['--c' as string]: `var(--${b.strand})` };
   return onJump && state === 'done' ? (
-    <button className={`seg-t ${state}`} style={style} onClick={() => onJump(i)} aria-label={`Go back to ${label}`} role="listitem">
-      {inner}
-    </button>
+    <div role="listitem" style={{ display: 'contents' }}>
+      <button className={`seg-t ${state}`} style={style} onClick={() => onJump(i)} aria-label={`Go back to ${label}`}>
+        {inner}
+      </button>
+    </div>
   ) : (
     <div className={`seg-t ${state}`} style={style} role="listitem" aria-label={label}>
       {inner}

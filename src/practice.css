@@ -5,6 +5,7 @@
   --hero-main: #fff6c9;
   --hero-main-ink: #34244d;
   --hero-main-depth: #e7c971;
+  --hero-shadow: #2a155a61;
   --streak-panel: #30243e;
   --streak-line: #534165;
   --streak-ink: #e2c9ff;
@@ -57,7 +58,9 @@
   background-color: var(--hero-main); color: var(--hero-main-ink); font-weight: 750;
   box-shadow: 0 4px 0 var(--hero-main-depth); min-height: 44px; padding: 0 15px;
 }
-.today-art { width: 115%; height: auto; max-width: 270px; min-width: 0; justify-self: center; user-select: none; filter: drop-shadow(0 12px 13px #2a155a61); }
+.today-art { width: 115%; height: auto; max-width: 270px; min-width: 0; justify-self: center; user-select: none;
+  /* The picture is purple. A color theme turns its colors to the color of the card. */
+  filter: hue-rotate(var(--hero-art-turn, 0deg)) saturate(var(--hero-art-color, 1)) drop-shadow(0 12px 13px var(--hero-shadow)); }
 
 .course-path, .today-outline {
   background: var(--surface); border: 1px solid var(--glass-border); border-radius: var(--shape-large);
@@ -78,12 +81,12 @@
   border: 1px solid var(--glass-border); background: var(--surface); color: var(--ink-3);
   border-radius: var(--shape-medium); box-shadow: 0 3px 0 var(--surface-2);
 }
-.course-node.is-current .course-glyph { border-radius: var(--shape-full); color: var(--lamp-ink); background: var(--lamp); box-shadow: 0 3px 0 color-mix(in srgb, var(--lamp) 69%, #231749); }
+.course-node.is-current .course-glyph { border-radius: var(--shape-full); color: var(--lamp-ink); background: var(--lamp); box-shadow: 0 3px 0 color-mix(in srgb, var(--lamp) 69%, var(--lamp-shade, #231749)); }
 .course-node.is-done .course-glyph { color: var(--good); background: color-mix(in srgb, var(--good) 19%, var(--surface)); box-shadow: 0 3px 0 var(--good-soft); }
 .course-node-label { display: grid; padding: 9px 11px; border-radius: var(--shape-medium); gap: 1px; }
 .course-node-label strong { font-size: 15px; font-weight: 655; line-height: 1.28; }
 .course-node.is-current .course-node-label { background: var(--lamp-soft); }
-.course-node.is-current .course-node-label > span { color: var(--lamp); font-weight: 680; }
+.course-node.is-current .course-node-label > span { color: var(--lamp-text); font-weight: 680; }
 
 .today-outline { padding: 15px; border-radius: var(--shape-medium); }
 .today-outline h2 { font-size: 17px; font-weight: 770; }
@@ -106,19 +109,20 @@
 .today-shortcut > svg { flex: none; color: var(--ink-3); }
 .shortcut-icon, .study-card-header > svg {
   display: grid; place-items: center; width: 37px; height: 37px; flex: 0 0 auto;
-  color: var(--lamp); background: var(--lamp-soft); border-radius: var(--shape-small);
+  color: var(--lamp-text); background: var(--lamp-soft); border-radius: var(--shape-small);
 }
 .break-icon { color: var(--side-accent); background: color-mix(in srgb, var(--side-accent) 14%, transparent); }
 .today-habit p { margin-top: 4px; }
 
 .streak-card {
-  --bolt-highlight: #f2e8ff;
-  --bolt-core: #c9a5ff;
-  --bolt-edge: #9366ec;
-  --bolt-outline: #7447c3;
+  /* A color theme gives --bolt-1 to --bolt-4, and --bolt-off-1 to --bolt-off-4 for a streak with no charge. */
+  --bolt-highlight: var(--bolt-1, #f2e8ff);
+  --bolt-core: var(--bolt-2, #c9a5ff);
+  --bolt-edge: var(--bolt-3, #9366ec);
+  --bolt-outline: var(--bolt-4, #7447c3);
   padding: 15px; background: var(--streak-panel); border: 1px solid var(--streak-line); border-radius: var(--shape-large);
 }
-.streak-card[data-charge="0"] { --bolt-highlight: #e5d9f5; --bolt-core: #b6a3cc; --bolt-edge: #8b769f; --bolt-outline: #766488; }
+.streak-card[data-charge="0"] { --bolt-highlight: var(--bolt-off-1, #e5d9f5); --bolt-core: var(--bolt-off-2, #b6a3cc); --bolt-edge: var(--bolt-off-3, #8b769f); --bolt-outline: var(--bolt-off-4, #766488); }
 .streak-card[data-charge="2"] { --bolt-highlight: #effaff; --bolt-core: #a1d8ff; --bolt-edge: #9466f4; --bolt-outline: #6352c6; }
 .streak-card[data-charge="3"] { --bolt-highlight: #eeffff; --bolt-core: #81e6ef; --bolt-edge: #5d82ed; --bolt-outline: #4a6cc8; }
 .streak-card[data-charge="4"] { --bolt-highlight: #ffffe3; --bolt-core: #ffe898; --bolt-edge: #f5a747; --bolt-outline: #b46a25; }
@@ -157,7 +161,7 @@
 .progress-streak, .break-streak { max-width: 350px; }
 .break-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .break-choice { display: flex; flex-direction: column; gap: 10px; cursor: pointer; color: inherit; font: inherit; text-align: start; }
-.break-choice[data-recommended] { background-color: var(--lamp-soft); border-color: var(--lamp); }
+.break-choice[data-recommended] { background-color: var(--lamp-soft); border-color: var(--lamp-text); }
 
 .study-flow { display: grid; gap: 16px; }
 .study-progress { display: grid; gap: 7px; color: var(--ink-2); font-size: 13px; }
@@ -179,15 +183,15 @@
 .study-card .reading { line-height: 1.59; margin: 0; max-width: 70ch; }
 .word-study-card { min-height: 217px; }
 .word-title h2 { font-size: clamp(26px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.035em; }
-.study-audio { display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px; border-radius: var(--shape-full); border: 1px solid var(--glass-border); cursor: pointer; color: var(--lamp); background-color: var(--lamp-soft); }
+.study-audio { display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px; border-radius: var(--shape-full); border: 1px solid var(--glass-border); cursor: pointer; color: var(--lamp-text); background-color: var(--lamp-soft); }
 .word-answer { display: grid; gap: 6px; padding: 12px; background: var(--surface-2); border-radius: var(--shape-small); }
 .guided-card { padding: clamp(16px, 4vw, var(--space-6)); }
 .tile-line { min-height: 46px; justify-content: start; overflow-wrap: anywhere; }
 .btn.word-tile { border-radius: var(--shape-small); }
 .word-tile[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 .repair-tokens { display: flex; flex-wrap: wrap; gap: 4px; }
-.repair-tokens [aria-pressed="true"] { background-color: var(--lamp-soft); border-color: var(--lamp); }
-.repair-gap { display: inline-block; min-width: 3ch; text-align: center; color: var(--lamp); border-bottom: 2px solid currentColor; }
+.repair-tokens [aria-pressed="true"] { background-color: var(--lamp-soft); border-color: var(--lamp-text); }
+.repair-gap { display: inline-block; min-width: 3ch; text-align: center; color: var(--lamp-text); border-bottom: 2px solid currentColor; }
 .word-example { font: 17px/1.45 var(--font-read); }
 .study-question { font-size: clamp(18px, 3vw, 25px); font-weight: 700; line-height: 1.3; }
 .study-controls { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }

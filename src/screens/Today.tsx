@@ -49,7 +49,7 @@ function MoreForToday() {
               <strong>{s.title}</strong>
               <p className="small muted">{topicOf(s.topic!).name} · {unitName(s.topic!, s.unit!)} · about {sessionMinutes(s.n)} min</p>
             </div>
-            <button className="btn sm" onClick={() => void startPractice(s.n)}><Icon name="play" /> {s.n === open ? 'Continue' : 'Start'}</button>
+            <button className="btn sm" aria-label={`${s.n === open ? 'Continue' : 'Start'}: ${s.title}`} onClick={() => void startPractice(s.n)}><Icon name="play" /> {s.n === open ? 'Continue' : 'Start'}</button>
           </div>
         ))}
       </div>

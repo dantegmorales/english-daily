@@ -1,5 +1,6 @@
 import { CONTENT_SESSIONS, isLibrary, SESSIONS, WEEKS } from '../content';
 import type { AppState, Settings } from './storage';
+import { isPalette, THEME_IDS } from './themes';
 
 type Check = (value: unknown) => boolean;
 /** Checks one entry of a keyed collection. The key is given too: a record must sit under its own number. */
@@ -89,7 +90,8 @@ export const ABOUT_MAX = 300;
 const aboutText: Check = (value) => typeof value === 'string' && value.length <= ABOUT_MAX;
 const settingFields: Record<string, Check> = {
   name: optional(string), about: optional(aboutText), coachProjectUrl: optional(string), intention: optional(string),
-  theme: optional(oneOf('system', 'dark', 'light')), voiceURI: optional(string), rate: optional(range(0.1, 10)),
+  theme: optional(oneOf('system', 'dark', 'light')), palette: optional(oneOf(...THEME_IDS, 'own')),
+  ownColors: optional(shape({ dark: optional(isPalette), light: optional(isPalette) })), voiceURI: optional(string), rate: optional(range(0.1, 10)),
   sounds: optional(boolean), quietDesk: optional(boolean), showTranslations: optional(boolean),
   reminderTime: optional(clockTime), callReminderTime: optional(clockTime),
   reminderAlarm: optional(count),

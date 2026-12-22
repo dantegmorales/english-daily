@@ -13,7 +13,7 @@ import { Track } from '../components/Track';
 import { CoachPromptLink } from '../components/CoachFeedback';
 import { ParkSheet } from '../components/ParkSheet';
 import { SCORE_LABEL } from '../components/SessionResults';
-import { Icon, Scale, useKey, isTyping, onControl, CountUp, MotionButton } from '../components/ui';
+import { Icon, Scale, useKey, useKeepFocus, isTyping, onControl, CountUp, MotionButton } from '../components/ui';
 import type { BlockProps } from './blocks/types';
 import { Recall, Focus, Retell, Speak, Write, Mixed, Reflect } from './blocks/Blocks';
 import { Read, Words } from './blocks/Study';
@@ -85,6 +85,8 @@ export function Session({ onExit }: { onExit: (n: number) => void }) {
     prevStep.current = step;
   }, [step]);
   const [timerScope, runTimer] = useAnimate();
+  const stage = useRef<HTMLElement>(null);
+  useKeepFocus(stage, !!activeMaybe);
   const reduce = useReducedMotion();
   const blockId = block?.id;
   const pp = partPosition(n, step);
@@ -265,7 +267,9 @@ export function Session({ onExit }: { onExit: (n: number) => void }) {
         </div>
       </header>
 
-      <main className="stage" inert={park}>
+      <main className="stage" inert={park} ref={stage} tabIndex={-1}>
+        {/* A screen reader says where the learner is after each step. */}
+        <p className="sr-only" role="status">{block ? resumePoint(active).label : 'Session summary'}</p>
         {repeat && <div className="timeup">Practice mode: this repeat does not change your plan, your scores or your review cards.</div>}
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           {block && Comp ? (

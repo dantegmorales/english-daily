@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { closeAnswer, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, splitSentences, termAnswers, wordCount } from '../src/lib/text';
+import { closeAnswer, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, shownAnswers, splitSentences, termAnswers, usesTerm, wordCount, wrongNegativeOrder } from '../src/lib/text';
 import { SESSIONS, PLAN, isSaturday } from '../src/content';
 import { sentenceWords } from '../src/lib/chunks';
 
@@ -31,6 +31,43 @@ test('the short forms of has and had are right, and they do not make a wrong sen
   assert.equal(matchAnswer('is finished', ['has finished'], { hint: 'finish' }), 'wrong', 'the complete words are not short forms');
   assert.equal(matchAnswer("'s finishd", has, { hint: 'finish' }), 'close');
   assert.equal(closeAnswer("'s finishd", has, { hint: 'finish' }), 'has finished');
+});
+
+test('"not" before the subject of a question is wrong, although the short form is right', () => {
+  const call = { before: '', after: ' you call me yesterday?' };
+  assert.equal(matchAnswer("Didn't", ["Didn't"], call), 'exact');
+  assert.equal(matchAnswer('Did not', ["Didn't"], call), 'wrong', 'did not you call');
+  assert.equal(wrongNegativeOrder('Did not', call), true);
+  assert.equal(isFormSlip('Did not', ["Didn't"], call), false, 'it is not a wrong form of a word');
+  assert.equal(matchAnswer('do not', ["don't"], { before: 'Why ', after: ' we make her a cake?' }), 'wrong');
+  const whole = ["Didn't you see", 'Did you not see'];
+  assert.deepEqual(['Did not you see', 'did you not see', "didn't you see"].map((typed) => matchAnswer(typed, whole, { before: '', after: ' the bus?' })), ['wrong', 'exact', 'exact']);
+  assert.equal(matchAnswer('is not it', ["isn't it"], { before: "It's cold, ", after: '?' }), 'wrong');
+  assert.equal(matchAnswer('is not', ["isn't"], { before: 'Why ', after: ' it working?' }), 'wrong');
+  // In a statement the same words are right.
+  assert.equal(matchAnswer('do not', ["don't"], { before: 'We ', after: ' have time today.' }), 'exact');
+  assert.equal(matchAnswer('is not', ["isn't"], { before: 'I think that this ', after: ' it.' }), 'exact');
+  assert.equal(matchAnswer('was not', ["wasn't"], { before: 'The winner ', after: ' you.' }), 'exact');
+  assert.equal(matchAnswer('did not think', ["didn't think"], { before: 'I ', after: ' you would come.' }), 'exact');
+  // The "not" of the sentence around the gap is not the learner's.
+  assert.equal(matchAnswer('happy', ['happy'], { before: 'Is not he ', after: '?' }), 'exact');
+  assert.equal(matchAnswer('Did not you', ['Did not you'], call), 'exact', 'an answer that the lesson gives in full wins');
+});
+
+test('an answer with only its apostrophe missing is close, and it shows the right spelling', () => {
+  const know = { before: 'I ', after: ' know the answer.' };
+  assert.equal(matchAnswer('dont', ["don't", 'do not'], know), 'close');
+  assert.equal(closeAnswer('dont', ["don't", 'do not'], know), "don't");
+  assert.deepEqual(['Im', 'wont', 'theyve', 'didnt', 'youre', 'thats'].map((typed, i) => matchAnswer(typed, [["I'm"], ["won't"], ["They've"], ["Didn't"], ["You're"], ["That's"]][i])),
+    ['close', 'close', 'close', 'close', 'close', 'close']);
+  assert.equal(matchAnswer('didnt', ["Didn't"], { before: '', after: ' you call me?' }), 'close');
+  // Short forms that are also other words are not repaired, and another word stays wrong.
+  assert.equal(matchAnswer('its', ["it's"]), 'wrong');
+  assert.equal(matchAnswer('were', ["we're"]), 'wrong');
+  assert.equal(matchAnswer('well', ["we'll"]), 'wrong');
+  assert.equal(matchAnswer('cant', ['can']), 'wrong');
+  assert.equal(matchAnswer('dosent', ["doesn't"]), 'wrong');
+  assert.equal(matchAnswer('its', ['its']), 'exact');
 });
 
 test('a term with a part in parentheses has more than one right answer', () => {
@@ -183,3 +220,37 @@ test('Word order sentences are short enough for tiles on a phone', () => {
   // A reading without a short sentence uses its shortest one.
   assert.ok(long.length <= 3, long.join(', '));
 });
+
+test('the feedback of a wrong gap shows three answers, and first the one that the learner almost wrote', () => {
+  assert.equal(shownAnswers('went', ['takes', 'lasts'], {}), 'takes / lasts');
+  const many = ['takes', 'lasts', 'needs', 'finishes in', 'runs in'];
+  assert.equal(shownAnswers('went', many, {}), 'takes / lasts / needs. Other answers are right too.');
+  assert.equal(shownAnswers('run in', many, {}), 'runs in / takes / lasts. Other answers are right too.');
+});
+
+test('a word card accepts a pronoun in the place of the person or the thing', () => {
+  assert.equal(matchAnswer('walk me through', termAnswers('to walk (someone) through')), 'exact');
+  assert.equal(matchAnswer('do me a favor', termAnswers('to do (someone) a favor')), 'exact');
+  assert.equal(matchAnswer('take it personally', termAnswers('to take (something) personally')), 'exact');
+  assert.equal(matchAnswer('catch my attention', termAnswers("to catch (someone's) attention")), 'exact');
+  assert.equal(matchAnswer('ahead of his time', termAnswers('ahead of (her) time')), 'exact');
+  assert.equal(matchAnswer("I'm afraid", termAnswers("I'm afraid…")), 'exact');
+  assert.equal(matchAnswer('walk over there', termAnswers('to walk (someone) through')), 'wrong');
+});
+
+test('the words of a lesson count in any form that the learner writes', () => {
+  const uses = (term: string, text: string) => assert.equal(usesTerm(term, text), true, `${term}: ${text}`);
+  uses('to stand out', 'My CV stood out.');
+  uses('to do your homework', 'I did my homework before the interview.');
+  uses('to break', 'The build broke, and now it is broken again.');
+  uses('to throw away', 'The milk was old, so I threw it away.');
+  uses('to call back', 'Can I call you back in an hour?');
+  uses('to take (something) for granted', 'We took the backups for granted.');
+  uses('to get rid of', 'We got rid of 2,000 lines of old code.');
+  uses('large language model (LLM)', 'I asked an LLM, and two LLMs gave the same answer.');
+  uses('on-call', "I'm on call this weekend.");
+  assert.equal(usesTerm('to stand out', 'We stand in the door.'), false);
+  assert.equal(usesTerm('large language model (LLM)', 'I asked a small model.'), false);
+  assert.equal(usesTerm('to run', 'The orange is fresh.'), false);
+});
+

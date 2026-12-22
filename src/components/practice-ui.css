@@ -51,7 +51,7 @@ textarea.practice-field { min-height: 78px; }
 
 .speaking-context .scenario { margin: 0; }
 .coach-hint { display: flex; align-items: baseline; gap: 9px; }
-.coach-hint svg { flex: none; align-self: flex-start; color: var(--lamp); margin-top: 3px; }
+.coach-hint svg { flex: none; align-self: flex-start; color: var(--lamp-text); margin-top: 3px; }
 .btn.speaking-external-trigger { width: 100%; justify-content: flex-start; text-align: start; }
 .speaking-external-trigger svg:last-child { margin-inline-start: auto; }
 .speaking-external-trigger[data-state="open"] svg:last-child { transform: rotate(90deg); }

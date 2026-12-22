@@ -106,7 +106,7 @@ export function LineChart({
           </thead>
           <tbody>
             {labels.map((l, i) => (
-              <tr key={l}>
+              <tr key={i}>
                 <td className="faint">{l}</td>
                 {series.map((s) => (
                   <td key={s.name} className="num">{fmt(s.values[i])}</td>
@@ -136,7 +136,7 @@ export function LineChart({
             ))}
             {labels.map((l, i) =>
               labels.length <= 14 || i % 2 === 0 ? (
-                <text key={l} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
+                <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
                   {l}
                 </text>
               ) : null,

@@ -91,10 +91,19 @@ export interface GrammarNote {
   watchOut: string; // typical Spanish-speaker trap
   forms?: TenseForm[];
   signals?: string; // words that often go with the tense: "yesterday, last week, in 2024"
+  table?: { head: string[]; rows: string[][] }; // the forms or the uses, when they are not a tense
+  pairs?: { es: string; en: string }[]; // how to say in English what the learner says in Spanish
+}
+
+/** A sentence to put in order. The Spanish says what it means. */
+export interface OrderItem {
+  id: string;
+  sentence: string;
+  es: string;
 }
 
 /** The topics of the library (see library.ts). */
-export type TopicId = 'javascript' | 'typescript' | 'react' | 'node' | 'postgres' | 'tenses' | 'ai' | 'work';
+export type TopicId = 'javascript' | 'typescript' | 'react' | 'node' | 'postgres' | 'tenses' | 'grammar' | 'questions' | 'ai' | 'work';
 
 export interface SessionContent {
   n: number;
@@ -107,6 +116,10 @@ export interface SessionContent {
   grammarWeek?: number; // library only: it practices the grammar of a week of the plan
   grammarLesson?: number; // library only: it practices the grammar of another library lesson
   reuse?: string[]; // library only: terms of other lessons. index.ts puts them in vocab
+  es?: string; // grammar lessons only: the name of the lesson in Spanish
+  marked?: string[]; // grammar lessons only: the reading with *the words of the grammar* between asterisks
+  orders?: OrderItem[]; // grammar lessons only
+  keys?: string[]; // grammar lessons only: words of the grammar to use in the text
   reading: string[]; // paragraphs
   readCheck?: { after: number; prompt: string; answer: string };
   reference?: ReadingMaterial;

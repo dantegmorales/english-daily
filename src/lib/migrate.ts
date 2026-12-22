@@ -41,9 +41,12 @@ export function migrateDraft(draft: Draft): Draft {
   return { ...draft, step: first < 0 ? newIds.length : first, scratch, elapsed, layout: LAYOUT_VERSION };
 }
 
-/** The final session has its own test now. A draft that is open there goes back to the start of the test. */
+/**
+ * The final session has its own test now. A draft that is open there goes back to the start of the test.
+ * A draft with Part 1 done stays as it is: its test is finished, and Part 2 continues where it was.
+ */
 function restartFinalTest(draft: Draft): Draft {
-  if (draft.n !== FINAL_SESSION) return draft;
+  if (draft.n !== FINAL_SESSION || draft.rec.part1FinishedAt) return draft;
   const test = blockLayout(FINAL_SESSION).findIndex(([id]) => id === 'placement');
   const { placement: _old, ...score } = draft.rec.score;
   return {

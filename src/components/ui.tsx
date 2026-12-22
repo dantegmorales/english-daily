@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react';
 import { copyText } from '../lib/clipboard';
 import { chime, isPreparingVoice, stopSpeaking, subscribeVoicePreparation } from '../lib/speech';
@@ -122,6 +122,50 @@ export function useKey(handler: (e: KeyboardEvent) => void, deps: unknown[]) {
     return () => window.removeEventListener('keydown', fn);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
+}
+
+/**
+ * Keeps the keyboard focus in an area while it is on the screen. When the control that has the focus goes away
+ * with its step, the browser moves the focus to the page body, and a screen reader loses its place: the area takes it.
+ * A press of the mouse on an empty place is the learner's own choice, so that stays as it is. The area needs tabIndex={-1}.
+ */
+export function useKeepFocus(area: RefObject<HTMLElement | null>, on = true) {
+  useEffect(() => {
+    const el = area.current;
+    if (!on || !el) return;
+    let last: Element | null = document.activeElement;
+    let pressed = -1000;
+    const take = () => { if (document.activeElement === document.body) el.focus({ preventScroll: true }); };
+    const focused = (e: FocusEvent) => { last = e.target as Element; };
+    const press = () => { pressed = performance.now(); };
+    const left = (e: FocusEvent) => {
+      if (e.relatedTarget) return; // the focus went to another control
+      const byHand = performance.now() - pressed < 50;
+      // A browser can send this event while the page is still changing, so the check waits until the change is done.
+      queueMicrotask(() => {
+        if (document.activeElement !== document.body) return; // the window lost the focus: the control still has it
+        if (byHand) last = null;
+        else take();
+      });
+    };
+    // Some browsers send no event when they remove the control that has the focus.
+    const watch = new MutationObserver(() => {
+      if (!last || last.isConnected) return;
+      last = null;
+      take();
+    });
+    document.addEventListener('focusin', focused);
+    document.addEventListener('focusout', left);
+    document.addEventListener('mousedown', press, true);
+    watch.observe(document.body, { childList: true, subtree: true });
+    take();
+    return () => {
+      document.removeEventListener('focusin', focused);
+      document.removeEventListener('focusout', left);
+      document.removeEventListener('mousedown', press, true);
+      watch.disconnect();
+    };
+  }, [area, on]);
 }
 
 /* ---------- Buttons ---------- */

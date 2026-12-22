@@ -10,6 +10,7 @@ import { englishVoices, selectEnglishVoice, prefersNeural, LOCAL_VOICE, speak, c
 import { NEURAL_VOICE } from '../lib/neuralVoice';
 import { ask, Icon, toast } from '../components/ui';
 import { RecoveryNotice } from '../components/RecoveryNotice';
+import { ColorThemes } from '../components/ColorThemes';
 import { exportReminder, firstSessionDate, untilDate, formatTime, reminderTimes, reminderSummary, type ReminderTimes } from '../lib/ics';
 import { PART_LABEL } from '../lib/plan';
 
@@ -179,6 +180,7 @@ export function Settings() {
             ))}
           </div>
         </div>
+        <ColorThemes onSaved={flashSaved} />
         <label className="spread" style={{ cursor: 'pointer' }}>
           <span>
             Spanish translations

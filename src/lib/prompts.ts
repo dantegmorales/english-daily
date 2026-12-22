@@ -64,6 +64,10 @@ function weekVocab(n: number): string {
 }
 
 const grammarLine = (s: SessionContent) => `${isLibrary(s.n) ? 'Grammar to practice' : 'Grammar of the week'}: ${grammarOf(s).grammar}`;
+/** A grammar lesson has no words of its own: its goal is the grammar. */
+const useLine = (s: SessionContent) => (s.keys
+  ? `Give me natural chances to use the grammar of this lesson: ${grammarOf(s).grammar}. Examples: ${grammarOf(s).examples.slice(0, 2).join(' ').replaceAll('*', '')}`
+  : `Help me use these words: ${vocabList(s)}. ${grammarLine(s)}.`);
 const codeLines = (s: SessionContent) => (s.code ? [`Code in the lesson (${s.code.title}):`, s.code.code] : []);
 
 export function speakPrompt(s: SessionContent): string {
@@ -92,7 +96,7 @@ Rules
 2. Speak a little above my level. Keep your turns short (1–3 sentences) and ask one question at a time.
 3. Don't correct me during the conversation. If I get stuck, give me a hint, not the answer.
    We may use voice mode: keep each turn short and easy to answer out loud.
-4. Help me use these words: ${vocabList(s)}. ${grammarLine(s)}.${phraseRule()}
+4. ${useLine(s)}${phraseRule()}
 5. After about 12 exchanges, or when I say "feedback", stop and reply with:
 ${FEEDBACK_FORMAT}${phraseFeedback()}`;
 }
@@ -151,7 +155,7 @@ export function evalPacket(s: SessionContent, open: { q: string; a: string }[], 
   const lines = [
     `[EVALUATE] ${sessionName(s.n)}: ${s.title}`,
     grammarLine(s),
-    s.vocab.length ? `Target words: ${vocabList(s)}` : '',
+    s.vocab.length ? `Target words: ${vocabList(s)}` : s.keys ? `Words of the grammar: ${s.keys.join(', ')}` : '',
     '',
   ];
   partA.forEach((o, i) => {

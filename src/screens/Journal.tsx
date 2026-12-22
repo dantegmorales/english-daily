@@ -380,7 +380,7 @@ function Calendar({ selected, onPick }: { selected: string; onPick: (d: string) 
                 opacity: future ? 0.45 : 1,
                 fontWeight: d === t ? 650 : 400,
                 background: isSel ? 'var(--lamp-soft)' : 'transparent',
-                border: `1px solid ${isSel ? 'var(--lamp)' : 'transparent'}`,
+                border: `1px solid ${isSel ? 'var(--lamp-text)' : 'transparent'}`,
               }}
             >
               <span>{Number(d.slice(8))}</span>

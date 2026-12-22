@@ -3,6 +3,7 @@ import { isBackup, isRecoveryFacts, recoverBackup, type Backup, type RecoveryFac
 import { downloadText } from './clipboard';
 import type { BlockId } from './layouts';
 import { fromNewerVersion, migrate, SCHEMA } from './migrate';
+import type { Mode, Palette, ThemeId } from './themes';
 
 // 'dictation' is the old listening exercise (older sessions); 'order' is Word order.
 export type ScoreKey = 'mc' | 'errors' | 'gaps' | 'dictation' | 'order' | 'recall' | 'placement' | 'mixed';
@@ -131,7 +132,9 @@ export interface Settings {
   about?: string; // "About you", in the learner's words, for the ChatGPT prompts. Not set or blank: DEFAULT_ABOUT (prompts.ts)
   coachProjectUrl?: string;
   intention: string;
-  theme: 'system' | 'dark' | 'light';
+  theme: 'system' | 'dark' | 'light'; // dark or light. The colors come from `palette`
+  palette?: ThemeId; // the color theme (themes.ts). Not set: English Daily
+  ownColors?: Partial<Record<Mode, Palette>>; // the colors of the theme "Your colors", one set for each mode
   voiceURI: string;
   rate: number;
   sounds: boolean;

@@ -323,7 +323,7 @@ function QuestionCard({ q, stories, prev, onNext }: { q: InterviewQuestion; stor
       )}
 
       <div className="panel stack centered" style={{ textAlign: 'center' }}>
-        <div className="round-clock" aria-live="off" style={{ fontSize: 64, color: phase === 'done' && left <= 0 ? 'var(--lamp)' : undefined }}>
+        <div className="round-clock" aria-live="off" style={{ fontSize: 64, color: phase === 'done' && left <= 0 ? 'var(--lamp-text)' : undefined }}>
           {fmt(left)}
         </div>
         {phase === 'ready' && (
@@ -504,7 +504,7 @@ function StoryEditor({ story, onClose }: { story: Story; onClose: () => void }) 
                   fontSize: 14,
                   color: on ? 'var(--ink)' : 'var(--ink-2)',
                   background: on ? 'var(--lamp-soft)' : undefined,
-                  borderColor: on ? 'var(--lamp)' : undefined,
+                  borderColor: on ? 'var(--lamp-text)' : undefined,
                 }}
               >
                 {t}

@@ -45,7 +45,7 @@ export const WEEKS: WeekInfo[] = [
     n: 5, month: 2,
     theme: 'Errors & edge cases',
     grammar: 'Zero & first conditionals (if, when, unless)',
-    tip: 'Zero conditional = always true: If + present, present ("If the token expires, the API returns 401"). First conditional = possible in the future: If + present, will + verb ("If we cache this, the page will load faster"). Never use "will" after "if". "Unless" means "if not".',
+    tip: 'Zero conditional = always true: If + present, present ("If the token expires, the API returns 401"). First conditional = possible in the future: If + present, will + verb ("If we cache this, the page will load faster"). Do not use "will" in the part with "if". "Unless" means "if not".',
     examples: ['If the input is invalid, the API returns a 400 error.', 'If you push now, the pipeline will fail.', 'The job does not run unless the server is ready.'],
     watchOut: '"If it will fail, …" ✗ → "If it fails, …" ✓',
   },
@@ -135,7 +135,9 @@ export const TOTAL_SESSIONS = PLAN.length; // 78 plan sessions
 export const isTopicLesson = (session: number) => session > 100 && session < 200;
 /** S201…S299: a short text to read and write about. */
 export const isShortText = (session: number) => session > 200 && session < 300;
-export const isLibrary = (session: number) => isTopicLesson(session) || isShortText(session);
+/** S301…S399: one point of grammar, with its explanation, exercises and a short text. */
+export const isGrammarLesson = (session: number) => session > 300 && session < 400;
+export const isLibrary = (session: number) => isTopicLesson(session) || isShortText(session) || isGrammarLesson(session);
 
 export const isExtra = (session: number) => EXTRA_LESSONS.includes(session);
 /** 1-based place of a session in the plan (0 for extra lessons and the library). */

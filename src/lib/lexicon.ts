@@ -29,7 +29,7 @@ function englishTexts(s: SessionContent): string[] {
 // Words that no text of the course has. The first ones are one letter from an accepted answer: begin for began, spoken for spoke.
 // The others are the verb of an answer in -ed: with "land", the app sees that "lande" is a typo of "landed" and not a form.
 const MORE_FORMS = [
-  'begin', 'begun', 'spoken', 'learnt',
+  'begin', 'begun', 'spoken', 'learnt', 'known', 'rise', 'rises',
   'assure', 'carry', 'detect', 'develop', 'discover', 'display', 'earn', 'inform', 'land', 'pick', 'rebook', 'remind', 'respond', 'restrict',
 ];
 
@@ -42,7 +42,7 @@ export function isKnownWord(word: string): boolean {
 }
 
 /** What a gap knows about real words: its own hint and the words of the course. */
-export const gapWords = (g: Pick<GapItem, 'hint'>): MatchOptions => ({ hint: g.hint, isWord: isKnownWord });
+export const gapWords = (g: Pick<GapItem, 'hint'> & Partial<Pick<GapItem, 'before' | 'after'>>): MatchOptions => ({ hint: g.hint, isWord: isKnownWord, before: g.before, after: g.after });
 
 /** Checks a typed answer for a gap. Another form of the word, or another real word, is not a typo. */
 export const matchGap = (g: GapItem, value: string): Match => matchAnswer(value, g.answers, gapWords(g));

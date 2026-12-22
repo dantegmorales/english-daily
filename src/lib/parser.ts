@@ -1,9 +1,12 @@
 import type { SessionContent, Question, SpeakKind } from '../content/types';
+import { isGrammarLesson } from '../content/weeks';
 
 const TAGS = [
   'READ:', 'READ-CHECK:', 'REFERENCE:', 'Q:', 'OPEN:', 'V:', 'ERR:', 'GAP:', 'SPEAK:', 'SPEAK-READ:', 'WRITE:', 'WRITE-READ:', 'TALK:', 'MOCK:',
   // Library only (see library.ts).
   'CODE:', 'WORDS:', 'GRAMMAR:', 'TIP:', 'FORM:', 'EXAMPLE:', 'WATCH:', 'SIGNALS:',
+  // Grammar lessons of the library only (S301…).
+  'TABLE:', 'ROW:', 'PAIR:', 'ORDER:', 'KEYS:',
 ];
 
 const startsWithTag = (line: string) => TAGS.find((t) => line.startsWith(t));
@@ -31,8 +34,9 @@ function parseBlock(block: string): SessionContent {
   };
   // The place in the library: "javascript/basic".
   if (header[3]) [s.topic, s.unit] = header[3].split('/') as [SessionContent['topic'], string];
+  if (header[4]) s.es = header[4];
   // The own grammar note of a lesson: GRAMMAR has its name, and the other tags fill it.
-  const note = () => (s.grammar ??= { grammar: '', tip: '', examples: [], watchOut: '' });
+  const note = () => (s.grammar ??= { grammar: isGrammarLesson(n) ? s.title : '', tip: '', examples: [], watchOut: '' });
 
   let inCode = false;
   let paragraphs: string[] | undefined;
@@ -158,6 +162,32 @@ function parseBlock(block: string): SessionContent {
         (note().forms ??= []).push({ name, yes, no, question });
         break;
       }
+      case 'TABLE:':
+        note().table = { head: body.split('|').map((p) => p.trim()), rows: [] };
+        break;
+      case 'ROW:': {
+        const row = body.split('|').map((p) => p.trim());
+        const table = note().table;
+        if (row.length !== table?.head.length) throw new Error(`S${n}: bad ROW "${body}"`);
+        table.rows.push(row);
+        break;
+      }
+      case 'PAIR:': {
+        const [es, en] = body.split('|').map((p) => p.trim());
+        if (!en) throw new Error(`S${n}: bad PAIR "${body}"`);
+        (note().pairs ??= []).push({ es, en });
+        break;
+      }
+      case 'ORDER:': {
+        const [sentence, es] = body.split('|').map((p) => p.trim());
+        if (!es) throw new Error(`S${n}: bad ORDER "${body}"`);
+        s.orders ??= [];
+        s.orders.push({ id: id('o', s.orders), sentence, es });
+        break;
+      }
+      case 'KEYS:':
+        s.keys = body.split(';').map((key) => key.trim()).filter(Boolean);
+        break;
       case 'MOCK:': {
         const [kind, interviewer, qs] = body.split('|').map((p) => p.trim());
         s.mock = { kind, interviewer, questions: qs.split(';;').map((q) => q.trim()).filter(Boolean) };
@@ -167,5 +197,9 @@ function parseBlock(block: string): SessionContent {
   }
   flush();
   if (s.code) s.code.code = s.code.code.trim();
+  if (isGrammarLesson(n)) {
+    s.marked = s.reading;
+    s.reading = s.reading.map((text) => text.replaceAll('*', ''));
+  }
   return s;
 }
