@@ -319,8 +319,8 @@ test('a word with a short form, a hyphen or a comma in a number counts like the 
   assert.equal(share("I didn't go.", 'I did go'), 2 / 3, 'half of a word is not the word');
   assert.deepEqual(diffWords("I didn't go.", 'I did go').words.map((word) => word.ok), [true, false, true]);
   assert.equal(share('We need a re-render.', 'we need a rerender'), 3 / 4);
-  // A mark alone is never found, as before.
-  assert.equal(share('Yes — it works.', 'yes it works'), 3 / 4);
+  // A mark alone is not a word: nobody can say it, so it does not count.
+  assert.equal(share('Yes — it works.', 'yes it works'), 1);
   assert.equal(share('', 'anything'), 0);
 });
 
@@ -336,4 +336,27 @@ test('the options of a question get an order of their own, the same after a relo
   assert.ok(new Set(['s1-q20', 's1-q21', 's1-q22', 's1-q23', 's1-q24'].map((id) => optionOrder(3, id).join(''))).size >= 3);
   assert.deepEqual(optionOrder(1, 'x'), [0]);
   assert.deepEqual(optionOrder(0, 'x'), []);
+});
+
+test('diffWords reads a short form with the word after it', () => {
+  assert.equal(diffWords("It's been a long day.", "It's been a long day.").accuracy, 1);
+  assert.equal(diffWords("It's been a long day.", 'It has been a long day.').accuracy, 1);
+  assert.equal(diffWords('It has been a long day.', 'It’s been a long day.').accuracy, 1);
+  assert.equal(diffWords("She's finished the report.", 'She has finished the report.').accuracy, 1);
+  assert.equal(diffWords("She's finished the report.", 'She is finished the report.').accuracy, 1);
+  assert.equal(diffWords("I'd already seen it.", 'I had already seen it.').accuracy, 1);
+  assert.equal(diffWords("I'd like a coffee.", 'I would like a coffee.').accuracy, 1);
+  assert.equal(diffWords("You'd better go now.", 'You had better go now.').accuracy, 1);
+  // "has" before a noun is not "'s", and "'s" before a noun is not "has".
+  assert.deepEqual(diffWords('She has a dog.', "She's a dog.").words.map((w) => w.ok), [true, false, true, true]);
+  assert.deepEqual(diffWords("She's a developer.", 'She has a developer.').words.map((w) => w.ok), [false, true, true]);
+  // The same tiles in the wrong order are still wrong.
+  assert.ok(diffWords("It's been a long day.", "been It's a long day.").accuracy < 1);
+});
+
+test('diffWords does not count a mark that stands alone', () => {
+  const same = diffWords('The build — after the fix — passed.', 'The build — after the fix — passed.');
+  assert.equal(same.accuracy, 1);
+  assert.ok(same.words.every((w) => w.ok));
+  assert.equal(diffWords('The build — after the fix — passed.', 'The build passed.').accuracy, 3 / 6);
 });

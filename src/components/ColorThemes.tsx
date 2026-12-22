@@ -70,7 +70,8 @@ export function ColorThemes({ onSaved }: { onSaved: () => void }) {
     previewTheme({ theme, palette: 'own', ownColors: { ...ownColors, [mode]: next } });
     clearTimeout(timer.current);
     pending.current = () => {
-      save({ palette: 'own', ownColors: { ...ownColors, [mode]: next } });
+      // Another tab can have saved the colors of the other mode since this screen was drawn: change only this mode.
+      if (setState((s) => ({ ...s, settings: { ...s.settings, palette: 'own', ownColors: { ...s.settings.ownColors, [mode]: next } } }))) onSaved();
       setDraft(null);
     };
     timer.current = setTimeout(flush, 350);

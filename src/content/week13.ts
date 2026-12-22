@@ -12,7 +12,7 @@ Finally, prepare your own questions. At the end of almost every interview, the i
 A recruiter once told me that the best candidate she had interviewed that year had asked her what the team had learned from its last failed project. "That question told me more about him than his whole CV," she said.
 Q: According to the text, why should you be careful with Glassdoor reviews? | Because companies can delete the bad ones | *Because the authors are often very happy or very unhappy | Because they say little about the tech stack and the culture
 Q: Why is "No, I think everything is clear" a bad answer at the end of an interview? | Because it shows that you didn't read the job description | *Because you lose a chance to show interest | Because you should ask about the salary then
-OPEN: Write two questions you would like to ask an interviewer, and explain why. => I would ask, "What does a typical week look like for this role?", because I want to understand my daily work. I would also ask, "What is the biggest technical challenge the team is facing right now?", because it shows interest and tells me what I would work on.
+OPEN: Write two questions you would like to ask an interviewer, and explain why. => I would ask, "What does a typical week look like for this role?" because I want to understand my daily work. I would also ask, "What is the biggest technical challenge the team is facing right now?" because it shows interest and tells me what I would work on.
 V: to stand out | destacar, sobresalir | to be easy to notice because you are better or different | Good questions help you stand out.
 V: to do your homework | hacer la tarea, prepararse | to prepare by finding information before something | Do your homework before the interview.
 V: business model | modelo de negocio | the way a company makes money | What is their business model?
@@ -36,7 +36,7 @@ For many developers, talking about money is the most uncomfortable part of the h
 
 First, know your number. Research salaries for your role, level and stack, and decide on a range before the first call. If you are applying to international companies, find out whether they pay in dollars, whether you would be an employee or a contractor, and who pays taxes.
 
-When a recruiter asks, "What are your salary expectations?", you have two options. You can give a range, for example "Based on my research and experience, I'm looking for something between 3,500 and 4,200 dollars a month." Or you can politely ask them first: "Could you share the budget for this role?" Both are acceptable. What you should avoid is a number that is much lower than the market, because it is very hard to go up later.
+When a recruiter asks, "What are your salary expectations?" you have two options. You can give a range, for example "Based on my research and experience, I'm looking for something between 3,500 and 4,200 dollars a month." Or you can politely ask them first: "Could you share the budget for this role?" Both are acceptable. What you should avoid is a number that is much lower than the market, because it is very hard to go up later.
 
 Remember that salary is only part of the offer. Benefits can include health insurance, paid vacation, a budget for courses or equipment, bonuses and flexible hours.
 
@@ -71,7 +71,7 @@ Questions change their structure. "When can you deliver it?" becomes "She asked 
 
 You don't always need to change the tense, though. If the information is still true, many speakers keep the present: "The client said they need the report by Friday" is also correct, especially if Friday hasn't come yet.
 
-Reporting verbs help you be precise. Instead of repeating "said", you can use explained, mentioned, suggested, promised, confirmed or complained. For example: "The client confirmed the budget, but she complained that the last release had too many bugs." A short, accurate summary like this is one of the most useful things a developer can write after a meeting.
+Reporting verbs help you be precise. Instead of repeating "said," you can use explained, mentioned, suggested, promised, confirmed or complained. For example: "The client confirmed the budget, but she complained that the last release had too many bugs." A short, accurate summary like this is one of the most useful things a developer can write after a meeting.
 REFERENCE: Acme client call notes
 "We're happy with the new dashboard."
 
@@ -187,7 +187,7 @@ V: golden dataset | conjunto de datos de referencia | a set of real examples wit
 V: regression | regresión | when something that worked before gets worse after a change | The new prompt caused a regression on billing questions.
 V: LLM-as-a-judge | LLM como evaluador | using one model to grade the answers of another model | We use LLM-as-a-judge to check the tone of the answers.
 V: A/B test | prueba A/B | an experiment where two groups of users see different versions | The A/B test showed that version B solved more problems.
-ERR: She {said us|told us} that evals were important. // Tell + person. Say + no person. → told us
+ERR: She {said us|told us} that evals were important. // Tell + person. Say + no person (or say to + person). → told us
 ERR: Someone asked {could a model|whether a model could} grade another model. // Reported question: whether + subject + verb
 ERR: She said that her team {has created|had created} a golden dataset before they changed the prompt. // Reported speech: move back in time: has → had created
 ERR: He asked me {what did I think|what I thought} about the results. // Reported question: no "did", subject before verb

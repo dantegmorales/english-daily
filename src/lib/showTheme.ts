@@ -16,5 +16,11 @@ export function showTheme(settings: ColorSettings): void {
     localStorage.setItem(PAINT_KEY, paintCopy(settings));
   } catch {
     // Without the copy, the next visit starts with the colors of English Daily for a moment.
+    // An old copy would start it with the colors of another theme, so the old copy goes.
+    try {
+      localStorage.removeItem(PAINT_KEY);
+    } catch {
+      // Storage does not work at all: there is no copy to remove.
+    }
   }
 }

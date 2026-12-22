@@ -243,36 +243,58 @@ export function hintGivesAnswer(hint: string, answers: string[]): boolean {
   });
 }
 
+/** A short form before a word like "finished" can be two words: "she's finished" is "she is" or "she has". */
+const TWO_READINGS: Record<string, string[]> = { ishas: ['is', 'has'], wouldhad: ['would', 'had'] };
+const samePiece = (a: string, b: string) => a === b || !!TWO_READINGS[a]?.includes(b) || !!TWO_READINGS[b]?.includes(a);
+
+/**
+ * The pieces of each word of a text. A short form is read with the words after it, in the same way in the target and
+ * in the typed text: "it's been" is "it has been", "she's finished" can be "is" or "has", "the user's data" stays "is".
+ */
+function wordPieces(text: string): string[][] {
+  const words = text.split(/\s+/).filter(Boolean);
+  return words.map((word, k) => {
+    const rest = words.slice(k + 1).join(' ');
+    const full = word.replace(/['’‘`´]([sd])(?=[^a-z0-9]*$)/i, (_all, letter: string) => {
+      const verbNext = AFTER_HAVE.test(rest);
+      if (letter.toLowerCase() === 's') return /^been\b/i.test(rest) ? ' has' : verbNext ? ' ishas' : ' is';
+      return verbNext || /^better\b/i.test(rest) ? ' wouldhad' : ' would';
+    });
+    return norm(full).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+  });
+}
+
 /**
  * Word-level alignment for dictation (LCS). A word of the target can be more than one piece: "didn't" is "did" and
  * "not", "re-render" is "re" and "render". The two texts are compared piece by piece, and a word counts when all its
  * pieces were found, so "didn't" is right for "didn't" and for "did not".
  */
 export function diffWords(target: string, typed: string) {
-  const clean = (s: string) => norm(s).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
   const t = target.split(/\s+/).filter(Boolean);
-  const pieces = t.map(clean);
+  const pieces = wordPieces(target);
   const tn = pieces.flat();
   const owner = pieces.flatMap((list, word) => list.map(() => word));
-  const yn = clean(typed);
+  const yn = wordPieces(typed).flat();
   const dp: number[][] = Array.from({ length: tn.length + 1 }, () => Array(yn.length + 1).fill(0));
   for (let i = tn.length - 1; i >= 0; i--)
     for (let j = yn.length - 1; j >= 0; j--)
-      dp[i][j] = tn[i] === yn[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      dp[i][j] = samePiece(tn[i], yn[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
   const found: number[] = new Array(t.length).fill(0);
   let i = 0;
   let j = 0;
   while (i < tn.length && j < yn.length) {
-    if (tn[i] === yn[j]) {
+    if (samePiece(tn[i], yn[j])) {
       found[owner[i]]++;
       i++;
       j++;
     } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
     else j++;
   }
-  const ok = pieces.map((list, word) => list.length > 0 && found[word] === list.length);
-  const hits = ok.filter(Boolean).length;
-  return { words: t.map((w, k) => ({ w, ok: ok[k] })), accuracy: t.length ? hits / t.length : 0 };
+  // A mark that stands alone (a dash) has no pieces: it is never wrong, and it does not count in the score.
+  const ok = pieces.map((list, word) => found[word] === list.length);
+  const real = pieces.filter((list) => list.length > 0).length;
+  const hits = pieces.filter((list, word) => list.length > 0 && ok[word]).length;
+  return { words: t.map((w, k) => ({ w, ok: ok[k] })), accuracy: real ? hits / real : 0 };
 }
 
 /** A sentence can go on after these: "after 4 p.m. if you can", "“Is it ready?” is a good question". */

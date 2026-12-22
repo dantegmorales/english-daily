@@ -75,6 +75,22 @@ const change = (words: Record<string, string>) => (word: string) => {
   return word[0] !== word[0].toLowerCase() ? right[0].toUpperCase() + right.slice(1) : right;
 };
 
+/** The participle, where it is not the past form: have written, was taken. */
+const PARTICIPLE_OF: Record<string, string> = {
+  ate: 'eaten', became: 'become', began: 'begun', broke: 'broken', came: 'come', chose: 'chosen', drew: 'drawn', drove: 'driven', fell: 'fallen', forgot: 'forgotten',
+  gave: 'given', grew: 'grown', hid: 'hidden', knew: 'known', ran: 'run', spoke: 'spoken', threw: 'thrown', took: 'taken', went: 'gone', wrote: 'written',
+};
+const participle = (wrong: string) => {
+  const past = change(IRREGULAR_PAST)(wrong);
+  return PARTICIPLE_OF[past.toLowerCase()] ?? past;
+};
+/** The words between a helping verb and its verb: have never written, did not really go. */
+const ADVERBS = `(?:(?:not|never|already|just|also|always|ever|still|really)\\s+){0,2}`;
+/** Just before a participle: "have" or "be", also in the short form. */
+const HAVE_OR_BE = `(?:\\b(?:have|has|had|having|be|been|being|am|is|are|was|were)(?:n['’]t)?|['’](?:ve|s|d|re|m))\\s+${ADVERBS}`;
+/** Just before a base verb: did not go, to go, will go. There the past form is wrong too, so the check says nothing. */
+const BASE_BEFORE = `\\b(?:did|didn['’]t|does|doesn['’]t|do|don['’]t|to|will|won['’]t|would|wouldn['’]t|can|can['’]t|cannot|could|couldn['’]t|should|shouldn['’]t|must|might|may)\\s+${ADVERBS}`;
+
 /** The -ing form of the few verbs that the rules correct: fix → fixing, receive → receiving, get → getting. */
 const ing = (verb: string) => (/^(?:get|let)$/i.test(verb) ? `${verb}ting` : `${verb.replace(/([^e])e$/i, '$1')}ing`);
 
@@ -129,7 +145,8 @@ const RULES: Rule[] = [
   // "IM" in capitals is instant messaging.
   { find: new RegExp(`\\b(${any(SPELLING)})\\b(?!['’])`, 'gi'), right: (word) => (word === 'IM' ? null : change(SPELLING)(word)), why: 'Check the spelling.' },
   { find: /\bwomans\b/gi, right: '', why: 'One woman, two women. For a thing of one woman, write “woman’s”.' },
-  { find: new RegExp(`\\b(${any(IRREGULAR_PAST)})\\b`, 'gi'), right: change(IRREGULAR_PAST), why: 'This verb is irregular in the past.' },
+  { find: new RegExp(`(?<=${HAVE_OR_BE})\\b(${any(IRREGULAR_PAST)})\\b`, 'gi'), right: (_, verb) => participle(verb), why: 'After “have” or “be”, use the participle: have written, was taken.' },
+  { find: new RegExp(`(?<!${HAVE_OR_BE})(?<!${BASE_BEFORE})\\b(${any(IRREGULAR_PAST)})\\b`, 'gi'), right: change(IRREGULAR_PAST), why: 'This verb is irregular in the past.' },
   { find: /\b(advices)(?=\s+(?:me|us|him|her|them|you)\b)/gi, right: (word) => `${word.slice(0, 4)}ses`, why: 'The verb is “advise”, with the letter s. “Advice” is the noun.' },
   { find: new RegExp(`(?<!\\ban? (?:${KIND} )?)\\b(${any(NO_PLURAL)})\\b(?!(?<=advices)\\s+(?:me|us|him|her|them|you)\\b)`, 'gi'), right: change(NO_PLURAL), why: 'This word has no plural in English.' },
   { find: UNCOUNTABLE, right: (_, kind = '', noun) => `some ${kind}${NO_PLURAL[noun.toLowerCase()] ?? noun}`, why: 'You cannot count this word, so it does not take “a” or “an”.' },
@@ -142,22 +159,22 @@ const RULES: Rule[] = [
   { find: /(?<=^|\n\s*|[.!?;:]\s+|\b(?:but|and|so)\s+)in the other hand\b/gi, right: 'on the other hand', why: 'The phrase starts with “on”.', unless: /\bin (?:one|his|her|my|your|their|the left|the right) hand\b/i },
   { find: /\b(explain|explained|explains|explaining)\s+(me|us)\b/gi, right: '$1 to $2', why: 'We explain something to a person.' },
   { find: /\b(say|says|said)\s+(me|us|him)\b(?!-)/gi, right: (_, verb, who) => `${change({ say: 'tell', says: 'tells', said: 'told' })(verb)} ${who}`, why: 'With a person, use “tell”: she told me.' },
-  { find: /\b(make|makes|made|making)\s+(a|some|two|three|many)\s+(questions?)\b(?!\s+(?:easier|harder|simpler|clearer|shorter|longer|optional|required|disappear|go away|for)\b)/gi, right: (_, verb, many, noun) => `${change({ make: 'ask', makes: 'asks', made: 'asked', making: 'asking' })(verb)} ${many} ${noun}`, why: 'We ask questions.' },
+  { find: /\b(make|makes|made|making)\s+(a|some|two|three|many)\s+(questions?)\b(?!\s+(?:easier|harder|simpler|clearer|shorter|longer|optional|required|mandatory|disappear|go away|for|marks?)\b)/gi, right: (_, verb, many, noun) => `${change({ make: 'ask', makes: 'asks', made: 'asked', making: 'asking' })(verb)} ${many} ${noun}`, why: 'We ask questions.' },
   { find: new RegExp(`(?:(?<=\\b(I|you|we|they|he|she|it)\\s*)|(?<!\\b(?:will|would|to|can|could|may|might|must|should|not|n['’]t)\\s+))(have|has|had|['’]ve)\\s+${AGE}\\s+years\\s+old\\b`, 'gi'), right: (_, who, verb, age) => { const be = beForAge(who, verb); return be ? `${be} ${age} years old` : ''; }, why: 'For the age, use the verb “be”: I am 30 years old.' },
-  { find: new RegExp(`\\bsince\\s+(${NUMBER}\\s+${TIME})\\b(?!\\s+(?:ago|before|after|is|are|was|were)\\b)`, 'gi'), right: 'for $1', why: 'Use “for” with a length of time, and “since” with the start: since 2022.' },
-  { find: new RegExp(`\\b(I|we|you|they|he|she|it)(?:\\s*${AM})\\s+(?!(?:interesting|amazing|exciting|surprising|nothing|something)\\b)(\\w+ing)\\b((?:(?!\\b(?:has|have|had|was|were|that|which|who|what|all|the|every|each|everything|any)\\b)[^.!?;,]){0,40}?)\\s+since\\s+(\\d{4}|last\\s+(?:night|week|month|year|${DAY})|yesterday|${DAY}|${MONTH})\\b(?!['’]s|\\s+(?:is|are|was|were|will|has|had|i|we|you|they|he|she)\\b)`, 'gi'), right: (_, who, verb, middle, time) => `${who} ${/^(he|she|it)$/i.test(who) ? 'has' : 'have'} been ${verb}${middle} since ${time}`, why: 'It started in the past and continues now: use the present perfect.' },
+  { find: new RegExp(`\\bsince\\s+(${NUMBER}\\s+${TIME})\\b(?!\\s+(?:ago|before|after|is|are|was|were|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|have|has|had|will|would|won['’]t)\\b)`, 'gi'), right: 'for $1', why: 'Use “for” with a length of time, and “since” with the start: since 2022.' },
+  { find: new RegExp(`\\b(I|we|you|they|he|she|it)(?:\\s*${AM})\\s+(?!(?:interesting|amazing|exciting|surprising|nothing|something)\\b)(\\w+ing)\\b((?:(?!\\b(?:has|have|had|was|were|that|which|who|what|all|the|every|each|everything|any)\\b)[^.!?;,]){0,40}?)\\s+since\\s+(\\d{4}|last\\s+(?:night|week|month|year|${DAY})|yesterday|${DAY}|${MONTH})\\b(?!['’]s|\\s+(?:is|are|was|were|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|will|won['’]t|would|has|have|had|can|could|works?|looks?|seems?|feels?|i|we|you|they|he|she|it)\\b)`, 'gi'), right: (_, who, verb, middle, time) => `${who} ${/^(he|she|it)$/i.test(who) ? 'has' : 'have'} been ${verb}${middle} since ${time}`, why: 'It started in the past and continues now: use the present perfect.' },
   // "Should I have told her yesterday?" is a question with a modal: its "have" is not the present perfect.
   { find: new RegExp(`(?<!\\b(?:should|could|would|might|may|must|can|will|shall)(?:n['’]t)?\\s+)\\b(I|we|you|they|he|she|it)(?:\\s+have|\\s+has|['’]ve)\\s+(?:already\\s+|just\\s+|also\\s+)?${PARTICIPLE}(?:\\s+(?:(?:it|them|this|that|him|her|you|us|me)|(?:the|an?|my|our|your|his|her|their|this|that|these|those|${NUMBER})\\s+(?:(?!${PARTICIPLE}\\b)[\\w-]+\\s+)?(?!${PARTICIPLE}\\b)[\\w-]+))?(?:\\s+(?:in|at|on|to|with)\\s+(?:(?:the|my|our|a)\\s+)?\\w+)?\\s+(?:yesterday(?!['’])|(?<!\\bthe )last\\s+(?:night|week|month|year|${DAY})(?!['’])|(?:${NUMBER}|an?)\\s+${TIME}\\s+ago)\\b`, 'gi'), right: '', why: 'The time is finished, so use the past simple, without “have” or “has”: I fixed it yesterday.' },
   { find: new RegExp(`\\bmore\\s+(${COMPARATIVES})(?=\\s+(?:than|to|for|and|but|because|when|if|now)\\b|\\s*[.;!?]|\\s*$)`, 'gi'), right: '$1', why: 'This form already means “more”.' },
-  { find: new RegExp(`\\bmore\\s+(${any(LONGER)})(?!\\s+than\\s+(?:harm|good|bad)\\b)(?=\\s+(?:than|to|for|but|because|when|if|now)\\b|\\s*[.;!?]|\\s*$)`, 'gi'), right: (_, word) => LONGER[word.toLowerCase()], why: 'Short adjectives take -er, and good and bad are irregular.' },
-  { find: new RegExp(`(?<!-)\\bmost\\s+(${SUPERLATIVES})\\b(?!\\s+practices?\\b)`, 'gi'), right: '$1', why: 'This form already means “the most”.' },
+  { find: new RegExp(`(?<!\\b(?:do|does|did|doing|done)\\s+)\\bmore\\s+(${any(LONGER)})(?!\\s+than\\s+(?:harm|good|bad)\\b)(?=\\s+(?:than|to|for|but|because|when|if|now)\\b|\\s*[.;!?]|\\s*$)`, 'gi'), right: (_, word) => LONGER[word.toLowerCase()], why: 'Short adjectives take -er, and good and bad are irregular.' },
+  { find: new RegExp(`(?<!-)\\bmost\\s+(${SUPERLATIVES})\\b(?!-|\\s+practices?\\b)`, 'gi'), right: '$1', why: 'This form already means “the most”.' },
   { find: new RegExp(`((?:^|[.!?]\\s+|\\n|\\b(?:because|when|if|but|so|although|while)\\s+)(?:he|she|it))\\s+(${any(WITH_S)})\\b(?!['’]|(?<=need)\\s+not\\b)`, 'gi'), right: (_, start, verb) => `${start.replace(/^[.!?\s]+/, '')} ${WITH_S[verb.toLowerCase()]}`, why: 'With he, she and it, the present simple takes -s.' },
   { find: new RegExp(`\\b(didn['’]t|did not)\\s+${PAST_AFTER_DID}`, 'gi'), right: (_, did, verb) => (BASE[verb.toLowerCase()] ? `${did} ${BASE[verb.toLowerCase()]}` : ''), why: 'After “did”, use the base verb: I did not go.' },
-  { find: new RegExp(`\\b(did)\\s+(you|he|she|they|we)\\s+${PAST_AFTER_DID}`, 'gi'), right: (_, did, who, verb) => (BASE[verb.toLowerCase()] ? `${did} ${who} ${BASE[verb.toLowerCase()]}` : ''), why: 'After “did”, use the base verb: Did you go?' },
+  { find: new RegExp(`(?<!\\b(?:I|we|you|they|he|she|it)\\s+)\\b(did)\\s+(you|he|she|they|we)\\s+${PAST_AFTER_DID}`, 'gi'), right: (_, did, who, verb) => (BASE[verb.toLowerCase()] ? `${did} ${who} ${BASE[verb.toLowerCase()]}` : ''), why: 'After “did”, use the base verb: Did you go?' },
   // "The script that did it worked" is right, so with "it" and "I" the rule reads only a question.
   { find: new RegExp(`(?<=^|\\n\\s*|[.!?]\\s+|\\b(?:what|why|when|where|how|who)\\s+)(did)\\s+(it|I)\\s+${PAST_AFTER_DID}`, 'gi'), right: (_, did, who, verb) => (BASE[verb.toLowerCase()] ? `${did} ${who} ${BASE[verb.toLowerCase()]}` : ''), why: 'After “did”, use the base verb: Did you go?' },
   { find: /(?<!\ba )\b([Mm]ust|[Ss]hould|may|[Mm]ight|[Cc]an['’]t|[Cc]annot|[Ww]on['’]t|[Mm]ustn['’]t|[Ss]houldn['’]t)\s+to\s+(?=[a-z])/g, right: '$1 ', why: 'After this verb, use the base verb without “to”.' },
-  { find: new RegExp(`(?<!\\bhow\\s)\\bmuch\\s+(?!(?<=\\b(?:not|so)\\smuch\\s)changes)(${COUNTABLE})\\b|(?<=\\bhow\\s)much\\s+(${COUNTABLE})(?=\\s+(?:do|does|did|are|were)\\b)`, 'gi'), right: (_, a, b) => `many ${a ?? b}`, why: 'Use “many” with things that you can count.' },
+  { find: new RegExp(`(?<!\\bhow\\s)\\bmuch\\s+(?!(?<=\\b(?:not|so|nothing)\\smuch\\s)changes)(${COUNTABLE})\\b|(?<=\\bhow\\s)much\\s+(${COUNTABLE})(?=\\s+(?:do|does|did|are|were)\\b)`, 'gi'), right: (_, a, b) => `many ${a ?? b}`, why: 'Use “many” with things that you can count.' },
   { find: /\b(every|each)\s+(days|weeks|months|years|times|developers|teams|users|files|sprints|projects)\b(?!\s+out\b)/gi, right: (_, every, noun) => `${every} ${noun.slice(0, -1)}`, why: 'After “every” and “each”, use the singular.' },
   { find: /(?<!\b(?:the|this|that|first|second|third|last|next|inner|outer|nested|extra|another|one|each)\s)\b(because|if)\s+(is|was)\s+(?=(?:a|an|the|not|very|too|more|important|necessary|possible|better|easy|easier|difficult|hard|good|bad|useful|clear|true|safe)\b)/gi, right: '$1 it $2 ', why: 'The verb needs a subject in English: it, he, she…' },
   { find: new RegExp(`${THANKS}\\bfor\\s+(${PURPOSE}|use|review|share|invite|join|answer|take|give|let|tell|show|write|call)\\s+(?=(?:the|a|an|my|our|your|this|that|these|it|them|me|us)\\b)`, 'gi'), right: (_, verb) => `for ${ing(verb)} `, why: 'After “for”, the verb takes -ing.' },
@@ -180,7 +197,7 @@ const RULES: Rule[] = [
 /* ---------- a or an ---------- */
 // Words after a letter that is a name: "option a and option b".
 const NOT_A_NOUN = /^(?:and|or|is|are|in|if|as|at|on|of|equals|also|instead|already|into|it|else|than|always|i|e|o|u|us)$/;
-const SAYS_YOU = /^(?:uni(?!n|m|dent|diom)|una(?:ry|nim)|ukrain|urugu|umask|us(?:e|a|u)|ut(?:i|e)|ubiq|uranium|eu|one$|one-|once|ewe)/;
+const SAYS_YOU = /^(?:uni(?!n|m|dent|diom|ron|sol|ssu|ll)|una(?:ry|nim)|ukrain|urugu|umask|us(?:e|a|u)|ut(?:i|e)|ubiq|uranium|eu|one$|one-|once|ewe)/;
 const SILENT_H = /^(?:hour|honest|honor|honour|heir)/;
 const SAYS_LETTERS_VOWEL = /^(?:API|HTTP|HTTPS|HTML|LLM|ORM|ID|IDE|MVP|SSL|SSH|XML|IP|AI|MCP|RSS|SDK|OS|SLA|ETL|AWS|npm|FAQ|RSA|HMAC|href)$/i;
 const SAYS_LETTERS_CONSONANT = /^(?:URL|URI|UID|UDP|UI|UX|UUID|USB|CPU|GPU|PR|JWT|DTO|CLI|CSS|CSV|PDF|DB|VPN|TV)$/i;

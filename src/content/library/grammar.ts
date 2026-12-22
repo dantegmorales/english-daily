@@ -390,7 +390,7 @@ Q: What do we know about the blue bicycle? | It is faster than the red one | It 
 TIP: Short adjectives take *-er* and *the -est*: cheap, *cheaper*, *the cheapest*. Long adjectives take *more* and *the most*. Never use *more* and *-er* together. *Good*, *bad* and *far* have their own forms. After a comparative, “que” is *than*, not *that*. When two things are equal, use *as … as*. You can put *much* or *a little* before a comparative: *much better*. After a superlative, “de” is *in* with a place or a group: *the best in the city*.
 TABLE: Use | Form | Example
 ROW: Short adjective | *-er than*, *the -est* | *cheaper*, *the cheapest*; *bigger*, *the biggest*
-ROW: Adjective ending in -y | *-ier than*, *the -iest* | *heavier*, *the heaviest*; *easier*, *the easiest*
+ROW: Adjective ending in consonant + -y | *-ier than*, *the -iest* | *heavier*, *the heaviest*; *easier*, *the easiest*
 ROW: Long adjective | *more … than*, *the most …* | *more expensive*, *the most expensive*
 ROW: good | *better than*, *the best* | My bike is *better than* yours.
 ROW: bad | *worse than*, *the worst* | The food was *worse than* the service.
@@ -496,7 +496,7 @@ Luis arrived *at* the café *at* three. His pants were wet, and his shoes were *
 Noor gave him a towel and a free coffee. Now there is a sign *on* the bridge: “Café open. Bring a towel.”
 Q: Where is the café? | In the tunnel under the river | In the park next to the station | *On the other side of the river
 Q: What did Luis do at the river? | *He walked in the water | He walked next to it | He went over the bridge
-TIP: For time, use *at* for the hour, *on* for the day and the date, and *in* for the month, the year and the part of the day. Be careful: it is *at night*. For a place, *in* means inside, *on* means on a surface or a floor, and *at* is for a point: *at the door*. Use *to* when you move: *go to work*. But say *go home*, and say *arrive at* or *arrive in*, not “arrive to”.
+TIP: For time, use *at* for the hour, *on* for the day and the date, and *in* for the month, the year and the part of the day. Be careful: it is *at night*. For a place, *in* means inside, *on* means on a surface or a floor, and *at* is for a point: *at the door*. Use *to* for a destination: *go to work*. But say *go home*, and say *arrive at* or *arrive in*, not “arrive to”.
 TABLE: Word | Use | Example
 ROW: at + time | An hour, noon, night | *at* five, *at* night
 ROW: on + time | A day, a date | *on* Monday, *on* July 4
@@ -522,7 +522,7 @@ WATCH: "We arrived to the airport" ✗ → "We arrived *at* the airport" ✓
 SIGNALS: at noon, at school, at the door; on my birthday, on the wall, on the bus; in the summer, in the car, in bed
 ERR: The new manager starts {in|on} Monday. // Use *on* with the days of the week
 ERR: After the movie we went {to home|home}. // *Go home* has no *to*
-ERR: The clients arrived {to|at} their hotel at midnight. // With a place, *arrive* takes *at* or *in*, not *to*
+ERR: The clients arrived {to|at} their hotel at midnight. // Say *arrive at* or *arrive in* a place, never *arrive to*
 ERR: Your dinner is {in|on} the table. // For a surface, use *on*
 ERR: I always have more energy {at|in} the morning. // Say *in the morning*, but *at night*
 ERR: The train goes {for|through} a long tunnel. // “Por” inside a tunnel is *through*, not *for*
@@ -611,7 +611,7 @@ On Monday morning, Amara got into the elevator with a heavy box. A man with a bi
 
 “*Are you* new here?” he asked. “Yes, I *am*. I moved in on Saturday.” “Where *do you live*?” “On the sixth floor.”
 
-“*Do you play* the trumpet?” Amara laughed. “No, I *don't*. Why *do you ask*?” “Somebody on your floor plays it at midnight.”
+“*Do you play* the trumpet?” he asked. Amara laughed. “No, I *don't*. Why *do you ask*?” “Somebody on your floor plays it at midnight.”
 
 Then the elevator stopped between two floors.
 
@@ -620,7 +620,7 @@ Then the elevator stopped between two floors.
 After twenty minutes and six oranges, the elevator moved again. The doors opened, and the man took his bicycle. “Wait!” said Amara. “What *is your name*?”
 Q: What does Amara mean by “No, I don't”? | *She does not play the trumpet | She does not know the answer | She does not want to say it
 Q: “Yes, it does. Every Monday.” What happens every Monday? | A neighbor plays the trumpet | The man takes out his bicycle | *The elevator stops for a while
-TIP: In most questions, a helping verb goes before the subject: question word + helping verb + subject + base verb. *Be*, and verbs like *can* and *will*, just change places with the subject: *Is she here? Can we go?* With the other verbs, use *do*, *does* or *did*, and the base verb after the subject: *Does she drive? Did they call?* A short answer repeats the helping verb: *Yes, she does*. In Spanish, your voice can make the question. In English, the order makes it.
+TIP: In most questions, a helping verb goes before the subject: question word + helping verb + subject + main verb. *Be*, and verbs like *can* and *will*, just change places with the subject: *Is she here? Can we go?* With the other verbs, use *do*, *does* or *did*, and the base verb after the subject: *Does she drive? Did they call?* A short answer repeats the helping verb: *Yes, she does*. In Spanish, your voice can make the question. In English, the order makes it.
 TABLE: You ask about | Question word | Example
 ROW: Yes or no | none | *Do you like* it? Yes, I *do*. No, I *don't*.
 ROW: A thing or an action | what | What *is this*? What *did she say*?
@@ -796,7 +796,7 @@ ROW: A question | had + subject + participle | *Had* he *driven* a truck before?
 ROW: How long, until a past moment | had been + -ing form | I *had been reading* for an hour when you called.
 ROW: A moment before | had just + participle | The baby *had just fallen* asleep.
 ROW: Not one time until then | had never + participle | I *had never cooked* for ten people before.
-ROW: Finished before a moment | by the time + past simple | By the time we *got* there, it *had already ended*.
+ROW: Finished before a moment | by the time + past simple, had + participle | By the time we *got* there, it *had already ended*.
 ROW: The order is already clear | before or after + past simple | I *locked* the door before I *left*.
 EXAMPLE: The movie *had already started* when we got there.
 EXAMPLE: We *had never worked* together before that project.
@@ -846,7 +846,7 @@ The phone rings. It is Omar's sister, and she wants to invite them to her birthd
 The last square of the calendar has no number. Ingrid has written only one word there: “Shoes.” *By the time* they *see* the ocean, they *will have been walking* for a month, and they will need new ones.
 Q: What does Ingrid say about the mountains? | The couple will start to cross them on the 16th | The couple will still be crossing them on the 17th | *The couple will be on the other side on the 17th
 Q: What does Omar say about nine o'clock on the 20th? | *They will be asleep at nine | They will go to sleep at nine | They will wake up at nine
-TIP: Use *will be* + -ing form for an action in progress at a moment in the future: *At nine, I will be driving.* Use *will have* + participle for something that is finished before that moment: *By nine, I will have arrived.* *By Friday* means “on Friday or before.” With *until Friday*, the action continues to that day. After *by the time*, use the present, not *will*: *By the time you arrive, we will have eaten.*
+TIP: Use *will be* + -ing form for an action in progress at a moment in the future: *At nine, I will be driving.* Use *will have* + participle for something that is finished before that moment: *By nine, I will have arrived.* *By Friday* means “on Friday or before.” With *until Friday*, the action continues to that day. For the future, after *by the time*, use the present, not *will*: *By the time you arrive, we will have eaten.*
 TABLE: Use | Form | Example
 ROW: In progress at a moment in the future | will be + -ing form | At ten, I *will be driving* home.
 ROW: Finished before a moment in the future | will have + participle | *By Friday*, we *will have sold* all the tickets.
@@ -865,7 +865,7 @@ PAIR: El paquete llega hasta el viernes. | The package *will not arrive until* F
 PAIR: En junio cumplo diez años trabajando aquí. | In June, I *will have been working* here *for* ten years.
 WATCH: "By the time you will arrive, I will have left" ✗ → "By the time you *arrive*, I will have left" ✓
 SIGNALS: this time tomorrow, at nine tonight, in ten years; by Friday, by the end of May, by the time you arrive
-ERR: By the time you {will get|get} home, I will have cleaned the kitchen. // After *by the time*, use the present, not *will*
+ERR: By the time you {will get|get} home, I will have cleaned the kitchen. // For the future, after *by the time*, use the present, not *will*
 ERR: By Friday, Yuki will have {wrote|written} three chapters of her book. // After *will have*, use the participle: write → *written*
 ERR: The painters will have finished the bedroom {until|by} Saturday. // *By* is “at that time or before.” *Until* is for an action that continues
 ERR: At ten tomorrow morning, I {will driving|will be driving} to Puebla. // For an action in progress, use *will be* + -ing form
@@ -923,7 +923,7 @@ PAIR: Si ves a Marco, dile que me hable. | *If* you *see* Marco, *tell* him to c
 WATCH: "If it will rain, we will stay home" ✗ → "If it *rains*, we will stay home" ✓
 SIGNALS: if, when, unless, as soon as; tomorrow, tonight, this weekend; always, every time
 ERR: If your phone {will ring|rings} during the interview, do not answer it. // In a condition with *if*, use the present for the future, not *will*
-ERR: I will send you a photo when I {will arrive|arrive} at the hotel. // After *when*, use the present for the future. Only questions take *when will*
+ERR: I will send you a photo when I {will arrive|arrive} at the hotel. // After *when* (“at the time that”), use the present for the future, not *will*
 ERR: You can't open this door {unless you don't|unless you} have the key. // *Unless* already means “if not”: *unless you have* = *if you don't have*
 ERR: If it snows tonight, the school {will closes|will close} tomorrow. // After *will*, use the base verb, with no *-s*
 ERR: {If is|If it is} sunny on Saturday, we will eat outside. // The verb needs a subject: *it is* sunny
@@ -958,7 +958,7 @@ The next train left at 9:40, and they almost missed that one too.
 Last week a friend told Amara, “*If I were* you, I *would buy* a new suitcase.” She thanked him for the idea. Then she put a blanket in the old one for the cat.
 Q: What do we know about the 7:15 train? | *Amara was not on it when it left | Amara was on it, but Tomás was not | Amara was on it when she met Tomás
 Q: What do we know about the green suitcase today? | It closes well, so Amara takes it on trips | It closes well, but Amara never travels | *It does not close, so it stays at home
-TIP: Use the second conditional for something that is not real now, or not probable: *if* + past simple, *would* + base verb. The verb looks like the past, but you talk about today. With *be*, use *were* for every person (*if I were you*), but you will also hear *was*. Use the third conditional for a past that you cannot change: *if* + *had* + participle, *would have* + participle. Do not put *would* in the part with *if*. *Could* and *might* can take the place of *would*.
+TIP: Use the second conditional for something that is not real now, or not probable: *if* + past simple, *would* + base verb. The verb looks like the past, but you talk about today. With *be*, use *were* for every person (*if I were you*), but *if I was* is also common. Use the third conditional for a past that you cannot change: *if* + *had* + participle, *would have* + participle. Do not put *would* in the part with *if*. *Could* and *might* can take the place of *would*.
 TABLE: You imagine | Part with “if” | Other part
 ROW: Second: not real now | *If* I *had* a car, | I *would drive* to work.
 ROW: Second: advice | *If* I *were* you, | I *would wait*.
@@ -1043,7 +1043,7 @@ ERR: This contract {must signed|must be signed} by both companies. // In the pas
 ERR: My parents {are born|were born} in the same small town. // A birth is in the past: *was born*, *were born*
 GAP: The trash ___ on Tuesdays and Fridays, so take it out the night before. = is collected, is picked up, is taken away, gets picked up, gets collected | collect (present)
 GAP: These letters ___ by my grandfather when he was a soldier. = were written, were sent | write (past)
-GAP: “Has my car ___ yet?” “No, the mechanic is still waiting for a part.” = been repaired, been fixed, been done, been finished | repair
+GAP: “Has my car ___ yet?” “No, the mechanic is still waiting for a part.” = been repaired, been fixed, been finished | repair
 GAP: “Are they going to record the talk?” “Yes, it ___, and you can watch it tomorrow.” = will be recorded, is going to be recorded, is being recorded | record (future)
 GAP: A new hospital ___ behind our house. The machines start at seven every morning. = is being built, is being constructed, is getting built, is under construction, is going up | build or construct (now)
 GAP: This sweater should ___ by hand, in cold water. = be washed, be cleaned, only be washed, always be washed | wash
@@ -1069,7 +1069,7 @@ Their father called Aunt Carmen. He *told her that Grandma had been* in bed all 
 On Saturday at noon, four people and a doctor stood at Grandma's door with three pots of soup. She opened it in her dancing shoes. “I *told you not to come* before five!” she said to Omar. Then she *asked who was going to eat* all that soup.
 Q: What were the father's words to Lucía? | “Will you call a doctor?” | *“Have you called a doctor?” | “Are you calling a doctor?”
 Q: What were the father's words to Aunt Carmen? | “Did you bring some soup?” | “I will bring some soup.” | *“Please bring some soup.”
-TIP: Use *say* without a person and *tell* with a person: *She said that…*, *She told me that…* You can leave out *that*. After *said*, *told* or *asked*, the next verb goes one step back: *am → was*, *will → would*. Words for people and time change too: *my → her*, *tomorrow → the next day*. In a question, use normal order, with no *did*: *He asked where I lived*. For a request, use *asked me to* or *told me not to*. If it is still true, the present is possible.
+TIP: Right before a person, use *tell*, not *say*: *She said that…*, *She told me that…* You can leave out *that*. After *said*, *told* or *asked*, the next verb goes one step back: *am → was*, *will → would*. Words for people and time change too: *my → her*, *tomorrow → the next day*. In a question, use normal order, with no *did*: *He asked where I lived*. For a request, use *asked me to* or *told me not to*. If it is still true, the present is possible.
 TABLE: The person says | You report it | What changes
 ROW: “I *am* busy.” | She said that she *was* busy. | present → past
 ROW: “I *lost* my keys.” | He said that he *had lost* his keys. | past → had + participle
@@ -1126,7 +1126,7 @@ Amara *decided to learn to swim* at the age of forty-five. Her daughter *wanted 
 One evening in June, she started swimming toward the other side. Halfway there, she *stopped to look* at the clock on the wall. It was almost eight thirty. Then she looked down. She was in the middle of the deep end, and she was not holding on to anything.
 Q: What did Amara do after the third lesson? | *She did not use the deep end anymore | She rested at the deep end | She went to the deep end for the first time
 Q: Why did Amara stop on that evening in June? | She did not want to see the clock anymore | She could not find the clock | *She wanted to know what time it was
-TIP: After *enjoy, finish, avoid, keep, mind, suggest* and *practice*, use the *-ing form*. After *want, need, decide, hope, plan, learn, agree* and *promise*, use *to* + base verb. After a preposition (*before, after, without, in, for, about*), always use the *-ing form*: *before leaving*. For a purpose, use *to* + base verb and never “for”: *I came to help*. An *-ing form* can also be the subject: *Swimming is fun*. Or start with *it*: *It is fun to swim*. And “quiero que vengas” is *I want you to come*.
+TIP: After *enjoy, finish, avoid, keep, mind, suggest* and *practice*, use the *-ing form*. After *want, need, decide, hope, plan, learn, agree* and *promise*, use *to* + base verb. After a preposition (*before, after, without, in, for, about*), always use the *-ing form*: *before leaving*. For a purpose, use *to* + base verb, never “for” + verb: *I came to help*. An *-ing form* can also be the subject: *Swimming is fun*. Or start with *it*: *It is fun to swim*. And “quiero que vengas” is *I want you to come*.
 TABLE: Where | Form | Example
 ROW: enjoy, finish, avoid, keep, mind, suggest, practice | -ing form | I *enjoy cooking*.
 ROW: want, need, decide, hope, plan, learn, agree, promise | to + base verb | She *decided to move*.
@@ -1337,7 +1337,7 @@ ORDER: They might be waiting for us at the station. | A lo mejor nos están espe
 ORDER: This can't be the right address. | Esta no puede ser la dirección correcta.
 SPEAK: conversation | Omar, a neighbor who likes mysteries | yourself, in the hallway of your building | There is a red suitcase in front of the elevator, and nobody knows whose it is. | Look for clues with Omar and guess who the owner is. Say one thing that must be true, one thing that can't be true and two things that might be true. Give your reason each time.
 KEYS: must be; can't be; might be; could be
-WRITE: You find a wallet on a chair in a café. There is no name in it, but a few things inside help you. Write 5 sentences about the owner. Use must, can't and might, and give your reasons. => There is no name in this wallet, but I have some ideas about the owner. It must be a student, because there is a receipt for two chemistry books. The owner can't live far from here, because there are ten tickets for the local bus. I also found a photo of a big white dog. It might be waiting at home right now, so I want to find this person today.
+WRITE: You find a wallet on a chair in a café. There is no name in it, but a few things inside help you. Write 5 sentences about the owner. Use must, can't and might, and give your reasons. => There is no name in this wallet, but I have some ideas about the owner. The owner must be a student, because there is a receipt for two chemistry books. They can't live far from here, because there are ten tickets for the local bus. I also found a photo of a big white dog. It might be waiting at home right now, so I want to find this person today.
 
 ## S325 | Should have, could have and might have | library | grammar/intermediate | modales en pasado
 READ:
@@ -1742,7 +1742,7 @@ ROW: You ask or pay a person | have + person + base verb | I *had Leo wash* the 
 ROW: You convince a person | get + person + to + base verb | I *got Leo to wash* the car.
 ROW: The person has no choice | make + person + base verb | I *made Leo wash* the car.
 ROW: You give permission | let + person + base verb | I *let Leo wash* the car.
-ROW: In other times | only have or get changes | We *are having* it *washed*. I *will get* it *washed*.
+ROW: In other tenses | only have or get changes | We *are having* it *washed*. I *will get* it *washed*.
 EXAMPLE: I *had my hair cut* yesterday.
 EXAMPLE: We *are getting the roof repaired* next week.
 EXAMPLE: Where do you *get your shoes fixed*?
@@ -2002,7 +2002,7 @@ He was not angry. “*Here we go* again,” he said. “*Strange as it sounds*, 
 We said sorry five times and went out into the cold. *Behind us came* the old man with a light, and *in his other hand was* half the cake.
 Q: Why did they read the numbers with their fingers? | *They could not see anything | The numbers were very small | They did not want to make noise
 Q: What does the old man mean by “Strange as it sounds”? | The key makes a strange sound | *It is strange, but it is true | He is not sure if it is true
-TIP: Move one part to the front for emphasis. After a place, *here* or *there*, verbs like *be*, *come* and *stand* go before the subject: *On the table was a letter*. With a pronoun, the order is normal: *Here comes the bus*, but *Here it comes*. After *so* + adjective, *such* and *gone*, the verb also goes first: *So tired was she that she fell asleep*. When you move an object, nothing else changes: *This one I like*. Forms like *So tired was she…* are for stories, not for conversation.
+TIP: Move one part to the front for emphasis. After a place, *here* or *there*, verbs like *be*, *come* and *stand* go before the subject: *On the table was a letter*. With a pronoun, the order is normal: *Here comes the bus*, but *Here it comes*. After *so* + adjective, *such* and *gone*, *be* also goes first: *So tired was she that she fell asleep*. When you move an object, nothing else changes: *This one I like*. Forms like *So tired was she…* are for stories, not for conversation.
 TABLE: First part | Then | Example
 ROW: A place, with be, stand, hang… | verb + subject | *In the box was* an old ring.
 ROW: Here, there or a direction + a noun | verb + subject | *Here comes* the train. *In walked* my boss.

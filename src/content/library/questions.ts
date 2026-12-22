@@ -489,7 +489,7 @@ Hana sat down on her suitcase. “I wonder *why I never take* a photo of the map
 A boy of about six was looking at her. “I know *where your map is*,” he said. He pointed at her back. The map was in the hood of her jacket.
 Q: What does the woman say about the bus? | She asks Hana what time it leaves | *She does not know what time it leaves | She tells Hana what time it leaves
 Q: “I wonder why I never take a photo of the map.” Who is Hana asking? | The woman | The boy | *Herself
-TIP: Use an indirect question to be polite, or to say that you do not know something. It is softer, because the other person can easily say no. After the first part, use the order of a normal sentence, with no *do*, *does* or *did*: *where the bank is*, *where he lives*, *when it started*. In Spanish, the verb often goes before the subject (*dónde está el banco*). For a yes/no question, use *if* or *whether*. Write a question mark only when the first part is a question.
+TIP: Use an indirect question to be polite, or to say that you do not know something. It is softer, because the other person can easily say no. After the first part, use the order of a normal sentence, with no extra *do*, *does* or *did*: *where the bank is*, *where he lives*, *when it started*. In Spanish, the verb often goes before the subject (*dónde está el banco*). For a yes/no question, use *if* or *whether*. Write a question mark only when the first part is a question.
 TABLE: Kind | Direct question | Indirect question
 ROW: With *be* | Where *is the bank*? | Could you tell me where *the bank is*?
 ROW: With *does* | Where *does he live*? | Do you know where *he lives*?
@@ -546,7 +546,7 @@ Amara took nothing. “*Don't you eat* meat?” Tomás asked her. “Yes, I do. 
 He put the phone down slowly. “*Why don't we order* a pizza?” he said. Then he looked at Kenji and Lena. “With no cheese. And no meat.”
 Q: “Isn't there cheese in this sauce?” What does Kenji think before he asks? | There is no cheese in it | *There is cheese in it | It needs more cheese
 Q: What does Amara's answer “Yes, I do” mean? | *She eats meat | She never eats meat | She hates this meat
-TIP: Use a negative question to show surprise, to check something that you believed, to complain, or to suggest something. Put the short form before the subject: *Don't you like it?* *Why didn't you call?* In formal English, *not* goes after the subject: *Do you not like it?* With *I*, say *Aren't I?* To answer, forget the word *not* in the question. If you do not like it, say *No, I don't*. If you like it, say *Yes, I do*.
+TIP: Use a negative question to show surprise, to check something that you believed, to complain, or to suggest something. Put the short form before the subject: *Don't you like it?* *Why didn't you call?* In formal English, *not* goes after the subject: *Do you not like it?* With *I am*, say *Aren't I?* To answer, forget the word *not* in the question. If you do not like it, say *No, I don't*. If you like it, say *Yes, I do*.
 TABLE: Use | Question | Meaning
 ROW: Surprise | *Don't you like* it? | I thought that you liked it.
 ROW: To check something | *Isn't* today Friday? | I think that it is Friday.
@@ -1113,7 +1113,7 @@ She went around the house and talked to everybody. When she came back to the kit
 They found their grandmother in the garden, with a cup of tea and an empty plate. “It's a little dry,” she said.
 Q: What does Camila want to know with “What do you think happened?” | If Hugo knows what happened: yes or no | *What happened, in Hugo's opinion | What Hugo is thinking about
 Q: What does Hugo want to know with “Who said what?” | The name of only one person | The words of only one person | *The words of each person
-TIP: To ask for an opinion, put the question word before *do you think*. Then use the order of a normal sentence, with no second *do*, *does* or *did*: *Where do you think she lives?* Do the same with *did she say* and *do you suppose*. When *who* or *what* is the subject, do not use *that*: “¿Quién crees que llamó?” → *Who do you think called?* But *Do you know what happened?* asks for a yes or a no. With two question words, only one goes first: *Who said what?*
+TIP: To ask for an opinion, put the question word before *do you think*. Then use the order of a normal sentence, with no extra *do*, *does* or *did*: *Where do you think she lives?* Do the same with *did she say* and *do you suppose*. When *who* or *what* is the subject, do not use *that*: “¿Quién crees que llamó?” → *Who do you think called?* But *Do you know what happened?* asks for a yes or a no. With two question words, only one goes first: *Who said what?*
 TABLE: You want to know | Question | Answer
 ROW: An opinion: the subject | *Who do you think wrote* it? | I think Zoe wrote it.
 ROW: An opinion: the object | *What do you think* he *wants*? | I think he wants a new job.
@@ -1140,7 +1140,7 @@ ERR: {Where you|Where do you} think the client parked? // The question still nee
 ERR: Where do you think {are my glasses?|my glasses are?} // After *do you think*, the subject goes before the verb
 ERR: Who do you think {that took|took} my umbrella? // When *who* is the subject, do not use *that*
 ERR: There are six plates here. Who {what ordered?|ordered what?} // Only one question word goes first. The other one goes after the verb
-ERR: When did she say {does the store open?|the store opens?} // After *did she say*, there is no *do*, *does* or *did*
+ERR: When did she say {does the store open?|the store opens?} // After *did she say*, the question needs no second *do*, *does* or *did*
 GAP: “___ do you think the meeting will end?” “At noon, I hope.” = When, What time, At what time | a question word about time
 GAP: “What do you think ___?” “I think that he wants more money.” = he wants, that he wants | he / want
 GAP: “Why do you think she ___ to the party last night?” “I think that she didn't come because she was tired.” = didn't come, did not come, didn't go, did not go, never came | come (past, negative)

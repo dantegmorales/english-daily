@@ -131,3 +131,28 @@ test('each mistake appears once, in the order of the text', () => {
   assert.deepEqual(found.map((note) => note.wrong), ['people is', 'I am agree']);
   assert.ok(found[0].at < found[1].at);
 });
+
+test('an irregular verb takes the participle after "have" or "be", and the check says nothing after "to" or "did"', () => {
+  assert.deepEqual(notes('I have writed the docs.'), ['writed → written']);
+  assert.deepEqual(notes("She's already goed home."), ['goed → gone']);
+  assert.deepEqual(notes('The build was breaked by my change.'), ['breaked → broken']);
+  assert.deepEqual(notes('We have buyed a new server.'), ['buyed → bought']);
+  assert.deepEqual(notes('She writed the test.'), ['writed → wrote']);
+  assert.ok(!notes('I want to writed more tests.').includes('writed → wrote'));
+  assert.ok(!notes('He will not goed there.').includes('goed → went'));
+});
+
+test('the check stays silent in more right sentences that look like a mistake', () => {
+  const right = [
+    'I need more time, since 30 minutes isn’t enough.',
+    'We should reschedule, since two weeks have passed.',
+    'We are meeting on Thursday since Tuesday works better.',
+    'Nothing much changes after a deploy.',
+    'It was an unironic comment.',
+    'They made a question mandatory in the form.',
+    'Everything we did we tested.',
+    'It does more good for the team.',
+    'In most worst-case scenarios, it retries.',
+  ];
+  for (const text of right) assert.deepEqual(notes(text), [], text);
+});
