@@ -94,11 +94,13 @@ Click the timer (top right) to pause it. When time is up, a bell rings, but you 
 
 They are optional and **do not move your 78-session plan**.
 
-- **Library**: more to read, write and watch, by topic: JavaScript, TypeScript, React, Node.js, PostgreSQL, verb tenses, AI and English at work.
+- **Library**: more to read, write and watch, by topic: JavaScript, TypeScript, React, Node.js, PostgreSQL, verb tenses, grammar, questions, AI and English at work.
   - The technical topics go from **basic** to **intermediate** and **advanced**. The verb tenses go by what you want to say: past events, habits, things that are happening now, things that started in the past and are still true, and the future. One table shows all the tenses.
   - A **lesson** (about 30 min) has a reading, 6 new words, exercises and a writing task. A **short text** (about 15 min) has a reading with 4 questions and a writing task that uses words of the course again.
+  - **Grammar** has 37 lessons, from the first steps (A1) to the structures of an advanced speaker (C2). **Questions** has 22 lessons about how to ask in English: in every tense, with the right word order, in a real conversation, and with modals and conditionals. A **grammar lesson** (about 20 min) studies one structure: a short text with the structure in color, an explanation with a table, the same sentences in Spanish and in English, 17 exercises (6 mistakes to find, 8 gaps and 3 sentences to put in order) and a writing task.
   - Your first result in each one is saved, and the new words and your mistakes become review cards. When you finish the session of the day, Today offers you three short texts.
   - **Blogs and videos** has links to other sites. They open in a new tab and need the internet.
+- **Color themes**: in **Settings → Colors**, choose English Daily, Claude, Codex, Dracula, Tokyo Night, Catppuccin, Nord, Gruvbox, Rosé Pine, One, Solarized or GitHub. Each theme has dark colors and light colors, and the Theme buttons (System, Dark, Light) choose between them. **Your colors** lets you choose the page, the cards, the text, the buttons and the colors of the blocks, one set for dark and one for light. If a text would be hard to read on your colors, the app changes that color a little and tells you. The theme is saved with your settings and it is part of the backup.
 - **Quick check** (in every writing task): finds typical mistakes of Spanish speakers at once, without AI and without the internet, and counts your words and the words of the lesson that you used. It does not know every mistake. For a score and a full correction, use ChatGPT or Claude.
 - **Breaks**: 3, 5 or 10-minute breaks with things you already studied: due cards and mixed exercises (the ones you missed come first). The 5 and 10-minute breaks add a sentence to put in order, and the 10-minute break also adds words to use in a sentence. Use them between work tasks or in free time. If you reload the page, the break continues where you left it, in the same tab and for up to 60 minutes. The minutes show as extra time in Progress.
 - **Interview prep**: 50 real interview questions (behavioral, React, NestJS, PostgreSQL, system design, closing), your STAR stories and speaking practice with a 2-minute timer. Paste a real job post and copy the prompt so ChatGPT prepares you for that job. Good for weekends.
@@ -208,6 +210,18 @@ WATCH: The typical mistake
 
 A lesson has 3 `Q`, 1 `OPEN`, 1 `READ-CHECK`, 6 `V`, 4 `ERR` and 4 `GAP` (6 `ERR` and 8 `GAP` in the verb tenses). A short text has 4 `Q`, 1 `WORDS` and 1 `WRITE`. The links are in `src/content/links.ts`. The validator checks their form, but it does not open them, so try them from time to time.
 
+Grammar lessons are S301 to S399, in `grammar.ts` and `questions.ts`. The header has one more part, the name in Spanish: `## S306 | Past simple and used to | library | grammar/basic | pasado simple y hábitos del pasado`. `*Asterisks*` show the words of the structure in color. These lessons have their own lines:
+
+```
+TABLE: Use | Form | Example      (the headings: 2 or 3 columns)
+ROW: A habit | used to + base verb | She *used to take* two buses.
+PAIR: Antes vivía en Puebla. | I *used to live* in Puebla.
+ORDER: She used to live here. | Antes vivía aquí.
+KEYS: used to; ago; did not use to    (words that the learner can use in the writing task)
+```
+
+A grammar lesson has 2 `Q`, 1 `TIP`, 1 `TABLE` with 3 to 9 `ROW`, 3 to 6 `EXAMPLE`, 3 to 6 `PAIR`, 1 `WATCH`, 6 `ERR`, 8 `GAP`, 3 `ORDER`, 1 `SPEAK`, 1 `KEYS` and 1 `WRITE`.
+
 ### Rules
 
 Do not use backticks (`` ` ``) or `${` in the text. In the content files each week still has 7 sessions (S1…S91): session 6 of each content week is the AI lesson and uses the `ai` tag. The plan leaves out one lesson per week (`EXTRA_LESSONS` in `src/content/weeks.ts`), so the course has 78 sessions. Each lesson of the plan has 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` and 4 `GAP`. A vocabulary term appears only once in the whole course and the library. The right option of a `Q` cannot be the longest one most of the time, and the hint of a `GAP` cannot give the answer. The model text of a `WRITE` uses two words of the lesson or more. All text is in English, except the Spanish translation in `V:` lines.
@@ -262,6 +276,8 @@ src/
     lexicon.ts         ← words of the course, to tell a typo from a wrong form
     library.ts         ← what to do next in a topic, and the short texts that Today offers
     writingCheck.ts    ← the quick check of a text: typical mistakes, without AI
+    themes.ts          ← the color themes, and the colors that the app makes from your own
+    showTheme.ts       ← puts the chosen colors on the page
     ics.ts             ← makes the .ics file with the two reminders for Calendar
     interviewPrompts.ts← interview and job-post prompts for ChatGPT
     journal.ts         ← journal logic
@@ -271,5 +287,5 @@ src/
   screens/             ← Today, Plan, Library, Progress, Notebook, ChatGPT coach, Method, Settings
     Breaks.tsx, Interview.tsx, Phrases.tsx, Pronounce.tsx, Journal.tsx
   screens/blocks/      ← each session block
-  styles.css           ← "Dusk desk" theme (dark and light)
+  styles.css           ← the styles, with the colors of the default theme (dark and light)
 ```

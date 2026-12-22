@@ -2,7 +2,7 @@ import { WeeklyGoal } from '../components/WeeklyGoal';
 import { useStore, type ScoreKey } from '../lib/storage';
 import { deckStats } from '../lib/srs';
 import { byStart, doneCount, currentSession, blockTimings, isSessionDone, partDone } from '../lib/plan';
-import { weekOf, PLAN, TOTAL_SESSIONS, FINAL_SESSION, WEEKS, positionOf } from '../content';
+import { weekOf, PLAN, SESSIONS, TOTAL_SESSIONS, FINAL_SESSION, WEEKS, isLibrary, positionOf } from '../content';
 import { LineChart, type Series } from '../components/LineChart';
 import { bandFor, DECK_LABEL } from './blocks/Special';
 import { motion } from 'motion/react';
@@ -163,7 +163,16 @@ export function Progress() {
         <h2>ChatGPT scores</h2>
         <p className="help">Your scores from 1 to 5 after you speak or write with your ChatGPT project.</p>
         {scored.length ? (
-          <LineChart title="ChatGPT scores" labels={scored.map((r) => (PLAN.includes(r.n) ? `S${positionOf(r.n)}` : 'Extra'))} series={chat} min={0} max={5} unit="" ticks={[1, 3, 5]} />
+          <LineChart
+            title="ChatGPT scores"
+            labels={scored.map((r) => (PLAN.includes(r.n) ? `S${positionOf(r.n)}` : 'Extra'))}
+            names={scored.map((r) => `${PLAN.includes(r.n) ? `S${positionOf(r.n)}` : isLibrary(r.n) ? 'Library' : 'Extra'} · ${SESSIONS[r.n]?.title ?? ''}`)}
+            series={chat}
+            min={0}
+            max={5}
+            unit=""
+            ticks={[1, 3, 5]}
+          />
         ) : (
           <p className="muted">Add a score in a Write block or in Call feedback to see it here.</p>
         )}

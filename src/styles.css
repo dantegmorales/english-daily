@@ -548,7 +548,7 @@ mark { background: none; color: var(--lamp-text); font-weight: 640; }
 table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.data th { text-align: left; font-weight: 560; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--hairline); }
 table.data td { padding: 8px 10px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
-table.data.timing th.num, table.data.timing td.num { text-align: right; }
+table.data.timing th.num, table.data.timing td.num { text-align: right; white-space: nowrap; }
 .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 .table-scroll > table.data { min-width: 420px; }
 /* The forms of a tense have short cells: the four columns fit a phone, so nothing stays out of view. */
@@ -600,7 +600,7 @@ table.data.timing th.num, table.data.timing td.num { text-align: right; }
 .stat .l { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
 .chart-wrap { position: relative; }
 .chart-tip {
-  position: absolute; pointer-events: none; z-index: 5; min-width: 150px;
+  position: absolute; pointer-events: none; z-index: 5; min-width: 150px; max-width: 240px;
   padding: 8px 10px; border-radius: var(--shape-small); font-size: 12.5px;
   background: var(--surface); border: 1px solid var(--glass-border); box-shadow: var(--shadow);
   backdrop-filter: blur(16px);

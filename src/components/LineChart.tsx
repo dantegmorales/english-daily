@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ease, dur } from '../lib/motion';
+import { endLabels } from '../lib/endLabels';
 
 export interface Series {
   name: string;
@@ -14,6 +15,7 @@ export interface Series {
  */
 export function LineChart({
   labels,
+  names,
   series,
   min = 0,
   max = 100,
@@ -23,6 +25,8 @@ export function LineChart({
   title,
 }: {
   labels: string[];
+  /** A longer name for each point, for the tooltip and the table: the axis has room only for the short label. */
+  names?: string[];
   series: Series[];
   min?: number;
   max?: number;
@@ -33,9 +37,22 @@ export function LineChart({
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const [table, setTable] = useState(false);
-  const W = 720;
+  // The chart is drawn at the width of its box, up to 720: on a phone the texts keep their size instead of shrinking.
+  const box = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(720);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const fit = () => setW(Math.max(260, Math.min(720, Math.round(el.clientWidth))));
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+  // A narrow chart has no room for the labels at the end of the lines: the legend names them.
+  const narrow = W < 520;
   const H = height;
-  const pad = { l: 40, r: 128, t: 12, b: 28 };
+  const pad = { l: 40, r: narrow ? 14 : 128, t: 12, b: 28 };
   const iw = W - pad.l - pad.r;
   const ih = H - pad.t - pad.b;
   const x = (i: number) => pad.l + (labels.length <= 1 ? iw / 2 : (i * iw) / (labels.length - 1));
@@ -53,8 +70,10 @@ export function LineChart({
         return d;
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [series, labels.length],
+    [series, labels.length, W],
   );
+  // One label of the axis for each 39px or more, so that they never touch.
+  const every = Math.max(1, Math.ceil(labels.length / Math.max(1, Math.floor(iw / 39))));
 
   const hasData = series.some((s) => s.values.some((v) => v != null));
   // Lines draw in only the first time the chart appears (not on every toggle or hover).
@@ -70,7 +89,7 @@ export function LineChart({
   const fmt = (v: number | null) => (v == null ? '—' : `${Math.round(v * 10) / 10}${unit}`);
 
   return (
-    <div className="stack">
+    <div className="stack" ref={box}>
       <div className="spread">
         <div className="legend" aria-label={`${title} legend`}>
           {series.length > 1 &&
@@ -107,7 +126,7 @@ export function LineChart({
           <tbody>
             {labels.map((l, i) => (
               <tr key={i}>
-                <td className="faint">{l}</td>
+                <td className="faint">{names?.[i] ?? l}</td>
                 {series.map((s) => (
                   <td key={s.name} className="num">{fmt(s.values[i])}</td>
                 ))}
@@ -135,7 +154,7 @@ export function LineChart({
               </g>
             ))}
             {labels.map((l, i) =>
-              labels.length <= 14 || i % 2 === 0 ? (
+              i % every === 0 ? (
                 <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
                   {l}
                 </text>
@@ -173,11 +192,12 @@ export function LineChart({
                 )}
               </g>
             ))}
-            {endLabels(series, x, y, pad.t + ih).map((l) => (
+            {(narrow ? [] : endLabels(series, x, y, { left: pad.l, right: W, top: 0, bottom: pad.t + ih })).map((l) => (
               <motion.text
                 key={l.name}
-                x={l.x + 10}
+                x={l.x}
                 y={l.y + 4}
+                textAnchor={l.anchor}
                 fontSize={11.5}
                 fill="var(--ink-2)"
                 initial={first ? { opacity: 0 } : false}
@@ -209,12 +229,12 @@ export function LineChart({
             <motion.div
               key="tip"
               className="chart-tip"
-              style={{ left: `calc(${(x(hover) / W) * 100}% + 12px)`, top: 10 }}
+              style={narrow && x(hover) > W / 2 ? { right: `calc(${(1 - x(hover) / W) * 100}% + 12px)`, top: 10 } : { left: `calc(${(x(hover) / W) * 100}% + 12px)`, top: 10 }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { duration: 0.12 } }}
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
             >
-              <div className="faint" style={{ marginBottom: 4 }}>{labels[hover]}</div>
+              <div className="faint" style={{ marginBottom: 4 }}>{names?.[hover] ?? labels[hover]}</div>
               {series.map((s) => (
                 <div key={s.name} className="spread">
                   <span className="badge">
@@ -232,21 +252,4 @@ export function LineChart({
       </AnimatePresence>
     </div>
   );
-}
-
-/** Direct end labels, nudged apart so they never overlap (min 14px). */
-function endLabels(series: Series[], x: (i: number) => number, y: (v: number) => number, bottom: number) {
-  const out = series
-    .map((s) => {
-      let last = -1;
-      s.values.forEach((v, i) => v != null && (last = i));
-      return last < 0 ? null : { name: s.name, x: x(last), y: y(s.values[last]!) };
-    })
-    .filter((l): l is { name: string; x: number; y: number } => !!l)
-    .sort((a, b) => a.y - b.y);
-  for (let i = 1; i < out.length; i++) if (out[i].y - out[i - 1].y < 14) out[i].y = out[i - 1].y + 14;
-  // keep the stack inside the plot area (above the x-axis labels)
-  const overflow = out.length ? out[out.length - 1].y - (bottom - 2) : 0;
-  if (overflow > 0) out.forEach((l) => (l.y -= overflow));
-  return out;
 }

@@ -131,7 +131,7 @@ SQL injection occurs when user input is concatenated directly into a query. Imag
 
 XSS happens when an application shows user input on a page without escaping it. If someone wrote a comment that contained a script tag, every visitor who opened the page would run that script. It could steal session cookies or perform actions as the victim. React escapes values by default, which protects you in most cases, but dangerouslySetInnerHTML turns that protection off, as the name warns.
 
-Extra layers help too: a Content Security Policy, cookies marked as HttpOnly, and input validation on the server.
+Extra layers help too. A Content Security Policy tells the browser which scripts it can run. A cookie marked as HttpOnly cannot be read by scripts. And input validation on the server rejects data that has the wrong form.
 
 Security is not a feature you add at the end. If every developer asked "What would happen if someone sent something unexpected here?", most of these bugs would never exist.
 Q: What do SQL injection and XSS have in common? | Both attack the database with a dangerous query | *In both, the app treats user input as code | Both run a script in the browser of the victim

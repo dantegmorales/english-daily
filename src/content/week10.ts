@@ -190,5 +190,5 @@ WRITE: Write 4–5 sentences describing your rules for working with an AI assist
 
 ## S70 | Review & mock: Behavioral interview | review
 TALK: How you like working: your habits, what you enjoy doing, what you avoid and what you want to learn next.
-MOCK: Behavioral interview (STAR) | Jessica, a senior recruiter for a US company hiring Latin American developers | Tell me about a time you had to learn something new very quickly. ;; Describe a time you received difficult feedback. What did you do? ;; Tell me about a time you helped a teammate. ;; How do you prefer to communicate when you work remotely? ;; What do you enjoy most about your job, and what do you try to avoid?
+MOCK: Behavioral interview (STAR: situation, task, action, result) | Jessica, a senior recruiter for a US company hiring Latin American developers | Tell me about a time you had to learn something new very quickly. ;; Describe a time you received difficult feedback. What did you do? ;; Tell me about a time you helped a teammate. ;; How do you prefer to communicate when you work remotely? ;; What do you enjoy most about your job, and what do you try to avoid?
 `;
