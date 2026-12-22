@@ -11,6 +11,8 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
     const value = scratch[`${step}:${key}`];
     return typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : 0;
   };
+  // In a block that is still new, the line under its title says what to do there, not to continue.
+  const isNew = !Object.keys(scratch).some((key) => key.startsWith(`${step}:`));
   switch (block?.id) {
     case 'read': {
       const steps = readingSteps(lesson);
@@ -24,8 +26,8 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
     case 'words': return { label: `Vocabulary · word ${Math.min(index('wordPosition') + 1, lesson.vocab.length)} of ${lesson.vocab.length}`, cue: 'Remember what each word from the reading means. Then check.' };
     case 'placement':
     case 'focus':
-    case 'mixed': return { label: `${block.title} · exercise ${index('idx') + 1}`, cue: 'Continue the exercise you left open.' };
-    case 'write': return { label: 'Writing', cue: 'Keep writing, or check your draft.' };
+    case 'mixed': return { label: `${block.title} · exercise ${index('idx') + 1}`, cue: isNew ? block.help : 'Continue the exercise you left open.' };
+    case 'write': return { label: 'Writing', cue: isNew ? block.help : 'Keep writing, or check your draft.' };
     case 'prep': return { label: 'Prepare the call', cue: 'Plan what you will say in Part 2. No microphone needed.' };
     case 'feedback': return { label: 'Call feedback', cue: 'Paste the feedback from ChatGPT. It becomes review cards for your next Desk part.' };
     default: return { label: block?.title ?? 'Session summary', cue: block?.help ?? 'Check your progress and save the session.' };

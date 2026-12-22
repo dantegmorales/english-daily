@@ -22,9 +22,9 @@ The app is in English. Instructions use simple words. Spanish appears in two pla
 
 ## The routine
 
-You do **one session a day, Monday to Saturday**: 6 sessions a week, 78 in total. Each week has 4 lessons, 1 AI lesson and 1 review. The plan moves by session, not by date.
+You do **one session a day, Monday to Saturday**: 6 sessions a week, 78 in total. A week has 4 lessons, 1 AI lesson and 1 review. Two weeks are different: week 1 has the diagnostic and 3 lessons, and week 13 has the final session in place of the review. The plan moves by session, not by date.
 
-Each week also has **1 extra lesson** (13 in total). They are not part of the plan. Open them in *Plan* when you want more practice.
+Each week also has **1 extra lesson** (13 in total). They are not part of the plan. Open them in *Plan* when you want more practice. The app saves your result the first time. For more to read and write by topic, open the **Library**.
 
 Every session has two parts:
 
@@ -43,7 +43,7 @@ When you finish Part 1, the app saves your work and Today shows **Start Part 2 �
 | 1 · Desk | Read | 9 | Read the text one paragraph at a time and answer questions. New words are highlighted with their meaning. The speaker button is optional |
 | 1 · Desk | New words | 4 | Review the 6 words from the text: choose the meaning and compare |
 | 1 · Desk | Language focus | 8 | The grammar of the week: find mistakes, fill in gaps and put a sentence in order (Word order) |
-| 1 · Desk | Write | 7 | Write, compare with a model and ask for feedback on structure, natural English and mistakes |
+| 1 · Desk | Write | 7 | Write, check your text at once for typical mistakes, compare it with a model and ask for feedback on structure and natural English |
 | 1 · Desk | Prepare the call | 2 | Read the situation for Part 2 and write a few ideas for what you will say |
 | 2 · Call | Retell | 4 | Fluency warm-up: tell the text three times in shorter rounds (1:00 → 0:45 → 0:30) |
 | 2 · Call | Speak | 12 | A voice role-play with ChatGPT about the lesson: one button opens your English Coach project with the prompt |
@@ -63,12 +63,12 @@ When an activity needs a text or an example, the block shows **Reference materia
 
 **Read** shows the text one paragraph at a time, with a short memory question in the middle. At the end, write the main idea in one sentence. Then go back to the text and compare. **Mixed practice** mixes review exercises with situations like asking about a requirement, telling someone about a delay and choosing the right verb tense.
 
-**Streak.** A day counts when you finish a session part (Part 1 or Part 2) or a break with answered exercises. Both parts of a session on the same day count once. You can rest on Sunday and keep your streak on Monday. With old backups, the app counts breaks that reached their planned time and saved answers.
+**Streak.** A day counts when you finish a session part (Part 1 or Part 2), an extra lesson or a Library session for the first time, or a break with answered exercises. Both parts of a session on the same day count once. You can rest on Sunday and keep your streak on Monday. With old backups, the app counts breaks that reached their planned time and saved answers.
 
 **Special sessions**
 - **Session 1**: diagnostic. Part 1 has the 24-question placement test, a writing sample and the ChatGPT coach setup. Part 2 has the diagnostic interview.
 - **Sessions 24 and 54**: monthly checkpoints with a speaking test (estimated CEFR level). They follow the review plan.
-- **Session 78**: final test. It repeats the placement test from session 1 so you can compare, then celebrates your three months.
+- **Session 78**: final test. Its placement test has new questions about the same skills, in the same order, so you can compare the two results. Then it celebrates your three months.
 
 If you miss a day, it is OK: the plan moves **by session, not by date**. You just continue with the next one.
 
@@ -94,6 +94,12 @@ Click the timer (top right) to pause it. When time is up, a bell rings, but you 
 
 They are optional and **do not move your 78-session plan**.
 
+- **Library**: more to read, write and watch, by topic: JavaScript, TypeScript, React, Node.js, PostgreSQL, verb tenses, AI and English at work.
+  - The technical topics go from **basic** to **intermediate** and **advanced**. The verb tenses go by what you want to say: past events, habits, things that are happening now, things that started in the past and are still true, and the future. One table shows all the tenses.
+  - A **lesson** (about 30 min) has a reading, 6 new words, exercises and a writing task. A **short text** (about 15 min) has a reading with 4 questions and a writing task that uses words of the course again.
+  - Your first result in each one is saved, and the new words and your mistakes become review cards. When you finish the session of the day, Today offers you three short texts.
+  - **Blogs and videos** has links to other sites. They open in a new tab and need the internet.
+- **Quick check** (in every writing task): finds typical mistakes of Spanish speakers at once, without AI and without the internet, and counts your words and the words of the lesson that you used. It does not know every mistake. For a score and a full correction, use ChatGPT or Claude.
 - **Breaks**: 3, 5 or 10-minute breaks with things you already studied: due cards and mixed exercises (the ones you missed come first). The 5 and 10-minute breaks add a sentence to put in order, and the 10-minute break also adds words to use in a sentence. Use them between work tasks or in free time. If you reload the page, the break continues where you left it, in the same tab and for up to 60 minutes. The minutes show as extra time in Progress.
 - **Interview prep**: 50 real interview questions (behavioral, React, NestJS, PostgreSQL, system design, closing), your STAR stories and speaking practice with a 2-minute timer. Paste a real job post and copy the prompt so ChatGPT prepares you for that job. Good for weekends.
 - **Phrases**: 150 useful phrases in 10 groups (daily standup, meetings, disagreeing, explaining trade-offs, asking for clarification, interviews, buying time, small talk, email). Today shows a phrase of the day, and the phrases you add come back as cards in Recall.
@@ -107,7 +113,7 @@ They are optional and **do not move your 78-session plan**.
 
 ## Practice with Claude
 
-With Node 22.9 or newer and pnpm, one command starts the app and the NestJS backend. Create `.env` from the example and add your Claude Console key to `ANTHROPIC_API_KEY`.
+With Node 22.15 or newer and pnpm, one command starts the app and the NestJS backend. Create `.env` from the example and add your Claude Console key to `ANTHROPIC_API_KEY`.
 
 ```bash
 pnpm install
@@ -171,7 +177,7 @@ SPEAK: roleplay|conversation|interview|explain | ChatGPT's role | your role | si
 WRITE: Instructions => model answer
 ```
 
-Review sessions (day 7 of each week) use `TALK: topic` and `MOCK: type | interviewer | question1 ;; question2 ;; …`. The last one (S91) also has the `WRITE` task of S1, so you can compare the two texts.
+Review sessions (day 7 of each week) use `TALK: topic` and `MOCK: type | interviewer | question1 ;; question2 ;; …`. The last one (S91) also has the `WRITE` task of S1, so you can compare the two texts, and its own placement test: a `READ` and 24 `Q` with the same skills as S1, in the same order.
 
 `REFERENCE: Title` adds an example, followed by its paragraphs. Use `SPEAK-READ:` or `WRITE-READ:` so the block shows that session's text and adds it to the coach prompt.
 
@@ -179,19 +185,45 @@ Review sessions (day 7 of each week) use `TALK: topic` and `MOCK: type | intervi
 
 The hint of a `GAP` is the base form (`explain`), a base form with a note (`store (passive)`) or a choice (`unless / if`). The app also uses it to check the answer: another form of the word (`explain` for `explains`, `informations` for `information`) or another word of the course is wrong. In an answer with more than four characters, one wrong letter that does not make a word still counts as almost right (`becausd` for `because`). A shorter answer, like `open` or `does`, must be exact.
 
-Rules: do not use backticks (`` ` ``) or `${` in the text. In the content files each week still has 7 sessions (S1…S91): session 6 of each content week is the AI lesson and uses the `ai` tag. The plan leaves out one lesson per week (`EXTRA_LESSONS` in `src/content/weeks.ts`), so the course has 78 sessions. Each lesson has 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` and 4 `GAP`. A vocabulary term appears only once in the whole course. All text is in English, except the Spanish translation in `V:` lines.
+### The library
+
+Each topic has one file in `src/content/library/` with the same line format. The header has the topic and the unit: `## S101 | Title | library | javascript/basic`. Lessons are S101 to S199 and short texts are S201 to S299. The topics, their units and the table of the tenses are in `src/content/library.ts`.
+
+```
+CODE: Title                 (then the lines of code, with their indentation, until the next tag)
+WORDS: term; term; term     (short texts: 4 or 5 words of other lessons, in place of V)
+GRAMMAR: week 4             (the grammar of a week, or "S151": the note of that lesson)
+```
+
+A lesson can have its own grammar note. The verb tenses use it:
+
+```
+GRAMMAR: Past simple: finished events
+TIP: When to use it, in basic English
+FORM: Past simple | I worked. | I did not work. | Did you work?
+SIGNALS: yesterday, last week, in 2024
+EXAMPLE: One example per line
+WATCH: The typical mistake
+```
+
+A lesson has 3 `Q`, 1 `OPEN`, 1 `READ-CHECK`, 6 `V`, 4 `ERR` and 4 `GAP` (6 `ERR` and 8 `GAP` in the verb tenses). A short text has 4 `Q`, 1 `WORDS` and 1 `WRITE`. The links are in `src/content/links.ts`. The validator checks their form, but it does not open them, so try them from time to time.
+
+### Rules
+
+Do not use backticks (`` ` ``) or `${` in the text. In the content files each week still has 7 sessions (S1…S91): session 6 of each content week is the AI lesson and uses the `ai` tag. The plan leaves out one lesson per week (`EXTRA_LESSONS` in `src/content/weeks.ts`), so the course has 78 sessions. Each lesson of the plan has 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` and 4 `GAP`. A vocabulary term appears only once in the whole course and the library. The right option of a `Q` cannot be the longest one most of the time, and the hint of a `GAP` cannot give the answer. The model text of a `WRITE` uses two words of the lesson or more. All text is in English, except the Spanish translation in `V:` lines.
 
 After you edit, validate:
 
 ```bash
-pnpm run validate
+pnpm run validate               # everything
+pnpm run validate S43 react     # some sessions or files
 ```
 
 ---
 
 ## Build the app
 
-You need **Node 18 or newer**.
+You need **Node 22.15 or newer**. Node 24 (LTS) is a good choice.
 
 ```bash
 pnpm install         # first time only
@@ -218,6 +250,9 @@ server/                ← NestJS backend for Claude reviews
 scripts/validate.ts    ← content validator
 src/
   content/             ← weeks, grammar, diagnostic (line format)
+    library/           ← lessons and short texts by topic (same line format)
+    library.ts         ← topics, units and the table of the tenses
+    links.ts           ← blogs and videos by topic
     interview.ts       ← 50 interview questions
     chunks.ts          ← 150 useful phrases by situation
     pronunciation.ts   ← tech words, minimal pairs and hard sounds
@@ -225,13 +260,15 @@ src/
     breaks.ts          ← builds breaks from finished sessions
     breakDraft.ts      ← keeps the break in progress, so a reload does not lose it
     lexicon.ts         ← words of the course, to tell a typo from a wrong form
+    library.ts         ← what to do next in a topic, and the short texts that Today offers
+    writingCheck.ts    ← the quick check of a text: typical mistakes, without AI
     ics.ts             ← makes the .ics file with the two reminders for Calendar
     interviewPrompts.ts← interview and job-post prompts for ChatGPT
     journal.ts         ← journal logic
     chunks.ts          ← phrase of the day and phrase cards
     asr.ts             ← Chrome speech recognition (on device when possible)
   components/          ← session track, charts, UI
-  screens/             ← Today, Plan, Progress, Notebook, ChatGPT coach, Method, Settings
+  screens/             ← Today, Plan, Library, Progress, Notebook, ChatGPT coach, Method, Settings
     Breaks.tsx, Interview.tsx, Phrases.tsx, Pronounce.tsx, Journal.tsx
   screens/blocks/      ← each session block
   styles.css           ← "Dusk desk" theme (dark and light)

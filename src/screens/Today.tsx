@@ -34,6 +34,7 @@ const greeting = () => {
 function MoreForToday() {
   const st = useStore((s) => s);
   const texts = moreForToday(st);
+  const open = sessionDraft(st, true)?.n;
   if (!texts.length) return null;
   return (
     <section className="panel stack" aria-label="More for today">
@@ -48,7 +49,7 @@ function MoreForToday() {
               <strong>{s.title}</strong>
               <p className="small muted">{topicOf(s.topic!).name} · {unitName(s.topic!, s.unit!)} · about {sessionMinutes(s.n)} min</p>
             </div>
-            <button className="btn sm" onClick={() => void startPractice(s.n)}><Icon name="play" /> Start</button>
+            <button className="btn sm" onClick={() => void startPractice(s.n)}><Icon name="play" /> {s.n === open ? 'Continue' : 'Start'}</button>
           </div>
         ))}
       </div>
@@ -106,7 +107,7 @@ export function Today() {
   };
   const pendingPractice = practice && (
     <motion.div className="panel tight spread" variants={fadeUp} initial="hidden" animate="show">
-      <span>{counts ? 'Open' : 'Practice'}: {sessionName(practice.n)}, {SESSIONS[practice.n].title}.</span>
+      <span>{counts ? 'Open' : 'Practice'}: {sessionName(practice.n)} · {SESSIONS[practice.n].title}</span>
       <span className="row">
         <button className="btn sm" onClick={() => startSession(practice.n, true)}>Resume · {resumePoint(practice).label}</button>
         <button className="btn sm ghost" onClick={() => void discardPractice()}>Discard</button>

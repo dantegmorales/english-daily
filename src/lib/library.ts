@@ -1,4 +1,4 @@
-import { TOPICS, isShortText, isTopicLesson, topicLessons, topicTexts } from '../content';
+import { TOPICS, isShortText, topicLessons, topicTexts } from '../content';
 import type { SessionContent, TopicId } from '../content';
 import { isSessionDone } from './plan';
 import type { AppState } from './storage';
@@ -25,9 +25,3 @@ export function moreForToday(state: AppState, count = 3): SessionContent[] {
   const first = done % TOPICS.length;
   return [...TOPICS.slice(first), ...TOPICS.slice(0, first)].flatMap(({ id }) => open(state, topicTexts(id)) ?? []).slice(0, count);
 }
-
-/** Finished lessons and texts out of the plan, for the statistics. */
-export const libraryCounts = (state: AppState) => {
-  const done = Object.values(state.records).filter((r) => isSessionDone(r));
-  return { lessons: done.filter((r) => isTopicLesson(r.n)).length, texts: done.filter((r) => isShortText(r.n)).length };
-};

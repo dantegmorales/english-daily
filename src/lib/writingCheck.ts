@@ -74,12 +74,15 @@ const change = (words: Record<string, string>) => (word: string) => {
   return word[0] !== word[0].toLowerCase() ? right[0].toUpperCase() + right.slice(1) : right;
 };
 
+/** "a feedback", "an informations". The article rule leaves these to this rule. */
+const UNCOUNTABLE = new RegExp(`\\ban?\\s+(${any(NO_PLURAL)}|(?:information|advice|feedback|software|news|homework|hardware|equipment|furniture|evidence)${AFTER_NOUN})`, 'gi');
+
 const RULES: Rule[] = [
   { find: /(?<![\p{L}\p{N}'’._-])(?<!\b(?:variable|index|counter|letter|let|const|for|called|named) )i(?=['’](?:m|ve|ll|d)\b|\s+(?!in\b|of\b|is\b)\p{L})/gu, right: 'I', why: 'The word “I” is always a capital letter.' },
   { find: new RegExp(`\\b(${any(SPELLING)})\\b(?!['’])`, 'gi'), right: change(SPELLING), why: 'Check the spelling.' },
   { find: new RegExp(`\\b(${any(IRREGULAR_PAST)})\\b`, 'gi'), right: change(IRREGULAR_PAST), why: 'This verb is irregular in the past.' },
-  { find: new RegExp(`\\b(${any(NO_PLURAL)})\\b`, 'gi'), right: change(NO_PLURAL), why: 'This word has no plural in English.' },
-  { find: new RegExp(`\\b(an?)\\s+(information|advice|feedback|software|news|homework|hardware|equipment|furniture|evidence)${AFTER_NOUN}`, 'gi'), right: (_, a, noun) => `${a[0] === 'A' ? 'Some' : 'some'} ${noun}`, why: 'You cannot count this word, so it does not take “a” or “an”.' },
+  { find: new RegExp(`(?<!\\ban? )\\b(${any(NO_PLURAL)})\\b`, 'gi'), right: change(NO_PLURAL), why: 'This word has no plural in English.' },
+  { find: UNCOUNTABLE, right: (_, noun) => `some ${NO_PLURAL[noun.toLowerCase()] ?? noun}`, why: 'You cannot count this word, so it does not take “a” or “an”.' },
   { find: /(?<!\b(?:of|for|to|with|about|among|from|by|between|in|on|helping|help) (?:\w+ ){0,2})\bpeople\s+(is|was|has|does|isn['’]t|wasn['’]t|hasn['’]t|doesn['’]t)\b/gi, right: (all, verb) => all.replace(verb, change({ is: 'are', was: 'were', has: 'have', does: 'do', "isn't": "aren't", 'isn’t': 'aren’t', "wasn't": "weren't", 'wasn’t': 'weren’t', "hasn't": "haven't", 'hasn’t': 'haven’t', "doesn't": "don't", 'doesn’t': 'don’t' })(verb)), why: '“People” is plural in English.' },
   { find: /\b(I|we|you|they)\s*(?:am|are|['’]m|['’]re)\s+(not\s+)?agree\b/gi, right: (_, who, not) => `${who} ${not ? "don't " : ''}agree`, why: '“Agree” is a verb, so it does not need “be”.' },
   { find: /\b(depend(?:s|ed|ing)?)\s+of\b/gi, right: '$1 on', why: 'We say “depend on”.' },
@@ -127,6 +130,7 @@ function articleNotes(text: string): WritingNote[] {
     const [wrong, article, word] = match;
     if (article === 'A' && match.index > 0 && !/[.!?\n]\s*["“(]?$/.test(text.slice(0, match.index))) continue; // the letter A in a name: Plan A
     const lower = word.toLowerCase();
+    if (text.slice(match.index).search(UNCOUNTABLE) === 0) continue;
     let needsAn: boolean | undefined;
     if (SAYS_LETTERS_VOWEL.test(word)) needsAn = true;
     else if (SAYS_LETTERS_CONSONANT.test(word)) needsAn = false;

@@ -41,7 +41,7 @@ if command -v node >/dev/null 2>&1; then
 fi
 
 echo "No encontré \"$APP\" ni Node.js."
-echo "Instala Node.js 18 o superior (https://nodejs.org) y vuelve a hacer doble clic en start.command,"
+echo "Instala Node.js 22 o superior (https://nodejs.org) y vuelve a hacer doble clic en start.command,"
 echo "o abre directamente el archivo \"$APP\" si lo tienes en otra carpeta."
 read -r -p "Presiona Enter para cerrar…"
 exit 1

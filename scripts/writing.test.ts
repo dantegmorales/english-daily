@@ -29,7 +29,7 @@ const MISTAKES: [string, string[]][] = [
   ['She writed the test and I runned it.', ['writed → wrote', 'runned → ran']],
   ['Thanks for the feedbacks. Informations are here.', ['feedbacks → feedback', 'Informations → Information']],
   ['I need an information about the API.', ['an information → some information']],
-  ['A feedback is a gift.', ['A feedback → Some feedback']],
+  ['A feedback is a gift. I got a informations.', ['A feedback → Some feedback', 'a informations → some information']],
   ['Many people is waiting.', ['people is → people are']],
   ["People doesn't like it.", ["People doesn't → People don't"]],
   ['I am agree with you.', ['I am agree → I agree']],
