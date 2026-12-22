@@ -4,7 +4,7 @@ import { deckStats } from '../lib/srs';
 import { doneCount, currentSession, blockTimings, partDone } from '../lib/plan';
 import { weekOf, TOTAL_SESSIONS, FINAL_SESSION, WEEKS, isExtra, positionOf } from '../content';
 import { LineChart, type Series } from '../components/LineChart';
-import { bandFor } from './blocks/Special';
+import { bandFor, DECK_LABEL } from './blocks/Special';
 import { motion } from 'motion/react';
 import { CountUp } from '../components/ui';
 import { fadeUp, stagger, ease } from '../lib/motion';
@@ -100,7 +100,7 @@ export function Progress() {
           <div className="v">
             <CountUp to={deck.total} />
           </div>
-          <div className="l">Words and fixes in your deck, {deck.mastered} mastered</div>
+          <div className="l">{DECK_LABEL}, {deck.mastered} mastered</div>
         </motion.div>
         <motion.div className="stat panel tight" variants={fadeUp}>
           <div className="v">
@@ -170,7 +170,7 @@ export function Progress() {
 
       <motion.div className="panel stack" {...inView}>
         <h2>Your review deck</h2>
-        <p className="help">Learning = new words. Familiar = you remember them after a few days. Mastered = you remember them after weeks.</p>
+        <p className="help">Learning = new cards. Familiar = you remember them after a few days. Mastered = you remember them after weeks.</p>
         {deck.total ? (
           <>
             <div className="deckbar" role="img" aria-label={`Learning ${deck.learning}, familiar ${deck.familiar}, mastered ${deck.mastered}`}>

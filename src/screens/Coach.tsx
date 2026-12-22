@@ -15,7 +15,7 @@ export function Coach() {
       <div className="page-head">
         <h1>ChatGPT coach</h1>
         <p className="help">
-          No API needed. Your ChatGPT Plus checks your English inside a Project. You give it the instructions one time. Each day, you paste the prompt from the app. You do not pay for API tokens or need a server.
+          The ChatGPT coach needs no API and no server, so you do not pay for API tokens. Your ChatGPT Plus checks your English inside a Project. You give it the instructions one time. Each day, you paste the prompt from the app. Review with Claude is a separate, optional button inside the app. It needs the local server and an Anthropic API key.
         </p>
       </div>
 

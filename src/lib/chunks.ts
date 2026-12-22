@@ -1,6 +1,7 @@
 // Helpers for the Phrases feature (formulaic sequences / "chunks").
 import { CHUNKS, type Chunk, type ChunkGroup } from '../content/chunks';
 import { getState, addDays, today, type AppState, type Card } from './storage';
+import { stageOf } from './srs';
 
 /** Days since a fixed epoch, so the pick changes every calendar day. */
 function dayIndex(iso: string): number {
@@ -59,6 +60,6 @@ export function groupChunks(g: ChunkGroup): Chunk[] {
 export function groupProgress(s: AppState, g: ChunkGroup) {
   const list = groupChunks(g);
   const inDeck = list.filter((c) => s.cards[c.id]).length;
-  const mastered = list.filter((c) => (s.cards[c.id]?.box ?? 0) >= 4).length;
+  const mastered = list.filter((c) => s.cards[c.id] && stageOf(s.cards[c.id].box) === 'mastered').length;
   return { total: list.length, inDeck, mastered };
 }

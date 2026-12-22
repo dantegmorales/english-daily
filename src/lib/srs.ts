@@ -81,14 +81,19 @@ export function parseFixes(text: string, session: number): Card[] {
     .map((f) => fixToCard(f.wrong, f.right, session));
 }
 
+export type Stage = 'learning' | 'familiar' | 'mastered';
+
+/** The stage of a card by its box: the next review is in 1 day, in 3–7 days, or in 14 days or more. */
+export const stageOf = (box: number): Stage => (box <= 0 ? 'learning' : box <= 2 ? 'familiar' : 'mastered');
+
 export function deckStats(s: AppState) {
   const cards = Object.values(s.cards);
+  const inStage = (stage: Stage) => cards.filter((c) => stageOf(c.box) === stage).length;
   return {
     total: cards.length,
-    // Next review in 1 day / 3–7 days / 14 days or more.
-    learning: cards.filter((c) => c.box === 0).length,
-    familiar: cards.filter((c) => c.box >= 1 && c.box <= 2).length,
-    mastered: cards.filter((c) => c.box >= 3).length,
+    learning: inStage('learning'),
+    familiar: inStage('familiar'),
+    mastered: inStage('mastered'),
     due: cards.filter((c) => c.due <= today()).length,
   };
 }

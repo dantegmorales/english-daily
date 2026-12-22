@@ -17,12 +17,26 @@ if [ -f "$APP" ]; then
   open_app
 fi
 
-if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
+if command -v node >/dev/null 2>&1; then
+  # El proyecto usa pnpm (pnpm-lock.yaml). Si no está instalado, Corepack lo puede ejecutar.
+  if command -v pnpm >/dev/null 2>&1; then
+    PNPM=(pnpm)
+  elif command -v corepack >/dev/null 2>&1; then
+    PNPM=(corepack pnpm)
+  else
+    echo "No existe \"$APP\" y no encontré pnpm para construir la app."
+    echo "Instala pnpm con 'npm install -g pnpm' (más opciones en https://pnpm.io/installation)"
+    echo "y vuelve a hacer doble clic en start.command."
+    read -r -p "Presiona Enter para cerrar…"
+    exit 1
+  fi
+  # Sin esto, algunas versiones de Corepack agregan "packageManager" a package.json.
+  export COREPACK_ENABLE_AUTO_PIN=0
   echo "No existe \"$APP\". Construyendo la app…"
   if [ ! -d node_modules ]; then
-    npm install || { echo "Falló npm install. Revisa tu conexión a internet."; read -r -p "Presiona Enter para cerrar…"; exit 1; }
+    "${PNPM[@]}" install --frozen-lockfile || { echo "Falló '${PNPM[*]} install'. Revisa tu conexión a internet."; read -r -p "Presiona Enter para cerrar…"; exit 1; }
   fi
-  npm run build || { echo "Falló el build. Ejecuta 'npm run build' en la terminal para ver el error."; read -r -p "Presiona Enter para cerrar…"; exit 1; }
+  "${PNPM[@]}" run build || { echo "Falló el build. Ejecuta '${PNPM[*]} run build' en la terminal para ver el error."; read -r -p "Presiona Enter para cerrar…"; exit 1; }
   open_app
 fi
 

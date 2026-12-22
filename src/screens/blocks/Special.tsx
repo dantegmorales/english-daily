@@ -7,7 +7,7 @@ import { MCItem, Dots } from './items';
 import { getState, setState, useStore } from '../../lib/storage';
 import { exportBackup } from '../../lib/storage';
 import { deckStats } from '../../lib/srs';
-import { doneCount, finishLabel } from '../../lib/plan';
+import { doneCount, finishLabel, LESSON_MINUTES } from '../../lib/plan';
 import { DIAGNOSTIC, TOTAL_SESSIONS, FINAL_SESSION } from '../../content';
 import type { MCQuestion } from '../../content';
 import { CoachSetup } from '../CoachSetup';
@@ -42,7 +42,7 @@ export function Intro({ practice, done }: BlockProps) {
     <div className="stack-lg">
       <div className="stack">
         <p style={{ fontSize: 19 }}>
-          You do one session a day, Monday to Saturday: 78 sessions in 13 weeks. Each session has two parts. Part 1 · Desk is quiet keyboard work. Part 2 · Call is a voice call with ChatGPT. A session takes about 50 minutes. Take the time you need. The app tells you what to do, in order, with a timer. You only need to press Enter.
+          You do one session a day, Monday to Saturday: 78 sessions in 13 weeks. Each session has two parts. Part 1 · Desk is quiet keyboard work. Part 2 · Call is a voice call with ChatGPT. A session takes about {LESSON_MINUTES} minutes. Take the time you need. The app tells you what to do, in order, with a timer. You only need to press Enter.
         </p>
         <p className="help">
           Most weeks have 4 lessons, 1 AI English session and 1 review session. Part 1 has review, reading, words, grammar and writing. Part 2 has a fluency warm-up, a ChatGPT conversation and feedback. If you cannot do the call, you can do Part 1 of the next session first. Sunday is a rest day.
@@ -163,11 +163,11 @@ export function Placement({ n, step, update, done }: BlockProps) {
 }
 
 /* ======================= Setup coach (S1) ======================= */
-export function Setup({ n, step, practice, done }: BlockProps) {
+export function Setup({ n, step, block, practice, done }: BlockProps) {
   const ready = useStore((s) => s.coachReady);
   return (
     <div className="stack-lg">
-      <p className="muted">Your ChatGPT project grades your speaking and writing every day. Set it up once; it takes about four minutes.</p>
+      <p className="muted">Your ChatGPT project grades your speaking and writing every day. Set it up once; it takes about {block.minutes} minutes.</p>
       <CoachSetup />
       <label className="row" style={{ cursor: 'pointer' }}>
         <input type="checkbox" checked={!!ready} onChange={(e) => { if (!practice) setState((s) => ({ ...s, coachReady: e.target.checked })); }} />
@@ -179,6 +179,9 @@ export function Setup({ n, step, practice, done }: BlockProps) {
 }
 
 /* ======================= Celebrate (S91) ======================= */
+/** The deck has words, phrases, fixes and your own cards, so the label says "cards". Progress shows the same label. */
+export const DECK_LABEL = 'Cards in your deck';
+
 export function Celebrate({ practice, done }: BlockProps) {
   const st = getState();
   const first = st.records[1];
@@ -201,7 +204,7 @@ export function Celebrate({ practice, done }: BlockProps) {
       ['Minutes practiced', `${minutes}`],
       ['Placement test', `${first?.score.placement?.[0] ?? '—'} → ${last?.score.placement?.[0] ?? '—'} of 24`],
       ['Speaking score', `${speakScores[0]?.speakScore ?? '—'} → ${speakScores[speakScores.length - 1]?.speakScore ?? '—'} of 5`],
-      ['Words and fixes in your deck', `${deck.total} (${deck.mastered} mastered)`],
+      [DECK_LABEL, `${deck.total} (${deck.mastered} mastered)`],
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],

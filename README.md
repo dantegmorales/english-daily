@@ -4,7 +4,7 @@ Your guided English routine: **one session a day in two parts, Monday to Saturda
 
 The app tells you what to do, in what order and for how long, like a workout app. You only press **Enter**.
 
-The app is all in English. Instructions use simple words. You can turn on Spanish translations of new words and phrases in **Settings → Spanish translations**. They are off by default.
+The app is in English. Instructions use simple words. Spanish appears in two places only: the quick-break button **Tengo 3 min** on Today keeps its Spanish name, and you can turn on Spanish translations of new words and phrases in **Settings → Spanish translations**. They are off by default.
 
 ---
 
@@ -12,8 +12,9 @@ The app is all in English. Instructions use simple words. You can turn on Spanis
 
 1. Double-click **`English Daily.html`** (or `start.command`). Open it in **Google Chrome**.
 2. You can study without a server or an install. The neural voice downloads its files the first time you use it. ChatGPT needs an internet connection.
-3. Chrome saves your progress **on this Mac**. If you delete Chrome's browsing data, you lose it.
+3. Chrome saves your progress **on this Mac**. If you delete Chrome's browsing data, you lose it. You can keep the app open in two tabs: a tab takes the progress that the other tab saved. After an update of the app, reload the tabs that were already open.
 4. **Download a backup every week**: Settings → *Download backup*. To restore it: Settings → *Restore from backup*.
+5. If the app cannot read the saved progress, it keeps a copy of it, recovers what is valid and shows a notice on every screen. There you can download the copy or delete it. *Reset all progress* deletes these copies too.
 
 > If `start.command` does not open the first time, right-click it → *Open*. macOS asks you to confirm downloaded files.
 
@@ -27,7 +28,7 @@ Each week also has **1 extra lesson** (13 in total). They are not part of the pl
 
 Every session has two parts:
 
-- **Part 1 · Desk (about 36 min):** quiet keyboard work. No microphone or headphones. With **Settings → Quiet Part 1 · Desk** (on by default) the app makes no sounds in this part.
+- **Part 1 · Desk (about 36 min):** quiet keyboard work. No microphone or headphones. With **Settings → Quiet Part 1 · Desk and breaks** (on by default) the app makes no sounds in this part or on the Breaks screen.
 - **Part 2 · Call (about 19 min):** a voice call with ChatGPT. Use your phone or computer.
 
 The minutes are a guide, not a limit. Take the time you need; the timer only shows how long each block usually takes.
@@ -93,12 +94,12 @@ Click the timer (top right) to pause it. When time is up, a bell rings, but you 
 
 They are optional and **do not move your 78-session plan**.
 
-- **Breaks**: 3, 5 or 10-minute breaks with things you already studied: due cards, mixed exercises (the ones you missed come first), a dictation and, in the 10-minute break, words to say out loud. Use them between work tasks or in free time. The minutes show as extra time in Progress.
+- **Breaks**: 3, 5 or 10-minute breaks with things you already studied: due cards and mixed exercises (the ones you missed come first). The 5 and 10-minute breaks add a sentence to put in order, and the 10-minute break also adds words to use in a sentence. Use them between work tasks or in free time. If you reload the page, the break continues where you left it, in the same tab and for up to 60 minutes. The minutes show as extra time in Progress.
 - **Interview prep**: 50 real interview questions (behavioral, React, NestJS, PostgreSQL, system design, closing), your STAR stories and speaking practice with a 2-minute timer. Paste a real job post and copy the prompt so ChatGPT prepares you for that job. Good for weekends.
 - **Phrases**: 150 useful phrases in 10 groups (daily standup, meetings, disagreeing, explaining trade-offs, asking for clarification, interviews, buying time, small talk, email). Today shows a phrase of the day, and the phrases you add come back as cards in Recall.
 - **Pronunciation**: tech words that many people say wrong, minimal pairs (ship/sheep), tips for sounds that are hard for Spanish speakers, and shadowing. Chrome writes down what you say and marks what it did not understand. It needs **microphone permission** (when you open the app as a local file, Chrome may ask every time) and it may download an English speech model once.
 - **Journal**: one paragraph a day in English about how you felt and how your day was, with your mood from 1 to 5. Do it in the evening, after the session or before bed. Feedback from ChatGPT is optional.
-- **Calendar reminder**: in Settings, choose a time and download an `.ics` file. Double-click it to add an event to Calendar, Monday to Saturday, with an alert and no Sundays.
+- **Calendar reminders**: in Settings, choose a time for Part 1 · Desk and, if you want, another time for Part 2 · Call. Then download one `.ics` file and double-click it. It adds two events to Calendar, one for each part, Monday to Saturday, each with an alert. With no time for Part 2, it starts right after Part 1. If you added the old single event, delete it by hand: the new file does not replace it.
 
 **Privacy:** your progress and journal stay in Chrome. When you ask for a Journal review, Claude gets the text of the entry or the part you selected. Mood, energy and tags stay in the browser.
 
@@ -126,7 +127,7 @@ If you can't use ChatGPT, open **No ChatGPT today? Practice here in short turns*
 
 You can practice a full conversation or an interview in a **ChatGPT Project** called **English Coach**.
 
-Set it up once on the **ChatGPT coach** page of the app (it also appears in session 1). There you copy the project instructions and download three files (`learner-profile.md`, `rubrics.md`, `syllabus.md`).
+Set it up once on the **ChatGPT coach** page of the app (it also appears in session 1). There you copy the project instructions and download three files (`learner-profile.md`, `rubrics.md`, `syllabus.md`). The instructions, the profile and the speaking and interview prompts use your name and the text in **Settings → You → About you** (your first language, your level and your job). If you change them, paste the instructions again and replace `learner-profile.md` in the project.
 
 1. In *Speak* or *Mock interview*, press **Start the conversation in ChatGPT**. It opens your English Coach project with a role-play prompt about today's lesson (situation, main ideas of the reading, new words and grammar) already in the message box, and it also copies the prompt. Press send. If the box is empty, paste the prompt (⌘V) or copy it from **Empty message box?** below the button. In *Write*, the button is under **Get writing feedback**.
 2. Tap the voice button in ChatGPT and talk. Your phone works best for voice. Say **"feedback"** at the end.
@@ -170,11 +171,13 @@ SPEAK: roleplay|conversation|interview|explain | ChatGPT's role | your role | si
 WRITE: Instructions => model answer
 ```
 
-Review sessions (day 7 of each week) use `TALK: topic` and `MOCK: type | interviewer | question1 ;; question2 ;; …`.
+Review sessions (day 7 of each week) use `TALK: topic` and `MOCK: type | interviewer | question1 ;; question2 ;; …`. The last one (S91) also has the `WRITE` task of S1, so you can compare the two texts.
 
 `REFERENCE: Title` adds an example, followed by its paragraphs. Use `SPEAK-READ:` or `WRITE-READ:` so the block shows that session's text and adds it to the coach prompt.
 
 `READ-CHECK: paragraph number | question | answer` adds a short memory question between two paragraphs.
+
+The hint of a `GAP` is the base form (`explain`), a base form with a note (`store (passive)`) or a choice (`unless / if`). The app also uses it to check the answer: another form of the word (`explain` for `explains`, `informations` for `information`) or another word of the course is wrong. In an answer with more than four characters, one wrong letter that does not make a word still counts as almost right (`becausd` for `because`). A shorter answer, like `open` or `does`, must be exact.
 
 Rules: do not use backticks (`` ` ``) or `${` in the text. In the content files each week still has 7 sessions (S1…S91): session 6 of each content week is the AI lesson and uses the `ai` tag. The plan leaves out one lesson per week (`EXTRA_LESSONS` in `src/content/weeks.ts`), so the course has 78 sessions. Each lesson has 2 `Q`, 1 `OPEN`, 6 `V`, 4 `ERR` and 4 `GAP`. A vocabulary term appears only once in the whole course. All text is in English, except the Spanish translation in `V:` lines.
 
@@ -208,7 +211,7 @@ Animations use [Motion](https://motion.dev) (`motion/react`). The shared motion 
 
 ```
 English Daily.html     ← the app, ready to use
-start.command          ← double-click on Mac: opens the app (and builds it if needed)
+start.command          ← double-click on Mac: opens the app (and builds it with pnpm if needed)
 build.mjs              ← esbuild build into one HTML file
 index.html             ← HTML template
 server/                ← NestJS backend for Claude reviews
@@ -220,7 +223,9 @@ src/
     pronunciation.ts   ← tech words, minimal pairs and hard sounds
   lib/                 ← storage, spaced repetition, voice, prompts, plan
     breaks.ts          ← builds breaks from finished sessions
-    ics.ts             ← makes the .ics reminder for Calendar
+    breakDraft.ts      ← keeps the break in progress, so a reload does not lose it
+    lexicon.ts         ← words of the course, to tell a typo from a wrong form
+    ics.ts             ← makes the .ics file with the two reminders for Calendar
     interviewPrompts.ts← interview and job-post prompts for ChatGPT
     journal.ts         ← journal logic
     chunks.ts          ← phrase of the day and phrase cards

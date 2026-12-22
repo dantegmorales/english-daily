@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A 13-week guided English routine (40 min/day) for a fullstack developer. Runs locally in Chrome.",
+  "description": "A 13-week guided English routine (about 55 min/day) for a fullstack developer. Runs locally in Chrome.",
   "scripts": {
     "build": "node build.mjs",
     "dev": "pnpm run build && concurrently --kill-others --names web,api \"node build.mjs --watch\" \"tsx watch --env-file-if-exists=.env server/main.ts\"",

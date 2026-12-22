@@ -2,14 +2,21 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { reveal, fadeIn, ease, dur } from '../lib/motion';
 import { setState, useStore, useTranslations, uid, today, addDays, type Card } from '../lib/storage';
-import { deckStats, parseFixes } from '../lib/srs';
+import { deckStats, parseFixes, stageOf, type Stage } from '../lib/srs';
 import { currentSession } from '../lib/plan';
 import { RecallDeck } from './blocks/Recall';
-import { Icon, toast } from '../components/ui';
+import { ask, Icon, toast } from '../components/ui';
 
-type Filter = 'all' | 'vocab' | 'fix' | 'custom';
+type Filter = 'all' | Card['kind'];
 
-const boxLabel = (b: number) => (b <= 1 ? 'Learning' : b <= 3 ? 'Familiar' : 'Mastered');
+// One label for each kind of card, in the order of the filter buttons. A kind
+// with no label is a type error, so no card can be seen only under All.
+const KIND_LABEL: Record<Card['kind'], string> = { vocab: 'Words', chunk: 'Phrases', fix: 'Fixes', custom: 'Custom' };
+export const FILTERS: Filter[] = ['all', ...(Object.keys(KIND_LABEL) as Card['kind'][])];
+
+const STAGE_LABEL = { learning: 'Learning', familiar: 'Familiar', mastered: 'Mastered' } as const satisfies Record<Stage, string>;
+/** The stage of a card in words, with the same rule as the numbers on Progress. */
+export const boxLabel = (b: number) => STAGE_LABEL[stageOf(b)];
 
 export function Notebook() {
   const translations = useTranslations();
@@ -69,8 +76,8 @@ export function Notebook() {
     if (added) setFixText('');
   };
 
-  const removeCard = (id: string) => {
-    if (!confirm('Delete this card?')) return;
+  const removeCard = async (id: string) => {
+    if (!(await ask('Delete this card?'))) return;
     setState((s) => {
       const cards = { ...s.cards };
       delete cards[id];
@@ -174,9 +181,9 @@ export function Notebook() {
         <div className="row">
           <input type="text" className="grow" style={{ width: 'auto', flex: 1 }} placeholder="Search cards…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search cards" />
           <div className="seg">
-            {(['all', 'vocab', 'fix', 'custom'] as Filter[]).map((f) => (
+            {FILTERS.map((f) => (
               <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
-                {f === 'all' ? 'All' : f === 'vocab' ? 'Words' : f === 'fix' ? 'Fixes' : 'Custom'}
+                {f === 'all' ? 'All' : KIND_LABEL[f]}
               </button>
             ))}
           </div>
@@ -220,7 +227,9 @@ export function Notebook() {
             </tbody>
           </table>
         ) : (
-          <p className="muted">{st.cards && Object.keys(st.cards).length ? 'No cards match your search.' : 'No cards yet. Finish a session to add your first words.'}</p>
+          <p className="muted">
+            {!stats.total ? 'No cards yet. Finish a session to add your first words.' : q ? 'No cards match your search.' : 'No cards of this kind yet.'}
+          </p>
         )}
       </div>
 

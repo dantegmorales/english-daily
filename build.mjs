@@ -1,7 +1,7 @@
 // Builds the whole app into ONE self-contained file: "English Daily.html".
 // Double-click that file to open it in Chrome; no server needed.
-//   npm run build   → build once
-//   npm run dev     → rebuild on every change (refresh the browser tab)
+//   pnpm run build   → build once
+//   pnpm run dev     → rebuild on every change (refresh the browser tab)
 import * as esbuild from 'esbuild';
 import { readFileSync, writeFileSync } from 'node:fs';
 
