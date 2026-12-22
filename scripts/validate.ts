@@ -34,7 +34,8 @@ function checkOptions(q: MCQuestion, p: (m: string) => void, atLeast = 3) {
 }
 
 /** Over many questions, nobody should be able to find the right option by its length. */
-function checkLengths(where: string, questions: MCQuestion[], most = 0.4) {
+function checkLengths(where: string, all: MCQuestion[], most = 0.4) {
+  const questions = all.filter((q) => q.options[q.answer] !== undefined); // a question without a right option is a bad MC already
   if (questions.length < 4) return;
   const share = (test: (q: MCQuestion) => boolean) => questions.filter(test).length / questions.length;
   const longest = share((q) => lengths(q).right > Math.max(...lengths(q).wrong));
@@ -96,18 +97,26 @@ function checkGrammar(s: SessionContent, p: (m: string) => void) {
   const { grammar: note, orders = [], keys = [], marked = [] } = s;
   if (!s.es) p('the header needs the name in Spanish at the end');
   if (marked.length < 2 || marked.length > 12) p(`the reading has ${marked.length} paragraphs (2 to 12)`);
-  if (marked.join('*').split('*').length < 8 || marked.some((text) => text.split('*').length % 2 === 0)) p('mark the grammar of the reading with *asterisks*, four times or more, and in pairs');
+  if (marked.reduce((sum, text) => sum + text.split('*').length - 1, 0) < 8 || marked.some((text) => text.split('*').length % 2 === 0)) p('mark the grammar of the reading with *asterisks*, four times or more, and in pairs');
   const mc = s.questions.filter(isMc);
   if (mc.length !== 2 || s.questions.length !== 2) p(`questions=${s.questions.length} (2 with options)`);
   for (const q of mc) checkOptions(q, p);
   if (!note?.tip || !note.watchOut || note.examples.length < 3) return p('the note needs TIP, WATCH and three or more EXAMPLE lines');
   const tip = wordCount(note.tip);
   if (tip < 30 || tip > 90) p(`TIP has ${tip} words (30 to 90)`);
-  if (!note.table || note.table.head.length > 3 || note.table.rows.length < 3 || note.table.rows.length > 9) p('TABLE needs 2 or 3 columns, and 3 to 9 rows');
+  if (!note.table || note.table.head.length < 2 || note.table.head.length > 3 || note.table.rows.length < 3 || note.table.rows.length > 9) p('TABLE needs 2 or 3 columns, and 3 to 9 rows');
   if (!note.pairs || note.pairs.length < 3) p('three or more PAIR lines');
   if (!note.examples[0].includes('*') || wordCount(note.examples[0]) > 9) p('the first EXAMPLE is in the list of the Library: 9 words at most, with the grammar between *asterisks*');
-  const noted = [note.tip, note.watchOut, ...note.examples, ...(note.table?.rows.flat() ?? []), ...(note.pairs ?? []).map((pair) => pair.en)];
+  const noted = [note.tip, note.watchOut, ...note.examples, ...(note.table?.rows.flat() ?? []), ...(note.pairs ?? []).map((pair) => pair.en), ...s.errors.map((e) => e.why)];
   for (const text of noted) if (text.split('*').length % 2 === 0) p(`an asterisk without its pair: "${text}"`);
+  // The other parts are shown as plain text: an asterisk there would be on the page, and in an answer it would be a part of the answer.
+  const plainParts = [
+    s.title, ...mc.flatMap((q) => [q.prompt, ...q.options]), ...s.gaps.flatMap((g) => [g.before, g.after, g.hint, ...g.answers]),
+    ...s.errors.flatMap((e) => [e.before, e.wrong, e.right, e.after]), ...orders.flatMap((o) => [o.sentence, o.es]), ...keys,
+    s.write?.prompt, s.write?.model, s.speak?.aiRole, s.speak?.userRole, s.speak?.situation, s.speak?.goal, note.signals,
+    ...(note.table?.head ?? []), ...(note.pairs ?? []).map((pair) => pair.es),
+  ];
+  for (const text of plainParts) if (text?.includes('*')) p(`an asterisk in a part that has no color: "${text}"`);
   if (s.errors.length !== 6 || s.errors.some((e) => !e.why || wordCount(e.why) > 14)) p(`errors=${s.errors.length} (6, each with a reason of 14 words at most)`);
   if (s.gaps.length !== 8) p(`gaps=${s.gaps.length} (8)`);
   for (const g of s.gaps) if (!g.hint || hintGivesAnswer(g.hint, g.answers)) p(`a gap needs a hint that does not give the answer: ${g.before}___${g.after} = ${g.answers.join(', ')} | ${g.hint}`);

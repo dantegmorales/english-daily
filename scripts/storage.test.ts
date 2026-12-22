@@ -133,9 +133,16 @@ test('a backup keeps two-part progress, briefings and word-order drafts', async 
     { v: 1, records: {}, active: { ...active, scratch: { '6:wordOrder': [-1] } } },
     { v: 1, records: {}, active: { ...active, scratch: { '6:wordOrder': ['bad'] } } },
     { v: 1, records: {}, active: { ...active, scratch: { '6:wordOrderFirst': 2 } } },
+    // A grammar lesson saves each of its three sentences under the id of the sentence.
+    { v: 1, records: {}, active: { ...active, scratch: { '1:wordOrders335-o2': 'bad' } } },
+    { v: 1, records: {}, active: { ...active, scratch: { '1:wordOrders335-o2': [0, -1] } } },
+    { v: 1, records: {}, active: { ...active, scratch: { '1:wordOrderFirsts335-o2': 5 } } },
   ]) {
     assert.match((await importBackup(backup(malicious))) ?? '', /invalid/, JSON.stringify(malicious));
   }
+  const grammar = { ...active, n: 335, step: 1, rec: { ...active.rec, n: 335 }, scratch: { '1:wordOrders335-o2': [2, 0, 1], '1:wordOrderFirsts335-o2': 0.78, '1:wordOrderFirsts335-o3': null } };
+  assert.equal(await importBackup(backup({ v: 1, schema: SCHEMA, records: {}, active: grammar })), null);
+  assert.deepEqual(getState().active?.scratch, grammar.scratch);
 });
 
 test('a failed write reports failure and keeps journal text available for retry', async (t) => {

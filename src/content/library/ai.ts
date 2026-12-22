@@ -120,7 +120,7 @@ V: overnight | durante la noche, de un día para otro | during the night, while 
 V: downside | desventaja | a bad point of something that is good in other ways | The downside of this plan is that it takes two months.
 ERR: With caching, the answer can start {more soon|sooner}. // Short word: soon → sooner
 ERR: With streaming, the complete answer costs the same {than|as} before. // Say "the same as", not "the same than"
-ERR: The large model makes {less|fewer} mistakes with tables. // You can count mistakes → fewer
+ERR: The smaller model needs {fewer|less} time for each answer. // You cannot count time → less
 ERR: Caching was the {better|best} of the four changes. // One of four: use the superlative, the best
 GAP: A request in a batch is ___ than a normal one, but you wait longer for the results. = cheaper, less expensive, much cheaper, a lot cheaper, much less expensive | cheap (comparative)
 GAP: Of the four changes, streaming was the ___ to add. = easiest, easiest one, easiest change | easy (superlative)

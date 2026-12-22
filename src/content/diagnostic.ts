@@ -17,7 +17,7 @@ Q: Passwords ___ in plain text. | should never store | *should never be stored |
 Q: If the API ___ an error, the app shows a message. | will return | *returns | returned | return
 Q: PostgreSQL is ___ than many NoSQL databases for reports. | more better | gooder | *better | more good
 Q: A middleware is a function ___ runs before the handler. | what | who | *that | where
-Q: Don't worry, I ___ the pull request after lunch. | review | *will review | am reviewing to | reviewed
+Q: Don't worry, I ___ the pull request tomorrow morning. | review | *will review | am reviewing to | reviewed
 Q: Can you give me ___ about my code? | a feedback | feedbacks | *some feedback | an feedback
 Q: I'm used to ___ remotely. | work | *working | worked | to work
 Q: If I ___ more time, I would write more tests. | have | will have | *had | would have
@@ -33,7 +33,7 @@ Q: (Text) What did the team do first? | Added payments | *Measured everything | 
 Q: (Text) What is the team going to add next month? | A new calendar | *Online payments | A new front desk
 Q: (Text) Why will online payments be optional? | Because the team has no time to finish the integration | *Because some clinics prefer payments at the front desk | Because many patients don't trust online payments
 Q: (Text) "We have improved it a lot since then" means: | They are going to improve it a lot in the future | *They improved it after last year, and it is better now | They improved it last year, but it is slow again now
-WRITE: In 80–120 words, introduce yourself professionally: your current job, the technologies you use, one project or problem you worked on, and your goals for the next year. => I'm a fullstack developer with five years of experience. I work with React on the frontend and NestJS with PostgreSQL on the backend. Recently, I worked on a booking system for gyms, where I improved the performance of the main calendar: it used to take four seconds to load, and now it takes less than one. Over the next year, I want to work in an international team, improve my English for meetings and interviews, and learn more about system design.
+WRITE: In 80–120 words, introduce yourself professionally: your current job, the technologies you use, one project or problem you worked on, and your goals for the next year. => I'm a fullstack developer with five years of experience. I work with React on the frontend and NestJS with PostgreSQL on the backend. Recently, I worked on a booking system for gyms, where I improved the performance of the main calendar: it used to take four seconds to load, and now it takes less than one. Over the next year, I want to work on an international team, improve my English for meetings and interviews, and learn more about system design.
 TALK: Introduce yourself: who you are, what you do and why you want to improve your English.
 MOCK: Diagnostic speaking assessment | an experienced English examiner who also knows software development | Tell me about yourself and your job. ;; Describe your typical workday. ;; Tell me about a problem you solved at work. ;; Explain one technology you use to someone who isn't a developer. ;; What are your plans for the next year?
 `;

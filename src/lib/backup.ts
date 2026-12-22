@@ -68,7 +68,8 @@ const scratchFields: Record<string, Check> = {
   }),
 };
 const scratch: Check = (value) => object(value) && Object.entries(value).every(([key, item]) => {
-  const field = key.slice(key.indexOf(':') + 1);
+  // A grammar lesson has three sentences to order, and each one saves under its own id: wordOrders335-o2.
+  const field = key.slice(key.indexOf(':') + 1).replace(/^(wordOrderFirst|wordOrder)s\d+-o\d+$/, '$1');
   return !Object.hasOwn(scratchFields, field) || scratchFields[field](item);
 });
 

@@ -164,7 +164,7 @@ V: window function | función de ventana | a calculation over a group of rows th
 V: to rank | clasificar, ordenar por posición | to give things a position, from first to last | The site ranks the shops by number of reviews.
 V: tie | empate | when two people or things finish in the same position | The game ended in a tie, 2 to 2.
 ERR: The new query is {more easy|easier} to read than the old one. // Easy is a short adjective: easy → easier, without more
-ERR: The small shop has {less|fewer} customers than the big one. // You can count customers: use fewer, not less
+ERR: The small shop sells {fewer|less} coffee than the big one. // You cannot count coffee here: use less, not fewer
 ERR: This shop sells ten drinks, and iced coffee is the {more popular|most popular} one. // More than two things: use the superlative, the most popular
 ERR: Two short steps are better {that|than} one very long query. // Comparison: better than
 GAP: The new query is ten times ___ than the old one: it takes one second, not ten. = faster, quicker | fast

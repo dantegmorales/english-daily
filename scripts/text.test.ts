@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { closeAnswer, errorTokens, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, shortFormAtEnd, shownAnswers, splitSentences, termAnswers, usesTerm, wordCount, wrongNegativeOrder } from '../src/lib/text';
+import { closeAnswer, diffWords, errorTokens, hintGivesAnswer, isFormSlip, matchAnswer, optionOrder, pickWordOrder, shortFormAtEnd, shownAnswers, splitSentences, termAnswers, usesTerm, wordCount, wrongNegativeOrder } from '../src/lib/text';
 import { SESSIONS, PLAN, isSaturday } from '../src/content';
 import { sentenceWords } from '../src/lib/chunks';
 
@@ -291,8 +291,49 @@ test('the words of a lesson count in any form that the learner writes', () => {
   uses('to get rid of', 'We got rid of 2,000 lines of old code.');
   uses('large language model (LLM)', 'I asked an LLM, and two LLMs gave the same answer.');
   uses('on-call', "I'm on call this weekend.");
+  // The keyboard of a phone types the curly apostrophe.
+  uses("why didn't you", 'Why didn’t you call me?');
+  uses("why didn't you", "Why didn't you call me?");
+  uses("I'm going to", 'Tomorrow I’m going to visit my aunt.');
+  uses("isn't he?", 'He is your brother, isn’t he?');
+  uses("one's own", 'It is good to have one’s own room.');
   assert.equal(usesTerm('to stand out', 'We stand in the door.'), false);
   assert.equal(usesTerm('large language model (LLM)', 'I asked a small model.'), false);
   assert.equal(usesTerm('to run', 'The orange is fresh.'), false);
 });
 
+
+test('a word with a short form, a hyphen or a comma in a number counts like the others', () => {
+  const share = (target: string, typed: string) => diffWords(target, typed).accuracy;
+  // The same text is always 100 %.
+  for (const text of ["I didn't go.", "I'm afraid we don't have a smaller one.", 'The list has 1,000 rows.', 'The rows re-render too often.']) {
+    assert.equal(share(text, text), 1, text);
+  }
+  // The last two tiles of a sentence to order in the wrong place: one word of nine is out of order.
+  const order = diffWords("My parents didn't call, and neither did my sister.", "My parents didn't call, and neither did sister. my");
+  assert.equal(order.accuracy, 8 / 9);
+  assert.deepEqual(order.words.filter((word) => !word.ok).map((word) => word.w), ['my']);
+  // What the microphone hears can have the full form for the short one, or the short one for the full form.
+  assert.equal(share("I didn't go.", 'I did not go'), 1);
+  assert.equal(share('I did not go.', "I didn't go"), 1);
+  assert.equal(share("I didn't go.", 'I did go'), 2 / 3, 'half of a word is not the word');
+  assert.deepEqual(diffWords("I didn't go.", 'I did go').words.map((word) => word.ok), [true, false, true]);
+  assert.equal(share('We need a re-render.', 'we need a rerender'), 3 / 4);
+  // A mark alone is never found, as before.
+  assert.equal(share('Yes — it works.', 'yes it works'), 3 / 4);
+  assert.equal(share('', 'anything'), 0);
+});
+
+test('the options of a question get an order of their own, the same after a reload', () => {
+  const ids = Array.from({ length: 24 }, (_, i) => `s1-q${i + 1}`);
+  for (const id of ids) {
+    const order = optionOrder(4, id);
+    assert.deepEqual([...order].sort(), [0, 1, 2, 3], id);
+    assert.deepEqual(optionOrder(4, id), order, 'the same order again');
+  }
+  // Ids that differ only at the end do not share their order.
+  assert.ok(new Set(ids.map((id) => optionOrder(4, id).join(''))).size >= 12);
+  assert.ok(new Set(['s1-q20', 's1-q21', 's1-q22', 's1-q23', 's1-q24'].map((id) => optionOrder(3, id).join(''))).size >= 3);
+  assert.deepEqual(optionOrder(1, 'x'), [0]);
+  assert.deepEqual(optionOrder(0, 'x'), []);
+});

@@ -1006,12 +1006,12 @@ ROW: The same, with a question word | What *should* I *have said*? | You *should
 ROW: What was possible | *Could* we *have won*? | No, we *couldn't have*.
 ROW: A guess: maybe it happened | *Could* she *have forgotten*? | Yes, she *could have*.
 ROW: A guess, with *might* | *Do you think* he *might have left*? | Yes, he *might have*.
-ROW: The choice of another person | *Would* you *have said* yes? | No, I *wouldn't have*.
+ROW: A past that you only imagine | *Would* you *have said* yes? | No, I *wouldn't have*.
 EXAMPLE: What *should* I *have done*?
 EXAMPLE: *Should* I *have brought* a gift?
 EXAMPLE: *Would* you *have waited* for two hours?
 EXAMPLE: *Could* the letter *have gone* to the wrong office?
-EXAMPLE: “*Should* we *have asked* the boss?” “*Yes, we should have.*”
+EXAMPLE: “*Should* we *have asked* the boss?” “Yes, we *should have*.”
 PAIR: ¿Debí haberte avisado? | *Should* I *have told* you?
 PAIR: ¿Dónde pude haberlo dejado? | Where *could* I *have left* it?
 PAIR: ¿Tú le hubieras prestado el dinero? | *Would* you *have lent* him the money?
@@ -1025,16 +1025,16 @@ ERR: {Did I should|Should I} have asked my boss first? // *Should* makes its own
 ERR: What would you {had|have} done in my place? // After *would* and the subject, use *have*, never *had*
 ERR: Could the dog have {ate|eaten} all the sandwiches? // After *have*, use the participle: eat → *eaten*
 ERR: Jonas looks tired. Do you think {might he|he might} have worked all night? // After *do you think*, the subject goes before *might*
-GAP: “___ you have signed that contract?” “No, I wouldn't have. The price was too high.” = Would | the helping verb of the answer
+GAP: “___ you have signed that contract?” “No, I wouldn't have. The price was too high.” = Would, Wouldn't | the helping verb of the answer
 GAP: “We lost by forty points. What ___ done to win?” “We could have practiced more.” = could we have, should we have, else could we have, more could we have | we / could (for the past)
 GAP: “Mei isn't here. Could she ___ the meeting?” “No, she never forgets a meeting.” = have forgotten, have forgotten about | forget (for the past)
 GAP: “Should I ___ the plants while you were away?” “Yes, you should have watered them twice a week!” = have watered, have been watering | water (for the past)
-GAP: “Could Ravi have opened the store this morning?” “No, he couldn't ___. He was in another city.” = have, have done it, have done that, have opened it, have opened the store | a short answer: do not repeat “opened the store”
-GAP: “Ben isn't here yet. Do you think ___ have gotten lost?” “Yes, he might have.” = he might, he could, he may, Ben might, Ben could | maybe it happened: begin with the subject
+GAP: “Could Ravi have been at the store this morning?” “No, he couldn't ___. He was in another city.” = have, have been, have been there, have been at the store | a short answer: do not repeat “been at the store”
+GAP: “Ben isn't here yet. Do you think ___ have gotten lost?” “Yes, he might have.” = he might, he could, he may, that he might, Ben might | maybe it happened: begin with the subject
 GAP: “Where ___ the car?” “You should have parked it behind the building.” = should I have parked, should we have parked, should I have left, should I have put | I / park (should, for the past)
 GAP: “Should I have told him about the party?” “No, you ___ have. It was a surprise!” = shouldn't, should not | the negative form of “should”
 ORDER: What else could we have done to help? | ¿Qué más pudimos haber hecho para ayudar?
-ORDER: Should I have told her the truth? | ¿Debí haberle dicho la verdad?
+ORDER: Should I have paid for his dinner? | ¿Debí haberle pagado la cena?
 ORDER: Do you think he might have lost his phone? | ¿Crees que haya perdido su celular?
 SPEAK: conversation | Aisha, a friend who said no to a job in another country | yourself, at dinner with her | Aisha had only one day to decide, and now she thinks about it every night. | Ask Aisha three questions about that day, with could, should and would (“Could you have…?”). Then tell her if you would have taken the job, and why.
 KEYS: should I have; could I have; would you have; might have; should have
@@ -1055,12 +1055,12 @@ The last card was blank, so Nils wrote on it. “*Would* you *have come if* you 
 “No!” said everybody. Then Maya's father moved his bowl, and the next drop fell on the cards.
 Q: What do we know about the snake? | Nils found it in Maya's bed | *Nils and Maya only imagined it | Maya found it a long time ago
 Q: What do we know about Maya's father? | *He became a dentist, not a musician | He became a musician, not a dentist | He worked as a dentist and a musician
-TIP: Use these questions to imagine something that is not real. The question is in the part with *would*, so *would* goes before the subject. The part with *if* has the order of a normal sentence, with no *would*. For now or the future, use *if* + past simple: *if you lost it*. For a different past, use *if* + *had* + participle: *if you had lost it*. In Spanish, “hubieras” can go in both parts. In English, the parts are different: *What would you have done if you had known?*
+TIP: Use these questions to imagine something that is not real. The question is in the part with *would*, so *would* goes before the subject. The part with *if* has the normal order, with no *would* in careful English. For now or the future, use *if* + past simple: *if you lost it*. For a different past, use *if* + *had* + participle: *if you had lost it*. In Spanish, “hubieras” can go in both parts. In English, the parts are different: *What would you have done if you had known?*
 TABLE: You imagine | Part with “would” | Part with “if”
 ROW: Something not real now | What *would* you *do* | *if* you *lost* your job?
 ROW: Something not real now, with *be* | How *would* you *feel* | *if* you *were* the boss?
 ROW: A free choice, with *could* | What *would* you *eat* | *if* you *could eat* anything?
-ROW: A yes or a no | *Would* you *move* | *if* they *paid* you more?
+ROW: Something not real now, a yes or a no | *Would* you *move* | *if* they *paid* you more?
 ROW: A different past | What *would* you *have done* | *if* you *had missed* the train?
 ROW: A different past (*what* is the subject) | What *would have happened* | *if* nobody *had called*?
 ROW: A different past, a yes or a no | *Would* you *have stayed* | *if* they *had asked* you?
@@ -1074,13 +1074,13 @@ PAIR: ¿Qué hubieras hecho si hubieras sabido? | *What would* you *have done if
 PAIR: Si pudieras viajar mañana, ¿a dónde irías? | *If* you *could travel* tomorrow, *where would* you *go*?
 PAIR: ¿Qué hubiera pasado si no hubiera venido el doctor? | *What would have happened if* the doctor *hadn't come*?
 PAIR: ¿Hubieras aceptado si te hubieran pagado más? | *Would* you *have accepted if* they *had paid* you more?
-WATCH: "What would you do if you would lose it?" ✗ → "What would you do if you *lost* it?" ✓. You will hear "if you would have known" in informal American speech, but write "if you *had known*".
+WATCH: "If you could choose, where you would live?" ✗ → "If you could choose, where *would you* live?" ✓. You will hear "if you would have known" in informal American speech, but write "if you *had known*".
 ERR: What {you would|would you} do if the airline lost your suitcase? // In a question, *would* goes before the subject
-ERR: How would you feel if you {would be|were} the youngest person on the team? // The part with *if* takes the past simple, not *would*
+ERR: What {would happened|would have happened} if we had missed the deadline? // For a different past, *would* needs *have* + participle: *would have happened*
 ERR: What would {have you|you have} done if the brakes had failed? // Only *would* goes before the subject. *Have* goes after it
 ERR: “What {will|would} you do if you were invisible?” “I would follow my cat.” // *If* + past simple goes with *would*, not with *will*
 ERR: What would you {said|say} if your boss asked you to move to Canada? // After *would*, use the base verb
-ERR: Would you have taken the job if they {have offered|had offered} more money? // For a different past, use *if* + *had* + participle
+ERR: Would you have taken the job if they {have|had} offered more money? // For a different past, use *if* + *had* + participle
 GAP: “What would your brother do if he ___ the lottery?” “He would buy a farm and forty cows.” = won, hit | win
 GAP: If you could have dinner with anyone, who ___ invite? = would you, would you like to, would you want to, would you choose to | you / would
 GAP: “What ___ happened if we had lost that client?” “We would have closed the office.” = would have, could have, might have | would (for the past)
@@ -1113,7 +1113,7 @@ She went around the house and talked to everybody. When she came back to the kit
 They found their grandmother in the garden, with a cup of tea and an empty plate. “It's a little dry,” she said.
 Q: What does Camila want to know with “What do you think happened?” | If Hugo knows what happened: yes or no | *What happened, in Hugo's opinion | What Hugo is thinking about
 Q: What does Hugo want to know with “Who said what?” | The name of only one person | The words of only one person | *The words of each person
-TIP: To ask for an opinion, put the question word before *do you think*. Then use the order of a normal sentence, with no *do*, *does* or *did*: *Where do you think she lives?* Do the same with *did she say* and *do you suppose*. When *who* or *what* is the subject, do not use *that*: “¿Quién crees que llamó?” → *Who do you think called?* But *Do you know what happened?* asks for a yes or a no. With two question words, only one goes first: *Who said what?*
+TIP: To ask for an opinion, put the question word before *do you think*. Then use the order of a normal sentence, with no second *do*, *does* or *did*: *Where do you think she lives?* Do the same with *did she say* and *do you suppose*. When *who* or *what* is the subject, do not use *that*: “¿Quién crees que llamó?” → *Who do you think called?* But *Do you know what happened?* asks for a yes or a no. With two question words, only one goes first: *Who said what?*
 TABLE: You want to know | Question | Answer
 ROW: An opinion: the subject | *Who do you think wrote* it? | I think Zoe wrote it.
 ROW: An opinion: the object | *What do you think* he *wants*? | I think he wants a new job.
@@ -1142,7 +1142,7 @@ ERR: Who do you think {that took|took} my umbrella? // When *who* is the subject
 ERR: There are six plates here. Who {what ordered?|ordered what?} // Only one question word goes first. The other one goes after the verb
 ERR: When did she say {does the store open?|the store opens?} // After *did she say*, there is no *do*, *does* or *did*
 GAP: “___ do you think the meeting will end?” “At noon, I hope.” = When, What time, At what time | a question word about time
-GAP: “What do you think ___?” “I think that he wants more money.” = he wants | he / want
+GAP: “What do you think ___?” “I think that he wants more money.” = he wants, that he wants | he / want
 GAP: “Why do you think she ___ to the party last night?” “I think that she didn't come because she was tired.” = didn't come, did not come, didn't go, did not go, never came | come (past, negative)
 GAP: “Where did the manager say the boxes ___?” “He said that they were in the basement.” = were, are, would be | be
 GAP: “___ what time the bank closes?” “Yes, I do. It closes at four.” = Do you know, Do you remember, Do you happen to know, Do you have any idea | a question for a yes or a no: you / know
@@ -1227,7 +1227,7 @@ Just then a car stopped, and a woman got out with a camera. “*What if* I *gave
 
 By Sunday evening they had ninety dollars. Carlos ate ten of them.
 Q: What does Mateo want to know with his first question? | The way that the goat climbed up there | *The reason why the goat is up there | The time when the goat went up there
-Q: What does Astrid say about selling the goat? | It is a bad idea to sell him | *It is a good idea to sell him | It is not possible to sell him
+Q: What does Astrid say about selling the goat? | *It is a good idea to sell him | It is a bad idea to sell him | It is not possible to sell him
 TIP: *How come* means “why” in informal English. After it, use the order of a normal sentence, with no *do*, *does* or *did*: *How come you are awake?* “¿Para qué…?” is *What … for?*, with *for* at the end. *Why not* + base verb makes a suggestion. *Why* + base verb means that something is not necessary: *Why wait?* After *what if*, use the present for something possible, and the past simple for something that you only imagine. After *how about*, use a noun or the *-ing form*.
 TABLE: You want to | Form | Example
 ROW: Ask for a reason (informal) | how come + normal sentence | *How come you are* awake?
@@ -1250,19 +1250,19 @@ PAIR: ¿Para qué gastar más? | *Why spend* more?
 PAIR: ¿Y si se pone a llover? | *What if* it *starts* raining?
 PAIR: ¿Y si vendiéramos el coche? | *What if* we *sold* the car?
 WATCH: "How come did you leave?" ✗ → "How come *you left*?" ✓
-ERR: How come {are all the chairs|all the chairs are} on the tables? // After *how come*, use the order of a normal sentence
+ERR: {How come are all the chairs|How come all the chairs are} on the tables? // After *how come*, use the order of a normal sentence
 ERR: {What you|What do you} need so many pens for? // *What … for* has the order of a normal question: *do you need*
 ERR: Why not {to take|take} the train? It's faster than the bus. // After *why not*, use the base verb, with no *to*
-ERR: What if the baby {will wake|wakes} up during the movie? // For something possible, use the present after *what if*, not *will*
-ERR: What if we {would open|opened} our own restaurant? You could be the cook. // When you only imagine something, use the past simple after *what if*
-ERR: How about {to order|ordering} a pizza tonight? // After *how about*, use a noun or the *-ing form*
+ERR: What if the baby {will wake|wakes} up during the movie? // For something possible, use the present after *what if*, as you do after *if*
+ERR: How come the Monday meeting always {start|starts} late? // After *how come*, there is no *does*, so the verb takes *-s*
+ERR: How about {to order|ordering} a pizza tonight? // After *how about*, do not use *to* + verb: say *ordering*
 GAP: “How ___ the store is closed?” “It's a holiday.” = come, is it that, is it, can it be that | with this word, “how” means “why”
 GAP: “What did you buy forty eggs ___?” “I'm making six cakes for the school party.” = for | the small word that shows the purpose
-GAP: “Nobody has called the client yet.” “Why not ___ her now? It's nine in the morning in Lisbon.” = call, phone, just call, try calling | the base verb of “called”
+GAP: “Nobody has called the client yet.” “Why not ___ her now? It's nine in the morning in Lisbon.” = call, phone, ring, just call, try calling | the base verb of “called”
 GAP: Why take a taxi and ___ thirty dollars? The hotel has a free bus. = pay, spend, waste, lose | the base verb of “paid”
-GAP: “What if Zoe ___ the keys again?” “She won't lose them. They're on a chain around her neck.” = loses, lost | lose (it is possible)
+GAP: “What if Zoe ___ the keys again tomorrow? What will we do?” “She won't lose them. They're on a chain around her neck.” = loses, forgets | lose (it is possible)
 GAP: “What if you ___ the boss for one day? What would you change?” “The coffee.” = were, became, could be | be (you are only imagining)
-GAP: How about ___ a break? We've worked for three hours. = taking, having, we take, we have | take
+GAP: How about ___ a break? We've been working for three hours. = taking, having, we take, we have | take
 GAP: “How come ___ wearing two coats?” “I'm wearing them because the heater is broken.” = you're, you are | you / be
 ORDER: How come you never answer your phone? | ¿Cómo es que nunca contestas el teléfono?
 ORDER: What do you need all those boxes for? | ¿Para qué necesitas todas esas cajas?
@@ -1284,21 +1284,21 @@ The shade on Yusuf's window was broken, and the sun was in his eyes. He looked a
 He slept for six hours. When he woke up, the plane was empty, and the woman was standing next to him. “*May I have* my hat back, please?”
 Q: What does Yusuf mean by “Not at all”? | He does not want to hold the hat | He cannot hold the hat now | *He is happy to hold the hat
 Q: “Would you like me to put it in the back?” Who would move the hat? | *The flight attendant | The woman with the hat | Yusuf, the man in row 14
-TIP: To ask for something, use *Could you* + base verb, or *Would you mind* + *-ing form*. *Mind* means “molestar” here, so *No, not at all* is a friendly yes. For permission, use *Could I* or *May I* (formal), *Do you mind if I* + present, or *Would you mind if I* + past. To offer something, use *Would you like* + noun or *to* + verb. “¿Quieres que te ayude?” is *Would you like me to help you?* The owner *lends* something, and the other person *borrows* it.
+TIP: To ask for a favor, use *Could you* + base verb, or *Would you mind* + *-ing form*. *Mind* means “molestar” here, so *No, not at all* is a friendly yes. For permission, use *Could I* or *May I* (formal), *Do you mind if I* + present, or *Would you mind if I* + past. To offer something, use *Would you like* + noun or *to* + verb. “¿Quieres que te ayude?” is *Would you like me to help you?* The owner *lends* something, and the other person *borrows* it.
 TABLE: You want to | Form | Example
-ROW: Ask for something | could you + base verb | *Could you help* me?
-ROW: Ask for something (more polite) | would you mind + -ing form | *Would you mind helping* me?
-ROW: Ask for something (very polite) | I was wondering if you could + base verb | *I was wondering if you could help* me.
+ROW: Ask for a favor | could you + base verb | *Could you help* me?
+ROW: Ask for a favor (more polite) | would you mind + -ing form | *Would you mind helping* me?
+ROW: Ask for a favor (very polite) | I was wondering if you could + base verb | *I was wondering if you could help* me.
 ROW: Ask for permission | could I, may I (formal) + base verb | *Could I sit* here?
 ROW: Ask for permission | do you mind if I + present | *Do you mind if I sit* here?
 ROW: Ask for permission (more polite) | would you mind if I + past simple | *Would you mind if I sat* here?
-ROW: Offer a thing | would you like + noun | *Would you like some* tea?
+ROW: Offer a thing | would you like + noun | *Would you like* some tea?
 ROW: Invite a person | would you like to + base verb | *Would you like to have* lunch with us?
 ROW: Offer your help | would you like me to + base verb | *Would you like me to wait*?
 EXAMPLE: *Would you mind opening* the window?
 EXAMPLE: *Could I borrow* twenty dollars until Friday?
 EXAMPLE: *Could you lend* me twenty dollars until Friday?
-EXAMPLE: “*Do you mind if I join* you?” “*No, not at all.* Please sit down.”
+EXAMPLE: “*Do you mind if I join* you?” “*No, not at all*. Please sit down.”
 EXAMPLE: *Would you like me to drive*?
 EXAMPLE: *I was wondering if you could move* the meeting to Tuesday.
 PAIR: ¿Le molestaría esperar aquí? | *Would you mind waiting* here?
@@ -1315,10 +1315,10 @@ ERR: Would you mind {borrowing|lending} me your umbrella until tomorrow? // The 
 ERR: Would you mind if I {will leave|left} an hour early today? // After *would you mind if I*, use the past simple, not *will*
 ERR: I was wondering if {could you|you could} sign this for me. // After *if*, the subject goes before *could*
 ERR: Would you {like try|like to try} the soup before you order? // After *would you like*, a verb needs *to*
-GAP: “Would you mind ___ the door?” “No, not at all. It's cold in here.” = closing, shutting | close
+GAP: “Would you mind ___ the door?” “No, not at all. It's cold in here.” = closing, shutting, if I closed, if I close | close
 GAP: “Could I ___ your ladder on Sunday?” “Sure, but please bring it back on Monday.” = borrow, use, have, take, get | the verb for the person who receives the thing
 GAP: “Do you mind if I ___ a photo of your dog?” “No, go ahead. His name is Bruno.” = take, get, snap | the base verb of “took”
-GAP: “Would you mind if I ___ you after nine tonight?” “No, call me anytime.” = called, call, phoned, phone, rang | the verb of the second sentence, in the past simple
+GAP: “Would you mind if I ___ you back next week?” “No, pay me whenever you can.” = paid, pay | the verb of the second sentence, in the past simple
 GAP: “Would you like ___ call a taxi for you?” “Yes, please. It's late.” = me to, us to, someone to, somebody to | the person who helps + a small word
 GAP: “Would you like ___ the rest of the house?” “Yes, I'd love to see it.” = to see, me to show you, to visit, to look at, to tour | see
 GAP: “I was wondering if ___ take a look at my car.” “Of course. What's wrong with it?” = you could, you can, you would, you might, someone could | the first two words of “Could you take a look?” in another order
@@ -1326,7 +1326,7 @@ GAP: “Would you mind working on Saturday?” “___, not at all. I'm free all 
 ORDER: Would you mind turning down the music? | ¿Te molestaría bajarle a la música?
 ORDER: Would you like me to check the report? | ¿Quieres que revise el reporte?
 ORDER: Could I borrow your bike this weekend? | ¿Me prestas tu bici este fin de semana?
-SPEAK: roleplay | Mr. Haddad, an important client who is visiting your office | the person who welcomes him | Mr. Haddad has arrived forty minutes early, the meeting room is not ready, and your boss is stuck in traffic. | Offer him something to drink, and use “Would you like me to…?” to offer your help. Then use “Would you mind…?” and “Could you…?” to ask him to wait and to sign the visitors' book. At the end, ask him for permission to do one thing.
+SPEAK: roleplay | Mr. Haddad, an important client who is visiting your office | the person who welcomes him | Mr. Haddad has arrived forty minutes early, the meeting room is not ready, and your boss is stuck in traffic. | Offer him something to drink, and use “Would you like me to…?” to offer your help. Then use “Would you mind…?” and “Could you…?” to ask him to wait and to sign in at the front desk. At the end, ask him for permission to do one thing.
 KEYS: could you; would you mind; do you mind if I; would you like me to; I was wondering if; could I borrow
 WRITE: You are going away for four days. Write a polite message of 5 sentences to a neighbor. Ask for two favors in two different ways, ask for permission for one thing, and offer to do something for your neighbor. => Hi Samira, I'm going to the mountains from Thursday to Sunday. Would you mind watering my plants on Saturday? I was wondering if you could also take in my mail. Do you mind if I leave my bike in your garage? Would you like me to bring you some cheese from the village?
 `;

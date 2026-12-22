@@ -27,7 +27,8 @@ export function GrammarExplanation({ note }: { note: GrammarNote }) {
         <table className="data stacks">
           <thead><tr>{table.head.map((name) => <th key={name}>{name}</th>)}</tr></thead>
           <tbody>
-            {table.rows.map((row) => <tr key={row.join()}>{row.map((cell, i) => <td key={i}><Marked text={cell} /></td>)}</tr>)}
+            {/* On a phone the head is hidden and each row is a block: the name of the column goes before each cell. */}
+            {table.rows.map((row) => <tr key={row.join()}>{row.map((cell, i) => <td key={i} data-label={i > 0 ? table.head[i] : undefined}><Marked text={cell} /></td>)}</tr>)}
           </tbody>
         </table>
       )}

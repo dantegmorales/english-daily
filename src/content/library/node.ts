@@ -220,7 +220,7 @@ V: heavy | pesado (que exige muchos recursos) | that needs a lot of time or comp
 V: to reuse | reutilizar | to take something that you already have and work with it again | We reuse the same database connections.
 V: to depend on | depender de | to change from case to case because of something else | The price depends on the size of the server.
 ERR: A worker thread uses less memory {that|than} a child process. // Comparison: less memory than
-ERR: With four workers, {less|fewer} people have to wait. // You can count people: use fewer
+ERR: With four workers, customers spend {fewer|less} time waiting. // You cannot count time: use less
 ERR: Running more instances is the {more simple|simplest} of the three options. // Three options: use the superlative, the simplest
 ERR: The second version is {more fast|faster} than the first one. // Short adjective: fast → faster
 GAP: The new version of the report needs ___ time than the old one. = less, much less, a lot less, far less, even less, a little less | little (comparative)

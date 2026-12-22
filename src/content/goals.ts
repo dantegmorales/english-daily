@@ -20,7 +20,7 @@ export const grammarChecks = [
   ['We ___ the incident report yesterday; it is ready for review now.', 'finished', 'have finished', 'Yesterday is a finished period.'],
   ['The receipt is ___ once the payment clears.', 'generated', 'generate', 'Use be plus the past participle.'],
   ['If the upload fails, we ___ it tomorrow.', 'will retry', 'retried', 'This is a possible future outcome.'],
-  ['The new screen has ___ form fields than the old one.', 'fewer', 'less', 'Form fields are countable.'],
+  ['The new screen uses ___ memory than the old one.', 'less', 'fewer', 'Memory is uncountable.'],
   ['A retry queue is a place ___ failed requests wait.', 'where', 'who', 'The clause describes a place.'],
   ['The phone rings. You offer to answer: “I ___ get it.”', 'will', 'am going to', 'The decision happens as you speak.'],
   ['The team needs ___ information about the failed upload.', 'some', 'an', 'Information is uncountable.'],

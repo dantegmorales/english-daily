@@ -168,6 +168,27 @@ A text with one *star*.
   assert.throws(() => parseContent('## S306 | T | library | grammar/basic | t\nROW: no | table'), /bad ROW/);
   assert.throws(() => parseContent(lesson('PAIR: solo español')), /bad PAIR/);
   assert.throws(() => parseContent(lesson('ORDER: No Spanish here.')), /bad ORDER/);
+  // An empty cell and an empty Spanish side would show an empty place on the page.
+  assert.throws(() => parseContent(lesson('ROW: one | ')), /bad ROW/);
+  assert.throws(() => parseContent(lesson('PAIR: | Only English.')), /bad PAIR/);
+});
+
+test('the parser stops at a line that the app would drop or read in a wrong way', () => {
+  const lesson = (line: string) => `## S306 | T | library | grammar/basic | t\nTABLE: A | B\n${line}`;
+  // A typo in a tag: the line has no tag, so it would be lost with no message.
+  for (const line of ['Row: one | two', 'EXAMPLE : I *worked* there.', 'PAIRS: Hola. | Hello.']) {
+    assert.throws(() => parseContent(lesson(line)), /a line without a tag/, line);
+  }
+  // Inside a text or a code sample, a line needs no tag.
+  const [s] = parseContent('## S101 | T | library | javascript/basic\nREAD:\nOne line.\n\nRow: this is text.\nCODE: sample.js\nconst a = 1;\n  Row: code too\nQ: Which? | *One | Two | Three');
+  assert.deepEqual(s.reading, ['One line.', 'Row: this is text.']);
+  assert.equal(s.code?.code, 'const a = 1;\n  Row: code too');
+  // A gap without its answer, or with "=" and no spaces: pieces of the sentence would be the answers.
+  assert.throws(() => parseContent(lesson('GAP: My boss looks young, but she ___ fifty years old. | be (present)')), /bad GAP/);
+  assert.throws(() => parseContent(lesson('GAP: She ___ fifty years old.=is | be (present)')), /bad GAP/);
+  // Two options with an asterisk: the first one would be the right answer.
+  assert.throws(() => parseContent(lesson("Q: Whose eggs are gone? | *Sam's* eggs | *Omar's eggs | Ingrid's eggs")), /two options with an asterisk/);
+  assert.equal(parseContent(lesson("Q: Whose eggs are gone? | Sam's eggs | *Omar's eggs | Ingrid's eggs"))[0].questions[0].kind, 'mc');
 });
 
 test('a grammar lesson takes 20 minutes: the text, the practice and the writing', () => {

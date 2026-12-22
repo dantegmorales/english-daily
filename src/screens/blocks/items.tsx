@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, useEffect, useId, type ReactNode } from 'react';
 import { motion, AnimatePresence, useIsPresent, useReducedMotion, type Variants } from 'motion/react';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial } from '../../content';
-import { seededShuffle, isFormSlip, closeAnswer, errorTokens, hintGivesAnswer, shortFormAtEnd, shownAnswers, wrongNegativeOrder, type Match } from '../../lib/text';
+import { isFormSlip, closeAnswer, errorTokens, hintGivesAnswer, optionOrder, shortFormAtEnd, shownAnswers, wrongNegativeOrder, type Match } from '../../lib/text';
 import { gapWords, matchGap } from '../../lib/lexicon';
 import { chime } from '../../lib/speech';
 import { AnswerFeedback, isTyping, matchTone, useKey } from '../../components/ui';
@@ -79,7 +79,7 @@ export function MCItem({
   readingOpen?: boolean;
   explanation?: string;
 }) {
-  const order = useMemo(() => seededShuffle(q.options.map((_, i) => i), q.id), [q]);
+  const order = useMemo(() => optionOrder(q.options.length, q.id), [q]);
   const answered = picked !== undefined;
   const answeredOnMount = useRef(answered).current;
   const present = useIsPresent();

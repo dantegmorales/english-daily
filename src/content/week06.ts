@@ -21,7 +21,7 @@ V: lookup | búsqueda (rápida por clave) | a quick search for a value by its ke
 V: mature | maduro (tecnología) | old enough to be stable and well tested | PostgreSQL is a very mature project.
 ERR: SQL is {more expressive that|more expressive than} most NoSQL languages. // Compare with "than", not "that"
 ERR: Redis is {the more fast|the fastest} option for simple lookups. // Short word: the + -est → the fastest
-ERR: With NoSQL you have {less|fewer} rules in the database. // You can count rules → fewer
+ERR: With NoSQL, the database gives you {fewer|less} protection against bad data. // You cannot count protection → less
 ERR: MongoDB is {more easy|easier} to start with. // Easy → easier
 GAP: Document databases are ___ flexible than relational databases. = more, much more, a lot more, often more, usually more | the opposite of "less"
 GAP: We tested a simple lookup in three databases, and Redis was the ___ one. = fastest, quickest, best | fast (superlative)
@@ -144,7 +144,7 @@ V: calculation | cálculo | the process of finding a result with numbers or logi
 V: virtualization | virtualización (de listas) | rendering only the visible part of a long list | We used virtualization for the logs table.
 V: huge | enorme | very big | We had a huge context with everything inside.
 ERR: The table re-renders {more often that|more often than} necessary. // Compare with "than"
-ERR: Splitting the context means {less|fewer} components re-render. // You can count components → fewer
+ERR: With virtualization, the browser does {fewer|less} work for a long list. // You cannot count work → less
 ERR: Virtualization is {much more fast|much faster} than rendering all rows. // Fast → faster
 ERR: React.memo prevents the component {to re-render|from re-rendering}. // Prevent + something + from + -ing
 GAP: If you move state down, ___ components re-render than before. = fewer, far fewer, a lot fewer | few (comparative)
@@ -176,7 +176,7 @@ V: context window | ventana de contexto | the maximum number of tokens a model c
 V: benchmark | prueba comparativa | a standard test used to compare the quality or speed of different systems | The new model scored higher on coding benchmarks.
 V: open-weight model | modelo de pesos abiertos | a model whose weights are published, so you can run it on your own servers | We tested an open-weight model on our own GPUs.
 ERR: The large model is {more smart|smarter} than the small one. // Short word: add -er → smarter
-ERR: Shorter prompts mean {less|fewer} tokens. // You can count tokens → fewer
+ERR: Shorter prompts cost {fewer|less} money. // You cannot count money → less
 ERR: This is the {most cheap|cheapest} model in the list. // Short word: the + -est → the cheapest
 ERR: Small models are {more fast|faster}, so their latency is lower. // Fast → faster
 GAP: Small models cost ___ than large ones. = less, much less, a lot less | little (comparative)

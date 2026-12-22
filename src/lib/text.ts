@@ -243,27 +243,34 @@ export function hintGivesAnswer(hint: string, answers: string[]): boolean {
   });
 }
 
-/** Word-level alignment for dictation (LCS). */
+/**
+ * Word-level alignment for dictation (LCS). A word of the target can be more than one piece: "didn't" is "did" and
+ * "not", "re-render" is "re" and "render". The two texts are compared piece by piece, and a word counts when all its
+ * pieces were found, so "didn't" is right for "didn't" and for "did not".
+ */
 export function diffWords(target: string, typed: string) {
   const clean = (s: string) => norm(s).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
   const t = target.split(/\s+/).filter(Boolean);
-  const tn = t.map((w) => clean(w).join(''));
+  const pieces = t.map(clean);
+  const tn = pieces.flat();
+  const owner = pieces.flatMap((list, word) => list.map(() => word));
   const yn = clean(typed);
   const dp: number[][] = Array.from({ length: tn.length + 1 }, () => Array(yn.length + 1).fill(0));
   for (let i = tn.length - 1; i >= 0; i--)
     for (let j = yn.length - 1; j >= 0; j--)
       dp[i][j] = tn[i] === yn[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const ok = new Array(t.length).fill(false);
+  const found: number[] = new Array(t.length).fill(0);
   let i = 0;
   let j = 0;
   while (i < tn.length && j < yn.length) {
     if (tn[i] === yn[j]) {
-      ok[i] = true;
+      found[owner[i]]++;
       i++;
       j++;
     } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
     else j++;
   }
+  const ok = pieces.map((list, word) => list.length > 0 && found[word] === list.length);
   const hits = ok.filter(Boolean).length;
   return { words: t.map((w, k) => ({ w, ok: ok[k] })), accuracy: t.length ? hits / t.length : 0 };
 }
@@ -319,6 +326,37 @@ export function seededShuffle<T>(arr: T[], seedStr: string): T[] {
   return out;
 }
 
+/** A number of 32 bits from a text. Two texts that differ in one character give numbers with nothing in common. */
+function hash(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+/**
+ * The order of the options of a question on the page: the places of the options of the file, shuffled. It is the same
+ * after a reload, like seededShuffle. But seededShuffle gives one order to ids that differ only at the end
+ * (s1-q20, s1-q21), so in a test of 24 questions the right option was in the same place too often.
+ * Here each id gets an order of its own. A saved answer is the place of the option in the file, so it stays right.
+ */
+export function optionOrder(count: number, id: string): number[] {
+  let seed = hash(id);
+  const rand = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const order = Array.from({ length: count }, (_, i) => i);
+  for (let i = count - 1; i > 0; i--) {
+    const k = Math.floor(rand() * (i + 1));
+    [order[i], order[k]] = [order[k], order[i]];
+  }
+  return order;
+}
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The forms of a verb that do not start with its base: "stood out" uses "to stand out". "Facing" is here because "face" is short. */
@@ -351,10 +389,11 @@ export function termPattern(term: string): string {
     // A final -y can change: priority → priorities, to apply → applied. "Application" is another word.
     const changesY = inflected && /[^aeiou]y$/i.test(word);
     // "On-call" is also "on call".
-    const letters = (text: string) => escapeRe(text).replace(/-/g, '[-\\s]?');
+    // The keyboard of a phone types ’ and not ': a term with an apostrophe is found with both.
+    const letters = (text: string) => escapeRe(text).replace(/-/g, '[-\\s]?').replace(/['’]/g, "['’]");
     const regular = changesY
-      ? `${letters(word.slice(0, -1))}(?:y[\\w'-]*|ie[sd]\\b)`
-      : letters(stem) + (inflected ? "[\\w'-]*" : '');
+      ? `${letters(word.slice(0, -1))}(?:y[\\w'’-]*|ie[sd]\\b)`
+      : letters(stem) + (inflected ? "[\\w'’-]*" : '');
     const alternate = verb && i === 0 ? alternateVerbForms[word.toLowerCase()] : undefined;
     const pattern = alternate ? `(?:${regular}|(?:${alternate})\\b)` : regular;
     if (i === words.length - 1) return pattern;

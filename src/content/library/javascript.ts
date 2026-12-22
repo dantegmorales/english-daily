@@ -263,7 +263,7 @@ V: anymore | ya no (con verbo en negativo) | with a negative verb: true before, 
 V: fix | arreglo, corrección (de un error) | a change that solves a problem | The fix is only one line.
 ERR: The class syntax is {more short|shorter} than the old one. // Short word: add -er → shorter
 ERR: One shared method needs less memory {that|than} a thousand copies. // Compare with than, not that
-ERR: With a prototype, there are {less|fewer} functions in memory. // You can count functions. In careful writing, use fewer, not less
+ERR: Classes need {fewer|less} code than the old syntax. // You cannot count code: use less, not fewer
 ERR: Of all the mistakes with classes, this is {the more common|the most common}. // Compared with all the others: the most common
 GAP: More copies of the method mean ___ memory for other things. = less, much less | little (comparative)
 GAP: How ___ copies of the method are there? Only one. = many | quantifier (you can count copies)

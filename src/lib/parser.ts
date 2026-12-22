@@ -54,7 +54,7 @@ function parseBlock(block: string): SessionContent {
       else if (paragraphs) {
         if (!line) flush();
         else para.push(line);
-      }
+      } else if (line) throw new Error(`S${n}: a line without a tag: "${line}"`); // a typo in a tag would drop the line
       continue;
     }
     inCode = false;
@@ -82,6 +82,7 @@ function parseBlock(block: string): SessionContent {
         const parts = body.split('|').map((p) => p.trim());
         const prompt = parts.shift()!;
         const answer = parts.findIndex((p) => p.startsWith('*'));
+        if (parts.filter((p) => p.startsWith('*')).length > 1) throw new Error(`S${n}: two options with an asterisk in "${prompt}"`);
         const options = parts.map((p) => p.replace(/^\*/, '').trim());
         s.questions.push({ id: id('q', s.questions), kind: 'mc', prompt, options, answer } as Question);
         break;
@@ -110,7 +111,7 @@ function parseBlock(block: string): SessionContent {
         const answers = left.slice(eq + 3).split(',').map((a) => a.trim()).filter(Boolean);
         const parts = sentence.split('___');
         const [before, after] = parts;
-        if (parts.length !== 2 || after === undefined || !answers.length) throw new Error(`S${n}: bad GAP "${body}"`);
+        if (eq < 0 || parts.length !== 2 || after === undefined || !answers.length) throw new Error(`S${n}: bad GAP "${body}"`);
         s.gaps.push({ id: id('g', s.gaps), before, after, answers, hint });
         break;
       }
@@ -168,13 +169,13 @@ function parseBlock(block: string): SessionContent {
       case 'ROW:': {
         const row = body.split('|').map((p) => p.trim());
         const table = note().table;
-        if (row.length !== table?.head.length) throw new Error(`S${n}: bad ROW "${body}"`);
+        if (row.length !== table?.head.length || row.some((cell) => !cell)) throw new Error(`S${n}: bad ROW "${body}"`);
         table.rows.push(row);
         break;
       }
       case 'PAIR:': {
         const [es, en] = body.split('|').map((p) => p.trim());
-        if (!en) throw new Error(`S${n}: bad PAIR "${body}"`);
+        if (!es || !en) throw new Error(`S${n}: bad PAIR "${body}"`);
         (note().pairs ??= []).push({ es, en });
         break;
       }

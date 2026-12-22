@@ -591,6 +591,7 @@ table.data.timing th.num, table.data.timing td.num { text-align: right; white-sp
   .stacks thead { display: none; }
   .stacks tr { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
   .stacks tr :is(td, th) { padding: 0; border: 0; }
+  .stacks td[data-label]::before { content: attr(data-label) ": "; color: var(--ink-3); font-size: 13px; }
   .stacks .group { border-bottom: 0; padding-bottom: 0; }
 }
 
