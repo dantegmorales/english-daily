@@ -86,7 +86,7 @@ ERR: {Would it possible|Would it be possible} to move the deadline? // Add "be":
 ERR: I'm afraid that {won't possible|won't be possible} before Friday. // Add "be": won't be possible
 ERR: {Could we to move|Could we move} the filter to the next sprint? // After could, no "to": could we move
 GAP: ___ you prefer to keep the date or include the feature? = would, do | would
-GAP: If we included it, we ___ need another week. = would, might | would
+GAP: If we included it, we ___ need another week. = would, could, might | would
 GAP: I'm ___ that won't be possible this week. = afraid | afraid
 GAP: ___ we look at what we could remove instead? = could, can, should, shall | could
 SPEAK: roleplay | Mrs. Lopez, an important client who keeps asking for "small changes" two days before a release | a developer and team representative | Mrs. Lopez asks for three new things: a PDF export, a new filter and a different color for the dashboard. The release is in two days. Say no diplomatically, explain consequences and offer options. | Use polite language and the second conditional (I'm afraid…, If we added…, we would…, Would you prefer…?) and end with a clear agreement.

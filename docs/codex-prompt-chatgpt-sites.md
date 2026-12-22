@@ -77,7 +77,7 @@ Quiero practicar desde **Muse** (el agente de Meta, también en WhatsApp) con de
 |---|---|
 | `get_today` | Qué parte toca, número de sesión, tarjetas por repasar, racha y si hay una llamada pendiente. |
 | `start_break({ minutes: 3 \| 5 \| 10 })` | Crea un descanso con la misma lógica que `buildBreak` (`src/lib/breaks.ts`): tarjetas por repasar, preguntas mixtas y una oración para ordenar. Devuelve `breakId` y los ejercicios uno a uno, **sin** las respuestas. |
-| `check_answer({ breakId, itemId, answer })` | Corrige con las funciones de la app (`matchAnswer` en `src/lib/text.ts`, `orderAccuracy` para ordenar palabras) y devuelve `correct` / `close` / `wrong`, la respuesta correcta y una explicación breve. Para tarjetas, aplica `schedule` (`src/lib/srs.ts`) con `good` si acierta y `again` si falla. |
+| `check_answer({ breakId, itemId, answer })` | Corrige con las funciones de la app (`matchGap` en `src/lib/lexicon.ts` para los huecos, porque usa la pista y las palabras del curso y así una forma equivocada no pasa como error de dedo; `matchAnswer` en `src/lib/text.ts` para lo demás; `orderAccuracy` para ordenar palabras) y devuelve `correct` / `close` / `wrong`, la respuesta correcta y una explicación breve. Para tarjetas, aplica `schedule` (`src/lib/srs.ts`) con `good` si acierta y `again` si falla. |
 | `finish_break({ breakId })` | Guarda un `BreakLog` (`minutes`, `seconds`, `correct`, `total`, `completed`) para que cuente en la racha y aparezca en Breaks. |
 | `save_correction({ wrong, right })` | Crea una tarjeta de corrección con `fixToCard`, como el feedback de ChatGPT. |
 

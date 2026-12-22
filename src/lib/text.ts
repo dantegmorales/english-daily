@@ -39,17 +39,102 @@ export function levenshtein(a: string, b: string): number {
 
 export type Match = 'exact' | 'close' | 'wrong';
 
-/** Compares a typed answer with accepted answers. "close" = one typo in a longer word. */
-export function matchAnswer(input: string, accepted: string[]): Match {
+/** What a gap knows about real words: its hint ("explain", "store (passive)", "unless / if") and a word list. */
+export interface MatchOptions {
+  hint?: string;
+  isWord?: (word: string) => boolean;
+}
+
+/** A word is letters with optional inner apostrophes. */
+const wordsIn = (text: string): string[] => text.match(/[a-z]+(?:'[a-z]+)*/g) ?? [];
+
+/** The words of a gap hint. Notes in parentheses are not words: "train (passive, past)" → train. */
+const hintWords = (hint: string) => wordsIn(norm(hint.replace(/\([^)]*\)/g, ' ')));
+
+/** The one word that differs between two texts with the same number of words. */
+function changedWord(typed: string, answer: string): [string, string] | undefined {
+  const a = typed.split(' ');
+  const b = answer.split(' ');
+  if (a.length !== b.length) return undefined;
+  const changed = a.map((word, i) => [word, b[i]] as [string, string]).filter(([x, y]) => x !== y);
+  return changed.length === 1 ? changed[0] : undefined;
+}
+
+/**
+ * True when two words differ only in a final -s or -d: tests/test, removed/remove, creates/created.
+ * That is another form of the word, also when the word list does not know it (informations, display).
+ * A final letter that belongs to the word stays a typo: proces/process, statu/status, spee/speed.
+ */
+function sameWordOtherEnding(typed: string, answer: string): boolean {
+  if (typed === `${answer}s`) return !answer.endsWith('s');
+  if (answer === `${typed}s`) return !/(ss|us|is)$|^(as|has|was)$/.test(answer);
+  if (typed === `${answer}d`) return answer.endsWith('e');
+  if (answer === `${typed}d`) return typed.endsWith('e') && !typed.endsWith('ee');
+  const stem = typed.slice(0, -1);
+  return typed.length === answer.length && stem === answer.slice(0, -1) && stem.endsWith('e')
+    && /[sd]$/.test(typed) && /[sd]$/.test(answer);
+}
+
+/**
+ * True when -ed or -es only lost its last letter: deploye/deployed, shippe/shipped, carrie/carried, fetche/fetches.
+ * The word is "deploy", so "deploye" is no form of it: this is a typo.
+ */
+function cutEnding(typed: string, answer: string, isReal: (word: string) => boolean): boolean {
+  if (answer.slice(0, -1) !== typed || !typed.endsWith('e')) return false;
+  const base = typed.slice(0, -1);
+  const short = base.slice(0, -1);
+  return isReal(base) || (/(.)\1$/.test(base) && isReal(short)) || (base.endsWith('i') && isReal(`${short}y`));
+}
+
+/** Why a near miss is not a typo: it is another form of the word, or another real word. */
+function otherWord(typed: string, answer: string, { hint = '', isWord }: MatchOptions): 'form' | 'word' | undefined {
+  // The same letters with one space more or less (how ever) are a typing slip.
+  if (typed.replace(/ /g, '') === answer.replace(/ /g, '')) return undefined;
+  const words = wordsIn(typed);
+  // A stray comma or number is a typing slip too.
+  if (words.join(' ') !== typed) return undefined;
+  const [typedWord, answerWord] = changedWord(typed, answer) ?? [typed, answer];
+  const hinted = hintWords(hint);
+  const isReal = (word: string) => hinted.includes(word) || !!isWord?.(word);
+  if (!isReal(typedWord) && cutEnding(typedWord, answerWord, isReal)) return undefined;
+  if (sameWordOtherEnding(typedWord, answerWord)) return 'form';
+  if (!words.every(isReal)) return undefined;
+  // The hint of a gap is the base form (write for wrote), so a hint word is another form too.
+  return hinted.includes(typedWord) ? 'form' : 'word';
+}
+
+/** One edit away from an accepted answer that is long enough to allow a typo. */
+const isNear = (typed: string, answer: string) => answer.length > 4 && levenshtein(typed, answer) <= 1;
+
+/**
+ * Compares a typed answer with accepted answers. "close" = one typo in a longer word.
+ * With opts, a near miss that is another form of the word (a final -s or -d more or less),
+ * or that is made only of real words (words of the hint, or words that isWord knows),
+ * is not a typo: it does not count as "close".
+ */
+export function matchAnswer(input: string, accepted: string[], opts?: MatchOptions): Match {
   const a = norm(input);
   if (!a) return 'wrong';
   let best: Match = 'wrong';
   for (const acc of accepted) {
     const b = norm(acc);
     if (a === b) return 'exact';
-    if (b.length > 4 && levenshtein(a, b) <= 1) best = 'close';
+    if (isNear(a, b) && !(opts && otherWord(a, b, opts))) best = 'close';
   }
   return best;
+}
+
+/** True when a wrong answer is another form of an accepted answer: explain for explains, write for wrote. */
+export function isFormSlip(input: string, accepted: string[], opts: MatchOptions): boolean {
+  if (matchAnswer(input, accepted, opts) !== 'wrong') return false;
+  const a = norm(input);
+  return accepted.map(norm).some((b) => isNear(a, b) && otherWord(a, b, opts) === 'form');
+}
+
+/** The accepted answer that a "close" answer almost spells, to show the right one of several. */
+export function closeAnswer(input: string, accepted: string[], opts?: MatchOptions): string | undefined {
+  const a = norm(input);
+  return accepted.find((acc) => isNear(a, norm(acc)) && !(opts && otherWord(a, norm(acc), opts)));
 }
 
 /** True when a gap hint already shows one of the answers, so the app keeps it hidden. */

@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState, useEffect, useId, type ReactNode } from 'react';
 import { motion, AnimatePresence, useIsPresent, useReducedMotion, type Variants } from 'motion/react';
 import type { MCQuestion, ErrorItem, GapItem, ReadingMaterial } from '../../content';
-import { seededShuffle, matchAnswer, hintGivesAnswer, type Match } from '../../lib/text';
+import { seededShuffle, isFormSlip, closeAnswer, hintGivesAnswer, type Match } from '../../lib/text';
+import { gapWords, matchGap } from '../../lib/lexicon';
 import { chime } from '../../lib/speech';
 import { AnswerFeedback, isTyping, matchTone, useKey } from '../../components/ui';
 import { ReadingReference } from '../../components/ReadingReference';
@@ -207,13 +208,16 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
   }, [g.id, result]);
   const check = () => {
     if (!val.trim()) return;
-    const match = matchAnswer(val, g.answers);
+    // One edit from the answer is a typo only when it is not another word or form: "explain" for "explains" is a wrong form.
+    const match = matchGap(g, val);
     chime(matchTone[match]);
     onCheck(val, match);
   };
   // Some hints contain the answer: they appear only after you check.
   const hintHidden = useMemo(() => !g.hint || hintGivesAnswer(g.hint, g.answers), [g]);
   const showHint = !!g.hint && (!!result || (hinted && !hintHidden));
+  // The saved result is only the value and the match, so the wrong form is found again from the value.
+  const formSlip = result?.match === 'wrong' && isFormSlip(result.value, g.answers, gapWords(g));
   return (
     <div className="q">
       <p className="q-prompt">
@@ -227,7 +231,7 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
         <motion.input
           ref={ref}
           className={`gap-input ${result ? (result.match === 'wrong' ? 'no' : result.match === 'close' ? 'close' : 'ok') : ''}`}
-          value={val}
+          value={result?.value ?? val} // the saved answer can come from another tab
           disabled={!!result}
           initial={false}
           onChange={(e) => setVal(e.target.value)}
@@ -249,8 +253,8 @@ export function GapView({ g, result, onCheck }: { g: GapItem; result?: { value: 
         {result && (
           <AnswerFeedback tone={matchTone[result.match]} instant={answeredOnMount} announce={false}>
             {result.match === 'exact' && 'Correct.'}
-            {result.match === 'close' && `Almost. Watch the spelling: ${g.answers[0]}`}
-            {result.match === 'wrong' && `The answer is: ${g.answers.join(' / ')}`}
+            {result.match === 'close' && `Almost. Watch the spelling: ${closeAnswer(result.value, g.answers, gapWords(g)) ?? g.answers[0]}`}
+            {result.match === 'wrong' && `${formSlip ? 'Check the form of the word. ' : ''}The answer is: ${g.answers.join(' / ')}`}
           </AnswerFeedback>
         )}
       </Reveal>

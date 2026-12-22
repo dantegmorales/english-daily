@@ -55,7 +55,7 @@ ERR: Yesterday the recruiter told me she {is|was} too busy to talk, so we moved 
 ERR: The offer includes {a health insurance|health insurance}. // You cannot count insurance. No "a".
 ERR: I'm looking {something|for something} between 3,500 and 4,200 dollars a month. // Say "look for" to search for something
 GAP: The recruiter asked if I ___ work as a contractor. = would, could, can, wanted to | will / would
-GAP: She told me that the salary ___ paid in dollars. = was, is, would be | be
+GAP: She told me that the salary ___ paid in dollars. = was, is, would be, could be | be
 GAP: Could I have until Friday ___ review the offer? = to | to
 GAP: Would there be any ___ on the base salary? = flexibility | flexible (noun)
 SPEAK: roleplay | Karen, a recruiter at a US company, calling to make you a job offer | a candidate who received an offer | Karen offers you a senior developer role: 3,600 dollars a month as a contractor, ten days of paid vacation and a 500-dollar course budget. You expected around 4,000. Thank her, ask questions about the offer and negotiate politely. | Ask clarifying questions, negotiate with polite language (Would there be any flexibility…? Based on my experience…, I was expecting…) and agree on next steps.
