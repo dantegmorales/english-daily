@@ -3,7 +3,7 @@ import { WeeklyGoal, PedagogyReview } from '../components/WeeklyGoal';
 import { JournalTodayCard } from './Journal';
 import { PhraseOfTheDay } from './Phrases';
 import { useStore, exportBackup, setState } from '../lib/storage';
-import { exportReminder, formatTime } from '../lib/ics';
+import { exportReminder, reminderTimes, reminderSummary } from '../lib/ics';
 import { blocksFor, currentSession, courseDone, startOptions, sessionMinutes, doneToday, sessionDoneToday, doneCount, kindLabel, isSessionDone, partDone, pendingPart, partMinutes, PART_LABEL, PART_HELP, PARTS, type BlockId, type BlockDef, type Part } from '../lib/plan';
 import { startSession, discardDraft, sessionDraft } from '../lib/session';
 import { go, openQuickBreak } from '../lib/route';
@@ -105,7 +105,7 @@ export function Today() {
       {pendingPractice}
 
       <header className="today-header">
-        <p className="today-kicker">{greeting()}, {st.settings.name}.</p>
+        <p className="today-kicker">{greeting()}{st.settings.name.trim() ? `, ${st.settings.name.trim()}` : ''}.</p>
         <span className="today-week-label"><Icon name="plan" /> Week {week} of {WEEKS.length}</span>
       </header>
 
@@ -246,11 +246,11 @@ export function Today() {
           {needsReminder && (
             <div className="panel tight spread">
               <span>
-                Get a daily reminder at {formatTime(st.settings.reminderTime)}, Monday to Saturday.
-                <span className="help" style={{ display: 'block' }}>The app cannot remind you by itself. Add the event to your Calendar.</span>
+                Get daily reminders: {reminderSummary(reminderTimes(st.settings))}.
+                <span className="help" style={{ display: 'block' }}>The app cannot remind you by itself. Add the two events to your Calendar.</span>
               </span>
               <span className="row">
-                <button className="btn sm ghost" onClick={() => go('settings')}>Change time</button>
+                <button className="btn sm ghost" onClick={() => go('settings')}>Change times</button>
                 <button
                   className="btn sm"
                   onClick={() => {

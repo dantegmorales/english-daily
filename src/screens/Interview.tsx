@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { setState, useStore, uid, type Story } from '../lib/storage';
 import { QUESTIONS, CATEGORY_LABEL, CATEGORY_HELP, STORY_TAGS, TAG_HELP, type QCategory, type InterviewQuestion, type StoryTag } from '../content/interview';
-import { questionPrompt, storyFeedbackPrompt, tailorPrompt, fullMockPrompt } from '../lib/interviewPrompts';
+import { questionPrompt, storyFeedbackPrompt, tailorPrompt, fullMockPrompt, STORY_WORDS, storyLength } from '../lib/interviewPrompts';
 import { CHATGPT_URL, getCoachProjectUrl } from '../lib/prompts';
 import { chime } from '../lib/speech';
 import { seededShuffle, wordCount } from '../lib/text';
 import { fadeUp, stagger, slide, reveal } from '../lib/motion';
-import { CopyButton, Scale, Icon, MotionButton, CountUp, toast, useKey, isTyping, onControl } from '../components/ui';
+import { ask, CopyButton, Scale, Icon, MotionButton, CountUp, toast, useKey, isTyping, onControl } from '../components/ui';
 
 type Tab = 'practice' | 'stories' | 'posting' | 'bank';
 type Filter = 'mixed' | 'new' | QCategory;
@@ -389,7 +389,7 @@ function StoriesTab() {
     <div className="stack-lg">
       <div className="spread">
         <p className="muted" style={{ maxWidth: '62ch' }}>
-          Write 5–6 real stories once. With small changes they answer most behavioral questions. Aim for 150–250 words: about two minutes out loud.
+          Write 5–6 real stories once. With small changes they answer most behavioral questions. Aim for {STORY_WORDS.min}–{STORY_WORDS.max} words: about two minutes out loud.
         </p>
         <MotionButton className="btn primary" onClick={() => setEditing(EMPTY_STORY())}>
           New story
@@ -420,7 +420,7 @@ function StoriesTab() {
               <motion.div key={s.id} className="panel stack" variants={fadeUp} layout>
                 <div className="spread">
                   <h3>{s.title || '(no title)'}</h3>
-                  <span className={`small num ${words >= 150 && words <= 250 ? 'muted' : 'faint'}`}>{words} words</span>
+                  <span className={`small num ${storyLength(words) === 'good' ? 'muted' : 'faint'}`}>{words} words</span>
                 </div>
                 {s.tags.length > 0 && (
                   <div className="chips">
@@ -450,6 +450,7 @@ function StoriesTab() {
 function StoryEditor({ story, onClose }: { story: Story; onClose: () => void }) {
   const [d, setD] = useState<Story>(story);
   const words = storyWords(d);
+  const length = storyLength(words);
   const set = (patch: Partial<Story>) => setD((x) => ({ ...x, ...patch }));
   const canSave = !!d.title.trim() && !!d.action.trim();
 
@@ -463,8 +464,8 @@ function StoryEditor({ story, onClose }: { story: Story; onClose: () => void }) 
     onClose();
   };
 
-  const remove = () => {
-    if (!d.id || !confirm(`Delete the story "${d.title || 'no title'}"?`)) return;
+  const remove = async () => {
+    if (!d.id || !(await ask(`Delete the story "${d.title || 'no title'}"?`))) return;
     setState((s) => ({ ...s, stories: s.stories.filter((x) => x.id !== d.id) }));
     toast('Story deleted');
     onClose();
@@ -476,8 +477,8 @@ function StoryEditor({ story, onClose }: { story: Story; onClose: () => void }) 
     <div className="panel stack-lg">
       <div className="spread">
         <h3>{story.id ? 'Edit story' : 'New story'}</h3>
-        <span className={`small num ${words >= 150 && words <= 250 ? 'muted' : 'faint'}`}>
-          {words} words {words < 150 ? '(aim for 150–250)' : words > 250 ? '(a bit long for 2 minutes)' : '(good length)'}
+        <span className={`small num ${length === 'good' ? 'muted' : 'faint'}`}>
+          {words} words {length === 'short' ? `(aim for ${STORY_WORDS.min}–${STORY_WORDS.max})` : length === 'long' ? '(a bit long for 2 minutes)' : '(good length)'}
         </span>
       </div>
       <label className="field">

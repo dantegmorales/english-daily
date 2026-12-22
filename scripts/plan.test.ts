@@ -9,6 +9,7 @@ const {
   blockSecondsOf, partDone, isSessionDone, pendingPart, donePartsCount, blockTimings,
   nextSession, doneCount, doneToday, sessionDoneToday, currentSession, courseDone,
   nextDesk, nextCall, canStartDesk, startOptions, sessionLabel,
+  sessionMinutes, LESSON_MINUTES, LESSON_PART_MINUTES,
 } = await import('../src/lib/plan');
 const {
   TOTAL_SESSIONS, CONTENT_SESSIONS, FINAL_SESSION, PLAN, EXTRA_LESSONS, SESSIONS_PER_WEEK, WEEKS,
@@ -209,4 +210,13 @@ test('Part 1 of the next session can start while one Part 2 is still to do', () 
   assert.equal(canStartDesk(twoCalls, 5), false, 'only one session ahead');
   assert.deepEqual(startOptions(twoCalls), [{ n: 2, part: 'call' }]);
   assert.equal(canStartDesk(oneCall, 5), false, 'only the next Part 1 can start');
+});
+
+test('the minutes of a regular lesson are the minutes most sessions take', () => {
+  const count = new Map<number, number>();
+  for (const n of PLAN) count.set(sessionMinutes(n), (count.get(sessionMinutes(n)) ?? 0) + 1);
+  const [mostCommon] = [...count.entries()].sort((a, b) => b[1] - a[1])[0];
+  assert.equal(LESSON_MINUTES, mostCommon);
+  assert.equal(LESSON_PART_MINUTES.desk + LESSON_PART_MINUTES.call, LESSON_MINUTES);
+  assert.equal(LESSON_MINUTES, 55, 'README, package.json and the prompts say about 55 minutes');
 });

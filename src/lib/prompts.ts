@@ -3,9 +3,50 @@
 import { SESSIONS, WEEKS, weekOf, weekSessions, positionOf, sessionName } from '../content';
 import type { SessionContent } from '../content';
 import { phraseOfTheDay } from './chunks';
+import { LESSON_MINUTES } from './plan';
+import { getState, type Settings } from './storage';
 
-const ME =
-  'About me: Spanish speaker from Mexico, around B1 level, fullstack developer (React, NestJS, PostgreSQL). I am preparing for job interviews in English and I want to be more fluent in everyday conversations.';
+/** What the prompts say about a learner who left "About you" empty (Settings > You). */
+export const DEFAULT_ABOUT = 'Spanish speaker from Mexico, around B1 level in English (self-assessed), fullstack developer (React, NestJS, PostgreSQL, TypeScript). I can have non-technical conversations but without much fluency.';
+
+/** The two settings that say who the learner is. */
+export type Learner = Pick<Settings, 'name' | 'about'>;
+
+/**
+ * The text on one line. A short line with no mark at the end gets a comma, so "Spanish", "B1" and "Developer" on three
+ * lines stay three facts. A long one is a sentence that goes on in the next line. The bullets of a list are left out,
+ * and so is a line with no letter and no number: it says nothing.
+ */
+const clean = (text = '') =>
+  text
+    .split('\n')
+    .filter((line) => /[\p{L}\p{N}]/u.test(line))
+    .map((line) => line.replace(/\s+/g, ' ').trim().replace(/^([-–•*]|\d+[.)]) /, ''))
+    .map((line, i, lines) => (i < lines.length - 1 && line.length <= 40 && !/[.,;:!?…]$/.test(line) ? `${line},` : line))
+    .join(' ');
+// In a prompt, another sentence comes right after this text, so it has to end like a sentence.
+const sentence = (text: string) => (/[.!?…]["'”’)\]]?$/.test(text) ? text : `${text.replace(/[\s,;:]+$/, '')}.`);
+
+/**
+ * Who the learner is, from Settings: the name (it can be empty) and the "About you" text, each on one line.
+ * A blank "About you" gives the default text.
+ */
+function learner(settings: Learner = getState().settings): { name: string; about: string } {
+  return { name: clean(settings.name), about: sentence(clean(settings.about) || DEFAULT_ABOUT) };
+}
+
+/**
+ * The "About me" part of a prompt. A prompt calls this each time it is built, never when a file loads,
+ * so the next prompt always has the name and the text that are in Settings now.
+ */
+export function aboutMe(settings?: Learner): string {
+  const { name, about } = learner(settings);
+  return `About me: ${name ? `my name is ${sentence(name)} ` : ''}${about}`;
+}
+
+// Why I practice. This follows "About me" in the prompts of this file.
+const GOALS = 'I am preparing for job interviews in English and I want to be more fluent in everyday conversations.';
+const me = () => `${aboutMe()} ${GOALS}`;
 
 export const FEEDBACK_FORMAT = `SCORE: x/5 — then one short line each for fluency, accuracy, vocabulary and task
 FIXES: my 3–5 most important mistakes, most important first, one per line, exactly like this:
@@ -35,7 +76,7 @@ export function speakPrompt(s: SessionContent): string {
           : 'Stay in character the whole time and react realistically to what I say.';
   return `[ROLEPLAY] ${sessionName(s.n)}: ${s.title}
 
-You are my English speaking partner. ${ME}
+You are my English speaking partner. ${me()}
 
 Situation
 - You are: ${sp.aiRole}
@@ -46,7 +87,7 @@ ${sp.usesReading ? `\nReference reading\n${s.reading.join('\n\n')}\n` : lessonTo
 
 Rules
 1. Start now with your first line. ${kindLine}
-2. Speak at B1+ level. Keep your turns short (1–3 sentences) and ask one question at a time.
+2. Speak a little above my level. Keep your turns short (1–3 sentences) and ask one question at a time.
 3. Don't correct me during the conversation. If I get stuck, give me a hint, not the answer.
    We may use voice mode: keep each turn short and easy to answer out loud.
 4. Help me use these words: ${vocabList(s)}. Grammar of the week: ${wk.grammar}.${phraseRule()}
@@ -72,7 +113,7 @@ export function mockPrompt(s: SessionContent): string {
   if (assessment) {
     return `[ASSESSMENT] ${sessionName(s.n)}: ${m.kind}
 
-You are ${m.interviewer}. ${ME}
+You are ${m.interviewer}. ${me()}
 
 Interview me with these questions, one at a time. Ask one short follow-up when my answer is too short. Don't correct me until the end.
 ${qs}
@@ -87,7 +128,7 @@ Be honest and specific. Start now with question 1.`;
   }
   return `[MOCK-INTERVIEW] ${sessionName(s.n)}: ${m.kind}
 
-You are ${m.interviewer}. ${ME}
+You are ${m.interviewer}. ${me()}
 
 Run a realistic interview with these questions, one at a time:
 ${qs}
@@ -152,10 +193,12 @@ export function getCoachProjectUrl(value: unknown): string | undefined {
   return value.trim().match(/^https:\/\/chatgpt\.com\/g\/g-p-[a-z0-9-]+\/project\/?(?=[?#]|$)/i)?.[0];
 }
 
-export const PROJECT_INSTRUCTIONS = `You are my English coach. I'm Dante, a Spanish-speaking (Mexico) fullstack developer (React, NestJS, PostgreSQL), around B1 level.
+/** The instructions of the ChatGPT project, for the learner in these settings. */
+export function projectInstructions(settings: Learner): string {
+  return `You are my English coach. ${aboutMe(settings)}
 My goals: (1) technical English for documentation, meetings and code reviews; (2) job interviews in English; (3) fluency in everyday conversation.
 
-I practice one session a day (about 50 minutes), Monday to Saturday, with a local app. A session has two parts: Part 1 · Desk (quiet reading, writing and grammar) and Part 2 · Call (voice practice with you). The app gives me messages that start with a tag. Use the matching mode:
+I practice one session a day (about ${LESSON_MINUTES} minutes), Monday to Saturday, with a local app. A session has two parts: Part 1 · Desk (quiet reading, writing and grammar) and Part 2 · Call (voice practice with you). The app gives me messages that start with a tag. Use the matching mode:
 [ROLEPLAY] Play the role described. Stay in character, short turns, one question at a time. No corrections until I say "feedback".
 [MOCK-INTERVIEW] Be the interviewer. One question at a time, one follow-up when an answer is vague. Feedback only at the end.
 [EVALUATE] Correct my written answers with the rubric in rubrics.md.
@@ -175,21 +218,24 @@ Rules:
 - In voice mode, speak a little slower than normal, with clear pronunciation.
 - If I seem confused by a grammar point, explain it again in very simple English, with a short example.
 - syllabus.md says what I study each week. Reuse that week's vocabulary when you can.`;
+}
 
-export const LEARNER_PROFILE_MD = `# Learner profile — Dante
+/** The file learner-profile.md of the ChatGPT project, for the learner in these settings. */
+export function learnerProfileMd(settings: Learner): string {
+  const { name, about } = learner(settings);
+  return `# Learner profile${name ? ` — ${name}` : ''}
 
-- First language: Spanish (Mexico)
-- Current level (self-assessed): B1. I can have non-technical conversations but without much fluency.
+- About me: ${about}
 - Gaps: technical vocabulary; reading and writing the kind of sentences used in technical documentation; speaking fluently under pressure (interviews).
-- Job: fullstack developer — React, NestJS, PostgreSQL.
 - Goals for the next 3 months:
   1. Pass job interviews in English (behavioral and technical).
   2. Read documentation and write PRs, tickets and messages with confidence.
   3. Be more fluent in everyday conversations (small talk, travel, social events).
-- Study routine: one session a day (about 50 minutes), Monday to Saturday (Sunday off), following a 13-week plan of 78 sessions. Part 1 is quiet keyboard work at my desk. Part 2 is a voice call with ChatGPT.
+- Study routine: one session a day (about ${LESSON_MINUTES} minutes), Monday to Saturday (Sunday off), following a 13-week plan of 78 sessions. Part 1 is quiet keyboard work at my desk. Part 2 is a voice call with ChatGPT.
 - How I learn best: short, structured blocks with a clear order and timer; I get distracted easily, so keep instructions short and one step at a time.
 - Feedback I want: honest, specific, short. Always include the FIXES lines in the format ❌ … → ✅ … so I can turn them into flashcards.
 `;
+}
 
 export const RUBRICS_MD = `# Rubrics
 
@@ -230,15 +276,18 @@ export function syllabusMd(): string {
   return lines.join('\n');
 }
 
+// The texts with "About me" are getters: a screen that reads one gets the learner that is in Settings at that moment.
 export const EXTRA_PROMPTS: { title: string; help: string; text: string }[] = [
   {
     title: 'Free conversation',
     help: 'A 10-minute free chat when you have extra time',
-    text: `[ROLEPLAY] Free conversation
+    get text() {
+      return `[ROLEPLAY] Free conversation
 
-You are a friendly colleague from the US. ${ME}
+You are a friendly colleague from the US. ${me()}
 Chat with me for about 10 minutes about my day, my work and my plans. Ask one question at a time, share a bit about yourself and keep it natural. Don't correct me until I say "feedback". Then reply with:
-${FEEDBACK_FORMAT}`,
+${FEEDBACK_FORMAT}`;
+    },
   },
   {
     title: 'Vocabulary check',
@@ -251,11 +300,13 @@ Words: {{WORDS}}`,
   {
     title: 'Explain it simply',
     help: 'Practice explaining a technical idea to a non-technical person',
-    text: `[ROLEPLAY] Explain it simply
+    get text() {
+      return `[ROLEPLAY] Explain it simply
 
-You are a curious friend who is not a developer. ${ME}
+You are a curious friend who is not a developer. ${me()}
 Ask me to explain one technical concept that I choose (I will tell you which). Interrupt me naturally when something is not clear, like a real person. After 8 exchanges, or when I say "feedback", reply with:
-${FEEDBACK_FORMAT}`,
+${FEEDBACK_FORMAT}`;
+    },
   },
 ];
 

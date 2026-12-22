@@ -69,6 +69,16 @@ export function partMinutes(n: number, part: Part): number {
   return partBlocks(n, part).reduce((sum, block) => sum + block.minutes, 0);
 }
 
+/** Session 2 is the first regular lesson. Most sessions share its blocks and its minutes. */
+const REGULAR_LESSON = 2;
+
+/** Minutes of a regular lesson. Texts that say how long a session or a part takes use these numbers. */
+export const LESSON_MINUTES = sessionMinutes(REGULAR_LESSON);
+export const LESSON_PART_MINUTES: Record<Part, number> = {
+  desk: partMinutes(REGULAR_LESSON, 'desk'),
+  call: partMinutes(REGULAR_LESSON, 'call'),
+};
+
 /** Position of a block inside its own part: 0-based index and number of blocks in that part. */
 export function partPosition(n: number, step: number): { part: Part; index: number; count: number } | null {
   const blocks = blocksFor(n);

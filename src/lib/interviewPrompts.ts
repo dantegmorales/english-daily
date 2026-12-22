@@ -1,10 +1,22 @@
 // ChatGPT prompts for the Interview prep page (no API: copy and paste).
-import { FEEDBACK_FORMAT } from './prompts';
+import { FEEDBACK_FORMAT, aboutMe } from './prompts';
 import type { InterviewQuestion } from '../content/interview';
 import type { Story } from './storage';
 
-const ME =
-  'About me: Spanish speaker from Mexico, around B1 level in English, fullstack developer (React, NestJS, PostgreSQL, TypeScript). I am preparing for job interviews in English with companies that work with US clients or remote teams.';
+// Why I practice. This follows "About me" in the prompts of this file.
+const GOALS = 'I am preparing for job interviews in English with companies that work with US clients or remote teams.';
+const me = () => `${aboutMe()} ${GOALS}`;
+
+/**
+ * How long a STAR story should be, in words: about two minutes out loud.
+ * The story editor and the prompt for the coach both use it, so they ask for the same length.
+ */
+export const STORY_WORDS = { min: 150, max: 250 };
+
+/** A story's word count against the range. The editor shows one hint for each answer. */
+export function storyLength(words: number): 'short' | 'good' | 'long' {
+  return words < STORY_WORDS.min ? 'short' : words > STORY_WORDS.max ? 'long' : 'good';
+}
 
 const storyText = (s: Story) =>
   `Title: ${s.title || '(no title)'}\nSituation: ${s.situation.trim()}\nTask: ${s.task.trim()}\nAction: ${s.action.trim()}\nResult: ${s.result.trim()}`;
@@ -13,7 +25,7 @@ export function questionPrompt(q: InterviewQuestion, story?: Story): string {
   const lines = [
     `[MOCK-INTERVIEW] One question: ${q.q}`,
     '',
-    `You are a friendly but realistic interviewer at a software company. ${ME}`,
+    `You are a friendly but realistic interviewer at a software company. ${me()}`,
     '',
     'Rules',
     `1. Ask me exactly this question: "${q.q}" Then wait for my spoken answer (I will use voice mode).`,
@@ -33,12 +45,12 @@ export function storyFeedbackPrompt(s: Story): string {
   return [
     `[EVALUATE] Interview story: ${s.title || '(no title)'}`,
     '',
-    ME,
+    me(),
     'This is one of my STAR stories for behavioral interview questions. Please:',
     '1. Correct my English and tell me if the STAR structure is clear (is the Action about what I did, in first person? Is the Result concrete, ideally with a number?).',
     '2. Reply with this format:',
     FEEDBACK_FORMAT,
-    'SPOKEN VERSION: an improved version I can say out loud in about 2 minutes (220–260 words), in simple, natural American English, using "I" for my actions.',
+    `SPOKEN VERSION: an improved version I can say out loud in about 2 minutes (${STORY_WORDS.min}–${STORY_WORDS.max} words), in simple, natural American English, using "I" for my actions.`,
     'QUESTIONS IT ANSWERS: 3 interview questions this story can answer.',
     '',
     storyText(s),
@@ -54,7 +66,7 @@ export function tailorPrompt(posting: string, stories: Story[]): string {
   return [
     '[EVALUATE] Prepare me for this job posting',
     '',
-    ME,
+    me(),
     '',
     'Here is a real job posting I am applying to. Please give me, in simple and natural English:',
     '1. QUESTIONS: the 8 interview questions they are most likely to ask me for this role (mix behavioral and technical, based on the posting).',
@@ -78,7 +90,7 @@ export function fullMockPrompt(posting: string, stories: Story[]): string {
   return [
     '[MOCK-INTERVIEW] Full mock interview for this job',
     '',
-    `You are the hiring manager for the job posting below. ${ME}`,
+    `You are the hiring manager for the job posting below. ${me()}`,
     '',
     'Rules',
     '1. Ask me 6 questions, one at a time, based on the posting: 1 introduction, 3 behavioral (STAR), 2 technical.',

@@ -1,17 +1,37 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ease, dur } from '../lib/motion';
-import { setState, useStore, exportBackup, importBackup, previousBackup, resetAll, type Settings as SettingsT } from '../lib/storage';
+import { setState, useStore, useUnreadable, exportBackup, importBackup, previousBackup, resetAll, type Settings as SettingsT } from '../lib/storage';
+import { clearBreakDraft } from '../lib/breakDraft';
+import { ABOUT_MAX } from '../lib/backup';
+import { DEFAULT_ABOUT } from '../lib/prompts';
 import { downloadText } from '../lib/clipboard';
 import { englishVoices, selectEnglishVoice, prefersNeural, LOCAL_VOICE, speak, chime } from '../lib/speech';
 import { NEURAL_VOICE } from '../lib/neuralVoice';
-import { Icon, toast } from '../components/ui';
-import { exportReminder, firstSessionDate, untilDate, formatTime } from '../lib/ics';
+import { ask, Icon, toast } from '../components/ui';
+import { RecoveryNotice } from '../components/RecoveryNotice';
+import { exportReminder, firstSessionDate, untilDate, formatTime, reminderTimes, reminderSummary, type ReminderTimes } from '../lib/ics';
+import { PART_LABEL } from '../lib/plan';
+
+// The two time fields of the reminder look the same.
+const timeField: CSSProperties = {
+  width: 150,
+  font: 'inherit',
+  color: 'var(--ink)',
+  background: 'var(--surface-2)',
+  border: '1px solid var(--hairline)',
+  borderRadius: 10,
+  padding: '9px 12px',
+};
 
 export function Settings() {
   const settings = useStore((s) => s.settings);
+  const reminder = reminderTimes(settings);
+  // Where Part 2 goes when the learner gives up the time that they chose.
+  const afterDesk = reminderTimes({ reminderTime: settings.reminderTime }).call;
   const lastBackup = useStore((s) => s.lastBackup);
   const reminderExported = useStore((s) => s.reminderExported);
+  const unreadable = useUnreadable();
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [restoreError, setRestoreError] = useState<string | null>(null);
   const [restoring, setRestoring] = useState(false);
@@ -37,8 +57,7 @@ export function Settings() {
     savedTimer.current = setTimeout(() => setSaved(false), 1400);
   };
   const set = <K extends keyof SettingsT>(k: K, v: SettingsT[K]) => {
-    setState((s) => ({ ...s, settings: { ...s.settings, [k]: v } }));
-    flashSaved();
+    if (setState((s) => ({ ...s, settings: { ...s.settings, [k]: v } }))) flashSaved();
   };
 
   return (
@@ -72,6 +91,18 @@ export function Settings() {
           <input type="text" value={settings.name} onChange={(e) => set('name', e.target.value)} />
         </label>
         <label className="field">
+          <span>About you</span>
+          <textarea
+            value={settings.about ?? DEFAULT_ABOUT}
+            placeholder={DEFAULT_ABOUT}
+            maxLength={ABOUT_MAX}
+            onChange={(e) => set('about', e.target.value.slice(0, ABOUT_MAX))}
+          />
+        </label>
+        <p className="help">
+          The app uses this text in the speaking and interview prompts, and in the instructions and the profile of your ChatGPT project. If you change it, update the project too: see ChatGPT coach. Write your first language, your level and your job (up to {ABOUT_MAX} characters). If you leave it empty, the app uses the example text in the field.
+        </p>
+        <label className="field">
           <span>Your when–then plan</span>
           <input type="text" value={settings.intention} onChange={(e) => set('intention', e.target.value)} />
         </label>
@@ -81,24 +112,25 @@ export function Settings() {
       <div className="panel stack">
         <h2>Daily reminder</h2>
         <p className="help">
-          Download the .ics file and double-click it. Calendar opens. Choose a calendar. You get an event with an alert, Monday to Saturday, at this time. Sundays are not included. If you change the time, download the file again and delete the old event.
+          Download the .ics file and double-click it. Calendar opens. Choose a calendar. You get two events for each study day, each with an alert: one for Part 1 and one for Part 2. Part 1 is quiet, so you can do it at work. Part 2 is a voice call, so choose a time when you can talk. If Calendar already has English Daily events, delete them before you add a new file. If you change a time, download the file again.
         </p>
         <div className="row" style={{ alignItems: 'flex-end' }}>
           <label className="field">
-            <span>Time</span>
+            <span>{PART_LABEL.desk}</span>
             <input
               type="time"
               value={settings.reminderTime}
               onChange={(e) => e.target.value && set('reminderTime', e.target.value)}
-              style={{
-                width: 150,
-                font: 'inherit',
-                color: 'var(--ink)',
-                background: 'var(--surface-2)',
-                border: '1px solid var(--hairline)',
-                borderRadius: 10,
-                padding: '9px 12px',
-              }}
+              style={timeField}
+            />
+          </label>
+          <label className="field">
+            <span>{PART_LABEL.call}</span>
+            <input
+              type="time"
+              value={reminder.call}
+              onChange={(e) => e.target.value && set('callReminderTime', e.target.value)}
+              style={timeField}
             />
           </label>
           <label className="field">
@@ -112,7 +144,14 @@ export function Settings() {
             </select>
           </label>
         </div>
-        <p className="small muted">{reminderPreview(settings.reminderTime, settings.reminderAlarm)}</p>
+        {reminder.custom ? (
+          <button className="btn sm" onClick={() => set('callReminderTime', undefined)}>
+            Use the time right after Part 1 ({formatTime(afterDesk)})
+          </button>
+        ) : (
+          <p className="small muted">Part 2 starts right after Part 1. You can choose another time for the call.</p>
+        )}
+        <p className="small muted">{reminderPreview(reminder, settings.reminderAlarm)}</p>
         <div className="row">
           <button
             className="btn primary"
@@ -159,8 +198,8 @@ export function Settings() {
         <label className="row" style={{ cursor: 'pointer' }}>
           <input type="checkbox" checked={settings.quietDesk} disabled={!settings.sounds} onChange={(e) => set('quietDesk', e.target.checked)} />
           <span>
-            Quiet Part 1 · Desk
-            <span className="help" style={{ display: 'block' }}>No sounds while you do Part 1 at work. Part 2 still has sounds.</span>
+            Quiet Part 1 · Desk and breaks
+            <span className="help" style={{ display: 'block' }}>No sounds while you do Part 1 or a break at work. Part 2 still has sounds.</span>
           </span>
         </label>
       </div>
@@ -245,7 +284,11 @@ export function Settings() {
                 setRestoring(false);
                 setHasPrevious(previousBackup() !== null);
                 setRestoreError(err);
-                if (!err) toast('Backup restored');
+                if (!err) {
+                  // A break that waits in this tab was built from the old data.
+                  clearBreakDraft();
+                  toast('Backup restored');
+                }
               }}
             />
           </label>
@@ -259,6 +302,7 @@ export function Settings() {
           )}
           {restoreError && <span role="alert" className="small" style={{ color: 'var(--bad)' }}>{restoreError}</span>}
         </div>
+        <RecoveryNotice inline />
       </div>
 
       <div className="panel stack">
@@ -267,10 +311,12 @@ export function Settings() {
         <div className="row">
           <button
             className="btn bad"
-            onClick={() => {
-              if (!confirm('Reset all progress? This deletes your sessions, cards and notes.')) return;
-              if (!confirm('Are you sure? This cannot be undone.')) return;
+            onClick={async () => {
+              const unread = unreadable.length ? ' It also deletes the data that the app could not read.' : '';
+              if (!(await ask(`Reset all progress? This deletes your sessions, cards and notes.${unread}`))) return;
+              if (!(await ask('Are you sure? This cannot be undone.'))) return;
               const reset = resetAll();
+              clearBreakDraft();
               setHasPrevious(previousBackup() !== null);
               toast(reset ? 'Progress reset' : 'Could not completely reset progress. Check browser storage and try again.');
             }}
@@ -283,8 +329,10 @@ export function Settings() {
   );
 }
 
-function reminderPreview(time: string, alarm: number) {
-  const until = untilDate(firstSessionDate(time)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const alert = alarm === 0 ? 'alert at the start' : `alert ${alarm} minutes before`;
-  return `Monday to Saturday at ${formatTime(time)}, ${alert}, until ${until}.`;
+/** What the file will hold, in words: the two times, the days, the alert and the last study day. */
+function reminderPreview(times: ReminderTimes, alarm: number) {
+  const last = untilDate(firstSessionDate(times.desk)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const days = times.callNextDay ? '' : ' Sundays are not included.';
+  const alert = alarm === 0 ? 'at the start' : `${alarm} minutes before`;
+  return `${reminderSummary(times)}.${days} Each event has an alert ${alert}. The last study day is ${last}.`;
 }
