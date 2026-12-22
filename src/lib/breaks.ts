@@ -14,10 +14,12 @@ export type BreakItem =
   | { kind: 'mc'; q: MCQuestion; reading: ReadingMaterial }
   | { kind: 'err'; e: ErrorItem }
   | { kind: 'gap'; g: GapItem }
-  | { kind: 'order'; sentence: string }
+  | { kind: 'order'; sentence: string; n: number } // n: the session the sentence comes from
   | { kind: 'say'; v: VocabItem };
 
-// Breaks are silent: you can do them at work without headphones.
+// You can do a break at work without headphones. While the Breaks screen is open and the quiet
+// setting is on (settings.quietDesk, on by default), no chime plays: see enterQuietZone in speech.ts.
+// A text is read aloud only when you press a Listen button.
 export const BREAK_SPECS: Record<BreakLength, { cards: number; mixed: number; order: boolean; say: number; title: string; desc: string; help: string }> = {
   3: { cards: 6, mixed: 3, order: false, say: 0, title: '3 minutes', desc: 'Due cards and 3 mixed questions.', help: 'For a short pause between tasks.' },
   5: { cards: 8, mixed: 5, order: true, say: 0, title: '5 minutes', desc: 'Due cards, 5 mixed questions and one sentence to put in order.', help: 'A normal break after a block of work.' },
@@ -48,12 +50,41 @@ const starterQuestions: MCQuestion[] = [
   { id: 'starter-purpose', kind: 'mc', prompt: 'Choose the sentence that describes a routine.', options: ['We are adding a filter this week.', 'We will release the filter tomorrow.', 'The API returns open tasks every day.'], answer: 2 },
 ];
 
+const starterItem = (q: MCQuestion): BreakItem => ({ kind: 'mc', q, reading: starterReading });
+
+const orderItem = (n: number): BreakItem => {
+  const s = SESSIONS[n];
+  return { kind: 'order', n, sentence: pickWordOrder(s.reading, s.vocab.map((v) => v.term)) };
+};
+
+/**
+ * Orders items so that two neighbors have the same kind as few times as possible: never, unless
+ * one kind has more than half of the items (rounded up). At each position it takes the kind with
+ * the most items left that is not the kind just before (ties: the kind whose next item comes first
+ * in the input). When only the kind just before is left, it takes that one.
+ * Items of the same kind keep their order. The same input always gives the same output.
+ */
+export function spreadKinds<T extends { kind: string }>(items: T[]): T[] {
+  // For each kind, the positions in the input of its items that are not placed yet.
+  const byKind = new Map<string, number[]>();
+  items.forEach((it, i) => byKind.set(it.kind, [...(byKind.get(it.kind) ?? []), i]));
+  const out: T[] = [];
+  while (out.length < items.length) {
+    const before = out.at(-1)?.kind;
+    const left = [...byKind.values()].filter((positions) => positions.length);
+    const others = left.filter((positions) => items[positions[0]].kind !== before);
+    const [next] = (others.length ? others : left).sort((a, b) => b.length - a.length || a[0] - b[0]);
+    out.push(items[next.shift()!]);
+  }
+  return out;
+}
+
 export function buildBreak(st: AppState, minutes: BreakLength, seed: string): BreakPlan {
   const spec = BREAK_SPECS[minutes];
   const done = finishedContentSessions(st);
   const cardIds = dueCards(st, spec.cards).map((c) => c.id);
   if (minutes === 3 && done.length === 0) {
-    return { cardIds: [], items: starterQuestions.map((q) => ({ kind: 'mc', q, reading: starterReading })) };
+    return { cardIds: [], items: starterQuestions.map(starterItem) };
   }
 
 
@@ -76,14 +107,11 @@ export function buildBreak(st: AppState, minutes: BreakLength, seed: string): Br
   for (let round = 0; interleaved.length < 60 && sessions.some((l) => l.length > round); round++)
     for (const l of sessions) if (l[round]) interleaved.push(l[round]);
   const mixed = [...seededShuffle(wrongFirst, `${seed}-wrong`), ...interleaved].slice(0, spec.mixed);
-  // Avoid two items of the same kind back to back when possible.
-  const items: BreakItem[] = seededShuffle(mixed, `${seed}-mix`);
+  // Shuffled, then spread: two neighbors have the same kind only when one kind has more than
+  // half of the mixed items, rounded up (4 of 5, for example).
+  const items: BreakItem[] = spreadKinds(seededShuffle(mixed, `${seed}-mix`));
 
-  if (spec.order && done.length) {
-    const n = seededShuffle(done, `${seed}-dict`)[0];
-    const s = SESSIONS[n];
-    items.push({ kind: 'order', sentence: pickWordOrder(s.reading, s.vocab.map((v) => v.term)) });
-  }
+  if (spec.order && done.length) items.push(orderItem(seededShuffle(done, `${seed}-dict`)[0]));
   if (spec.say) {
     const vocab = done.flatMap((n) => SESSIONS[n].vocab);
     seededShuffle(vocab, `${seed}-say`)
@@ -91,6 +119,51 @@ export function buildBreak(st: AppState, minutes: BreakLength, seed: string): Br
       .forEach((v) => items.push({ kind: 'say', v }));
   }
   return { cardIds, items };
+}
+
+/** A word-order item is correct when at least 85% of the words were in order on the first try. */
+export const ORDER_PASS = 0.85;
+
+/** A short key to save a break item. The item itself is read again from the lessons (itemFromKey). */
+export function itemKey(it: BreakItem): string {
+  if (it.kind === 'mc') return it.q.id;
+  if (it.kind === 'err') return it.e.id;
+  if (it.kind === 'gap') return it.g.id;
+  if (it.kind === 'say') return it.v.id;
+  return `order:${it.n}`;
+}
+
+/**
+ * The item of a saved key: a starter question, or an item of one of the finished sessions `done`
+ * (finishedContentSessions). Undefined when the item is not there any more, for example after a
+ * reset or a restored backup.
+ */
+export function itemFromKey(key: string, done: number[]): BreakItem | undefined {
+  const starter = starterQuestions.find((q) => q.id === key);
+  if (starter) return starterItem(starter);
+  for (const n of done) {
+    if (key === `order:${n}`) return orderItem(n);
+    const s = SESSIONS[n];
+    const q = s.questions.find((x) => x.id === key);
+    if (q?.kind === 'mc') return { kind: 'mc', q, reading: { title: s.title, paragraphs: s.reading } };
+    const e = s.errors.find((x) => x.id === key);
+    if (e) return { kind: 'err', e };
+    const g = s.gaps.find((x) => x.id === key);
+    if (g) return { kind: 'gap', g };
+    const v = s.vocab.find((x) => x.id === key);
+    if (v) return { kind: 'say', v };
+  }
+  return undefined;
+}
+
+/**
+ * Adds a break to the log, once. A duplicated tab can end the same break again (the same id): the complete end
+ * stays, or the one with more answers.
+ */
+export function logBreak(logs: BreakLog[], log: BreakLog): BreakLog[] {
+  const logged = logs.find((b) => b.id === log.id);
+  if (logged && (logged.completed || (!log.completed && logged.total > log.total))) return logs;
+  return [...logs.filter((b) => b !== logged), log];
 }
 
 export function breakStats(st: AppState) {

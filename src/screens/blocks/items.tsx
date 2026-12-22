@@ -267,16 +267,10 @@ export function WordOrderView({ sentence, result, onCheck, saved }: {
   sentence: string;
   result?: { value: string; accuracy: number };
   onCheck: (value: string, accuracy: number) => void;
-  /** Keeps the tiles in the session draft; without it the state stays local (breaks). */
-  saved?: { order: number[]; setOrder: (order: number[]) => void; firstTry: number | null; setFirstTry: (value: number) => void };
+  /** The session draft or the break keeps these. The score is the first full try; later tries only finish the sentence. */
+  saved: { order: number[]; setOrder: (order: number[]) => void; firstTry: number | null; setFirstTry: (value: number) => void };
 }) {
-  const [localOrder, setLocalOrder] = useState<number[]>([]);
-  const [localFirst, setLocalFirst] = useState<number | null>(null);
-  const order = saved?.order ?? localOrder;
-  const setOrder = saved?.setOrder ?? setLocalOrder;
-  // The score is the first full try; later tries only finish the sentence.
-  const firstTry = saved ? saved.firstTry : localFirst;
-  const setFirstTry = saved?.setFirstTry ?? setLocalFirst;
+  const { order, setOrder, firstTry, setFirstTry } = saved;
   const words = useMemo(() => phraseWords(sentence), [sentence]);
   if (result) {
     const percent = Math.round(result.accuracy * 100);

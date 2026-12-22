@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useStore, useTranslations, setState, getState, uid } from '../lib/storage';
-import { buildBreak, breakStats, finishedContentSessions, BREAK_SPECS, type BreakLength, type BreakPlan, type BreakItem } from '../lib/breaks';
-import { chime, stopSpeaking, speak } from '../lib/speech';
+import { useStore, useTranslations, setState, getState } from '../lib/storage';
+import { buildBreak, breakStats, finishedContentSessions, logBreak, BREAK_SPECS, ORDER_PASS, type BreakLength, type BreakPlan, type BreakItem } from '../lib/breaks';
+import { clearBreakDraft, loadBreakDraft, saveBreakDraft, type BreakProgress, type ItemResult } from '../lib/breakDraft';
+import { chime, enterQuietZone, stopSpeaking, speak } from '../lib/speech';
 import { takeQuickBreakRequest } from '../lib/route';
 import { fadeUp, stagger, slide, reveal, press } from '../lib/motion';
 import { RecallDeck } from './blocks/Recall';
@@ -23,33 +24,53 @@ const dateLabel = (iso: string) =>
   ', ' +
   new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
-type Phase = { kind: 'home' } | { kind: 'run'; minutes: BreakLength; plan: BreakPlan; started: number } | { kind: 'done'; minutes: BreakLength; seconds: number; correct: number; total: number; completed: boolean };
+// `from` is the saved progress of a break that continues: after a reload, or when Breaks opens again.
+type Phase = { kind: 'home' } | { kind: 'run'; minutes: BreakLength; plan: BreakPlan; started: number; from?: BreakProgress } | { kind: 'done'; minutes: BreakLength; seconds: number; correct: number; total: number; completed: boolean };
+
+/** A new break. It takes the place of a saved one. */
+function newBreak(minutes: BreakLength): Phase {
+  clearBreakDraft();
+  const started = Date.now();
+  return { kind: 'run', minutes, plan: buildBreak(getState(), minutes, String(started)), started };
+}
 
 export function Breaks() {
   const [phase, setPhase] = useState<Phase>({ kind: 'home' });
 
   const start = (minutes: BreakLength) => {
     chime('start');
-    const plan = buildBreak(getState(), minutes, String(Date.now()));
-    setPhase({ kind: 'run', minutes, plan, started: Date.now() });
+    setPhase(newBreak(minutes));
     window.scrollTo({ top: 0 });
   };
 
-  useEffect(() => {
-    if (!takeQuickBreakRequest()) return;
-    const started = Date.now();
-    setPhase({ kind: 'run', minutes: 3, plan: buildBreak(getState(), 3, String(started)), started });
+  // A layout effect runs before the first paint and before the effects of the items inside.
+  // So the screen is quiet from its first chime, and a break that starts or continues here
+  // is on screen without a flash of the list of breaks.
+  useLayoutEffect(() => {
+    const leaveQuietZone = enterQuietZone();
+    if (takeQuickBreakRequest()) setPhase(newBreak(3));
+    else {
+      const draft = loadBreakDraft(getState());
+      if (draft) setPhase((p) => (p.kind === 'home' ? { kind: 'run', minutes: draft.minutes, plan: draft.plan, started: draft.started, from: draft } : p));
+    }
+    return leaveQuietZone;
   }, []);
 
-  const finish = (minutes: BreakLength, seconds: number, correct: number, total: number, completed: boolean) => {
+  const finish = (started: number, minutes: BreakLength, seconds: number, correct: number, total: number, completed: boolean) => {
     stopSpeaking();
     chime('complete');
+    // Before the break is logged: a reload must never continue a break that is already in the log.
+    clearBreakDraft();
     setState((s) => ({
       ...s,
-      breaks: [...(s.breaks ?? []), { id: uid(), date: new Date().toISOString(), minutes, seconds, correct, total, completed }],
+      breaks: logBreak(s.breaks ?? [], { id: `break-${started}`, date: new Date().toISOString(), minutes, seconds, correct, total, completed }),
     }));
     setPhase({ kind: 'done', minutes, seconds, correct, total, completed });
     window.scrollTo({ top: 0 });
+  };
+  const discard = () => {
+    clearBreakDraft();
+    setPhase({ kind: 'home' });
   };
 
   if (phase.kind === 'run')
@@ -58,8 +79,10 @@ export function Breaks() {
         key={phase.started}
         minutes={phase.minutes}
         plan={phase.plan}
-        onFinish={(sec, c, t) => finish(phase.minutes, sec, c, t, t > 0)}
-        onStop={(sec, c, t) => (t > 0 || sec >= 30 ? finish(phase.minutes, sec, c, t, false) : setPhase({ kind: 'home' }))}
+        started={phase.started}
+        from={phase.from}
+        onFinish={(sec, c, t) => finish(phase.started, phase.minutes, sec, c, t, t > 0)}
+        onStop={(sec, c, t) => (t > 0 || sec >= 30 ? finish(phase.started, phase.minutes, sec, c, t, false) : discard())}
       />
     );
   if (phase.kind === 'done') return (
@@ -79,10 +102,12 @@ function Home({ onStart }: { onStart: (m: BreakLength) => void }) {
 
   useKey((e) => {
     if (isTyping(e) || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === '1') onStart(3);
-    if (available && e.key === '2') onStart(5);
-    if (available && e.key === '3') onStart(10);
-    if (e.key === 'Enter' && !onControl(e)) onStart(available ? 5 : 3);
+    const byDigit: BreakLength | undefined = e.key === '1' ? 3 : available && e.key === '2' ? 5 : available && e.key === '3' ? 10 : undefined;
+    const minutes = byDigit ?? (e.key === 'Enter' && !onControl(e) ? (available ? 5 : 3) : undefined);
+    if (!minutes) return;
+    // The first exercise takes the focus at once. Without this, the browser types the key into its field.
+    e.preventDefault();
+    onStart(minutes);
   }, [available]);
 
   return (
@@ -170,8 +195,6 @@ function Home({ onStart }: { onStart: (m: BreakLength) => void }) {
 }
 
 /* ======================= Runner ======================= */
-type ItemResult = { ok?: boolean; data: unknown };
-
 function Foot({ onNext, label }: { onNext: () => void; label: string }) {
   useKey((e) => {
     if (e.key === 'Enter' && !isTyping(e) && !onControl(e) && !e.defaultPrevented) onNext();
@@ -185,15 +208,25 @@ function Foot({ onNext, label }: { onNext: () => void; label: string }) {
   );
 }
 
-function Runner({ minutes, plan, onFinish, onStop }: { minutes: BreakLength; plan: BreakPlan; onFinish: (sec: number, correct: number, total: number) => void; onStop: (sec: number, correct: number, total: number) => void }) {
+type Report = (sec: number, correct: number, total: number) => void;
+
+function Runner({ minutes, plan, started, from, onFinish, onStop }: { minutes: BreakLength; plan: BreakPlan; started: number; from?: BreakProgress; onFinish: Report; onStop: Report }) {
   const hasCards = plan.cardIds.length > 0;
   const steps = (hasCards ? 1 : 0) + plan.items.length;
-  const [idx, setIdx] = useState(0);
-  const [res, setRes] = useState<Record<number, ItemResult>>({});
-  const [queue, setQueue] = useState<string[] | null>(plan.cardIds);
-  const [cardScore, setCardScore] = useState<[number, number]>([0, 0]);
-  const [secs, setSecs] = useState(0);
-  const chimed = useRef(false);
+  const [idx, setIdx] = useState(from?.idx ?? 0);
+  const [res, setRes] = useState<Record<number, ItemResult>>(from?.res ?? {});
+  // The deck counts its own position, so it keeps the list it gets when it opens.
+  const [queue, setQueue] = useState<string[] | null>(from?.queue ?? plan.cardIds);
+  // The cards that are still to review. This is the list that the draft saves.
+  const [left, setLeft] = useState(from?.queue ?? plan.cardIds);
+  const [cardScore, setCardScore] = useState<[number, number]>(from?.cardScore ?? [0, 0]);
+  const [secs, setSecs] = useState(from?.secs ?? 0);
+  // The sentence to put in order (a break has one at most). The draft saves a wrong first try, because that is the score.
+  const [order, setOrder] = useState<number[]>([]);
+  const [firstTry, setFirstTry] = useState(from?.firstTry ?? null);
+  // A break that continues after its time was up does not ring again.
+  const chimed = useRef(secs >= minutes * 60);
+  const ended = useRef(false);
 
   useEffect(() => {
     const t = setInterval(() => setSecs((s) => s + 1), 1000);
@@ -210,6 +243,28 @@ function Runner({ minutes, plan, onFinish, onStop }: { minutes: BreakLength; pla
     }
   }, [remaining]);
 
+  // The draft follows every change, and the clock every 5 seconds, so that a reload continues here.
+  const progress: BreakProgress = { idx, res, queue: left, cardScore, secs, firstTry };
+  const latest = useRef(progress);
+  latest.current = progress;
+  const save = (open: boolean) => {
+    if (!ended.current) saveBreakDraft({ minutes, plan, started, ...latest.current, open });
+  };
+  useEffect(() => {
+    save(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idx, res, left, cardScore, firstTry, Math.floor(secs / 5)]);
+  useEffect(() => {
+    const onHide = () => save(true);
+    window.addEventListener('pagehide', onHide);
+    return () => {
+      window.removeEventListener('pagehide', onHide);
+      // The learner opened another screen. The break waits here, and a reload does not open it again.
+      save(false);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const totals = () => {
     let c = cardScore[0];
     let t = cardScore[1];
@@ -221,11 +276,18 @@ function Runner({ minutes, plan, onFinish, onStop }: { minutes: BreakLength; pla
     return [c, t] as const;
   };
 
+  // A break ends only once. After that, nothing saves the draft again.
+  const end = (report: Report) => {
+    if (ended.current) return;
+    ended.current = true;
+    const [c, t] = totals();
+    report(secs, c, t);
+  };
+
   const next = () => {
     stopSpeaking();
     if (idx + 1 >= steps) {
-      const [c, t] = totals();
-      onFinish(secs, c, t);
+      end(onFinish);
     } else {
       chime('advance');
       setIdx(idx + 1);
@@ -238,6 +300,11 @@ function Runner({ minutes, plan, onFinish, onStop }: { minutes: BreakLength; pla
   const r = res[idx];
   const record = (ok: boolean | undefined, data: unknown) => setRes((x) => (x[idx] ? x : { ...x, [idx]: { ok, data } }));
   const last = idx >= steps - 1;
+  // When a break continues, the deck counts only the cards that are left. This line says why.
+  const reviewedBefore = from?.cardScore[1] ?? 0;
+  const cardsIntro = reviewedBefore
+    ? `You already reviewed ${reviewedBefore} card${reviewedBefore === 1 ? '' : 's'} in this break.${queue?.length ? ' Now review the rest.' : ''}`
+    : 'Review the cards that are due today.';
 
   return (
     <div className="stack-lg" style={{ maxWidth: 760 }}>
@@ -251,13 +318,7 @@ function Runner({ minutes, plan, onFinish, onStop }: { minutes: BreakLength; pla
             <span className="num">{fmt(remaining)}</span>
             <span className="small faint">{remaining < 0 ? 'over' : 'left'}</span>
           </span>
-          <button
-            className="btn ghost sm"
-            onClick={() => {
-              const [c, t] = totals();
-              onStop(secs, c, t);
-            }}
-          >
+          <button className="btn ghost sm" onClick={() => end(onStop)}>
             <Icon name="close" /> Stop break
           </button>
         </div>
@@ -277,17 +338,21 @@ function Runner({ minutes, plan, onFinish, onStop }: { minutes: BreakLength; pla
           <motion.div key={idx} custom={1} variants={slide} initial="enter" animate="center" exit="exit">
             {onCards && (
               <div className="stack">
-                <p className="muted">Review the cards that are due today.</p>
+                <p className="muted">{cardsIntro}</p>
                 <RecallDeck
                   limit={plan.cardIds.length}
                   queue={queue}
                   setQueue={setQueue}
-                  onScore={(ok) => setCardScore(([c, t]) => [c + (ok ? 1 : 0), t + 1])}
+                  onScore={(ok, card) => {
+                    setCardScore(([c, t]) => [c + (ok ? 1 : 0), t + 1]);
+                    setLeft((ids) => ids.filter((id) => id !== card.id));
+                  }}
                   onEmptyDone={next}
+                  emptyText="No more cards to review in this break."
                 />
               </div>
             )}
-            {it && <ItemView it={it} r={r} record={record} />}
+            {it && <ItemView it={it} r={r} record={record} tiles={{ order, setOrder, firstTry, setFirstTry }} />}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -296,22 +361,25 @@ function Runner({ minutes, plan, onFinish, onStop }: { minutes: BreakLength; pla
   );
 }
 
-function ItemView({ it, r, record }: { it: BreakItem; r?: ItemResult; record: (ok: boolean | undefined, data: unknown) => void }) {
+function ItemView({ it, r, record, tiles }: { it: BreakItem; r?: ItemResult; record: (ok: boolean | undefined, data: unknown) => void; tiles: ComponentProps<typeof WordOrderView>['saved'] }) {
   if (it.kind === 'mc') return <MCItem q={it.q} reading={it.reading} readingOpen={it.q.id.startsWith('starter-')} picked={r?.data as number | undefined} onPick={(i, ok) => record(ok, i)} />;
   if (it.kind === 'err') return <ErrorView e={it.e} picked={r?.data as { idx: number; ok: boolean }} onPick={(i, ok) => record(ok, { idx: i, ok })} />;
   if (it.kind === 'gap') return <GapView g={it.g} result={r?.data as { value: string; match: Match }} onCheck={(value, match) => record(match !== 'wrong', { value, match })} />;
-  if (it.kind === 'order') return <WordOrderView sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= 0.85, { value, accuracy })} />;
-  return <SayItem v={it.v} revealed={!!r} onReveal={() => record(undefined, true)} />;
+  if (it.kind === 'order') return <WordOrderView sentence={it.sentence} result={r?.data as { value: string; accuracy: number }} onCheck={(value, accuracy) => record(accuracy >= ORDER_PASS, { value, accuracy })} saved={tiles} />;
+  return <SayItem v={it.v} answer={(r?.data as { value: string } | undefined)?.value} onReveal={(value) => record(undefined, { value })} />;
 }
 
-function SayItem({ v, revealed, onReveal }: { v: { term: string; es: string; def: string; example: string }; revealed: boolean; onReveal: () => void }) {
+function SayItem({ v, answer, onReveal }: { v: { term: string; es: string; def: string; example: string }; answer?: string; onReveal: (sentence: string) => void }) {
   const translations = useTranslations();
-  const [attempt, setAttempt] = useState('');
+  const revealed = answer !== undefined;
+  // The sentence is part of the answer, so that it is still here when a break continues after a reload.
+  const [attempt, setAttempt] = useState(answer ?? '');
+  const showExample = () => onReveal(attempt);
   useKey((e) => {
     if (revealed || e.repeat || e.defaultPrevented || isTyping(e) || onControl(e)) return;
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
-      onReveal();
+      showExample();
     }
   }, [revealed]);
   return (
@@ -340,8 +408,8 @@ function SayItem({ v, revealed, onReveal }: { v: { term: string; es: string; def
       </div>
       {!revealed && (
         <div className="stack">
-          <PracticeInput label="Your sentence (optional)" value={attempt} onChange={setAttempt} onSubmit={onReveal} />
-          <button className="btn primary" onClick={onReveal}>
+          <PracticeInput label="Your sentence (optional)" value={attempt} onChange={setAttempt} onSubmit={showExample} />
+          <button className="btn primary" onClick={showExample}>
             {attempt.trim() ? 'Compare with example' : 'Reveal example'}
           </button>
         </div>

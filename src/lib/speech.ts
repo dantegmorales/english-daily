@@ -212,9 +212,26 @@ function atDesk() {
   return !!block && partOf(block[0]) === 'desk';
 }
 
+// Open quiet zones. The Breaks screen holds one while it is open: you may be at work there too.
+let quietZones = 0;
+
+/**
+ * Opens a quiet zone: with the quiet setting on, no chime plays until you call the returned function.
+ * Zones are counted and each one closes only once, so React can run an effect twice (StrictMode).
+ */
+export function enterQuietZone(): () => void {
+  quietZones++;
+  let open = true;
+  return () => {
+    if (!open) return;
+    open = false;
+    quietZones--;
+  };
+}
+
 export function chime(kind: keyof typeof tones = 'end') {
   const { settings } = getState();
-  if (!settings.sounds || (settings.quietDesk !== false && atDesk())) return;
+  if (!settings.sounds || (settings.quietDesk !== false && (atDesk() || quietZones > 0))) return;
   try {
     const audio = getAudioContext();
     const { notes, spacing, tail, volume } = tones[kind];
