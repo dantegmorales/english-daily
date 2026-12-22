@@ -87,6 +87,7 @@ test('the check stays silent when a sentence only looks like a mistake', () => {
     'I am using it since it is fast.', 'Plan A is better than option b.', 'We tested it, e.g. the login page, at 10 p.m. and it was fine.',
     'Is this a REST API? It is an SQL query in a JSON file.', 'Thanks,\nAna', 'I had had the same problem before.', 'She said that that page was slow.',
     'The company has 30 years of experience.', 'I made some of the questions easier.', 'Please assist the team in the meeting.', 'I look forward to work and rest.',
+    'The team sends Lucía a text file, and José is an expert.', 'René is in Bogotá at ten.',
   ];
   for (const text of right) assert.deepEqual(notes(text), [], text);
 });

@@ -183,7 +183,7 @@ Review sessions (day 7 of each week) use `TALK: topic` and `MOCK: type | intervi
 
 `READ-CHECK: paragraph number | question | answer` adds a short memory question between two paragraphs.
 
-The hint of a `GAP` is the base form (`explain`), a base form with a note (`store (passive)`) or a choice (`unless / if`). The app also uses it to check the answer: another form of the word (`explain` for `explains`, `informations` for `information`) or another word of the course is wrong. In an answer with more than four characters, one wrong letter that does not make a word still counts as almost right (`becausd` for `because`). A shorter answer, like `open` or `does`, must be exact.
+The hint of a `GAP` is the base form (`explain`), a base form with a note (`store (passive)`) or a short note in words (`relative pronoun (thing)`). It never has the answer in it: if it does, the app hides it and the validator reports it. The app also uses the hint to check the answer: another form of the word (`explain` for `explains`, `informations` for `information`) or another word of the course is wrong. In an answer with more than four characters, one wrong letter that does not make a word still counts as almost right (`becausd` for `because`). A shorter answer, like `open` or `does`, must be exact.
 
 ### The library
 

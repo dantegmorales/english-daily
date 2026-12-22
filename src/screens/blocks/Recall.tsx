@@ -4,7 +4,7 @@ import { fadeUp } from '../../lib/motion';
 import { getState, setState, useStore, useTranslations, type Card } from '../../lib/storage';
 import { keepsResult } from '../../lib/plan';
 import { dueCards, schedule, type Grade } from '../../lib/srs';
-import { matchAnswer, norm, levenshtein, type Match } from '../../lib/text';
+import { matchAnswer, norm, levenshtein, termAnswers, type Match } from '../../lib/text';
 import { cleanPhrase } from '../../lib/chunks';
 import { chime, speak, stopSpeaking } from '../../lib/speech';
 import { isAsrError, listenOnce } from '../../lib/asr';
@@ -59,7 +59,7 @@ function matchPhrase(input: string, phrase: string): Match {
 function checkCard(card: Card, value: string): Match {
   return card.kind === 'chunk'
     ? matchPhrase(value, card.back)
-    : matchAnswer(value, [card.back, card.back.replace(/^to /, ''), card.back.replace(/\s*\(.*?\)/g, '')]);
+    : matchAnswer(value, termAnswers(card.back));
 }
 
 export function RecallDeck({

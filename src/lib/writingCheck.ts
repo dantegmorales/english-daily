@@ -181,11 +181,16 @@ function sentenceNotes(text: string): WritingNote[] {
   return notes;
 }
 
+/** The rules use \b, which does not know accents: for it, "Lucía a" has the word "a" two times. */
+const startsOrEndsInAWord = (text: string, from: number, to: number) =>
+  [from, to].some((edge) => edge > 0 && /^\p{L}{2}$/u.test(text.slice(edge - 1, edge + 1)));
+
 /** The typical mistakes in a text, in order. Each mistake appears once. */
 export function checkWriting(text: string): WritingNote[] {
   const notes = [...articleNotes(text), ...sentenceNotes(text)];
   for (const { find, right, why } of RULES) {
     for (const match of text.matchAll(find)) {
+      if (startsOrEndsInAWord(text, match.index, match.index + match[0].length)) continue;
       const fixed = typeof right === 'string' ? right.replace(/\$(\d)/g, (_, i: string) => match[Number(i)] ?? '') : right(...(match as string[]));
       const from = match[0].length - match[0].replace(/^[.!?\s]+/, '').length;
       const wrong = match[0].slice(from).trim();

@@ -20,6 +20,15 @@ export function norm(s: string): string {
   return t.replace(/\s+/g, ' ').replace(/^[\s.,!?;:"]+|[\s.,!?;:"]+$/g, '').trim();
 }
 
+/**
+ * What a typed answer can mean. norm() reads "'s" as "is" and "'d" as "would", but they are also the short forms
+ * of "has" and "had": 's finished = has finished, 'd left = had left.
+ */
+function readings(input: string): string[] {
+  const other = norm(input.replace(/['’‘`´]s\b/gi, ' has').replace(/['’‘`´]d\b/gi, ' had'));
+  return [...new Set([norm(input), other])];
+}
+
 export function levenshtein(a: string, b: string): number {
   if (a === b) return 0;
   const m = a.length;
@@ -113,13 +122,13 @@ const isNear = (typed: string, answer: string) => answer.length > 4 && levenshte
  * is not a typo: it does not count as "close".
  */
 export function matchAnswer(input: string, accepted: string[], opts?: MatchOptions): Match {
-  const a = norm(input);
-  if (!a) return 'wrong';
+  if (!norm(input)) return 'wrong';
+  const typed = readings(input);
   let best: Match = 'wrong';
   for (const acc of accepted) {
     const b = norm(acc);
-    if (a === b) return 'exact';
-    if (isNear(a, b) && !(opts && otherWord(a, b, opts))) best = 'close';
+    if (typed.includes(b)) return 'exact';
+    if (typed.some((a) => isNear(a, b) && !(opts && otherWord(a, b, opts)))) best = 'close';
   }
   return best;
 }
@@ -127,14 +136,22 @@ export function matchAnswer(input: string, accepted: string[], opts?: MatchOptio
 /** True when a wrong answer is another form of an accepted answer: explain for explains, write for wrote. */
 export function isFormSlip(input: string, accepted: string[], opts: MatchOptions): boolean {
   if (matchAnswer(input, accepted, opts) !== 'wrong') return false;
-  const a = norm(input);
-  return accepted.map(norm).some((b) => isNear(a, b) && otherWord(a, b, opts) === 'form');
+  return readings(input).some((a) => accepted.map(norm).some((b) => isNear(a, b) && otherWord(a, b, opts) === 'form'));
 }
 
 /** The accepted answer that a "close" answer almost spells, to show the right one of several. */
 export function closeAnswer(input: string, accepted: string[], opts?: MatchOptions): string | undefined {
-  const a = norm(input);
-  return accepted.find((acc) => isNear(a, norm(acc)) && !(opts && otherWord(a, norm(acc), opts)));
+  return accepted.find((acc) => readings(input).some((a) => isNear(a, norm(acc)) && !(opts && otherWord(a, norm(acc), opts))));
+}
+
+/**
+ * The ways to type a term of the deck. "to keep (someone) posted" is also "keep someone posted" and "keep posted",
+ * and "large language model (LLM)" is also "LLM".
+ */
+export function termAnswers(term: string): string[] {
+  const short = /^(?!to )[^()]+\(([^()]+)\)$/.exec(term)?.[1];
+  const forms = [term, term.replace(/[()]/g, ''), term.replace(/\s*\([^()]*\)/g, ''), ...(short ? [short] : [])];
+  return [...new Set(forms.flatMap((form) => [form, form.replace(/^to /, '')]))];
 }
 
 /** True when a gap hint already shows one of the answers, so the app keeps it hidden. */

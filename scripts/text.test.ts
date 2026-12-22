@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { closeAnswer, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, wordCount } from '../src/lib/text';
+import { closeAnswer, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, termAnswers, wordCount } from '../src/lib/text';
 import { SESSIONS, PLAN, isSaturday } from '../src/content';
 
 // A small word list for the pure tests. The gap screen passes the course lexicon.
@@ -16,6 +16,29 @@ test('without options, one typo in a longer answer is close', () => {
   assert.equal(matchAnswer('doe', ['does']), 'wrong', 'answers of 4 letters or less have no typo allowance');
   assert.equal(matchAnswer('describe', ['explains']), 'wrong');
   assert.equal(matchAnswer('  ', ['explains']), 'wrong');
+});
+
+test('the short forms of has and had are right, and they do not make a wrong sentence right', () => {
+  const has = ['has finished', 'finished'];
+  assert.deepEqual(["'s finished", '’s finished', "'S finished."].map((typed) => matchAnswer(typed, has, { hint: 'finish' })), ['exact', 'exact', 'exact']);
+  assert.equal(matchAnswer("'d already left", ['had already left']), 'exact');
+  assert.equal(matchAnswer("'s been waiting", ['has been waiting']), 'exact');
+  // They are still the short forms of is and would.
+  assert.equal(matchAnswer("'s waiting", ['is waiting']), 'exact');
+  assert.equal(matchAnswer("'d wait", ['would wait']), 'exact');
+  assert.equal(matchAnswer("'s waited", ['is waiting'], { hint: 'wait' }), 'wrong');
+  assert.equal(matchAnswer('is finished', ['has finished'], { hint: 'finish' }), 'wrong', 'the complete words are not short forms');
+  assert.equal(matchAnswer("'s finishd", has, { hint: 'finish' }), 'close');
+  assert.equal(closeAnswer("'s finishd", has, { hint: 'finish' }), 'has finished');
+});
+
+test('a term with a part in parentheses has more than one right answer', () => {
+  const all = (term: string, typed: string[]) => typed.map((value) => matchAnswer(value, termAnswers(term)));
+  assert.deepEqual(all('to keep (someone) posted', ['to keep someone posted', 'keep someone posted', 'keep posted', 'to keep (someone) posted']), ['exact', 'exact', 'exact', 'exact']);
+  assert.deepEqual(all('large language model (LLM)', ['LLM', 'large language model']), ['exact', 'exact']);
+  assert.deepEqual(all('LTS (long-term support)', ['LTS', 'long-term support']), ['exact', 'exact']);
+  assert.deepEqual(all('to miss (a flight)', ['miss', 'to miss a flight', 'a flight']), ['exact', 'exact', 'wrong']);
+  assert.deepEqual(all('to deploy', ['deploy', 'to deploy', 'to']), ['exact', 'exact', 'wrong']);
 });
 
 test('a near miss made of real words is a wrong form, not a typo', () => {
