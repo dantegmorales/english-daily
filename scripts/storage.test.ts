@@ -232,8 +232,10 @@ test('data from version 2 keeps its cards, and an open final session starts its 
     return migrate(value);
   };
   for (const step of [3, 4, 5]) {
-    const paused = { ...repeat, step };
-    assert.deepEqual(update({ ...old, active: undefined, pausedSession: paused }).pausedSession, paused, `a repeat at step ${step} stays in Part 2`);
+    const kept: ReturnType<typeof migrate>['pausedSession'] = update({ ...old, active: undefined, pausedSession: { ...repeat, step } }).pausedSession;
+    assert.equal(kept?.step, step, `a repeat at step ${step} stays in Part 2`);
+    assert.deepEqual(kept?.scratch, { '0:queue': ['a'], '2:text': 'My text' }, 'without the answers of the old test');
+    assert.deepEqual(kept?.rec.score, { recall: [2, 4] }, 'and without its result');
   }
   const early = update({ ...old, active: undefined, pausedSession: repeat });
   assert.equal(early.pausedSession?.step, 1, 'a repeat in Part 1 goes back to the test');

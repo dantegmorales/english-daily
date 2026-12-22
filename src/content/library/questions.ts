@@ -237,7 +237,7 @@ GAP: “What is she going ___ after this contract?” “She's going to travel f
 GAP: “Where ___ going to live?” “They're going to live with her mother.” = are they | they / be
 GAP: “What time does the bank ___ tomorrow?” “It opens at ten.” = open | the opposite of “close”
 GAP: “Will you ___ using this room at three?” “No, I won't. It's all yours.” = be, still be | the base verb of “am”, “is” and “are”
-GAP: “Are you ___ anything on Saturday night?” “No, I'm free. Let's go out!” = doing, going to do, planning, up to | do (a plan with a day and a time)
+GAP: “Are you ___ anything on Saturday night?” “No, I'm free. Let's go out!” = doing, going to do, planning, planning to do, up to | do (a plan with a day and a time)
 GAP: “___ you pick up the kids today?” “Sure. I'll leave at five.” = Will, Can, Could, Would | a helping verb to ask for a favor
 GAP: “Will you be late for the meeting?” “No, I ___. I'll be there at ten.” = won't, won't be, won't be late | will (negative)
 GAP: “The client is angry. ___ I call her now or wait?” “Call her now.” = Should, Shall, Do | a helping verb to ask for advice
@@ -705,7 +705,7 @@ ERR: There are two bathrooms, aren't {they|there}? // After *there is* or *there
 GAP: She's already sent the invoice, ___ she? = hasn't | a negative tag; here, “'s” is not the short form of “is”
 GAP: We don't have to wear a tie on Friday, ___ we? = do | the same helping verb, now positive
 GAP: I'm still on the list, ___ I? = aren't | the special form of “am not” in a tag
-GAP: Let's sit near the window, ___ we? = shall | a polite helping verb that goes with “I” and “we”
+GAP: Let's sit near the window, ___ we? = shall, why don't | a polite helping verb that goes with “I” and “we”
 GAP: Nothing broke when you dropped the box, ___ it? = did | the helping verb for the past, positive
 GAP: Everybody in her family plays music, don't ___? = they | the pronoun for “everybody”
 GAP: It'll be cold tonight, ___ it? = won't | the negative form of “will”

@@ -48,13 +48,15 @@ export function migrateDraft(draft: Draft): Draft {
 function restartFinalTest(draft: Draft): Draft {
   if (draft.n !== FINAL_SESSION || draft.rec.part1FinishedAt) return draft;
   const blocks = blockLayout(FINAL_SESSION);
-  // A repeat never marks the end of Part 1: its place tells that it is in Part 2.
-  if (draft.practice && draft.step >= blocks.findIndex(([id]) => partOf(id) === 'call')) return draft;
   const test = blocks.findIndex(([id]) => id === 'placement');
+  // A repeat never marks the end of Part 1: its place tells that it is in Part 2. It stays there, but the answers
+  // of the old test go away, or a step back to the test would show the new questions with the old answers.
+  const call = blocks.findIndex(([id]) => partOf(id) === 'call');
+  const inPart2 = draft.practice && call >= 0 && draft.step >= call;
   const { placement: _old, ...score } = draft.rec.score;
   return {
     ...draft,
-    step: Math.min(draft.step, test),
+    step: inPart2 ? draft.step : Math.min(draft.step, test),
     rec: { ...draft.rec, score },
     scratch: Object.fromEntries(Object.entries(draft.scratch).filter(([key]) => key !== `${test}:idx` && key !== `${test}:answers`)),
   };

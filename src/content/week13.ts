@@ -23,7 +23,7 @@ ERR: Last year the recruiter said that she {can't|couldn't} find good candidates
 ERR: She told {to me|me} that he was the best candidate. // Told + person. No "to": told me
 ERR: Two years ago, she said the team {will|would} grow the following year. // Reported speech: will → would. Next year → the following year.
 ERR: She asked me {what was my experience|what my experience was} with NestJS. // Reported question: subject before verb → what my experience was
-GAP: The recruiter ___ me that the team was growing. = told, said to, informed, assured, reminded, promised, convinced, showed, explained to, mentioned to | tell / say
+GAP: The recruiter ___ me that the team was growing. = told, said to, informed, assured, reminded, promised, convinced, showed, explained to, mentioned to, confirmed to | tell / say
 GAP: She ___ to me that the role was fully remote. = said, mentioned, explained, confirmed, wrote, repeated, clarified, admitted, reported, commented, replied, pointed out | tell / say
 GAP: Two years ago, a recruiter asked me if I ___ experience with Docker. = had, had any, had some, had much, had enough, had had | have
 GAP: In my last job search, they asked what my salary expectations ___. = were, would be | be
@@ -93,7 +93,7 @@ ERR: The client asked us {don't change|not to change} the design. // Reported re
 ERR: She asked when {could we|we could} deliver it. // Reported question: subject before verb → we could
 ERR: He asked {that|if} we had used TypeScript before. // Yes or no question → if or whether
 ERR: The client {said me|told me} that the budget was approved. // Say "told me". Never "said me".
-GAP: She ___ us that the designs were ready. = told, said to, informed, assured, reminded, promised, convinced, showed, explained to, mentioned to | tell / say
+GAP: She ___ us that the designs were ready. = told, said to, informed, assured, reminded, promised, convinced, showed, explained to, mentioned to, confirmed to | tell / say
 GAP: "We will send the designs next week." → Last month the client said they ___ send the designs the following week. = would | will (one tense back)
 GAP: "Can you start in January?" → He asked ___ we could start in January. = if, whether, whether or not, us if, us whether, me if, me whether | the word for a reported yes/no question
 GAP: She ___ to us about the bugs in the last release. = complained, talked, spoke, wrote, reported, replied, responded, came, reached out, got back | complain
@@ -117,7 +117,7 @@ Q: What is the easiest way to start a conversation, according to the text? | Tel
 Q: Why should you share something about yourself too? | Because open questions are hard to answer | *Because then it doesn't feel like an interview | Because most people at these events are nervous
 OPEN: Write an opening question, a follow-up question and a polite way to end a conversation at a conference. => Opening: "Is this your first time at this conference?" Follow-up: "Oh, nice! What are you working on these days?" Ending: "It was great talking to you. I'm going to grab a coffee before the next talk. Are you on LinkedIn?"
 V: networking | hacer contactos, networking | meeting people to build professional relationships | Networking helped me find my last job.
-V: native speaker | hablante nativo | a person who has spoken a language since they were a baby | I'm not a native speaker, but I speak English well.
+V: native speaker | hablante nativo | a person who grew up speaking a language | I'm not a native speaker, but I speak English well.
 V: shared | compartido | experienced or used by more than one person | Comment on the shared situation.
 V: open question | pregunta abierta | a question that can't be answered with yes or no | Ask open questions.
 V: to grab (a coffee) | ir por (un café) | to get something quickly | Let's grab a coffee after the talk.
@@ -128,14 +128,14 @@ ERR: She asked me {where did I work|where I worked}. // Reported question: subje
 ERR: Most people {feels|feel} a little nervous at these events. // "People" is plural → feel (no -s)
 GAP: Is this your first time ___ this conference? = at, attending, coming to, going to | preposition for a place or an event
 GAP: What are you working ___ these days? = on, with, toward, towards, as | preposition before the name of a project
-GAP: I really enjoyed ___ to you during the coffee break. = talking, speaking, chatting, listening | talk
-GAP: I'm going to ___ a coffee before the next talk. = grab, get, have, buy, order, drink, need, pick up, go get, go grab | informal verb from this lesson, used for a quick coffee or lunch
+GAP: I really enjoyed ___ to you during the coffee break. = talking, speaking, listening, chatting | talk
+GAP: I'm going to ___ a coffee before the next talk. = grab, get, have, buy, order, drink, need, make, pick up, go get, go grab | informal verb, used for a quick coffee or lunch
 SPEAK: conversation | Priya, a developer from India you meet during a coffee break at a big tech conference in Austin | yourself, a fullstack developer from Mexico | It's the coffee break after a talk about AI and web development. Start the conversation, find out what Priya does, share something interesting about your work, and end the conversation politely, asking to connect on LinkedIn. | Use safe openers, open questions and short stories, then finish the conversation naturally.
 WRITE: Write a LinkedIn connection message (3–4 short sentences) to someone you met at a conference. => Hi Priya, it was great to grab a coffee with you after the AI talk. I'm going to try your Playwright idea for visual tests. Could you do me a favor and send me your repo link? Let's stay in touch!
 
 ## S89 | Walk me through your CV | soft
 READ:
-"Walk me through your CV" is often the first question in an interview, and it sets the tone for everything that follows. (Americans usually say "résumé" instead of "CV.") Do not read your CV aloud. The goal is to tell the story of your career (your working life) in about two minutes, so the interviewer understands who you are and why you are a good fit.
+"Walk me through your CV" is often the first question in an interview, and it sets the tone for everything that follows. (Americans usually say "résumé" instead of "CV," and they often write it without the accents.) Do not read your CV aloud. The goal is to tell the story of your career (your working life) in about two minutes, so the interviewer understands who you are and why you are a good fit.
 
 A simple structure works well: past, present, future. Start with a short line about how you started: "I studied computer systems in Puebla, and I got my first job as a frontend developer in 2019." Then move quickly to your most relevant experience, with one or two achievements per job. Use numbers when you can: "I led the migration from a PHP monolith to NestJS, which reduced response times by 60%."
 
@@ -159,7 +159,7 @@ ERR: I {work|have been working} with React since 2019. // Started in the past an
 ERR: This position {called my attention|caught my attention}. // Fixed phrase: "caught my attention"
 GAP: I ___ hired as a frontend developer in 2019. = was, got | be
 GAP: Since then, I ___ worked with React, NestJS and PostgreSQL. = have, have always, have also, have mostly, have mainly, have only | helper verb of the present perfect
-GAP: I led the migration to NestJS, ___ was my biggest achievement that year. = which, and it, and that | relative pronoun (thing)
+GAP: I led the migration to NestJS, ___ was my biggest achievement that year. = which, and it, and this, and that | relative pronoun (thing)
 GAP: Now I'm looking for a company ___ engineers can grow. = where, in which, at which, whose | relative adverb (place)
 SPEAK: interview | Rachel, an engineering manager at a US company, starting a final interview | a candidate | Rachel starts with "Walk me through your CV." After your story, she asks about one achievement in depth, why you want to leave your current job, and which project on your GitHub you are most proud of. | Tell your career story (past → present → future) in about two minutes with numbers, then answer the follow-ups with confidence.
 WRITE: Write your full "Walk me through your CV" answer (6–8 sentences): past, present and future. => I studied computer systems in Puebla, and I got my first job as a frontend developer in 2019. In that job I built dashboards with React and learned a lot about performance. In 2021 I moved to a fullstack role, where I started working with NestJS and PostgreSQL. My main achievement there was the migration of our reports module, which reduced response times by 60%. Now I work on a booking platform and I mentor two junior developers. I'm looking for an international team where I can work on bigger products. That's why this position caught my attention, and I think I would be a good fit.
@@ -191,7 +191,7 @@ ERR: She {said us|told us} that evals were important. // Tell + person. Say + no
 ERR: Someone asked {could a model|whether a model could} grade another model. // Reported question: whether + subject + verb
 ERR: She said that her team {has created|had created} a golden dataset before they changed the prompt. // Reported speech: move back in time: has → had created
 ERR: He asked me {what did I think|what I thought} about the results. // Reported question: no "did", subject before verb
-GAP: The speaker ___ nothing about the cost of evals. = said, mentioned, told us, knew, explained, shared | say (past)
+GAP: The speaker ___ nothing about the cost of evals. = said, mentioned, told us, told me, knew, explained, shared | say (past)
 GAP: After the talk, I ___ Omar that we needed evals too. = told, said to, informed, reminded, assured, convinced, showed, explained to, mentioned to | tell (past)
 GAP: "We run evals every day." → Last year she said that they ___ evals every day. Now they run them once a week. = ran | run (one tense back)
 GAP: "Is the new model better?" → He asked ___ the new model was better. = if, whether, whether or not, us if, us whether, me if, me whether | the word for a reported yes/no question
