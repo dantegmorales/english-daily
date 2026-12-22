@@ -37,6 +37,8 @@ export interface RetellAnalysis {
 
 export interface ReviewResult {
   corrections: ReviewCorrection[];
+  /** Claude sent corrections, but none of them matches the text. So the empty list does not mean "no mistakes". */
+  unchecked?: boolean;
   analysis?: WritingAnalysis;
   retell?: RetellAnalysis;
 }

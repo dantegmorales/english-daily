@@ -218,8 +218,9 @@ export function ClaudeReview({ request, session, selection = false }: {
           {result.review.retell && <RetellView retell={result.review.retell} />}
           {result.review.analysis && <Analysis analysis={result.review.analysis} session={session} />}
           {(result.review.analysis || result.review.retell) && result.review.corrections.length > 0 && <p><strong>Fix</strong></p>}
+          {result.review.unchecked && <p className="small muted" role="status">Claude sent a correction, but it does not match the text you sent. The app does not show it.</p>}
           {result.review.corrections.length === 0
-            ? retell ? null : <p className="feedback ok" role="status">{speaking ? 'Claude found no clear issue in your answer.' : 'Claude didn’t flag any errors in the text you sent.'}</p>
+            ? retell || result.review.unchecked ? null : <p className="feedback ok" role="status">{speaking ? 'Claude found no clear issue in your answer.' : 'Claude didn’t flag any errors in the text you sent.'}</p>
             : result.review.corrections.map((item) => <Correction key={item.original} item={item} session={session} speaking={speaking} />)}
         </div>
       )}
