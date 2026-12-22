@@ -1,9 +1,9 @@
-// Content validator: npx tsx scripts/validate.ts
+// Content validator: pnpm validate
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseContent } from '../src/lib/parser';
-import { DIAGNOSTIC, CONTENT_SESSIONS, TOTAL_SESSIONS, SESSIONS_PER_WEEK, SESSIONS, WEEKS, EXTRA_LESSONS, weekOf, weekSessions, isSaturday, isAiDay } from '../src/content';
+import { DIAGNOSTIC, FINAL_SESSION, CONTENT_SESSIONS, TOTAL_SESSIONS, SESSIONS_PER_WEEK, SESSIONS, WEEKS, EXTRA_LESSONS, weekOf, weekSessions, isSaturday, isAiDay } from '../src/content';
 import { termPattern, hintGivesAnswer } from '../src/lib/text';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '../src/content');
@@ -44,6 +44,7 @@ for (const f of files) {
     if (sat) {
       if (!s.talk) p('missing TALK');
       if (!s.mock || s.mock.questions.length < 4) p('MOCK needs ≥4 questions');
+      if (s.n === FINAL_SESSION && s.write?.prompt !== DIAGNOSTIC.write?.prompt) p('WRITE must be the task of S1, so the two texts compare fairly');
       continue;
     }
     const wc = s.reading.join(' ').split(/\s+/).length;
