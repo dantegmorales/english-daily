@@ -119,7 +119,7 @@ V: at all | en absoluto, para nada | not even a little (after a negative word) |
 V: to undo | deshacer, revertir | to go back to the situation before a change | Press Ctrl+Z to undo the last change.
 ERR: If the second update {will fail|fails}, PostgreSQL will undo the first one. // In a condition with if, use the present, not will
 ERR: The other users will see the new balances when the transaction {will end|ends}. // When = at the moment that: use the present, not will
-ERR: Nobody will see the change {unless you don't send|unless you send} COMMIT. // Unless = if not: do not add another negative
+ERR: Nobody will see the change {unless you don't send|unless you send} COMMIT. // Unless already means if not: unless you send = if you do not send
 ERR: If one step fails, the database {doesn't save nothing|saves nothing}. // One negative is enough: saves nothing, or doesn't save anything
 GAP: If one step ___, PostgreSQL undoes all the others. = fails, goes wrong, does not work | fail
 GAP: You will lose the changes ___ you send COMMIT. = unless | one word: if … not

@@ -19,7 +19,7 @@ Then a message arrives. Omar takes out his phone and looks down.
 
 Ingrid takes a photo and shows it to him. His chin is almost on his chest.
 
-“*How many* messages *do* you *write* every day?” “About a hundred.”
+“*How many* messages *do* you *send* every day?” “About a hundred.”
 
 She lifts his hand, and now the phone is in front of his eyes. “This is your exercise,” she says. “Do it a hundred times a day.”
 Q: What does Ingrid want to know with “What do you do, Omar?” | What he is doing now | *What his job is | What his problem is
@@ -34,24 +34,24 @@ ROW: A job | *What do* you *do*? | I'm a nurse.
 ROW: An action now | *What are* you *doing*? | I'm making lunch.
 ROW: How many times | *How often do* you *cook*? | Twice a week.
 EXAMPLE: *Do* you *work* on Saturdays?
-EXAMPLE: *Does* your office *have* a kitchen?
+EXAMPLE: *Does* your phone *have* a good camera?
 EXAMPLE: *What are* you *reading* these days?
 EXAMPLE: *How often does* your team *meet*?
 EXAMPLE: *Is* anybody *using* this chair?
 PAIR: ¿A qué te dedicas? | *What do* you *do*?
 PAIR: ¿Qué haces? ¿Estás ocupado? | *What are* you *doing*? *Are* you busy?
-PAIR: ¿Estás de acuerdo? | *Do* you *agree*?
+PAIR: ¿Tu jefa está de acuerdo? | *Does* your boss *agree*?
 PAIR: ¿Tu hermana tiene coche? | *Does* your sister *have* a car?
 PAIR: ¿Cada cuánto vas al dentista? | *How often do* you *go* to the dentist?
 WATCH: "Where does she lives?" ✗ → "Where does she *live*?" ✓
 SIGNALS: every day, on Mondays, usually, how often; for now: right now, at the moment, this week, these days
 ERR: Does your brother {has|have} a driver's license? // After *does*, use the base verb, with no *-s*
-ERR: {Are you agree|Do you agree} with the new schedule? // *Agree* is a verb, so the question needs *do*
+ERR: {Are you agree|Do you agree} with me about the price? // *Agree* is a verb, so the question needs *do*
 ERR: {Do you are|Are you} tired after the trip? // The verb *be* makes questions without *do*
 ERR: What {you are|are you} doing at the office so late? // In a question, *are* goes before the subject
 ERR: {Where your parents|Where do your parents} live now? // *Live* needs *do* or *does* in a question, also after *where*
-ERR: {Are you knowing|Do you know} the name of this street? // *Know* does not take the *-ing form*
-GAP: “What time ___ on Sundays?” “I get up at ten.” = do you get up | you / get up (present)
+ERR: {Are you knowing|Do you know} the name of this street? // *Know* is a state, so it takes *do*, not the *-ing form*
+GAP: “What time ___ on Sundays?” “I get up at ten.” = do you get up, do you usually get up, do you wake up | you / get up (present)
 GAP: “What kind of car ___ your sister have?” “She has an old red truck.” = does | do (present)
 GAP: “What does your brother ___ for a living?” “He's an engineer.” = do | the base verb of “does”
 GAP: “What ___ at?” “I'm laughing at your shoes. They don't match!” = are you laughing | you / laugh (now)
@@ -62,7 +62,7 @@ GAP: “Why ___ her coat inside?” “She's wearing it because the window is br
 ORDER: Does your back hurt in the morning? | ¿Te duele la espalda en las mañanas?
 ORDER: How often do you talk to your parents? | ¿Cada cuánto hablas con tus papás?
 ORDER: What is your team working on today? | ¿En qué está trabajando hoy tu equipo?
-SPEAK: roleplay | Grace, who moved into the apartment next door last week | yourself, in the elevator with Grace | The elevator has stopped between two floors, and you and Grace have ten minutes to talk while you wait for help. | Find out what Grace does for a living, how often she travels, and what she is reading or watching these days. Ask three questions with do or does, and two with are you and the -ing form.
+SPEAK: roleplay | Grace, a neighbor you sometimes see at the laundromat | yourself, waiting for your clothes at the laundromat | Your clothes need forty more minutes, and Grace is sitting next to you with a thick book. | Find out what Grace does for a living, how often she comes here, and what she is reading these days. Ask three questions with do or does, and two with are you and the -ing form.
 KEYS: what do you do; how often; does your; are you
 WRITE: You are going to practice English online with a new partner, and you do not know each other yet. Write your first message, in 6 sentences: one about you, and five questions. Use do or does in three questions, and are or is with the -ing form in two. => Hi Mei, I'm Diego, and I fix bikes in a small shop in Toluca. What do you do? How often do you practice English? Does your family speak it too? Are you taking any classes this year? What are you watching these days?
 
@@ -104,16 +104,16 @@ PAIR: ¿Antes fumabas? | *Did* you *use to smoke*?
 WATCH: "Did you went to the party?" ✗ → "Did you *go* to the party?" ✓
 SIGNALS: yesterday, last night, in 2019, two weeks ago; when I called, at that moment; before, as a child
 ERR: Did you {sent|send} the invoice on Monday? // After *did*, use the base verb
-ERR: {How much you paid|How much did you pay} for the sofa? // Most verbs make questions in the past with *did* + base verb
+ERR: {Why you sold|Why did you sell} your bike? // Most verbs make questions in the past with *did* + base verb
 ERR: {Did you be|Were you} at home at six? // With *be*, use *was* or *were*, and no *did*
-ERR: {Did you sleeping|Were you sleeping} when I called? // An action in progress needs *was* or *were*, not *did*
+ERR: {Did you sleeping|Were you sleeping} when the taxi arrived? // An action in progress needs *was* or *were*, not *did*
 ERR: “Were you nervous in the interview?” “Yes, I {were|was}.” // With *I*, the past of *be* is *was*
 ERR: Why {the office was|was the office} closed on Friday? // In a question, *was* goes before the subject
-GAP: “How ___ your wife?” “I met her at a conference.” = did you meet | you / meet (past)
+GAP: “How ___ your wife?” “I met her at a conference.” = did you meet, did you first meet | you / meet (past)
 GAP: “What ___ to the landlord?” “I said that the heater was broken.” = did you say | you / say (past)
 GAP: “Where ___ your parents last night?” “They were at the movies.” = were | be (past)
 GAP: “What ___ when the boss came in?” “I was taking a nap.” = were you doing | you / do (in progress)
-GAP: “Where ___ to live before Boston?” “I used to live in Chicago.” = did you use | you / use (past)
+GAP: “Where ___ use to live before Boston?” “I used to live in Chicago.” = did you | you / do (past)
 GAP: “Did it rain last night?” “No, it ___. The plants are dry.” = didn't, didn't rain, didn't rain last night | do (past, negative)
 GAP: “How old ___ when she got married?” “She was twenty.” = was she | she / be (past)
 GAP: “___ raining when you left?” “Yes, it was, so I took an umbrella.” = Was it | it / be (past)
@@ -122,7 +122,7 @@ ORDER: What time did your flight get to Lima? | ¿A qué hora llegó tu vuelo a 
 ORDER: Did your family use to spend the summer here? | ¿Antes tu familia pasaba el verano aquí?
 SPEAK: conversation | Mr. Silva, your neighbor, who drove the first bus in your town fifty years ago | yourself, on a bench outside his house | Mr. Silva has an old photo of the bus in his hand, and he wants to tell you the story. | Ask how he got the job, what he was doing when he heard the good news, and how people used to travel before the bus. Use questions with did, were you and did people use to.
 KEYS: where were you; what were you; when did; did you use to
-WRITE: You found an old photo of your parents at a party. Write them a message of 6 sentences: one about the photo, and five questions. Use did in two questions, was or were in two, and did you use to in one. => Mom, I found a photo of you and Dad at a party, and he has a huge mustache! Where were you that night? What were you laughing about? Did you use to go dancing every weekend? Where did you get that hat? When did Dad shave off his mustache?
+WRITE: You found an old photo of your parents at a party. Write your mother a message of 6 sentences: one about the photo, and five questions. Use did in two questions, was or were in two, and did you use to in one. => Mom, I found a photo of you and Dad at a party, and he has a huge mustache! Where were you that night? What were you laughing about? Did you use to go dancing every weekend? Where did you get that hat? When did Dad shave off his mustache?
 
 ## S343 | Questions with have and had | library | questions/tenses | preguntas con have y had (presente y pasado perfecto)
 READ:
@@ -163,27 +163,27 @@ PAIR: ¿Ya comiste? | *Have* you *eaten yet*?
 PAIR: ¿Cuánto tiempo llevas aquí? | *How long have* you *been* here?
 PAIR: ¿Desde cuándo se conocen? | *How long have* you *known* each other?
 PAIR: ¿Ya se conocían antes de la boda? | *Had* you *met before* the wedding?
-PAIR: ¿Cuándo llegaste? | *When did* you *arrive*?
+PAIR: ¿Cuándo te mudaste aquí? | *When did* you *move* here?
 WATCH: "How long do you live here?" ✗ → "How long *have you lived* here?" ✓
 SIGNALS: ever, yet, already, how long, how many times, this week; for had: before that day, by then
 ERR: Had you ever {drove|driven} in snow before that winter? // After *had*, use the participle: drove → *driven*
 ERR: How many years {do you know|have you known} your accountant? // From the past until now, use *have* + participle
-ERR: When {have you arrived|did you arrive} in Canada? // *When* asks for a finished time, so use *did*
+ERR: When {have you arrived|did you arrive} in Canada? // To ask when something happened, use *did*, not *have*
 ERR: {Did you have talked|Have you talked} to Ana since Monday? // When *have* is the helping verb, there is no *did*
 ERR: How many times {you have|have you} seen this movie? // In a question, *have* goes before the subject
-ERR: {Have|Has} Priya found a new job yet? // For *he*, *she*, *it* or one person, use *has*
+ERR: {Have|Has} Priya found a new job yet? // With *he*, *she*, *it* or one name, use *has*
 GAP: “___ ever ridden a horse?” “No, I haven't. I'm a little afraid of them.” = Have you | you / have
 GAP: “How long ___ Ana?” “I've known her for ten years.” = have you known | you / know
 GAP: “How many times ___ your boss called today?” “He's called five times already!” = has | have (present)
-GAP: “How many cups of coffee ___ today?” “I've had four.” = have you had, have you drunk | you / have
+GAP: “How many cups of coffee have you ___ today?” “I've had four, and it's only ten o'clock.” = had, drunk, already had | have (participle)
 GAP: “When ___ the report?” “I sent it on Tuesday.” = did you send | you / send (a finished time)
-GAP: “___ ever flown before that trip?” “No, I hadn't. I was so nervous!” = Had you | you / have (before a moment in the past)
+GAP: “___ ever spoken in public before that conference?” “No, I hadn't. My hands were shaking.” = Had you | you / have (before a moment in the past)
 GAP: “Has Mr. Park left?” “No, he ___. His coat is still here.” = hasn't, hasn't yet, hasn't left, hasn't left yet | have (negative)
-GAP: “Where ___ all morning?” “I've been at the dentist.” = have you been | you / be (until now)
+GAP: “How long ___ a member of this gym?” “I've been a member since January, but I've only come twice.” = have you been | you / be (until now)
 ORDER: How long has Elena had that car? | ¿Desde hace cuánto tiene Elena ese coche?
 ORDER: Has the doctor called you back yet? | ¿Ya te regresó la llamada el doctor?
 ORDER: Had you worked with horses before that job? | ¿Ya habías trabajado con caballos antes de ese empleo?
-SPEAK: conversation | Ben, an old classmate who opened his own restaurant last year | yourself, at a party with people from your old school | You and Ben have not talked for ten years, and tonight you are at the same table. | Find out about Ben's life. Ask two questions with have you ever, one with how long have you and one with when did you. Then ask what he had done before he opened the restaurant, with had you.
+SPEAK: conversation | Ben, the guide who will take you up a volcano tomorrow | yourself, at dinner with Ben the night before the climb | You have never climbed a mountain, and tomorrow you and Ben start walking at four in the morning. | Find out about Ben's experience. Ask two questions with have you ever, one with how long have you and one with when did you. Then ask what he had done before he became a guide, with had you.
 KEYS: have you ever; yet; how long have you; when did you; had you
 WRITE: You are looking for a roommate, and a man named Kofi has answered your ad. Write him a message of 6 sentences: one to say hello, and five questions. Use when did you, have you ever, yet, how long have you and had you. => Hi Kofi, thank you for your message about the room. When did you arrive in the city? Have you found a job yet? Have you ever shared an apartment? How long have you had your parrot? Had you visited this neighborhood before you saw my ad?
 
@@ -203,15 +203,15 @@ Then Amara called her father. “*Will* you *be using* the van next weekend?” 
 
 “To see the eclipse. The dark part lasts four minutes.” “Twelve hours in a van for four minutes?”
 
-For a moment, nobody spoke. “*What time are* we *leaving*?” he asked.
+Her father was quiet for a moment. “*What time are* we *leaving*?” he asked.
 Q: Why does Amara ask “Will you be using the van next weekend?” | *To find out if he needs the van | To ask him to drive the van | To offer him a seat in the van
 Q: What does her father mean by “What time are we leaving?” | He is leaving his house now | He is staying home that day | *He is going on the trip too
-TIP: Choose the question by its meaning. *Will you…?* asks for a decision, a favor or a prediction. *Are you going to…?* asks about a plan, and *Are you meeting…?* about an appointment. *Will you be using…?* is a polite way to ask about plans. For a timetable, use the present: *What time does it leave?* For offers and suggestions, use *Should I…?* or *Shall we…?*, which is formal in American English. Spanish uses the present (¿Abro la ventana?), but English needs a helping verb: *Should I open the window?*
+TIP: Choose the question by its meaning. *Will you…?* asks for a decision, a favor or a prediction. *Are you going to…?* asks about a plan, and *Are you meeting…?* about a fixed plan. *Will you be using…?* is a polite way to ask about plans. For a timetable, use the present: *What time does it leave?* For offers and suggestions, use *Should I…?* or *Shall we…?* *Shall* is formal in American English. Spanish uses the present (¿Abro la ventana?), but English needs a helping verb: *Should I open the window?*
 TABLE: You ask about | Form | Example
 ROW: A decision or a favor | will + subject + base verb | *Will* you *help* me?
 ROW: A prediction | will + subject + base verb | *Will* it *rain* tomorrow?
 ROW: A plan | be + subject + going to + base verb | *Are* you *going to sell* it?
-ROW: An appointment | be + subject + -ing form | *Are* you *meeting* Ana today?
+ROW: A fixed plan, like an appointment | be + subject + -ing form | *Are* you *meeting* Ana today?
 ROW: Plans, in a polite way | will + subject + be + -ing form | *Will* you *be using* the car tonight?
 ROW: An offer or a suggestion | should or shall + subject + base verb | *Should* I *call* a taxi? *Shall* we *start*?
 ROW: A timetable | do or does + subject + base verb | *What time does* it *leave*?
@@ -237,7 +237,7 @@ GAP: “What is she going ___ after this contract?” “She's going to travel f
 GAP: “Where ___ going to live?” “They're going to live with her mother.” = are they | they / be
 GAP: “What time does the bank ___ tomorrow?” “It opens at ten.” = open | the opposite of “close”
 GAP: “Will you ___ using this room at three?” “No, I won't. It's all yours.” = be, still be | the base verb of “am”, “is” and “are”
-GAP: “Are you ___ anything on Saturday night?” “No, I'm free. Let's go out!” = doing, going to do, planning | do (a plan with a day and a time)
+GAP: “Are you ___ anything on Saturday night?” “No, I'm free. Let's go out!” = doing, going to do, planning, up to | do (a plan with a day and a time)
 GAP: “___ you pick up the kids today?” “Sure. I'll leave at five.” = Will, Can, Could, Would | a helping verb to ask for a favor
 GAP: “Will you be late for the meeting?” “No, I ___. I'll be there at ten.” = won't, won't be, won't be late | will (negative)
 GAP: “The client is angry. ___ I call her now or wait?” “Call her now.” = Should, Shall, Do | a helping verb to ask for advice
@@ -266,7 +266,7 @@ The man looked at the poster on the wall. “I've never heard their music. I'm s
 
 “Seventeen hours,” he said, and he opened the bag. “Do you want an egg?”
 Q: What is true about the man at eight in the morning? | He has already left the line | He has just joined the line | *He is still waiting in line
-Q: When will the man complete seventeen hours in line? | At eight in the morning | *At three in the afternoon | At eight in the evening
+Q: When will the man have been in line for seventeen hours? | At eight in the morning | *At three in the afternoon | At eight in the evening
 TIP: For an activity from the past until now, use *have* or *has* + subject + *been* + *-ing form*: *How long have you been waiting?* Before a moment in the past, use *had*. Before a moment in the future, use *will* + subject + *have been*. For a finished number or amount, use only the participle: *How many pages have you read?* *Know*, *be* and *have* (possession) take the participle too: *How long have you known her?* Spanish says “llevas esperando”, but English needs *have been waiting*.
 TABLE: You ask about | Question | Answer
 ROW: An activity until now | *How long have* you *been waiting*? | For two hours.
@@ -282,7 +282,7 @@ EXAMPLE: *How long had* she *been working* there *when* she quit?
 EXAMPLE: *How long will* you *have been living* here *by* next summer?
 EXAMPLE: *How long have* you *had* this car?
 PAIR: ¿Cuánto tiempo llevas esperando? | *How long have* you *been waiting*?
-PAIR: ¿Desde cuándo estudias inglés? | *How long have* you *been studying* English?
+PAIR: ¿Desde cuándo usas lentes? | *How long have* you *been wearing* glasses?
 PAIR: ¿Qué has hecho últimamente? | *What have* you *been doing* lately?
 PAIR: ¿Cuánto llevabas manejando cuando se ponchó la llanta? | *How long had* you *been driving when* you got a flat tire?
 PAIR: ¿Desde cuándo la conoces? | *How long have* you *known* her?
@@ -306,7 +306,7 @@ GAP: “Have you been crying?” “No, I ___. It's the onions.” = haven't, ha
 ORDER: How long has your sister been living in Berlin? | ¿Cuánto tiempo lleva tu hermana viviendo en Berlín?
 ORDER: What have the kids been doing all morning? | ¿Qué han estado haciendo los niños toda la mañana?
 ORDER: How long had they been dating when they got married? | ¿Cuánto tiempo llevaban de novios cuando se casaron?
-SPEAK: roleplay | Walter, your neighbor, who is building a boat in his garage | yourself, at the door of the garage | For months you have heard strange noises at night, and today the garage door is open. | Find out how long Walter has been building the boat, what he has been doing this week and how many nights he has worked until late. Then ask how long he will have been working on it by the end of the year. Use been with the -ing form in three questions.
+SPEAK: roleplay | Walter, your neighbor, who is building a boat in his garage | yourself, at the door of the garage | For months you have heard strange noises at night, and today the garage door is open. | Find out how long Walter has been building the boat, what he has been doing this week and how many nights he has worked late. Then ask how long he will have been working on it by the end of the year. Use been with the -ing form in three questions.
 KEYS: what have you been doing; have you been; how long have you been; how many
 WRITE: A friend has been very quiet for two months. Write a message of 5 sentences: one to start, and four questions. Use have you been with the -ing form in three questions, and how many with a participle in one. => Hi Hassan, we haven't talked for two months, and I miss you! What have you been doing? Have you been working on your book? How many chapters have you written? How long have you been living with your brother?
 
@@ -340,11 +340,11 @@ EXAMPLE: *How much will* we *have saved by* December?
 EXAMPLE: *Will* the store *have closed by the time* we *get* there?
 EXAMPLE: *How many* guests *will have arrived by* noon?
 EXAMPLE: *By when will* they *have made* a decision?
-PAIR: ¿Ya habrás terminado para el viernes? | *Will* you *have finished by* Friday?
+PAIR: ¿Ya habrás cenado para las nueve? | *Will* you *have had* dinner *by* nine?
 PAIR: ¿Cuánto habremos ahorrado para diciembre? | *How much will* we *have saved by* December?
-PAIR: ¿Ya se habrán ido cuando lleguemos? | *Will* they *have left by the time* we *arrive*?
-PAIR: ¿Para cuándo habrás decidido? | *By when will* you *have decided*?
-PAIR: ¿Vas a estar aquí hasta el viernes? | *Will* you *be* here *until* Friday?
+PAIR: ¿Ya habrá empezado la película cuando lleguemos? | *Will* the movie *have started by the time* we *get* there?
+PAIR: ¿Para cuándo habrán pintado la casa? | *By when will* they *have painted* the house?
+PAIR: ¿Vas a estar en la oficina hasta las seis? | *Will* you *be* at the office *until* six?
 WATCH: "Will you have finished until Friday?" ✗ → "Will you have finished *by* Friday?" ✓
 SIGNALS: by Friday, by then, by the end of the year, by the time, in ten years
 ERR: How many emails will you have {wrote|written} by noon? // After *have*, use the participle: wrote → *written*
@@ -354,7 +354,7 @@ ERR: Will the kids have gone to bed by the time you {will get|get} home? // Afte
 ERR: {Do you will have|Will you have} read all the applications by then? // *Will* is a helping verb, so there is no *do*
 ERR: Will the rain {has|have} stopped by tomorrow? // After *will*, use *have* for every subject, never *has*
 GAP: “Will the movie have ___ by nine?” “No, it's three hours long, and it starts at seven.” = ended, finished | end
-GAP: “How many houses ___ by December?” “We'll have built fifty.” = will you have built, will we have built | you / build (complete by then)
+GAP: “How many houses ___ when winter comes?” “We'll have built fifty.” = will you have built, will we have built | you / build (complete by then)
 GAP: “Will it have stopped raining by the time the game ___?” “I hope so. It starts at six.” = starts, begins | start
 GAP: “I need the car on Friday morning. Will you have fixed it ___ then?” = by, before | not later than
 GAP: “How many people ___ arrived by noon tomorrow?” “About thirty.” = will have | have (in the future)
@@ -379,43 +379,43 @@ On Monday the search page was slow, and the team met to find out why.
 Ana opened the logs. “*What happened* after the release? Look: every search now reads the whole table.” Then she asked the last question: “*Which index did* we *delete* last month?” Marco found the answer in the history. It was the index that the new filter needed.
 
 They put it back, and the page was fast again. “*Who wants* coffee?” asked Marco. This time, everybody answered.
-Q: What does Ana want to know with “Who did you tell?” | The person who told Marco | *The person that Marco told | The person who added the filter
-Q: Which question has the answer “Marco”? | *Who changed the query? | Who did Marco tell? | What does the filter do?
-TIP: First, find the subject. When the question word is the subject, the order is the same as in a normal sentence, with no *do*, *does* or *did*: *Who called?* When the question word is the object, you need *do*, *does* or *did* before the subject: *Who did you call?* A quick test is to think of the answer. “Ana called” gives the subject, so there is no *did*. “I called Ana” gives the object, so you need it.
+Q: “Who did you tell?” What does Ana want to know? | The person who told Marco | *The person that Marco told | The person who added the filter
+Q: Which question asks about the person who did the action? | *Who changed the query? | Who did you tell? | Which index did we delete?
+TIP: First, find the subject. When the question word is the subject, the order is the same as in a normal sentence, with no *do*, *does* or *did*: *Who called?* When the question word is the object, you need a helping verb before the subject, usually *do*, *does* or *did*: *Who did you call?* A quick test is to think of the answer. “Ana called” gives the subject, so there is no *did*. “I called Ana” gives the object, so you need it.
 TABLE: You ask about | Order | Example
 ROW: The subject: who or what does it | question word + verb | *Who called* you? Ana called me.
-ROW: The object: who or what receives it | question word + do, does or did + subject + verb | *Who did you call*? I called Ana.
+ROW: The object: who or what receives it | question word + do, does or did + subject + base verb | *Who did you call*? I called Ana.
 ROW: The subject, with a noun | which, what or how many + noun + verb | *How many tests failed*?
-ROW: The object, with a noun | which, what or how many + noun + do, does or did + subject + verb | *Which test did you run*?
+ROW: The object, with a noun | which, what or how many + noun + do, does or did + subject + base verb | *Which test did you run*?
 EXAMPLE: *Who wrote* this function?
 EXAMPLE: *Who does* Ana *work* with?
-EXAMPLE: *What caused* the error?
-EXAMPLE: *What did* the client *say*?
+EXAMPLE: *What caused* the accident?
+EXAMPLE: *What did* the doctor *say*?
 PAIR: ¿Quién te llamó? | *Who called* you?
 PAIR: ¿A quién llamaste? | *Who did* you *call*?
-PAIR: ¿Qué pasó? | *What happened?*
+PAIR: ¿Qué pasó? | *What happened*?
 PAIR: ¿Qué quiso decir? | *What did* she *mean*?
 WATCH: "Who did write this?" ✗ → "Who *wrote* this?" ✓
-ERR: {Who did find|Who found} the bug? // *Who* is the subject, so there is no *did*
-ERR: {Who you called|Who did you call} after the meeting? // *You* is the subject, so the question needs *did*
-ERR: What {the error means|does the error mean}? // *The error* is the subject, so the question needs *does*
-ERR: Who {want|wants} to present the demo? // *Who* takes a verb with *-s* in the present
+ERR: Nice photo! Who {did take|took} it? // *Who* is the subject, so there is no *did*
+ERR: {“Who you called|“Who did you call} after the game?” “I called my dad.” // *You* is the subject, so the question needs *did*
+ERR: What {the error means?|does the error mean?} // *The error* is the subject, so the question needs *does*
+ERR: Who {want|wants} to present the demo? // As the subject, *who* takes the same verb as *he* or *she*: *who wants*
 ERR: Which test did you {ran|run} first? // After *did*, use the base verb
-ERR: How many people {did come|came} to the talk? // *How many people* is the subject: no *did*
-GAP: “___ this page?” “Kenji built it.” = Who built | who / build (past)
-GAP: “Who ___ about the change?” “I told the support team.” = did you tell | you / tell (past)
+ERR: How many teams {did play|played} in the first World Cup? // *How many teams* is the subject: no *did*
+GAP: “___ this cake?” “My grandmother made it.” = Who made, Who baked | who / make (past)
+GAP: “Who ___ about the change?” “I told the support team.” = did you tell, have you told | you / tell (past)
 GAP: “What ___ when you pressed the button?” “Nothing.” = happened | happen (past)
-GAP: “How many people ___ to the demo?” “Twelve people came.” = came | come (past)
-GAP: “Which database ___?” “We use PostgreSQL.” = do you use | you / use (present)
+GAP: “How many people ___ to your wedding?” “About eighty people came.” = came | come (past)
+GAP: “Which database ___?” “We use PostgreSQL.” = do you use, are you using | you / use (present)
 GAP: “Who ___ the keys?” “Only Ana has them.” = has, has got | have (present)
 GAP: “Who ___ last week?” “Priya interviewed two designers.” = did Priya interview, did she interview | Priya / interview (past)
 GAP: “What ___ the delay?” “A problem with the bank caused it.” = caused | cause (past)
-ORDER: Who reviewed the last pull request? | ¿Quién revisó el último pull request?
+ORDER: Who ate the last slice of pizza? | ¿Quién se comió la última rebanada de pizza?
 ORDER: Who did Marco invite to the meeting? | ¿A quién invitó Marco a la reunión?
 ORDER: How many tests failed on the main branch? | ¿Cuántas pruebas fallaron en la rama principal?
 SPEAK: roleplay | Nadia, a teammate who was on call last night | the developer who arrives in the morning | The payments service stopped working at night, and only Nadia knows the story. | Find out what happened, who noticed it first and who Nadia called. Ask two questions about the subject and two about the object.
 KEYS: what happened; who did; which; how many
-WRITE: You were on vacation, and there was a problem at work. Write a message of 5 sentences to a teammate, with four questions. Ask two questions about the subject and two about the object. => Hi Nadia! I just read about the problem with the search page. What happened after the release? Who noticed it first, and who did you call? Which change caused it? I can help this afternoon.
+WRITE: You were on vacation, and there was a problem at work. Write a message of 5 sentences to a teammate, with four questions. Ask two questions about the subject and two about the object. => Hi Nadia, I just read about the problem with the search page. What happened after the release? Who noticed it first? Who did you call for help? And which change did you undo in the end?
 
 ## S348 | Questions with a preposition at the end | library | questions/structure | preguntas con la preposición al final
 READ:
@@ -456,25 +456,25 @@ PAIR: ¿De qué tienes miedo? | *What* are you afraid *of*?
 WATCH: "What are you looking?" ✗ → "What are you looking *for*?" ✓
 SIGNALS: wait for, look for, look at, talk to, talk about, listen to, belong to, depend on, come from, work with; be about, be for, be good at, be made of
 ERR: Which bus are you {waiting?|waiting for?} // The preposition does not disappear: you wait *for* a bus
-ERR: {With who you live|Who do you live with} in Monterrey? // The question word goes first, and the preposition goes at the end
+ERR: {With who you live|Who do you live with} in Monterrey? // In everyday English: question word first, helping verb before the subject, preposition last
 ERR: What does the final price depend {of?|on?} // We say *depend on*, and the question needs the same preposition
 ERR: Where is {from your teacher?|your teacher from?} // After *be*, put the subject first and then the preposition
-ERR: “What {for is this key?”|is this key for?”} “The front door.” // The preposition goes at the end, not after the question word
-ERR: {Who you work|Who do you work} with on Fridays? // The question still needs *do* before the subject
+ERR: “What {for is this key?”|is this key for?”} “The front door.” // In a complete question, *for* goes at the end: *What* … *for*?
+ERR: {Who you|Who do you} work with on Fridays? // The question still needs *do* before the subject
 GAP: “What are you looking ___?” “My keys. They were on this table a minute ago.” = for | the small word that goes with “look” when something is lost
-GAP: “Who ___?” “I'm waiting for the electrician.” = are you waiting for | you / wait (now)
+GAP: “Who ___?” “I'm waiting for the electrician.” = are you waiting for, are you waiting on | you / wait (now)
 GAP: “Where ___?” “She comes from a small town in Peru.” = does she come from, is she from | she / come (present)
 GAP: “I love this lamp! What is it ___?” “Old bottles.” = made of, made from, made out of, made with | make (participle)
-GAP: “Which department ___?” “He works in sales.” = does he work in, is he in, is he working in, does he work for | he / work (present)
+GAP: “Which department ___?” “He works in sales.” = does he work in, is he in, is he working in, does he work for, is he from | he / work (present)
 GAP: “Who ___ your old car to?” “I sold it to a neighbor.” = did you sell | you / sell (past)
 GAP: ___ whom does this building belong? = To | the preposition that goes with “belong”
-GAP: “I'm going to the movies tonight.” “Nice! ___ with?” = Who, Who are you going | the question word for a person
+GAP: “I played tennis all morning.” “Nice! ___ with?” “My cousin. She always wins.” = Who, Who did you play, Who were you playing | the question word for a person
 ORDER: Who does this red umbrella belong to? | ¿De quién es este paraguas rojo?
 ORDER: Where did those boxes come from? | ¿De dónde salieron esas cajas?
 ORDER: Who should I send the invoice to? | ¿A quién le mando la factura?
 SPEAK: roleplay | Nadia, who sells old things at a flea market and loves to tell stories | a customer who has found a strange object on her table | You like the object, but you do not know what it is, and you want to know its story before you buy it. | Ask Nadia four questions with the preposition at the end: who it belonged to, where it comes from, what it is made of and what it is for. Then agree on a price.
 KEYS: looking for; made of; come from; belong to; who with; what for
-WRITE: You found a box of old things at your grandparents' house. Write a message of 5 sentences to a relative who knew them well. Include four questions with the preposition at the end. => Hi Aunt Teresa! I found a box with a blue bowl, a small key and a photo. Where does the bowl come from? What is it made of? Who did the key belong to? And in the photo, who is Grandpa dancing with?
+WRITE: You found a box of old things at your grandparents' house. Write a message of 5 sentences to a relative who knew them well. Include four questions with the preposition at the end. => Hi Aunt Teresa, I found a box with a blue bowl, a small key and a photo. Where does the bowl come from? What is it made of? Who did the key belong to? And in the photo, who is Grandpa dancing with?
 
 ## S349 | Indirect questions | library | questions/structure | preguntas indirectas
 READ:
@@ -503,7 +503,7 @@ EXAMPLE: Do you know *whether she speaks* Spanish?
 EXAMPLE: I wonder *why they left* so early.
 EXAMPLE: I'm not sure *what time the store closes*.
 EXAMPLE: Do you have any idea *how much it costs*?
-PAIR: ¿Me puede decir dónde está el baño? | Could you tell me *where the restroom is*?
+PAIR: ¿Me puede decir dónde está la parada del camión? | Could you tell me *where the bus stop is*?
 PAIR: No sé qué es esto. | I don't know *what this is*.
 PAIR: ¿Sabes si Pablo viene mañana? | Do you know *if Pablo is coming* tomorrow?
 PAIR: ¿Tienes idea de cuánto pagaron? | Do you have any idea *how much they paid*?
@@ -512,17 +512,17 @@ WATCH: "Do you know where is the station?" ✗ → "Do you know where *the stati
 SIGNALS: could you tell me, can you tell me, do you know, do you have any idea, do you remember; I wonder, I'm not sure, I don't know, I have no idea
 ERR: Excuse me, do you know where {is the pharmacy?|the pharmacy is?} // After *do you know*, the subject goes before the verb
 ERR: Could you tell me what time {does the gym open?|the gym opens?} // After *could you tell me*, there is no *does*, so the verb takes *-s*
-ERR: Could you {say|tell} me how far the airport is? // *Tell* takes a person after it (*tell me*). *Say* does not
+ERR: Could you {say me|tell me} how far the airport is? // *Tell* takes a person after it (*tell me*). *Say* does not
 ERR: Do you know what {means this sign?|this sign means?} // *This sign* is the subject, so it goes before *means*
 ERR: I wonder where {did the cat go|the cat went} last night. // There is no *did*, so the verb shows the past: *went*
-ERR: I love that café. Do you know {if is|if it is} open on Sundays? // The verb always needs a subject in English: *it*
+ERR: I love that café. Do you know {if is|if it is} open on Sundays? // In English, *is* needs a subject: *if it is* open
 GAP: “What does the client want?” “I'm not sure what ___. He changes his mind every day.” = he wants, the client wants | want
 GAP: “When did the meeting end?” “I don't know when ___. I left early.” = it ended, the meeting ended, it finished, the meeting finished, it was over | end
 GAP: “Could you tell me ___ the bank is open on Saturdays?” “Yes, it is, until noon.” = if, whether, whether or not | the word that starts an indirect yes/no question
-GAP: “___ you tell me where the post office is?” “Sure. It's next to the church.” = Could, Can, Would, Will | a polite word to start a request
+GAP: “Does Maya know about the surprise party?” “I'm not sure if ___ about it. She keeps smiling at me.” = she knows, Maya knows | know
 GAP: “Why didn't Sam come to dinner?” “I wonder why ___. He loves your cooking.” = he didn't come, he didn't, Sam didn't come, he couldn't come, he didn't come to dinner | come (past, negative)
 GAP: “When will dinner be ready?” “I'm not the cook. I have no idea when ___ ready.” = it will be, dinner will be, it is going to be, dinner is going to be | it / be (future)
-GAP: “How much is the rent?” “I don't remember how much ___. Ask the owner.” = it is, the rent is, it was, it costs | be
+GAP: “How much was the taxi from the airport?” “I don't remember how much ___. My sister paid.” = it was, the taxi was, it cost, the taxi cost | be (past)
 GAP: “Who has the key to the meeting room?” “I don't know who ___. I started here today.” = has it, has the key, does, has got it | have (present)
 ORDER: Could you tell me where the restrooms are? | ¿Me podría decir dónde están los baños?
 ORDER: Nobody knows why the meeting was canceled. | Nadie sabe por qué se canceló la junta.
@@ -543,7 +543,7 @@ Amara took nothing. “*Don't you eat* meat?” Tomás asked her. “Yes, I do. 
 
 “*Why didn't you tell* me?” he asked his friends. “We did,” said Lena. “*Haven't you read* the group chat?” Tomás looked at his phone. There were 31 new messages.
 
-For a moment, nobody spoke. “*Why don't we order* a pizza?” he said. Then he looked at Kenji and Lena. “With no cheese. And no meat.”
+He put the phone down slowly. “*Why don't we order* a pizza?” he said. Then he looked at Kenji and Lena. “With no cheese. And no meat.”
 Q: “Isn't there cheese in this sauce?” What does Kenji think before he asks? | There is no cheese in it | *There is cheese in it | It needs more cheese
 Q: What does Amara's answer “Yes, I do” mean? | *She eats meat | She never eats meat | She hates this meat
 TIP: Use a negative question to show surprise, to check something that you believed, to complain, or to suggest something. Put the short form before the subject: *Don't you like it?* *Why didn't you call?* In formal English, *not* goes after the subject: *Do you not like it?* With *I*, say *Aren't I?* To answer, forget the word *not* in the question. If you do not like it, say *No, I don't*. If you like it, say *Yes, I do*.
@@ -573,8 +573,8 @@ ERR: Why {you didn't|didn't you} wait for me yesterday? // In a question, *didn'
 ERR: {Do not you|Don't you} want some dessert? // Before the subject, use the short form: *don't*
 ERR: {Don't|Doesn't} Priya work on Fridays? // With *he*, *she*, *it* or one name, use *doesn't*
 ERR: “Don't you have a car?” {“Yes,|“No,} I don't. I sold it last year.” // A negative answer starts with *no*, also after a negative question
-ERR: {Aren't|Don't} you agree with the new plan? // *Agree* is a verb, so the question needs *do*
-ERR: Why {not you came|didn't you come} to the wedding? // After *why*, use *didn't* + subject + base verb
+ERR: {Aren't|Don't} you agree that Sundays are too short? // *Agree* is a verb, so the question needs *do*
+ERR: Why {not you came|didn't you come} to the wedding? // With a subject, *not* needs a helping verb: *why didn't you come*
 GAP: Why ___ me yesterday? I waited for your call until midnight. = didn't you call, did you not call, didn't you phone | you / call (past, negative)
 GAP: “I'm still writing the report.” “Still? ___ you finished yet? It was due on Monday.” = Haven't, Aren't | have (negative)
 GAP: “My birthday is in June.” “Really? ___ it in May? We had a party for you in May last year.” = Isn't, Wasn't | be (negative)
@@ -588,7 +588,7 @@ ORDER: Haven't they fixed the elevator yet? | ¿Todavía no arreglan el elevador
 ORDER: Isn't this the last train to the airport? | ¿No es este el último tren al aeropuerto?
 SPEAK: roleplay | Leo, a friend who arrives at the movie theater one hour late | the friend who has been waiting with the tickets | The movie started at eight. Leo arrives at nine with a big smile, and he does not say sorry. | Ask Leo two negative questions to show surprise or to check what you believed, ask for a reason with “why didn't you”, and suggest a new plan with “why don't we”.
 KEYS: why didn't you; why don't we; didn't you; don't you; aren't you; isn't it
-WRITE: A friend did not come to your dinner and did not write to you. Write a message of 5 sentences. Use three negative questions: one to check something, one to ask for a reason and one to suggest a plan. => Hi Nina! We missed you at dinner last night. Didn't you see my message about the new time? Why didn't you call me? I made your favorite soup, and now I have a huge pot of it. Why don't we have lunch on Friday and finish it together?
+WRITE: A friend did not come to your dinner and did not write to you. Write a message of 5 sentences. Use three negative questions: one to check something, one to ask for a reason and one to suggest a plan. => Hi Nina, we missed you at dinner last night. Didn't you see my message about the new time? Why didn't you call me? I made your favorite soup, and now I have a huge pot of it. Why don't we have lunch on Friday and finish it together?
 
 ## S351 | Passive questions | library | questions/structure | preguntas en voz pasiva
 READ:
@@ -605,7 +605,7 @@ Then everybody heard a noise. “*Is* that door *supposed to be* open?” asked 
 A gray pigeon walked out. It stopped in the middle of the stage and looked up at the painted birds.
 Q: What is happening to the ceiling during the visit? | People are painting it | Nobody is working on it | *People are cleaning it
 Q: “Is that door supposed to be open?” What does Zoe want to know? | *If it is OK for the door to be open | If somebody can open the door for her | If the door was opened by a visitor
-TIP: Use a passive question when the action or the thing is more important than the person. Take the passive sentence and move only the first helping verb before the subject: *It was built in 1912* → *When was it built?* The other verbs stay in their place: *Has it been repaired?* To ask about the person, keep *by* at the end: *Who was it painted by?* Spanish often uses *se* and leaves out the subject: ¿Cuándo *se construyó*? English always needs a subject: *it*, *they*, *the house*.
+TIP: Use a passive question when the action or the thing is more important than the person. Take the passive sentence and move only the first helping verb before the subject: *It was built in 1912* → *When was it built?* The other verbs stay in their place: *Has it been repaired?* To ask about the person, keep *by* at the end: *Who was it painted by?* Spanish often uses *se* and leaves out the subject: ¿Cuándo *se construyó*? The English question needs a subject: *it*, *they*, *the house*.
 TABLE: Time or use | Sentence | Question
 ROW: Present | It *is made* here. | *Is* it *made* here?
 ROW: Past | It *was built* in 1912. | *When was* it *built*?
@@ -632,14 +632,14 @@ ERR: When {this church was|was this church} built? // In a question, the first h
 ERR: Has {been the window|the window been} repaired yet? // Only the first helping verb moves. *Been* stays after the subject
 ERR: {Did|Was} this tower built in 1900? // A passive question in the past needs *was* or *were*, not *did*
 ERR: Are these shoes {make|made} in Italy? // After *be*, the passive needs the participle: *made*
-ERR: “Who was this song {written?”|written by?”} “A friend of mine.” // To ask about the person, keep *by* at the end
+ERR: “Who was this song {written?”|written by?”} “A friend of mine wrote it.” // To ask about the person, keep *by* at the end
 ERR: Is the pool {been|being} cleaned right now? // For an action in progress, use *being*, not *been*
 GAP: “These chairs are beautiful. Where ___ made?” “They're made in a small town in Poland.” = are they, are these, were they, were these | they / be
 GAP: “They promised to repair the heater on Monday. Has it ___ yet?” “No, we're all wearing our coats.” = been repaired, been fixed | repair (passive)
 GAP: “We need the contract in French. Is it ___?” “Yes, Yusuf is translating it right now.” = being translated | translate (in progress, passive)
 GAP: “I love this garden. Who was it designed ___?” “My aunt designed it when she was twenty.” = by | the preposition for the person who did it
 GAP: “Can this coat ___?” “Yes, you can return it within thirty days.” = be returned | return (passive)
-GAP: “How many tickets ___ sold last night?” “Almost three hundred.” = were | be (past)
+GAP: “How many tickets ___ sold last night?” “Almost three hundred.” = were, got | be (past)
 GAP: “When will the winner ___?” “They will announce the winner at nine.” = be announced | announce (passive)
 GAP: “The washing machine is jumping around. Is it ___ do that?” “No! Turn it off.” = supposed to, meant to | suppose (participle) + to
 ORDER: Has everybody been told about the change? | ¿Ya les avisaron a todos del cambio?
@@ -651,13 +651,13 @@ WRITE: You want to rent an apartment in an old building. Write a message of 5 se
 
 ## S352 | Question tags | library | questions/talk | preguntas de confirmación (question tags)
 READ:
-The morning train was almost empty when Omar sat down across from a woman with red glasses. He looked at her twice.
+The morning train was almost empty when Rahul sat down across from a woman with red glasses. He looked at her twice.
 
 “*We've* met before, *haven't we*?” he asked.
 
-“Yes,” said Ingrid, “but you *don't* remember where, *do you*?”
+“Yes,” said Greta, “but you *don't* remember where, *do you*?”
 
-Omar thought about it. “You *work* at the hospital, *don't you*?”
+Rahul thought about it. “You *work* at the hospital, *don't you*?”
 
 “No, I'm afraid of blood,” she said. “*There's* a green couch in your living room, *isn't there*?”
 
@@ -665,15 +665,15 @@ His mouth opened. “How do you know that?”
 
 “It was mine. I sold it to you three years ago.”
 
-“The couch!” said Omar. “We carried it up four floors. *Nobody* helped us, *did they*?”
+“The couch!” said Rahul. “We carried it up four floors. *Nobody* helped us, *did they*?”
 
 “Not one person. And you've *never* cleaned it, *have you*?”
 
-Omar looked out the window. “This *is* my stop, *isn't it*?”
+Rahul looked out the window. “This *is* my stop, *isn't it*?”
 
 It was not. Outside, there were only cows.
-Q: When they start to talk, what does Ingrid think about Omar? | He remembers where they met | *He forgot where they met | He has never met her
-Q: What does Ingrid believe about the green couch? | It is not in Omar's home now | It was never in Omar's home | *It is still in Omar's home
+Q: When they start to talk, what does Greta think about Rahul? | He remembers where they met | *He forgot where they met | He has never met her
+Q: What does Greta believe about the green couch? | It is not in Rahul's home now | It was never in Rahul's home | *It is still in Rahul's home
 TIP: A question tag is a short question at the end of a sentence. Use it to check something or to ask for agreement. In Spanish, *¿no?* works for every sentence, but in English the tag changes. After a positive sentence, the tag is negative. After a negative sentence, it is positive. Repeat the helping verb (*is*, *have*, *can*…). If there is none, use *do*, *does* or *did*. Then add a pronoun. Your voice goes down when you are sure, and up when you are not.
 TABLE: The sentence has | The tag | Example
 ROW: a helping verb | the same verb, negative | She *can* drive, *can't she*?
@@ -744,7 +744,7 @@ They talked for half an hour. “*Really?*” said the hairdresser from time to 
 “It looks great,” said Lucía. “*Does it?*” asked Amara.
 Q: What does Amara mean when she says “Do you? Since when?” | I live there too | I did not hear that | *I did not know that
 Q: At the end, Amara asks “Does it?” What does she mean? | Yes, it really does | *I am not sure about that | I cannot see it yet
-TIP: When somebody tells you something, react with a short question to show interest or surprise. Repeat the helping verb (*are*, *can*, *have*…), or use *do*, *does* or *did*. After a positive sentence, the question is positive, and after a negative sentence, it is negative. (A question tag does the opposite.) The pronoun changes: *I* → *you*, *my sister* → *she*. In Spanish, *¿Ah, sí?* or *¿Ah, no?* is enough, but in English the question changes with each sentence. In American English, the order *You did?* is also very common.
+TIP: When somebody tells you something, react with a short question to show interest or surprise. Repeat the helping verb (*are*, *can*, *have*…). If there is none, use *do*, *does* or *did*. After a positive sentence, the question is positive. After a negative sentence, it is negative. (Question tags do the opposite.) The pronoun changes: *I* → *you*, *my sister* → *she*. In Spanish, *¿Ah, sí?* or *¿Ah, no?* is enough, but in English the question changes with each sentence. In American English, the order *You did?* is also very common.
 TABLE: You hear | You say | Also very common
 ROW: I'm tired. | *Are you?* | *You are?*
 ROW: I moved to Lima. | *Did you?* | *You did?*
@@ -766,14 +766,14 @@ PAIR: “Mi abuela sabe surfear.” “¿En serio?” | “My grandmother can su
 PAIR: “Nos vamos a casar.” “¿De veras?” | “We're getting married.” “*Really?*”
 WATCH: “I moved to Lima.” “Is it?” ✗ → “I moved to Lima.” “*Did you?*” ✓
 ERR: “I'm really hungry.” “{Do|Are} you? Let's eat now.” // After *I'm*, the short question also uses *be*
-ERR: “We sold the car on Monday.” “{Do|Did} you? Why?” // The sentence is in the past, so use *did*
+ERR: “We sold the car on Monday.” “{Do|Did} you? Why?” // *Sold* is past, with no helping verb, so use *did*
 ERR: “My aunt will be a hundred in May.” “{Does|Will} she? Are you having a party?” // Repeat the helping verb of the sentence
 ERR: “My parents met at an airport.” “Did {you|they}? How romantic!” // The pronoun changes: *my parents* → *they*
 ERR: “I live near the beach.” “{Don't|Do} you? Lucky you!” // To show interest, a positive sentence takes a positive question
 ERR: “I ran ten kilometers today.” “{Really did you|Did you really}? Good job!” // *Really* is alone, or it goes after the pronoun: *Did you really?*
 GAP: “My son works at the zoo.” “___ he? That sounds fun!” = Does | the helping verb for “he” in the present
 GAP: “My neighbor is learning to box.” “___ she? Good for her!” = Is | the helping verb of the first sentence
-GAP: “I've never eaten mango.” “___ you? You have to try one!” = Haven't | “never” makes the sentence negative
+GAP: “I've never eaten a mango.” “___ you? You have to try one!” = Haven't | “never” makes the sentence negative
 GAP: “The meeting was canceled again.” “___ it? That's the third time!” = Was | the helping verb of the first sentence
 GAP: “Yusuf didn't come to practice.” “___ he? That's strange.” = Didn't | the same helping verb, also negative
 GAP: “My grandmother can ride a motorcycle.” “Can ___? Mine can't even drive!” = she, she really | the pronoun for “my grandmother”
@@ -784,7 +784,7 @@ ORDER: Can she really, at her age? | ¿De veras puede, a su edad?
 ORDER: You haven't, after all this time? | ¿Todavía no, después de tanto tiempo?
 SPEAK: conversation | Kenji, an old friend that you have not seen for ten years | yourself, in line at the supermarket | You meet Kenji by chance, and he has a lot of news about his work, his family and his health. | React to each piece of news with a short question (Did you? Is she? You don't?), and ask for one more detail. Then tell Kenji three pieces of news about your life.
 KEYS: did you?; are you?; don't you?; you did?; really?
-WRITE: Write a chat with an old friend, with eight short messages. Your friend tells you four pieces of news, and one of them is negative. React to each one with a short question. => Sam: I'm living in Quito now. Me: Are you? Since when? Sam: Since March. I opened a bakery there. Me: Did you? I love bread! Sam: I don't sleep much, because we start at four. Me: Don't you? Poor Sam! Sam: And my sister can drive our truck now. Me: Can she? Be careful out there!
+WRITE: Write a chat with an old friend, with eight short messages. Your friend tells you four pieces of news, and one of them is negative. React to each one with a short question. => Sam: I'm living in Quito now. Me: Are you? Since when? Sam: Since March. I opened a bakery there. Me: Did you? I love bread! Sam: I don't sleep much, because we start at four. Me: Don't you? Poor you! Sam: And my sister can drive our truck now. Me: Can she? Be careful out there!
 
 ## S354 | You're leaving? You did what? | library | questions/talk | preguntas declarativas y echo questions
 READ:
@@ -814,7 +814,7 @@ For a moment, there was only the wind. “She comes back on Friday,” said Marc
 Q: Nadia asks “You're at the beach?” What is true before Marco answers? | *She thinks that he is there | She has no idea where he is | She wants him to go there
 Q: Nadia asks “How much did you pay for it?” and then “You paid how much?” Why does she ask again? | Marco did not answer | *The price surprises her | She wants a lower price
 TIP: In conversation, a question can have the order of a normal sentence, and your voice goes up at the end: *You're leaving?* Use it to check something that you already think, or to show surprise. When you did not hear one part, or you cannot believe it, use an echo question. Repeat the sentence with a question word in the place of that part: *He paid how much?* Both are informal. For completely new information, the helping verb goes before the subject: *Where do you live?*
-TABLE: You want to | Order | Example
+TABLE: You want to | Form | Example
 ROW: ask something new | helping verb + subject | *Are you* leaving? Where *are you* going?
 ROW: check an idea, or show surprise | normal sentence | *You're leaving?*
 ROW: hear a thing again | a what, the what | You bought *a what*?
@@ -835,10 +835,10 @@ PAIR: ¿Que se muda a dónde? | She's moving *where*?
 PAIR: ¿Dónde vives? | Where *do you live*?
 WATCH: "Where you live?" ✗ → "Where *do you live*?" ✓. To repeat something that you heard: "You live *where*?"
 ERR: Nice to meet you! {Where you|Where do you} live? // A new question needs the helping verb before the subject
-ERR: That's a beautiful watch. How {much you paid|much did you pay} for it? // A new question about the past needs *did* and the base verb
-ERR: “I told the boss the truth.” “{What you did|You did what}?” // In an echo question, the question word stays in the place of the answer
-ERR: “They sold the piano.” “{Did they sold|They sold} the what?” // An echo question repeats the sentence, without *did*
-ERR: You {no have|don't have} a phone? Everybody has one! // The order is normal, but the negative still needs *don't* or *doesn't*
+ERR: That's a beautiful watch. How {much you paid|much did you pay} for it? // *Paid* has no helping verb, so a new question needs *did* and *pay*
+ERR: “I told the boss the truth.” “{What you did|You did what}? We agreed to say nothing!” // In an echo question, the question word stays in the place of the answer
+ERR: “They sold the piano.” “{Did they sold|They sold} the what?” // An echo question repeats the sentence, so do not add *did*
+ERR: You {no|don't} have a phone? Everybody has one! // The order is normal, but *no* cannot make a verb negative: *don't have*
 ERR: “My boss rides a horse to work.” “She {ride|rides} a horse to work?” // There is no *does* here, so the verb keeps its *-s*
 GAP: “I gave your sandwich to the dog.” “You did ___? I was hungry!” = what, that | a question word for an action
 GAP: “The tickets cost nine hundred dollars.” “They cost how ___?” = much | the word that we use for money
@@ -888,7 +888,7 @@ ROW: *Are you* coming with us? | *Coming* with us?
 ROW: *Have you* seen my keys? | *Seen* my keys?
 ROW: *Is* everything OK? | *Everything* OK?
 ROW: *Are there* any questions? | *Any* questions?
-ROW: Who *are you going* with? | *Who with?*
+ROW: Who *are you going* with? | *Who with?* (also *With who?*)
 ROW: Why *can't you come*? | *Why not?*
 ROW: And *what do you think*, Ana? | *What about you*, Ana?
 EXAMPLE: *Want* some coffee?
@@ -910,7 +910,7 @@ ERR: {Seen you|Seen} my glasses? I can't read the menu. // *You* goes before the
 ERR: {Do want|Want} some tea? I just made it. // Leave out *do you*, or only *do*, but never only *you*
 ERR: “I work in Oslo now.” “{Since how long|Since when}?” // *Since* asks for the start of something, so say *since when*
 GAP: “Need any help?” is the short form of “___ need any help?” = Do you | the two words that are missing
-GAP: “Seen my umbrella?” is the short form of “___ seen my umbrella?” = Have you, Has anybody, Has anyone | the two words that are missing
+GAP: “Seen my umbrella, Dad?” is the short form of “___ seen my umbrella, Dad?” = Have you | the two words that are missing
 GAP: “Are you going home already?” In a chat with a friend, you can write: “___ home already?” = Going, You going, You're going | leave out the beginning
 GAP: “I'm going to the opera tonight.” “Who ___?” “With my boss.” = with, are you going with, are you going there with | the first word of the reply
 GAP: “I'll have the soup. What ___ you, Ingrid?” “The fish, please.” = about | this question has no verb
@@ -934,7 +934,7 @@ The city says that there is no money for trees. The sign cost two thousand dolla
 
 *How hard can it be?* You dig a hole, you put in a tree and you water it. Some of you are thinking, “*Why bother?* I'm seventy years old.” My grandfather was seventy too when he planted the big tree outside this door. *Who doesn't sit* under it in August?
 
-For a moment, nobody spoke. Then a man at the back stood up. “I have three shovels,” he said.
+The room was quiet. Then a man at the back stood up. “I have three shovels,” he said.
 Q: Priya asks “How hard can it be?” What does she think about the work? | *It will be easy | It will be hard | It will be slow
 Q: What do we know about the big tree outside the door? | Nobody sits under it in August | *Everybody sits under it in August | Only old people sit under it in August
 TIP: A rhetorical question does not wait for an answer. Use it to make a point, to introduce an idea or to complain. The meaning is often the opposite of the words: *Who needs another meeting?* means “nobody”, and *Who doesn't like a day off?* means “everybody”. The order is the same as in a normal question, so say *How hard can it be?*, and not “how hard it can be”. Be careful with *Who cares?*, because it can sound rude.
@@ -944,7 +944,7 @@ ROW: say “everybody” | *Who doesn't like* a day off? | Everybody likes one.
 ROW: introduce an idea | *So what does this mean?* | I will explain it now.
 ROW: say that it is easy | *How hard can it be?* | It can't be very hard.
 ROW: complain | *What's the point?* | There is no good reason to do it.
-ROW: complain about the work | *Why bother?* | It is not worth the effort.
+ROW: say that it is not necessary | *Why bother?* | It is not worth the effort.
 ROW: say that you have no interest (rude) | *Who cares?* | It is not important.
 ROW: show that you are angry (very rude) | *Who do you think you are?* | You have no right to do this.
 EXAMPLE: *Who doesn't like* a day off?
@@ -963,7 +963,7 @@ ERR: Who doesn't {likes|like} a free lunch? Everybody wants one. // After *doesn
 ERR: It's only one shelf. How hard {it can|can it} be? // In a question, the helping verb goes before the subject
 ERR: Why {to bother|bother} with a map? We know the way. // In a short question with *why*, use the base verb, without *to*
 ERR: Our rent is going up again. So {what means this|what does this mean} for us? // *This* is the subject, so the question needs *does*
-ERR: What's the point {to wait|of waiting}? The bus left an hour ago. // After *what's the point*, use *of* and the *-ing* form
+ERR: What's the point {to wait|of waiting}? The bus left an hour ago. // After *what's the point*, a verb needs *of* (or *in*) and the *-ing* form
 ERR: He parked in front of my door! {Who he thinks|Who does he think} he is? // The question needs *does* before the subject
 GAP: Who ___ love a day at the beach? Everybody does. = doesn't, does not, wouldn't | do (negative)
 GAP: We only have to change a light bulb. How hard can ___? = it be, that be, this be, it really be, that really be | the pronoun for a thing + be
@@ -1172,7 +1172,7 @@ Q: “What does he look like?” What does Rosa ask about? | The food that the c
 TIP: Put an adjective or an adverb after *how*: *how far*, *how old*, *how often*. Before a noun, use *what*, *which* or *whose*. *Which* is for a small group (*which key?*), *what* is more open (*what time?*), and *whose* asks about the owner. Be careful with *like*. *What is she like?* asks for a description, and *What does she look like?* only asks about what you see. *How is she?* is about her health, and it never has *like*.
 TABLE: You want to know | Question | Answer
 ROW: A length of time | *How long* does it take? | Two hours.
-ROW: A distance | *How far* is the beach? | Half a kilometer.
+ROW: A distance | *How far* is the beach? | Half a mile.
 ROW: An age or a height | *How old* is he? *How tall* is he? | He is twelve. He is five feet tall.
 ROW: How she feels | *How is* she? | She is much better.
 ROW: A description | *What is* she *like*? | She is quiet and kind.
@@ -1194,10 +1194,10 @@ WATCH: "How is your boss like?" ✗ → "*What* is your boss *like*?" ✓
 SIGNALS: how long, how far, how often, how old, how tall, how big, how soon; what time, what kind of, what size, what color
 ERR: {“How|“What} are your two daughters like?” “Very different. One never stops talking.” // For a description, use *what* … *like*, not *how* … *like*
 ERR: {Which|What} is the difference between these two phones? // Use *which* to choose from a group, and *what* for information
-ERR: {Of who|Whose} are these gloves? // To ask about the owner, English uses one word: *whose*
+ERR: Somebody left a backpack in the kitchen. {Of who|Whose} is it? // To ask about the owner, English uses one word: *whose*
 ERR: {How many years has|How old is} your dog? // To ask about age, use *how old* and the verb *be*
-ERR: How far {is from|is it from} here to the airport? // The verb always needs a subject in English: *it*
-ERR: {Who's|Whose} car is that? // *Who's* means *who is*. For the owner, use *whose*
+ERR: How far {is from|is it from} here to the airport? // *Is* needs a subject. For a distance, use *it*: *how far is it*
+ERR: {Who's|Whose} car is that? // *Who's* means *who is* or *who has*. For the owner, use *whose*
 GAP: “How ___ do you go to the gym?” “Every two days.” = often, frequently, regularly, many times a week | a word about how many times
 GAP: “I haven't met your new neighbor. What ___ like?” “She is shy at first, but she is very funny.” = is she | she / be (a description)
 GAP: “___ lunch is this?” “It's Kenji's. Don't touch it!” = Whose | a question about the owner
@@ -1211,7 +1211,7 @@ ORDER: What does your new office look like? | ¿Cómo se ve tu oficina nueva?
 ORDER: How long does it take to get there? | ¿Cuánto tarda uno en llegar?
 SPEAK: conversation | Ingrid, who is going to spend July in your house | the owner of the house, who is going to live in hers | You are going to exchange houses for a month, and this is your first video call. | Find out how far the supermarket is, what the neighbors are like, how often you have to water the plants and which key opens the front door. Then answer Ingrid's questions about your home.
 KEYS: how far; how often; what kind of; look like; whose; which
-WRITE: You are going to spend a month with a family in another country. Write a message of 6 sentences with five questions. Use “how” with two or three different words, and ask one question with “like”. => Hi Claire! I am very excited to spend October with your family. How far is your house from the school? How often does the bus come? What is the weather like in October? What kind of food do you usually cook? How old are your children, and which one plays the piano?
+WRITE: You are going to spend a month with a family in another country. Write a message of 6 sentences with five questions. Use “how” with two or three different words, and ask one question with “like”. => Hi Claire, I am very excited to spend October with your family. How far is your house from the school? How often does the bus come? What is the weather like in October? What kind of food do you usually cook? And which of your children plays the piano?
 
 ## S361 | How come, what for, why not and what if | library | questions/hard | how come, what for, why not y what if
 READ:

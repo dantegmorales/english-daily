@@ -204,7 +204,7 @@ V: to get used to | acostumbrarse a | to begin to feel that something new is nor
 V: under pressure | bajo presión | with little time or with a lot of stress | She makes good decisions under pressure.
 V: to remind (someone) of | hacer pensar en, recordarle (algo a alguien) | to make a person think of another person, place or time | This song reminds me of my first job.
 ERR: Marco {use|used} to work in a hotel, but he changed careers. // A past habit: used to, with -d
-ERR: He did not {used|use} to like computers. // After did not: use to, without -d
+ERR: When I was a child, I {was used to play|used to play} soccer in the street. // A past habit has no be: used to + base verb
 ERR: After a year on the night shift, I am finally used to {work|working} at night. // Be used to + -ing
 ERR: Ten years ago, I {would live|used to live} near the beach. // Live is a state: used to, not would
 ERR: These days, I {use to|usually} work from home. // A habit now: usually + present simple

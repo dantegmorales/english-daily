@@ -16,7 +16,7 @@ ROW: Subject, before the verb | I, you, he, she, it, we, they | *She* works here
 ROW: Object, after a verb or after *for*, *with*, *to* | me, you, him, her, it, us, them | I work with *her*.
 ROW: Possessive, with a noun | my, your, his, her, its, our, their | This is *her* desk.
 ROW: Possessive, alone | mine, yours, his, hers, ours, theirs | This desk is *hers*.
-ROW: Without help, or the same person | myself, yourself, himself, herself, itself, ourselves, yourselves, themselves | She made it *herself*.
+ROW: Without help, or the same person | myself, yourself, himself, herself, itself, ourselves, yourselves, themselves | She made it *herself*. She saw *herself* on TV.
 EXAMPLE: This is *my* lunch. Where is *yours*?
 EXAMPLE: *It* is late, and *we* are tired.
 EXAMPLE: *My* parents want to see *us* on Sunday.
@@ -32,7 +32,7 @@ WATCH: "Is raining" ✗ → "*It* is raining" ✓
 SIGNALS: for me, with you, to them; my own, her own; a friend of mine; by myself
 ERR: {Is|It is} very cold in this office today. // For the weather and the temperature, the subject is *it*
 ERR: Your coat is here, but I can't find {the mine|mine}. // *Mine* goes alone, with no *the*
-ERR: My grandmother is ninety, and she still drives {his|her} own car. // *His* is for a man, and *her* is for a woman
+ERR: My grandmother is ninety, and she still drives {his|her} own car. // Look at the owner: *his* for a man, *her* for a woman
 ERR: The company changed {it's|its} name last year. // *It's* means *it is* or *it has*. The possessive is *its*
 ERR: The manager invited {I|me} and my friend to lunch. // After the verb, use the object form: *me*
 ERR: After a short walk I always {feel myself|feel} better. // “Me siento” is only *I feel*, with no *myself*
@@ -63,21 +63,21 @@ Suddenly the floor moves, and a picture falls off the wall. “What *is* that?�
 
 Yuki looks out the window. The ad *is* right: the station *is* near. It *is* under the bedroom.
 Q: What is true about Yuki in the bedroom? | She is sick that day | *She does not feel warm | She is not very friendly
-Q: Which of these things is in the apartment? | A laundromat | A washing machine | *A small kitchen
-TIP: Use *am*, *is* or *are* to say who, what, where or how somebody or something is. Spanish uses “tener” for age, hunger, cold, heat and being right, but English uses *be*: *I am hungry*, *You are right*. For “hay”, say *there is* with one thing (and with *milk* or *money*) and *there are* with two or more. In a question, *be* goes first: *Are you cold?*, *Is there a park?* In a short answer with *yes*, use the long form: *Yes, I am*, not “Yes, I'm”.
+Q: What does Walter say about a washing machine? | *The apartment does not have one | The apartment has two of them | The kitchen has a small one
+TIP: Use *am*, *is* or *are* to say who, what, where or how somebody or something is. Spanish uses “tener” for age, hunger, cold, heat and being right, but English uses *be*: *I am hungry*, *You are right*. For “hay”, say *there is* with one thing (and with *milk* or *money*) and *there are* with two or more, not *have*. In a question, *be* goes before the subject: *Are you cold?*, *Is there a park?* In a short answer with *yes*, use the long form: *Yes, I am*, not “Yes, I'm”.
 TABLE: Form | Be | There is, there are
 ROW: + | I *am* cold. She *is* here. They *are* late. | *There is* a park. *There are* two parks.
 ROW: Short form | *I'm*, *you're*, *he's*, *she's*, *it's*, *we're*, *they're* | *there's*
 ROW: − | I *am not* cold. She *isn't* here. They *aren't* late. | *There isn't* a park. *There aren't* any parks.
 ROW: ? | *Are* you cold? *Is* she here? *Are* they late? | *Is there* a park? *Are there* any parks?
 ROW: Yes | Yes, I *am*. Yes, she *is*. Yes, they *are*. | Yes, *there is*. Yes, *there are*.
-ROW: No | No, I *am not*. No, she *isn't*. No, they *aren't*. | No, *there isn't*. No, *there aren't*.
+ROW: No | No, *I'm not*. No, she *isn't*. No, they *aren't*. | No, *there isn't*. No, *there aren't*.
 ROW: Use | Who, what, where, how; age, hunger, cold, heat, being right | “Hay”: what you can find in a place
 EXAMPLE: *There are* two bedrooms, and the kitchen *is* big.
 EXAMPLE: My son *is* eight years old.
 EXAMPLE: We *are* hot and thirsty, but *there isn't* any water.
 EXAMPLE: *Is there* a bank near the hotel?
-EXAMPLE: “*Are* you hungry?” “No, I *am not*.”
+EXAMPLE: “*Are* you hungry?” “No, *I'm not*.”
 PAIR: Tengo 30 años. | I *am* 30 years old.
 PAIR: Tenemos mucha hambre. | We *are* very hungry.
 PAIR: Tienes razón. | You *are* right.
@@ -86,18 +86,18 @@ PAIR: Hay tres tazas en la mesa. | *There are* three cups on the table.
 PAIR: ¿Estás de acuerdo? | *Do* you agree?
 WATCH: "I have 30 years" ✗ → "I *am* 30 years old" ✓
 SIGNALS: years old, hungry, thirsty, hot, cold, right, wrong, sleepy, afraid
-ERR: My daughter {has|is} six years old. // For age, English uses *be*, not *have*
 ERR: You {have reason|are right}. This is the wrong street. // “Tener razón” is *be right* in English
+ERR: Drive slowly because {have|there is} ice on the road. // For “hay”, say *there is* or *there are*, not *have*
 ERR: There {is|are} three meetings on my calendar today. // With two or more things, use *there are*
 ERR: {Is|There is} a small park behind our office. // For “hay”, English needs the word *there*
 ERR: {Are you agree|Do you agree} with the new schedule? // *Agree* is a verb, so the question needs *do*
 ERR: “Are you ready?” “Yes, {I'm|I am}.” // In a short answer with *yes*, use the long form
 GAP: There ___ two windows in my office, but they don't open. = are | be (present)
-GAP: My boss looks young, but she ___ fifty years old. = is | be (present)
+GAP: I can't vote yet. I ___ only sixteen years old. = am | be (present)
 GAP: ___ your son hungry? I can make him a sandwich. = Is | be (question)
 GAP: There ___ any milk in the refrigerator. Can you buy some? = isn't, is not, wasn't, was not | be (negative)
 GAP: “Are you and Pablo brothers?” “No, we ___. We are cousins.” = aren't, are not | be (negative)
-GAP: “Is there a bus to the airport?” “Yes, ___. It stops in front of the hotel.” = there is, there is one | the short answer with “yes”
+GAP: “Is there a bus to the airport?” “Yes, ___. It stops in front of the hotel.” = there is, there is one | the short answer with “yes”: use the long form
 GAP: ___ there any questions before we finish? = Are | be (question)
 GAP: I looked at the map again. You ___ right, and I was wrong. = were, are | be
 ORDER: Is there a pharmacy near the station? | ¿Hay una farmacia cerca de la estación?
@@ -116,7 +116,7 @@ Mateo took *a* train from Chicago to Seattle. *The* trip takes almost two days. 
 They talked about *work*, *music* and *life*. She ate *lunch* with one hand. At ten that night she was very tired, but she could not sleep with *the* cake on her lap. “Give me *the* box,” said Mateo. “I can hold it until *breakfast*.”
 
 In Seattle they opened it together. *The* cake had two hundred sugar flowers. Only one was broken, so Mateo ate it.
-Q: What music did they talk about? | *All kinds of music | The wedding music | The music on the train
+Q: What music did they talk about? | *Music in general | The wedding music | The music on the train
 Q: Which box did Mateo ask for? | Any box on the train | *The box with the cake | A new box for the cake
 TIP: Use *a* or *an* for one thing that is new in the conversation, and for jobs: *I am a nurse*. The sound decides: *a university*, *an hour*. Use *the* when we know which one, or when there is only one: *the sun*. Use no article for things in general, languages, meals and most countries, and in *go home* and *at work*. Spanish is different: “La vida es corta” is *Life is short*, and “Soy doctor” is *I am a doctor*.
 TABLE: Article | When | Example
@@ -146,7 +146,7 @@ ERR: My brother {is nurse|is a nurse} in a children's hospital. // A job needs *
 ERR: Do you believe in {the love|love} at first sight? // For something in general, do not use *the*
 ERR: The meeting lasted {a|an} hour, and nobody took notes. // The *h* of *hour* has no sound, so use *an*
 ERR: My boss speaks {the Japanese|Japanese}, but she can't write it. // The name of a language does not take *the*
-ERR: We don't {have car|have a car}, so we take the bus. // For one thing, use *a* or *an*
+ERR: We don't {have car|have a car}, so we take the bus. // After “tener”, Spanish can drop “un”, but English needs *a* or *an*
 ERR: I can't talk now. I'm at {the work|work}. // Say *at work* and *at home*, with no *the*
 GAP: My sister is ___ architect, and her husband is a chef. = an | listen to the first sound of “architect”
 GAP: Every new employee gets ___ user account and a laptop. = a, one | “user” starts like “you”
@@ -176,7 +176,7 @@ They left at five and drove for three hours. There were *not many people* at the
 The tent was still on the grass in front of their house.
 Q: What food was in the car? | Eggs, but no bread | Bread and some eggs | *Bread, but no eggs
 Q: What does the text say about the lake? | *There were a few people | There was nobody there | There were a lot of people
-TIP: Some nouns have a special plural: *child*, *children*; *person*, *people*. *People* is plural: *people are*. Other nouns, like *information*, *advice* and *furniture*, have no plural and do not take *a* or *an*. In Spanish you can count “consejos” and “muebles”, but in English you cannot. Use *many* for things that you can count and *much* for things that you cannot count. *A lot of* works with both. Use *some* in positive sentences and offers, and *any* in negative sentences and most questions.
+TIP: Some nouns have a special plural: *child*, *children*; *person*, *people*. *People* is plural and needs no *-s*: *people are*. Nouns like *information*, *advice* and *furniture* have no plural and do not take *a* or *an*. In Spanish you can count “consejos” and “muebles”, but not in English. Use *many* with things that you can count and *much* with things that you cannot. *A lot of* works with both and is more natural in positive sentences. Use *some* in positive sentences and offers, and *any* in negative sentences and most questions.
 TABLE: Use | You can count it | You cannot count it
 ROW: One | *a* chair, *an* egg | *a piece of* furniture
 ROW: + | There are *some* chairs. | There is *some* bread.
@@ -265,8 +265,8 @@ ERR: Tomás {is work|is working} at the airport this month. // The present conti
 GAP: “Does your sister study at home?” “No, she usually ___ at the library.” = studies | study
 GAP: “___ your office have a kitchen?” “Yes, it has a very small one.” = Does | do
 GAP: “Who are you talking to?” “I ___ to the cat. She is listening very carefully.” = am talking, am speaking | talk (now)
-GAP: You don't need your umbrella. It ___ anymore. = is not raining, isn't raining | rain (negative)
-GAP: “What ___ under my desk?” “I'm looking for my pen.” = are you doing, are you looking for | you / do (now)
+GAP: You don't need your umbrella. Look! It ___ anymore. = is not raining, isn't raining | rain (negative)
+GAP: “What ___ under my desk?” “I'm looking for my pen.” = are you doing, are you looking for, are you searching for | you / do (now)
 GAP: Ana can't come to the phone right now. She ___ a shower. = is taking, is having | take
 GAP: My son ___ like milk, but he eats a lot of cheese. = does not, doesn't | do (negative)
 GAP: “Do you know the new manager?” “I don't, but Ana ___ her very well.” = knows | know
@@ -279,14 +279,14 @@ WRITE: Write a message of 5 sentences to a friend who lives far from you. Say tw
 
 ## S306 | Past simple and used to | library | grammar/basic | pasado simple y hábitos del pasado
 READ:
-Five years ago, Lucía *worked* at a small bank in Puebla. She *used to take* two buses to the office, and she *did not use to see* her family before eight. Her team *wrote* every report by hand.
+Five years ago, Lucía *worked* at a small bank in Puebla. She *used to take* two buses to the office, and she *did not use to see* her family before eight at night. Her team *wrote* every report by hand.
 
 One day she *bought* an old laptop and *started* a free course. She *studied* at night for ten months. It *was* hard, and twice she *wanted* to stop. Her brother *helped* her with the first project.
 
 In 2023 she *got* a job as a developer. Now she works from home and has lunch with her family. “*Did* I *know* that this was possible? No, I *did not*,” she says. She still has the old laptop, but she does not use it.
 Q: What is true about the two buses? | Lucía takes them every day | *Lucía took them in the past | Lucía took them only one time
 Q: What does the text say about her family, five years ago? | She lived far from them | *She usually came home late | She had lunch with them
-TIP: Use the past simple for an event that finished. Regular verbs take *-ed*: work → *worked*. Irregular verbs have their own form: buy → *bought*. Use *used to* + base verb for a habit or a situation that was true for some time and is not true now. For negatives and questions, use *did* and the base verb: *did not work*, *did she work?* After *did*, *used to* loses its *d*: *did you use to work there?*
+TIP: Use the past simple for an event that finished. Regular verbs take *-ed*: work → *worked*. Irregular verbs have their own form: buy → *bought*. Use *used to* + base verb for a habit or a situation that was true for some time and is not true now. For negatives and questions, use *did* and the base verb: *did not work*, *did she work?* After *did*, write *use to*, with no *d*: *did you use to work there?* *Was* and *were* do not take *did*: *I was not there*.
 TABLE: Form | Past simple | Used to
 ROW: + | I *worked* there. She *went* home. | I *used to work* there.
 ROW: − | I *did not work* there. She *did not go*. | I *did not use to work* there.
@@ -304,24 +304,24 @@ WATCH: "I use to work there" ✗ → "I *used to* work there" ✓. For a habit o
 SIGNALS: yesterday, last week, in 2023, five years ago; when I was a child, before, in those days
 ERR: She {buyed|bought} a laptop last year. // *Buy* is irregular: buy → *bought*
 ERR: We {use|used} to deploy by hand, but now we have a pipeline. // A habit of the past needs *used to*, with *d*
-ERR: Did they {used|use} to work on Saturdays? // After *did*, the form is *use to*, with no *d*
+ERR: These days I {use to|usually} have lunch at my desk. // *Used to* is only for the past. For today, say *usually*
 ERR: I did not {went|go} to the office yesterday. // After *did not*, use the base verb
-ERR: Where {you studied|did you study} English? // A question in the past needs *did*
-ERR: He used to {working|work} at night. // After *used to*, use the base verb
+ERR: Where {you studied|did you study} English? // The order is question word + *did* + subject + base verb
+ERR: The bus used to {stopping|stop} at this corner. // *Used to* for the past takes the base verb, not the *-ing form*
 GAP: I ___ to live near the office, but I moved last year. = used | use
-GAP: She ___ the report on Friday, and her boss read it on Monday. = wrote, finished, sent | write (past)
-GAP: ___ you use to have a pet? = Did | do (past)
+GAP: She ___ the report on Friday, and her boss read it on Monday. = wrote, finished, sent, submitted, completed | write (past)
+GAP: ___ you use to have a pet? = Did, Didn't | do (past)
 GAP: The meeting ___ at ten and ended at noon. = started, began | start (past)
-GAP: We did not ___ to write tests, but now we do. = use | the form of “used” after did not
-GAP: I ___ to the party because I was sick. = did not go, didn't go | go (past, negative)
-GAP: Where ___ when you were a child? = did you live, did you use to live | you / live (past)
+GAP: We ___ use to lock the door, but now we always do. = did not, didn't | do (past, negative)
+GAP: I ___ well last night because my neighbors had a party. = did not sleep, didn't sleep, could not sleep, couldn't sleep | sleep (past, negative)
+GAP: “Where ___ your car last night?” “On the street, in front of my house.” = did you park, did you leave | you / park (past)
 GAP: Marco ___ his keys at home this morning, so he came back. = left, forgot | leave (past)
 ORDER: We used to print every report. | Antes imprimíamos todos los reportes.
 ORDER: Did you use to work with Marco? | ¿Antes trabajabas con Marco?
 ORDER: She did not answer my message yesterday. | Ayer no contestó mi mensaje.
 SPEAK: conversation | Tom, a new teammate who asks about your life | yourself, at lunch with Tom | You are having lunch together for the first time, and Tom wants to know about your life before this job. | Tell Tom about two habits that you had five years ago and do not have now, and about one important event with its date. Then ask Tom what he used to do.
 KEYS: used to; did not use to; ago; when I was
-WRITE: Write 5 sentences about your life five or ten years ago. Say two things that you used to do and do not do now, one thing that you did not use to do, and one event with its date. => Ten years ago I lived with my parents in Mérida. I used to ride my bike to school every day, and I used to play soccer on Saturdays. I did not use to cook. In 2018 I moved to Mexico City and learned to make rice.
+WRITE: Write 5 sentences about your life five or ten years ago. Say two things that you used to do and do not do now, one thing that you did not use to do, and one event with its date. => Ten years ago I lived with my parents in Mérida. I used to ride my bike to school every day. I also used to play soccer on Saturdays. I did not use to cook. In 2018 I moved to Mexico City and learned to make rice.
 
 ## S307 | Will and be going to | library | grammar/basic | futuro con will y con going to
 READ:
@@ -358,14 +358,14 @@ SIGNALS: I think, probably, don't worry, I promise; tonight, this weekend, next 
 ERR: “I'm so thirsty.” “Sit down. {I bring|I'll bring} you some water.” // For an offer at this moment, use *will*, not the present
 ERR: The {company going|company is going} to open an office in Peru. // *Going to* needs *am*, *is* or *are* before it
 ERR: I {will to|will} send you the report before lunch. // After *will*, use the base verb with no *to*
-ERR: I think it {rains|will rain} tomorrow, so take the car. // The present simple is not for predictions: use *will*
+ERR: I think it {rains|will rain} tomorrow, so take the car. // For a prediction, use *will* or *going to*, not the present simple
 ERR: When {you are|are you} going to start your new job? // In a question, *are* goes before the subject
 ERR: Don't worry, I {don't will|won't} be late. // The negative of *will* is *will not* or *won't*
 GAP: “I can't open this jar.” “Give it to me. I ___ it for you.” = will open, can open, will do, can do, will get | open (an offer)
 GAP: “Do you have plans for Saturday?” “Yes, I'm ___ paint the kitchen.” = going to, planning to, hoping to, supposed to | go (a plan)
 GAP: “___ you going to invite your boss?” “No, I'm not.” = Are | be
-GAP: I'm sorry. It ___ happen again, I promise. = won't, will not, will never, isn't going to, is never going to | the negative form for a promise
-GAP: Look at this traffic! We ___ to be late. = are going, are about | go (you can see it now)
+GAP: I'm sorry. It ___ happen again, I promise. = won't, will never, won't ever, isn't going to, is never going to | the negative form for a promise
+GAP: Look at this traffic! We ___ to be late. = are going, are about, are likely, are bound, are sure | go (you can see it now)
 GAP: I don't think it ___ be cold tomorrow. Leave your coat at home. = will, is going to | a word for a prediction
 GAP: “___ they be here at six?” “No, they won't. They have a meeting.” = Will | a word for the future
 GAP: I'm tired, so I ___ going to cook tonight. Let's order a pizza. = am not | be (negative)
@@ -387,17 +387,17 @@ Then Tomás sees a blue bicycle behind the door. It is *not as fast as* the red 
 “This one is *better* for me,” says Tomás, and he pays. “Can I ride it one last time?” asks Olga. She goes around the corner with a big smile. Forty minutes later, Tomás is still waiting.
 Q: What is true about the green bicycle? | Only the blue one costs less | *All the other bicycles cost more | It costs the same as the red one
 Q: What do we know about the blue bicycle? | It is faster than the red one | It is as fast as the red one | *It is slower than the red one
-TIP: Short adjectives take *-er* and *the -est*: cheap, *cheaper*, *the cheapest*. Long adjectives take *more* and *the most*. Never use *more* and *-er* together. *Good*, *bad* and *far* have their own forms. After a comparative, “que” is *than*, not *that*. When two things are equal, use *as … as*. You can put *much* or *a little* before a comparative: *much better*. After a superlative, “de” is *in* with a place: *the best in the city*.
+TIP: Short adjectives take *-er* and *the -est*: cheap, *cheaper*, *the cheapest*. Long adjectives take *more* and *the most*. Never use *more* and *-er* together. *Good*, *bad* and *far* have their own forms. After a comparative, “que” is *than*, not *that*. When two things are equal, use *as … as*. You can put *much* or *a little* before a comparative: *much better*. After a superlative, “de” is *in* with a place or a group: *the best in the city*.
 TABLE: Use | Form | Example
 ROW: Short adjective | *-er than*, *the -est* | *cheaper*, *the cheapest*; *bigger*, *the biggest*
-ROW: Adjective with -y | *-ier than*, *the -iest* | *heavier*, *the heaviest*; *easier*, *the easiest*
+ROW: Adjective ending in -y | *-ier than*, *the -iest* | *heavier*, *the heaviest*; *easier*, *the easiest*
 ROW: Long adjective | *more … than*, *the most …* | *more expensive*, *the most expensive*
 ROW: good | *better than*, *the best* | My bike is *better than* yours.
 ROW: bad | *worse than*, *the worst* | The food was *worse than* the service.
 ROW: far | *farther than*, *the farthest* | The bank is *farther than* the park.
 ROW: Equal, or not equal | *as … as*, *not as … as* | It is *as big as* mine. It is *not as big as* mine.
 ROW: A big or small difference | *much* or *a little* + comparative | *much cheaper*, *a little cheaper*
-ROW: With a place | superlative + *in* | *the cheapest* shop *in* the city
+ROW: With a place or a group | superlative + *in* | *the cheapest* shop *in* the city; *the oldest in* my family
 EXAMPLE: My new bike is *faster than* the old one.
 EXAMPLE: This is *the best* coffee *in* the city.
 EXAMPLE: The sofa is *more comfortable than* the chair.
@@ -449,7 +449,7 @@ ROW: Adjectives, 1 to 4 | Opinion, size, age, shape | *nice*, *big*, *old*, *rou
 ROW: Adjectives, 5 to 7 | Color, origin, material | *blue*, *Mexican*, *wooden*
 ROW: *Always*, *often*, *never* | Before the main verb | I *always take* the bus.
 ROW: With *be* | After *am*, *is*, *are*, *was*, *were* | She *is always* early.
-ROW: With a helping verb | Between the helping verb and the verb | I *have never seen* it.
+ROW: With a helping verb | Between the helping verb and the verb | I *will never forget* it.
 ROW: *Every day*, *twice a week* | Usually at the end | I swim *twice a week*.
 EXAMPLE: I *always carry* a *small black* umbrella.
 EXAMPLE: He *is often* tired on Mondays.
@@ -460,7 +460,7 @@ PAIR: Tengo dos coches rojos. | I have two *red* cars.
 PAIR: Es una mesa vieja de madera. | It is an *old wooden* table.
 PAIR: Siempre estoy cansado los lunes. | I *am always* tired on Mondays.
 PAIR: Casi nunca cocino. | I *hardly ever cook*.
-PAIR: Nunca he ido a Canadá. | I *have never been* to Canada.
+PAIR: No siempre desayuno. | I *don't always eat* breakfast.
 PAIR: Voy al gimnasio dos veces por semana. | I go to the gym *twice a week*.
 WATCH: "I take always the bus" ✗ → "I *always take* the bus" ✓. *Sometimes* and *usually* can also go first: "*Sometimes* I walk".
 SIGNALS: always (100%), usually, often, sometimes, rarely, hardly ever, never (0%)
@@ -496,7 +496,7 @@ Luis arrived *at* the café *at* three. His pants were wet, and his shoes were *
 Noor gave him a towel and a free coffee. Now there is a sign *on* the bridge: “Café open. Bring a towel.”
 Q: Where is the café? | In the tunnel under the river | In the park next to the station | *On the other side of the river
 Q: What did Luis do at the river? | *He walked in the water | He walked next to it | He went over the bridge
-TIP: For time, use *at* for the hour, *on* for the day and the date, and *in* for the month, the year and the part of the day. Be careful: it is *at night*. For a place, *in* means inside, *on* means on a surface or a floor, and *at* is for a point: *at the door*. Use *to* when you move: *go to work*. But say *go home*, and say *arrive at* or *arrive in*, never “arrive to”.
+TIP: For time, use *at* for the hour, *on* for the day and the date, and *in* for the month, the year and the part of the day. Be careful: it is *at night*. For a place, *in* means inside, *on* means on a surface or a floor, and *at* is for a point: *at the door*. Use *to* when you move: *go to work*. But say *go home*, and say *arrive at* or *arrive in*, not “arrive to”.
 TABLE: Word | Use | Example
 ROW: at + time | An hour, noon, night | *at* five, *at* night
 ROW: on + time | A day, a date | *on* Monday, *on* July 4
@@ -506,7 +506,7 @@ ROW: on + place | A surface; a floor of a building | *on* the table, *on* the se
 ROW: in + place | Inside; a city or a country | *in* the box, *in* Mexico
 ROW: to, into, out of | To a place; to the inside; to the outside | *to* the park, *into* the house, *out of* the car
 ROW: through | In one side and out the other | *through* the tunnel
-ROW: across, along | From side to side; in the same line | *across* the street, *along* the river
+ROW: across, along | From one side to the other; following a street or a river | *across* the street, *along* the river
 EXAMPLE: The meeting is *at* nine *on* Monday.
 EXAMPLE: We arrived *at* the airport *in* the morning.
 EXAMPLE: My desk is *on* the third floor.
@@ -522,7 +522,7 @@ WATCH: "We arrived to the airport" ✗ → "We arrived *at* the airport" ✓
 SIGNALS: at noon, at school, at the door; on my birthday, on the wall, on the bus; in the summer, in the car, in bed
 ERR: The new manager starts {in|on} Monday. // Use *on* with the days of the week
 ERR: After the movie we went {to home|home}. // *Go home* has no *to*
-ERR: The clients arrived {to|at} their hotel at midnight. // *Arrive* goes with *at* or *in*, never with *to*
+ERR: The clients arrived {to|at} their hotel at midnight. // With a place, *arrive* takes *at* or *in*, not *to*
 ERR: Your dinner is {in|on} the table. // For a surface, use *on*
 ERR: I always have more energy {at|in} the morning. // Say *in the morning*, but *at night*
 ERR: The train goes {for|through} a long tunnel. // “Por” inside a tunnel is *through*, not *for*
@@ -562,7 +562,7 @@ Thank you, and good luck!
 Lucía
 Q: What does the note say about playing with the cat at night? | *It is not necessary | It is not allowed | It is not a good idea
 Q: What does “she may hide” mean in the note? | She always hides on that day | She has permission to hide there | *Perhaps she will hide that day
-TIP: Modal verbs are helping verbs like *can*, *should* or *might*. They are the same for every person, and the base verb follows them with no *to*: *she can swim*. *Have to* is different: it changes like a normal verb (*she has to*, *do you have to?*), and its past is *had to*. Be careful with the negatives. *You must not come* means that it is forbidden. *You don't have to come* means that it is not necessary: “no tienes que venir”.
+TIP: Modal verbs are helping verbs like *can*, *should* or *might*. They are the same for every person, and the base verb follows them with no *to*: *she can swim*. Questions and negatives take no *do*: *Can you swim?* *Have to* is different: it changes like a normal verb (*she has to*, *do you have to?*), and its past is *had to*. Be careful with the negatives. *You must not come* means that it is forbidden. *You don't have to come* means that it is not necessary: “no tienes que venir”.
 TABLE: You want to say | Verb | Example
 ROW: Ability | can, could (past) | She *can swim*. As a child, I *could run* fast.
 ROW: Permission | can, may (more formal) | You *can use* my bike. *May* I *come* in?
@@ -588,16 +588,16 @@ ERR: All visitors {must to|must} wear a helmet in this area. // After *must*, us
 ERR: My brother {cans|can} play the guitar very well. // Modal verbs never take *-s*
 ERR: {Do you can|Can you} help me with these boxes? // *Can* makes questions without *do*
 ERR: You {must not|don't have to} answer today, but you can if you want. // *Must not* means forbidden, and *do not have to* means not necessary
-ERR: Yesterday there were no buses, so I {must|had to} walk home. // The past of *must* is *had to*
+ERR: Yesterday there were no buses, so I {must|had to} walk home. // For an obligation in the past, use *had to*, not *must*
 ERR: Call her later, because she {might is|might be} in a meeting. // After a modal verb, use the base verb: *be*
 GAP: The museum is free today. You ___ to pay. = don't have, don't need, won't have, won't need | have (negative)
 GAP: “___ the baby walk now?” “Yes, she can. She is very fast!” = Can | a word for ability
 GAP: When I was four, I ___ already read, but I couldn't write my name. = could | the past of “can”
 GAP: “Should I put more salt in the soup?” “No, you ___. It is already too salty.” = should not, shouldn't | advice (negative)
 GAP: “Did you have to cancel the meeting?” “Yes, I ___ cancel it. Half the team was sick.” = had to, needed to | have (past)
-GAP: You ___ not park here. This space is only for ambulances. = must, can, may, should | a word for a rule
-GAP: Priya ___ be late tonight. She isn't sure yet, so start dinner without her. = might, may, could, will probably | a word for something that is possible
-GAP: “Does your sister have to wear a uniform?” “Yes, she ___ to wear one every day.” = has, needs | have
+GAP: You ___ not park here. This space is only for ambulances. = must, can, may, should, had better | a word for a rule
+GAP: Priya ___ be late tonight. She isn't sure yet, so start dinner without her. = might, may, could, will probably, will likely | a word for something that is possible
+GAP: “Does your sister have to wear a uniform?” “Yes, she ___ to wear one every day.” = has, needs, has got, is supposed | have
 ORDER: She might not come to the party. | A lo mejor no viene a la fiesta.
 ORDER: What time do we have to be there? | ¿A qué hora tenemos que estar ahí?
 ORDER: You don't have to print the tickets. | No tienes que imprimir los boletos.
@@ -609,13 +609,13 @@ WRITE: A new teammate starts on Monday, and you will be on vacation. Write a not
 READ:
 On Monday morning, Amara got into the elevator with a heavy box. A man with a bicycle was there.
 
-“*Are you* new here?” he asked. “Yes, I am. I moved in on Saturday.” “Where *do you live*?” “On the sixth floor.”
+“*Are you* new here?” he asked. “Yes, I *am*. I moved in on Saturday.” “Where *do you live*?” “On the sixth floor.”
 
-“*Do you play* the trumpet?” Amara laughed. “No, I don't. Why *do you ask*?” “Somebody on your floor plays it at midnight.”
+“*Do you play* the trumpet?” Amara laughed. “No, I *don't*. Why *do you ask*?” “Somebody on your floor plays it at midnight.”
 
 Then the elevator stopped between two floors.
 
-“*Does this happen* often?” asked Amara. “Yes, it does. Every Monday.” “What *can we do*?” “Nothing. We wait.” He looked at her box. “What *is* in there?” “Oranges. My parents have forty trees. *Do you want* one?”
+“*Does this happen* often?” asked Amara. “Yes, it *does*. Every Monday.” “What *can we do*?” “Nothing. We wait.” He looked at her box. “What *is* in there?” “Oranges. My parents have forty trees. *Do you want* one?”
 
 After twenty minutes and six oranges, the elevator moved again. The doors opened, and the man took his bicycle. “Wait!” said Amara. “What *is your name*?”
 Q: What does Amara mean by “No, I don't”? | *She does not play the trumpet | She does not know the answer | She does not want to say it
@@ -647,12 +647,12 @@ ERR: Does your boss {eats|eat} lunch with you? // After *does*, use the base ver
 ERR: {Are you work|Do you work} on Saturdays? // With the base verb *work*, the question needs *do*, not *are*
 ERR: How {I can|can I} get to the airport? // In a question, *can* goes before the subject
 ERR: “Do you like your new job?” “Yes, I {like|do}.” // A short answer repeats the helping verb: *Do you…? Yes, I do*
-GAP: “My sister works at night.” “Where ___ work?” “At the airport.” = does she | do / she
+GAP: “My sister works at night.” “Where ___ work?” “At the airport.” = does she, does your sister | do / she
 GAP: “What ___ to the interview?” “I wore my father's suit.” = did you wear | you / wear (past)
 GAP: “___ the manager in her office right now?” “No, she's in a meeting.” = Is | be
 GAP: “Why ___ crying?” “Because I'm so happy!” = are you | be / you
 GAP: ___ one do you want, the red one or the blue one? = Which | a question word for a small group
-GAP: “How many languages ___ speak?” “I can speak three.” = can you, do you | you (ability)
+GAP: “How many languages ___ speak?” “I can speak three.” = can you, do you, are you able to | you (ability)
 GAP: “Did your team win?” “No, they ___. They lost 3 to 1.” = did not, didn't, did not win, didn't win | the negative short answer
 GAP: “Who ___ with?” “I live with my sister.” = do you live, are you living | you / live
 ORDER: When did you start working here? | ¿Cuándo empezaste a trabajar aquí?
@@ -668,7 +668,7 @@ Last Thursday at four, it *was raining* hard. I *was working* at the kitchen tab
 
 Then the doorbell rang, and I opened the door. A delivery man *was standing* there with a box of light bulbs. While I *was signing* for it, something warm ran between my legs. When I looked up, Toast *was crossing* the street.
 
-We went after her without our coats. Leo *was asking* at the bakery while I *was looking* under the parked cars. Nobody knew anything.
+We went after her without our coats. Soon Leo *was asking* at the bakery while I *was looking* under the parked cars. Nobody knew anything.
 
 Forty minutes later, we *were sitting* on the front steps when the delivery van stopped in front of us. The driver *was laughing*. “I *was listening* to the radio,” he said, “and somebody in the back started to sing.”
 
@@ -695,7 +695,7 @@ PAIR: ¿Qué hacías cuando se fue la luz? | What *were* you *doing* when the po
 PAIR: Mientras yo manejaba, ella dormía. | While I *was driving*, she *was sleeping*.
 PAIR: De niño iba al mercado con mi abuela. | As a child, I *went* to the market with my grandmother.
 PAIR: No sabía que trabajabas aquí. | I *didn't know* that you *worked* here.
-WATCH: "When I was a child, I was playing soccer every day" ✗ → "When I was a child, I *played* soccer every day" ✓
+WATCH: "When I was a child, I was playing soccer every day" ✗ → "When I was a child, I *played* soccer every day" ✓. For a habit, *used to play* is also right.
 SIGNALS: when, while, at that moment, at ten last night, all morning
 ERR: I {was work|was working} at a hotel when I met my wife. // The form is *was* or *were* and the *-ing form*
 ERR: Two customers {was|were} waiting outside when I opened the store. // *Two customers* are *they*, so use *were*
@@ -703,13 +703,13 @@ ERR: While we were crossing the river, I {was dropping|dropped} my phone. // One
 ERR: I {was knowing|knew} the answer, but I was too shy to say it. // *Know* is not used in the continuous
 ERR: Where {you were|were you} going when I saw you this morning? // In a question, *were* goes before the subject
 ERR: {While was|While I was} cooking, somebody stole my bike. // *Was* needs a subject: *I was cooking*
-GAP: “Were you sleeping when I called?” “No, I ___ a movie on TV.” = was watching | watch
+GAP: “Were you sleeping when I texted you?” “No, I ___ a movie on TV.” = was watching | watch
 GAP: “Were you listening to me?” “No, I ___, sorry. What did you say?” = was not, wasn't, was not listening, wasn't listening | the negative short answer
 GAP: “What ___ when the storm started?” “We were putting up our tent.” = were you doing | you / do
-GAP: “When did you find the mistake?” “I was reading the contract again when I ___ it.” = found, saw, noticed, spotted, discovered | find
+GAP: “When did you break your arm?” “I ___ it while I was playing basketball.” = broke, did | break
 GAP: ___ I was talking to a customer, somebody took my chair. = While, When, As | a word for the long action
-GAP: When I was ten, I ___ my bike to school every day. = rode, used to ride, would ride, took, used to take | ride (a habit)
-GAP: “Why did you go back to the office?” “My keys were there, and I ___ them to get into my house.” = needed | need
+GAP: When I was little, I ___ my bike for hours every afternoon. = rode, used to ride, would ride | ride (a habit)
+GAP: “Why did you call me three times last night?” “I ___ your help with a flat tire, but then a neighbor changed it.” = needed, wanted | need
 GAP: “You were sitting on the sofa while I ___ all the work!” = was doing, did, had to do | do
 ORDER: I was driving home when you called me. | Iba manejando a casa cuando me llamaste.
 ORDER: We met while we were waiting for the train. | Nos conocimos mientras esperábamos el tren.
@@ -759,12 +759,12 @@ ERR: I {have seen|saw} your brother at the gym yesterday. // *Yesterday* is a fi
 ERR: We have been friends {since|for} twenty years. // Use *for* with the length, and *since* with the start
 ERR: I have {been knowing|known} Priya since we were in school. // *Know* is not used in the continuous
 ERR: I {have five years working here|have been working here for five years}, and I still get lost. // “Tengo cinco años trabajando” is *I have been working for five years*
-ERR: Have they paid the invoice {still|yet}? // At the end of a question, use *yet*, not *still*
+ERR: Have they paid the invoice {still|yet}? // *Yet* asks if something has happened. *Still* is for something that continues
 GAP: We have had this car ___ 2009. = since | a word for the start
-GAP: “How long ___ the guitar?” “I've been playing it for six years.” = have you been playing, have you played | you / play
+GAP: “How long ___ the guitar?” “I've been playing it for six years.” = have you been playing, have you played, have you been learning, have you been studying | you / play
 GAP: I ___ this book for three weeks, and I'm only on page 40. = have been reading, have had | read (an activity)
 GAP: My boss drank two cups of coffee at home, and she has ___ three more at work. = drunk, had, already drunk, already had | drink
-GAP: “Have you been waiting long?” “No, I have ___ arrived. My coat is still wet.” = just | a word for “a moment ago”
+GAP: “Have you been waiting long?” “No, I have ___ arrived. My coat is still wet.” = just, only just | a word for “a moment ago”
 GAP: The meeting hasn't started ___. We still have ten minutes. = yet | a word for “until now”
 GAP: “Do you know Mei?” “Yes, I ___ her since we were six.” = have known | know
 GAP: “Has the client answered?” “No, she ___ answered yet. I'm going to call her.” = has not, hasn't, still has not, still hasn't | have (negative)
@@ -796,7 +796,7 @@ ROW: A question | had + subject + participle | *Had* he *driven* a truck before?
 ROW: How long, until a past moment | had been + -ing form | I *had been reading* for an hour when you called.
 ROW: A moment before | had just + participle | The baby *had just fallen* asleep.
 ROW: Not one time until then | had never + participle | I *had never cooked* for ten people before.
-ROW: Finished before a moment | by the time + past simple | By the time we got there, it *had already ended*.
+ROW: Finished before a moment | by the time + past simple | By the time we *got* there, it *had already ended*.
 ROW: The order is already clear | before or after + past simple | I *locked* the door before I *left*.
 EXAMPLE: The movie *had already started* when we got there.
 EXAMPLE: We *had never worked* together before that project.
@@ -817,13 +817,13 @@ ERR: The baby {had crying|had been crying} for an hour when we found her toy. //
 ERR: I was very hungry because I {didn't eat|hadn't eaten} since breakfast. // From breakfast until a moment in the past: *had* and the participle
 ERR: Where {you had|had you} worked before you came to this company? // In a question, *had* goes before the subject
 GAP: By the time I was ten, I ___ that movie twenty times. = had seen, had already seen, had watched, had already watched | see
-GAP: We ___ for three hours when the car ran out of gas. = had been driving, had driven, had been traveling | drive
-GAP: “___ you ever flown before that trip?” “No, it was my first time.” = Had | the past of “have”
+GAP: My uncle ___ the truck for three hours when it ran out of gas. = had been driving, had driven | drive
+GAP: “___ you ever spoken in public before that conference?” “No, never. My hands were shaking.” = Had | the past of “have”
 GAP: It was my first time on a boat. I had ___ been on one before. = never, not | zero times
 GAP: “Did you read the whole magazine?” “Yes. When the doctor finally called me, I ___ it twice.” = had read, had already read | read
-GAP: After all the guests ___ home, we washed the dishes. = went, had gone | go
+GAP: After the kids ___ to bed, we washed the dishes. = went, had gone | go
 GAP: “How long ___ when your knee started to hurt?” “I'd been running for an hour.” = had you been running, had you run | you / run
-GAP: The bread was hot because they had ___ taken it out of the oven. = just | a word for “a moment before”
+GAP: The bread was hot because they had ___ taken it out of the oven. = just, only just, recently | a word for “a moment before”
 ORDER: When we arrived, the meeting had just started. | Cuando llegamos, la junta acababa de empezar.
 ORDER: How long had she been waiting for us? | ¿Cuánto tiempo llevaba esperándonos?
 ORDER: He was angry because nobody had told him. | Estaba enojado porque nadie le había avisado.
@@ -837,7 +837,7 @@ On the kitchen wall there is a calendar for May, and almost every square says �
 
 “*This time tomorrow*, we *will be walking* in the rain,” says Omar. He has cut his toothbrush in half, so his bag weighs a little less.
 
-Ingrid puts a finger on the calendar. “*By the 16th*, we *will have crossed* the mountains. After that, the road goes down.”
+Ingrid puts a finger on the calendar. “*By the 16th*, we *will have crossed* the mountains. After that, the road goes downhill.”
 
 The phone rings. It is Omar's sister, and she wants to invite them to her birthday dinner on the 20th, at nine.
 
@@ -871,7 +871,7 @@ ERR: The painters will have finished the bedroom {until|by} Saturday. // *By* is
 ERR: At ten tomorrow morning, I {will driving|will be driving} to Puebla. // For an action in progress, use *will be* + -ing form
 ERR: Will {have they|they have} finished the bridge before the rain starts? // In a question, only *will* goes before the subject
 ERR: Tom got this job nine years ago. Next June, he {will be working|will have been working} here for ten years. // How long, at a moment in the future: *will have been* + -ing form
-GAP: Right now we are packing our bags. This time tomorrow, we ___ flying over the Andes. = will be, are going to be, should be, will probably be | be (future)
+GAP: Right now we are packing our bags. This time tomorrow, we ___ flying over the Andes. = will be, are going to be, should be, will probably be, are | be (future)
 GAP: Friday is a holiday, so we ___ be working. Please call the office on Thursday. = will not, are not going to, might not, may not, should not | will (negative)
 GAP: My train leaves at nine, so when you get to the station at ten, I will already ___ left. = have | the helping verb that goes before a participle
 GAP: By the time the pizza ___ here, the game will have ended. = gets, arrives, comes, is | get
@@ -903,13 +903,13 @@ She opened a map. “We *will take* the short path *unless somebody is* afraid o
 At 1:40 they heard it. The bell was only ten minutes away, but everybody turned around. There was a goat on the bridge, so they waited.
 Q: What is Nadia sure about? | They will reach the top | *They will reach the lake | They will hear thunder
 Q: Which path did the group take? | The long one, because nobody raised a hand | The long one, because somebody raised a hand | *The short one, because nobody raised a hand
-TIP: The zero conditional is *if* + present, present. Use it when something is always true: *If you heat ice, it melts.* The first conditional is *if* + present, *will* + base verb. Use it for a possible future: *If it rains, we will stay home.* In place of *will*, you can use *can*, *might* or an instruction. After *if*, *when* and *unless*, use the present for the future, not *will*. *Unless* means “if not,” so do not add another *not*. If you are sure, use *when*, not *if*.
+TIP: The zero conditional is *if* + present, present. Use it when something is always true: *If you heat ice, it melts.* The first conditional is *if* + present, *will* + base verb. Use it for a possible future: *If it rains, we will stay home.* In place of *will*, you can use *can*, *might* or an instruction. After *if*, *when* and *unless*, use the present for the future, not *will*. *Unless* means “if not,” so it needs no extra *not*. If you are sure, use *when*, not *if*.
 TABLE: Use | Form | Example
 ROW: Zero: always true | if or when + present, present | *If* you *heat* ice, it *melts*.
 ROW: First: possible in the future | if + present, will + base verb | *If* it *rains*, we *will stay* home.
 ROW: A possibility or a permission | if + present, might or can + base verb | *If* you *are* tired, you *can wait* here.
 ROW: An instruction | if + present, base verb | *If* you *get* lost, *call* me.
-ROW: “If not” | unless + present, without *not* | I *will come unless* I *am* sick.
+ROW: “If not” | unless + present, with no extra *not* | I *will come unless* I *am* sick.
 ROW: You are sure about it | when + present, will + base verb | *When* I *get* home, I *will call* you.
 ROW: The comma | only when the part with *if* is first | *If it rains*, we will stay. We will stay *if it rains*.
 EXAMPLE: *If* it *rains*, we *will stay* home.
@@ -922,9 +922,9 @@ PAIR: No voy, a menos que me acompañes. | I *will not go unless* you *come* wit
 PAIR: Si ves a Marco, dile que me hable. | *If* you *see* Marco, *tell* him to call me.
 WATCH: "If it will rain, we will stay home" ✗ → "If it *rains*, we will stay home" ✓
 SIGNALS: if, when, unless, as soon as; tomorrow, tonight, this weekend; always, every time
-ERR: If your phone {will ring|rings} during the interview, do not answer it. // After *if*, use the present to talk about the future
-ERR: I will send you a photo when I {will arrive|arrive} at the hotel. // After *when*, use the present, not *will*
-ERR: You can't open this door {unless you don't|unless you} have the key. // *Unless* already means “if not.” Do not add another *not*
+ERR: If your phone {will ring|rings} during the interview, do not answer it. // In a condition with *if*, use the present for the future, not *will*
+ERR: I will send you a photo when I {will arrive|arrive} at the hotel. // After *when*, use the present for the future. Only questions take *when will*
+ERR: You can't open this door {unless you don't|unless you} have the key. // *Unless* already means “if not”: *unless you have* = *if you don't have*
 ERR: If it snows tonight, the school {will closes|will close} tomorrow. // After *will*, use the base verb, with no *-s*
 ERR: {If is|If it is} sunny on Saturday, we will eat outside. // The verb needs a subject: *it is* sunny
 ERR: What {you will|will you} do if the airline loses your bag? // In a question, *will* goes before the subject
@@ -958,7 +958,7 @@ The next train left at 9:40, and they almost missed that one too.
 Last week a friend told Amara, “*If I were* you, I *would buy* a new suitcase.” She thanked him for the idea. Then she put a blanket in the old one for the cat.
 Q: What do we know about the 7:15 train? | *Amara was not on it when it left | Amara was on it, but Tomás was not | Amara was on it when she met Tomás
 Q: What do we know about the green suitcase today? | It closes well, so Amara takes it on trips | It closes well, but Amara never travels | *It does not close, so it stays at home
-TIP: Use the second conditional for something that is not real now, or not probable: *if* + past simple, *would* + base verb. The verb looks like the past, but you talk about today. With *be*, use *were* for every person: *if I were you*. Use the third conditional for a past that you cannot change: *if* + *had* + participle, *would have* + participle. Do not put *would* in the part with *if*. *Could* and *might* can take the place of *would*.
+TIP: Use the second conditional for something that is not real now, or not probable: *if* + past simple, *would* + base verb. The verb looks like the past, but you talk about today. With *be*, use *were* for every person (*if I were you*), but you will also hear *was*. Use the third conditional for a past that you cannot change: *if* + *had* + participle, *would have* + participle. Do not put *would* in the part with *if*. *Could* and *might* can take the place of *would*.
 TABLE: You imagine | Part with “if” | Other part
 ROW: Second: not real now | *If* I *had* a car, | I *would drive* to work.
 ROW: Second: advice | *If* I *were* you, | I *would wait*.
@@ -974,7 +974,7 @@ PAIR: Si tuviera más tiempo, aprendería a nadar. | *If* I *had* more time, I *
 PAIR: Yo que tú, le llamaba. | *If I were* you, I *would call* him.
 PAIR: Si hubiera sabido, te hubiera avisado. | *If* I *had known*, I *would have told* you.
 PAIR: Podríamos haber ganado si hubieras jugado. | We *could have won if* you *had played*.
-WATCH: "If I would have known, I would have called" ✗ → "If I *had known*, I would have called" ✓. You will hear the first one in informal American speech, but do not write it.
+WATCH: "If I would be rich, I would travel" ✗ → "If I *were* rich, I would travel" ✓. In informal American speech, you will also hear "if I would have known" for the third conditional, but write "if I *had known*" ✓
 SIGNALS: for the second: now, today, if I were you; for the third: yesterday, last year, that day
 ERR: If I {would have|had} more time, I would learn to play the guitar. // For something not real now, use *if* + past simple, not *would*
 ERR: If we {have|had} started in March, we would have finished on time. // A past that you cannot change takes *if* + *had* + participle
@@ -985,11 +985,11 @@ ERR: We would {had|have} sold more tickets if it had not rained. // After *would
 GAP: I don't have a garden. If I ___ one, I would grow tomatoes. = had, owned, got, could have | have
 GAP: Our kitchen is tiny. If it ___ bigger, we would cook together. = were, was | be
 GAP: I have a terrible voice. If I had a good one, I ___ at your wedding. = would sing, could sing, might sing, would perform | sing
-GAP: Where ___ if you missed the last train tonight? = would you sleep, would you stay, would you go, could you sleep | you / sleep
-GAP: We missed the beginning of the movie because you parked so far away. If you ___ closer, we would have seen it all. = had parked, had parked the car | park (a past that you cannot change)
+GAP: Where ___ if you missed the last train tonight? = would you sleep, would you stay, would you go, could you sleep, could you stay | you / sleep
+GAP: We missed the beginning of the movie because you parked so far away. If you ___ closer, we would have seen the whole thing. = had parked, had parked the car | park (a past that you cannot change)
 GAP: Rosa told me about this job. If she ___ me about it, I would have stayed at the bank. = had not told, had never told | tell (negative)
 GAP: I didn't see you at the party. If I had seen you, I ___ hello. = would have said, could have said, might have said | say
-GAP: The other team won by one point. If Priya had played, we ___ have won. We will never know. = might, could, would | a helping verb for “maybe”
+GAP: The other team won by one point. If Priya had played, we might ___. We will never know. = have won | win
 ORDER: If I were you, I would sell the car. | Yo que tú, vendería el coche.
 ORDER: She would have come if you had invited her. | Habría venido si la hubieras invitado.
 ORDER: What would you do if you had more free time? | ¿Qué harías si tuvieras más tiempo libre?
@@ -1008,7 +1008,7 @@ So Tomás told her. The fruit of the coffee plant looks like a small red cherry.
 “And then?” asked Nadia. Tomás turned the bag over. On the back, his uncle had written: “These beans *have not been roasted*.”
 
 “They *can't be used* like this,” he said, and he took the bag to a café with its own roaster. Now it is four o'clock. The beans *are being roasted*, and the whole street smells like toast. The first good cup *will be served* at five.
-Q: What is true about the bag of coffee? | Tomás gave it to his uncle | *Tomás got it from his uncle | Tomás bought it for his uncle
+Q: What is true about the bag of coffee? | Tomás gave it to his uncle | Tomás bought it for his uncle | *Tomás got it from his uncle
 Q: What is true at the end of the text? | The beans are ready to use | *Somebody is roasting the beans | Somebody is going to roast the beans
 TIP: Use the passive when the action, or the thing that receives it, is more important than the person who does it. Form it with *be* + participle: *The beans are washed*. Only *be* changes with the time: *is, was, has been, will be*. Add *by* only when it matters who did it: *painted by my sister*. Where Spanish says “se habla español”, English says *Spanish is spoken*. Verbs with no object, like *happen*, *arrive* and *disappear*, have no passive.
 TABLE: Time | Form | Example
@@ -1031,21 +1031,21 @@ PAIR: Se habla español. | Spanish *is spoken* here.
 PAIR: Nací en Tijuana. | I *was born* in Tijuana.
 PAIR: Están pintando la oficina. | The office *is being painted*.
 PAIR: Me robaron el celular. | My phone *was stolen*.
-PAIR: ¿Dónde se hace este queso? | Where *is* this cheese *made*?
+PAIR: Me dijeron que estaba cerrado. | I *was told* that it was closed.
 PAIR: Se vendieron todos los boletos. | All the tickets *were sold*.
 WATCH: "This cheese makes in Oaxaca" ✗ → "This cheese *is made* in Oaxaca" ✓
 SIGNALS: is made in, is made of, was born in, is called, is included, by
 ERR: The accident {was happened|happened} near the school. // *Happen* has no object, so it has no passive
-ERR: This bridge was {build|built} in 1932. // After *be*, use the participle: build → *built*
+ERR: This bridge was {build|built} in 1932. // In the passive, use the participle after *be*: build → *built*
 ERR: Spanish {speaks|is spoken} in many stores in Los Angeles. // Spanish receives the action, so use *be* + participle
-ERR: Take the stairs, please. The elevator is {been|being} repaired. // For an action in progress, use *is being* + participle
-ERR: This contract {must signed|must be signed} by both companies. // After *must*, use *be* + participle
-ERR: My daughter {is born|was born} in 2015. // A birth is in the past: *was born*, *were born*
+ERR: Take the stairs, please. The elevator {is been|is being} repaired. // For an action in progress, use *is being* + participle
+ERR: This contract {must signed|must be signed} by both companies. // In the passive, *must* needs *be* before the participle
+ERR: My parents {are born|were born} in the same small town. // A birth is in the past: *was born*, *were born*
 GAP: The trash ___ on Tuesdays and Fridays, so take it out the night before. = is collected, is picked up, is taken away, gets picked up, gets collected | collect (present)
 GAP: These letters ___ by my grandfather when he was a soldier. = were written, were sent | write (past)
 GAP: “Has my car ___ yet?” “No, the mechanic is still waiting for a part.” = been repaired, been fixed, been done, been finished | repair
 GAP: “Are they going to record the talk?” “Yes, it ___, and you can watch it tomorrow.” = will be recorded, is going to be recorded, is being recorded | record (future)
-GAP: A new hospital ___ behind our house. The machines start at seven every morning. = is being built, is being constructed, is under construction, is going up | build or construct (now)
+GAP: A new hospital ___ behind our house. The machines start at seven every morning. = is being built, is being constructed, is getting built, is under construction, is going up | build or construct (now)
 GAP: This sweater should ___ by hand, in cold water. = be washed, be cleaned, only be washed, always be washed | wash
 GAP: I ___ to the party, so I stayed at home. Maybe they forgot about me. = was not invited, was never invited, was not even invited, had not been invited, did not get invited | invite (past, negative)
 GAP: “When ___?” “I was born in 1988.” = were you born | you / born (past)
@@ -1069,7 +1069,7 @@ Their father called Aunt Carmen. He *told her that Grandma had been* in bed all 
 On Saturday at noon, four people and a doctor stood at Grandma's door with three pots of soup. She opened it in her dancing shoes. “I *told you not to come* before five!” she said to Omar. Then she *asked who was going to eat* all that soup.
 Q: What were the father's words to Lucía? | “Will you call a doctor?” | *“Have you called a doctor?” | “Are you calling a doctor?”
 Q: What were the father's words to Aunt Carmen? | “Did you bring some soup?” | “I will bring some soup.” | *“Please bring some soup.”
-TIP: Use *say* without a person and *tell* with a person: *She said that…*, *She told me that…* After *said*, *told* or *asked*, the next verb goes one step back: *am → was*, *will → would*, *called → had called*. People and time words change too: *my → her*, *tomorrow → the next day*. In a question, use normal order, with no *did*: *He asked where I lived*. For a request, use *asked me to* or *told me not to*. If it is still true, the present is possible.
+TIP: Use *say* without a person and *tell* with a person: *She said that…*, *She told me that…* You can leave out *that*. After *said*, *told* or *asked*, the next verb goes one step back: *am → was*, *will → would*. Words for people and time change too: *my → her*, *tomorrow → the next day*. In a question, use normal order, with no *did*: *He asked where I lived*. For a request, use *asked me to* or *told me not to*. If it is still true, the present is possible.
 TABLE: The person says | You report it | What changes
 ROW: “I *am* busy.” | She said that she *was* busy. | present → past
 ROW: “I *lost* my keys.” | He said that he *had lost* his keys. | past → had + participle
@@ -1094,8 +1094,8 @@ PAIR: Me preguntó que si tenía hambre. | She *asked me if I was* hungry.
 PAIR: Dijo que vendría al día siguiente. | He *said he would come* the next day.
 WATCH: "She said me that she was tired" ✗ → "She *told me* that she was tired" ✓
 SIGNALS: said that, told me that, asked me if, wanted to know; the next day, the day before, that night
-ERR: My sister {said me|told me} that the bank was closed. // Before a person, use *tell*, not *say*
-ERR: The waiter asked us {what did we want|what we wanted} to drink. // A reported question has normal order, with no *did*
+ERR: My sister {said me|told me} that the bank was closed. // Directly before a person, use *tell*, not *say*: *told me*
+ERR: The waiter asked us what {did we want|we wanted} to drink. // A reported question has normal order, with no *did*
 ERR: The client asked {me that I send|me to send} the invoice again. // For a request, use *ask* + person + *to* + base verb
 ERR: The plumber said that he {will|would} come at six, but he never did. // When it is no longer true, *will* changes to *would*
 ERR: A man on the bus asked me {that if|if} I was from Cuba. // After *ask*, use *if* alone, never *that if*
@@ -1105,9 +1105,9 @@ GAP: The painters promised that the kitchen ___ ready on Monday, but it wasn't. 
 GAP: The receptionist asked me ___ I had an appointment. I said no. = if, whether, whether or not | the word for a question with the answer “yes” or “no”
 GAP: The police officer asked me where ___, and I gave him my address. = I lived, I live, I was living, I was staying | live (about me)
 GAP: Grandma told us ___ any noise because the baby was asleep. = not to make, to not make, we could not make, we should not make | make (a negative order)
-GAP: My neighbor is going away for a month. She asked me ___ her plants. = to water, to take care of, to look after, if I could water, if I would water | water
+GAP: Before her trip, my neighbor said, “Please water my plants.” She asked me ___ her plants. = to water, if I could water, if I would water, whether I could water, whether I would water | water
 GAP: The new neighbor ___ me that her name was Hana, but I forgot it one minute later. = told, had told, said to, informed, reminded | a verb with a person after it (past)
-GAP: On Monday Ingrid said, “I will pay you tomorrow.” She told me that she would pay me ___, but she forgot. = the next day, the following day, the day after, on Tuesday, Tuesday | another way to say “tomorrow”
+GAP: On Monday Ingrid said, “I will pay you tomorrow.” She told me that she would pay me ___, but she forgot. = the next day, the following day, the day after, on Tuesday, Tuesday | “tomorrow”, when you report it later
 ORDER: He told me that he had broken his phone. | Me dijo que se le había roto el celular.
 ORDER: The guard asked us what we were looking for. | El guardia nos preguntó qué estábamos buscando.
 ORDER: My boss asked me to arrive earlier. | Mi jefa me pidió que llegara más temprano.
@@ -1117,16 +1117,16 @@ WRITE: Somebody called for a person who lives with you, but that person was not 
 
 ## S321 | Gerunds and infinitives | library | grammar/intermediate | gerundios e infinitivos
 READ:
-Amara *decided to learn* to swim at the age of forty-five. Her daughter *wanted her to come* on a boat trip in July, and Amara did not *want to wait* on the beach.
+Amara *decided to learn to swim* at the age of forty-five. Her daughter *wanted her to come* on a boat trip in July, and Amara did not *want to wait* on the beach.
 
 *Floating* was easy. *Putting* her face in the water was not. After the third lesson, she *stopped going* to the deep end of the pool.
 
 “*Practice breathing* at home,” said Tom, her teacher. So every night, *after washing* the dishes, Amara filled a salad bowl with water and put her face in it. Her family *tried not to laugh*.
 
 One evening in June, she started swimming toward the other side. Halfway there, she *stopped to look* at the clock on the wall. It was almost eight thirty. Then she looked down. She was in the middle of the deep end, and she was not holding on to anything.
-Q: What did Amara do after the third lesson? | She rested at the deep end | *She did not use the deep end anymore | She went to the deep end for the first time
+Q: What did Amara do after the third lesson? | *She did not use the deep end anymore | She rested at the deep end | She went to the deep end for the first time
 Q: Why did Amara stop on that evening in June? | She did not want to see the clock anymore | She could not find the clock | *She wanted to know what time it was
-TIP: After *enjoy, finish, avoid, keep, mind, suggest* and *practice*, use the *-ing form*. After *want, need, decide, hope, plan, learn, agree* and *promise*, use *to* + base verb. After a preposition (*before, after, without, in, for, about*), always use the *-ing form*: *before leaving*. For a purpose, use *to* + base verb and never “for”: *I came to help*. An *-ing form* can also be the subject: *Swimming is fun*. And “quiero que vengas” is *I want you to come*.
+TIP: After *enjoy, finish, avoid, keep, mind, suggest* and *practice*, use the *-ing form*. After *want, need, decide, hope, plan, learn, agree* and *promise*, use *to* + base verb. After a preposition (*before, after, without, in, for, about*), always use the *-ing form*: *before leaving*. For a purpose, use *to* + base verb and never “for”: *I came to help*. An *-ing form* can also be the subject: *Swimming is fun*. Or start with *it*: *It is fun to swim*. And “quiero que vengas” is *I want you to come*.
 TABLE: Where | Form | Example
 ROW: enjoy, finish, avoid, keep, mind, suggest, practice | -ing form | I *enjoy cooking*.
 ROW: want, need, decide, hope, plan, learn, agree, promise | to + base verb | She *decided to move*.
@@ -1155,7 +1155,7 @@ ERR: Priya suggested {to meet|meeting} at the café on the corner. // *Suggest* 
 ERR: I called the office {for ask|to ask} about the job. // For a purpose, use *to* + base verb, not *for*
 ERR: He left the meeting without {to say|saying} a word. // After a preposition like *without*, use the *-ing form*
 ERR: My uncle wants {that I study|me to study} medicine. // *Want* + person + *to* + base verb, never *want that*
-ERR: They {decided sell|decided to sell} the car and buy two bikes. // *Decide* takes *to* + base verb
+ERR: In my family, {is|it is} important to eat together on Sundays. // English needs a subject before *is*: *it is important to eat*
 ERR: {Learn|Learning} a language takes a lot of time. // When a verb is the subject, use the *-ing form*
 GAP: I look forward to ___ you at the wedding. It has been five years! = seeing, meeting | see
 GAP: She finished ___ the book last night, and now she wants the next one. = reading | read
@@ -1180,14 +1180,14 @@ It was easy at first. “My brother *who* became a pilot is on the left,” said
 
 Then Ingrid pointed to a tall man *whose* hat was too small for him. He was in seven of the pictures: at two weddings, at a birthday party and even at the beach with the children. Nobody knew him. Aunt Vera, *who* never forgets a face, shook her head.
 
-Ingrid took one picture out of the album and turned it over. “Mr. Olsen,” said a note on the back. “The neighbor *whose* camera this is. He takes our pictures for free, but he wants to be in one each time.”
-Q: What do we know about the grandmother's brothers? | She had only one brother | *She had more than one brother | All of her brothers became pilots
-Q: Who was the owner of the camera? | Ingrid's mother | *Mr. Olsen | Aunt Vera
-TIP: A relative clause tells you which person or thing we mean. Use *who* or *that* for people, *that* or *which* for things, *whose* for possession and *where* for places. If the clause only adds extra information, put it between commas, and never use *that*: *My father, who is 70, runs every day*. Without commas, you can leave out *who*, *which* or *that* when a new subject comes next: *the book I bought*. In Spanish you can never leave out “que”.
+Ingrid took one picture out of the album and turned it over. “Mr. Olsen,” said a note on the back. “The neighbor *whose* camera we use. He takes our pictures for free, but he wants to be in one each time.”
+Q: What do we know about the grandmother's brothers? | She had only one brother, and he was a pilot | *Only one of her brothers became a pilot | All of her brothers became pilots
+Q: Who was the owner of the camera? | Ingrid's family | Aunt Vera | *Mr. Olsen
+TIP: A relative clause tells you which person or thing we mean. Use *who* or *that* for people, *that* or *which* for things, *whose* for possession and *where* for places. (*Who's* is different: it means *who is*.) If the clause only adds extra information, put it between commas, and never use *that*: *My father, who is 70, runs every day*. Without commas, you can leave out *who*, *which* or *that* when a new subject comes next: *the book I bought*. In Spanish you can never leave out “que”.
 TABLE: You talk about | Word | Example
 ROW: A person | who, that | The man *who called* was angry.
 ROW: A thing | that, which (not what) | I need a bag *that has* pockets.
-ROW: Possession: his, her, their | whose + noun | I met a woman *whose son* sings opera.
+ROW: Possession: his, her, their | whose + noun (not who's) | I met a woman *whose son* sings opera.
 ROW: A place | where + subject | This is the town *where I grew up*.
 ROW: A new subject comes next | who, that, which, or nothing | The movie *we saw* was long.
 ROW: Which one? | no commas | My cousin *who lives in Lima* is a chef.
@@ -1207,7 +1207,7 @@ WATCH: "The book that I bought it is new" ✗ → "The book *that I bought* is n
 SIGNALS: the person who, the place where, the thing that, everything that, the only one who
 ERR: The man {which|who} fixed our roof was very fast. // For a person, use *who* or *that*, never *which*
 ERR: The jacket that I {bought it|bought} last week is too small. // *That* is already the object, so do not add *it*
-ERR: My brother, {that|who} lives in Houston, is a nurse. // With commas, use *who*, never *that*
+ERR: My brother, {that|who} lives in Houston, is a nurse. // With commas, use *who* or *which*, never *that*
 ERR: Everything {what|that} she cooks is delicious. // After *everything*, use *that* or nothing, never *what*
 ERR: I have a coworker {who his|whose} car is always dirty. // For possession, use *whose* + noun, with no *his*
 ERR: The people who {works|work} in this kitchen start at five. // *People* is plural, so the verb has no *-s*
@@ -1237,14 +1237,14 @@ And where were the car keys? They *looked for* them in the kitchen, on the stair
 “They were in your pocket!” said Hana. “*Put it on* again. We are leaving.”
 
 Twenty minutes later, on the highway, they *ran out of* gas.
-Q: What happened at five o'clock? | The alarm stopped by itself | *The alarm made a noise | The alarm did not work
+Q: What happened at five o'clock? | *The alarm made a noise | The alarm stopped by itself | The alarm did not work
 Q: What was the neighbor's job? | To find the parrot | *To take care of the parrot | To buy food for the parrot
-TIP: A phrasal verb is a verb + a small word. The small word changes the meaning: *look for* (try to find), *look after* (take care of), *look up* (find information). Many take the object in two places: *turn off the light* or *turn the light off*. But *it*, *them* and *her* always go in the middle: *turn it off*. Some never separate: *look after her*. Others have no object: *The car broke down*. Verbs with two small words never separate: *We ran out of gas*.
+TIP: A phrasal verb is a verb + a small word. The small word changes the meaning: *look for* (try to find), *look after* (take care of), *look up* (find information). Many take the object in two places: *turn off the light* or *turn the light off*. But *it*, *them* and *her* always go in the middle: *turn it off*. Some never separate: *look after her*. Others have no object: *The car broke down*. Verbs with two small words usually stay together: *We ran out of gas*.
 TABLE: Kind | Rule | Example
 ROW: Separable + noun | two places are right | *Turn off* the light. *Turn* the light *off*.
 ROW: Separable + it, them, me… | only in the middle | *Turn it off*. *Wake them up*.
 ROW: Inseparable | the object goes after | *Look after* the baby. *Look after her*.
-ROW: No object | nothing after it | The bus *broke down*. I *woke up* late.
+ROW: No object | the two words stay together | The bus *broke down*. I *woke up* late.
 ROW: Two small words | the object goes after both | We *get along with* them.
 ROW: The small word changes | the meaning changes | I *looked for* the word. I *looked up* the word.
 ROW: One verb, two meanings | remove clothes; leave the ground | *Take off* your coat. The plane *took off*.
@@ -1262,20 +1262,20 @@ PAIR: Quítate los zapatos. | *Take off* your shoes.
 PAIR: Despiértame a las seis. | *Wake me up* at six.
 WATCH: "Turn off it" ✗ → "Turn *it* off" ✓
 SIGNALS: separable: turn on, put on, take off, pick up, look up, wake up; inseparable: look for, look after, run into
-ERR: This music is awful. Please {turn off it|turn it off}. // *It* goes between the verb and the small word
+ERR: This music is awful. Please {turn off it|turn it off}. // With a separable verb like *turn off*, *it* goes in the middle
 ERR: My mother {looks my son after|looks after my son} on Tuesdays. // *Look after* never separates: the object goes after it
 ERR: The printer {ran out paper|ran out of paper} during the meeting. // Before an object, *run out* needs *of*
 ERR: I am looking {after|for} my glasses. Have you seen them? // *Look for* is *try to find*; *look after* is *take care of*
 ERR: It was cold, so he {put his coat|put on his coat}. // For clothes, use *put on*; *put* alone needs a place
 ERR: I {woke me up|woke up} at five because of the rain. // *Wake up* needs no object when you talk about yourself
-GAP: The TV is too loud, and the baby is asleep. Please turn ___. = it down, it off, the volume down, down the volume | it / the opposite of “up”
-GAP: My aunt ___ my dog when I travel. He loves her house. = looks after, takes care of, watches, cares for, keeps | look (third person)
-GAP: I don't know this word. I am going to look ___ on my phone. = it up, for it | it / the opposite of “down”
+GAP: The TV is too loud, and the baby is asleep. Please turn ___ a little. = it down, the TV down, the volume down, down the volume, down the TV | it / the opposite of “up”
+GAP: My dog can't come on the trip, so my aunt is going to look ___ this weekend. = after him, after it, after her, after my dog | him / the small word for “take care of”
+GAP: I don't know this word. I am going to look ___ on my phone. = it up, for it, that up, the word up, up the word | it / the opposite of “down”
 GAP: “Did your flight depart on time?” “Yes, the plane ___ at nine, and I slept the whole way.” = took off, left, departed | take (past)
 GAP: Your shoes are full of mud. Please take ___ before you come in. = them off, your shoes off, off your shoes | them / the opposite of “on”
 GAP: Does Tom get ___ with his new boss, or do they argue all day? = along, on, along well, on well | the small word for a good relationship
-GAP: We waited for the client for an hour, but he didn't ___. = show up, turn up, come, arrive, appear | a phrasal verb with “show”
-GAP: My old car ___ three times last year, so I bought a new one. = broke down, died, stopped working, broke | break (past)
+GAP: We waited for the client for an hour, but he didn't ___ up. = show, turn | with “up”, this verb means “arrive”
+GAP: My old car broke ___ three times last year, so I bought a new one. = down | the small word for a machine that stops working
 ORDER: Who is going to look after the kids? | ¿Quién va a cuidar a los niños?
 ORDER: I will pick you up at the airport. | Paso por ti al aeropuerto.
 ORDER: I am looking forward to your party. | Tengo muchas ganas de ir a tu fiesta.
@@ -1319,8 +1319,8 @@ PAIR: Debe haber un error. | There *must be* a mistake.
 WATCH: "Who is it? It can be Ana." ✗ → "Who is it? It *might be* Ana." ✓
 SIGNALS: look, so, because, already; I guess, I'm not sure, I have no idea
 ERR: You have been awake since four. You {must to|must} be tired. // After *must*, use the base verb with no *to*
-ERR: Whose umbrella is this? It {can|might} be Priya's, but I'm not sure. // For a guess in a positive sentence, use *might*, *may* or *could*
-ERR: She {maybe|may be} at the gym. Her sports bag is not here. // The verb is two words, *may be*. One word, *maybe*, means *perhaps*
+ERR: Whose umbrella is this? It {can|might} be Priya's, but I'm not sure. // In a positive sentence, *can* is not for a guess: use *might* or *could*
+ERR: She {maybe|may be} at the gym. Her gym bag is not here. // The verb is two words, *may be*. One word, *maybe*, means *perhaps*
 ERR: He must {knows|know} the way. He grew up in this town. // After *must*, use the base verb with no *-s*
 ERR: It is midnight. They {must sleeping|must be sleeping} now. // For something in progress, use *must be* and the *-ing form*
 ERR: Look at that black sky! There must {have|be} a storm over the sea. // *There is* becomes *there must be*: the verb is *be*, not *have*
@@ -1378,11 +1378,11 @@ ERR: She should have {went|gone} to the doctor on Monday. // After *have*, use t
 ERR: They could {of|have} called us, but they sent a letter. // It sounds like “of”, but the word is *have*
 ERR: The food was great. You {should come|should have come} to the party last night! // For the past, use *should have* and the participle
 ERR: My keys are not in my bag. I {must left|must have left} them at work. // A guess about the past needs *have* after *must*
-ERR: You {didn't should|shouldn't} have called the client so late. // *Should* makes its own negative, with no *did*
+ERR: I'm not sure where Lucía is. She might {has|have} gone home early. // After *might*, the word is *have* for every person, never *has*
 GAP: My stomach still hurts. I shouldn't ___ three pieces of cake last night. = have eaten, have had | eat (for the past)
 GAP: The game ended in a tie. We could ___ it, but Andrés missed a penalty in the last minute. = have won | win (for the past)
 GAP: “Why isn't Amara here?” “No idea. She ___ have missed the bus, or maybe she is sick.” = might, may, could | maybe it happened
-GAP: “Ingrid broke the printer.” “That's impossible. She ___ have done it. She was in Oslo all week!” = couldn't, can't, could never | you are almost sure that it did not happen
+GAP: “Ingrid broke the printer.” “That's impossible. She ___ have done it. She was in Oslo all week!” = couldn't, can't, must not, could never | you are almost sure that it did not happen
 GAP: You drove for fourteen hours? You ___ have been exhausted! = must, had to | you are almost sure that it happened
 GAP: You ___ have told me about the new room! I waited in the old one for an hour. = should, could, might, ought to, really should | it was a good idea, but it did not happen
 GAP: “Did Kenji eat my yogurt?” “He might ___. I saw him near the refrigerator.” = have, have eaten it, have done it, have done, have done so | a short answer: do not repeat “eat”
@@ -1407,31 +1407,31 @@ Leila looked at the dark dining room. “Could you tell me *where I can buy* a s
 Leila ate two bowls, standing at the desk. “This is wonderful. *Who made* it?” “My father. He cooks for me every night, and I never tell him that the hotel gives me dinner.”
 Q: What does Paulo believe when he asks “You don't eat meat, do you?” | Leila eats meat every day | *Leila does not eat meat | Leila wants some meat now
 Q: Which question has the answer “Paulo's father”? | *Who cooks for Paulo? | Who does Paulo cook for? | Who did Paulo call?
-TIP: Not every question needs *do*. After a polite start (*Could you tell me…*, *Do you know…*), use the order of a normal sentence: *where the station is*, *what time it opens*. When *who* or *what* is the subject, the order is also normal: *Who called?* A tag is the short question at the end of a sentence. It has the same helping verb, the opposite sign and a pronoun: *It is cold, isn't it?* With no helping verb, use *do*, *does* or *did*: *She works here, doesn't she?*
+TIP: Not every question needs *do*. In an indirect question, after *Could you tell me…* or *Do you know…*, use the order of a normal sentence: *where the station is*, *what time it opens*. When *who* or *what* is the subject, the order is also normal: *Who called?* A tag is the short question at the end of a sentence. It has the same helping verb, the opposite sign and a pronoun: *It is cold, isn't it?* With no helping verb, use *do*, *does* or *did*: *She works here, doesn't she?*
 TABLE: Kind | Order | Example
-ROW: Polite, with the verb be | question word + subject + be | Do you know *where my keys are*?
-ROW: Polite, with another verb | question word + subject + verb | Could you tell me *what time it opens*?
-ROW: Polite, for a yes or a no | if + subject + verb | Do you know *if he works* today?
+ROW: Indirect, with the verb be | question word + subject + be | I don't know *where my keys are*.
+ROW: Indirect, with another verb | question word + subject + verb | Could you tell me *what time it opens*?
+ROW: Indirect, for a yes or a no | if or whether + subject + verb | Do you know *if he works* today?
 ROW: Who or what is the subject | question word + verb | *Who called*? *What happened*?
 ROW: Who or what is the object | question word + do, does or did + subject + verb | *Who did you call*?
-ROW: Tag after a positive sentence | negative helping verb + pronoun | You live here, *don't you*?
+ROW: Tag after a positive sentence | negative helping verb + pronoun | You speak Spanish, *don't you*?
 ROW: Tag after a negative sentence | positive helping verb + pronoun | She can't come, *can she*?
-EXAMPLE: Could you tell me *where the station is*?
-EXAMPLE: Do you know *if the bank is* open?
+EXAMPLE: Do you know *what time it is*?
+EXAMPLE: Could you tell me *if the bank is* open?
 EXAMPLE: *Who wrote* this note?
 EXAMPLE: It's cold in here, *isn't it*?
 EXAMPLE: You don't work on Fridays, *do you*?
-PAIR: ¿Me puede decir dónde está el baño? | Could you tell me *where the restroom is*?
+PAIR: ¿Me puede decir dónde está la salida? | Could you tell me *where the exit is*?
 PAIR: ¿Sabes a qué hora abren? | Do you know *what time they open*?
 PAIR: ¿Quién te dijo eso? | *Who told* you that?
-PAIR: Te gusta, ¿no? | You like it, *don't you*?
-PAIR: No comes carne, ¿verdad? | You don't eat meat, *do you*?
-WATCH: "Do you know where is the station?" ✗ → "Do you know where *the station is*?" ✓
-ERR: Excuse me, do you know where {is the elevator|the elevator is}? // After *do you know*, the subject goes before the verb
+PAIR: Te gustó, ¿no? | You liked it, *didn't you*?
+PAIR: No tienes frío, ¿verdad? | You aren't cold, *are you*?
+WATCH: "Do you know where is my room?" ✗ → "Do you know where *my room is*?" ✓
+ERR: We are late. Do you know where {are the tickets|the tickets are}? // After *do you know*, the subject goes before the verb
 ERR: Can you tell me what time {does it open|it opens} on Sunday? // After *can you tell me*, there is no *do* or *does*
 ERR: Who {did call|called} me this morning? // *Who* is the subject, so there is no *did*
 ERR: Marta is a vegetarian. She doesn't eat fish, {doesn't|does} she? // After a negative sentence, the tag is positive
-ERR: You work with Diego, {isn't it|don't you}? // The tag repeats the subject and its helping verb: *you work* → *don't you*
+ERR: You know my sister, {isn't it|don't you}? // The tag follows the subject and the verb: *you know* → *don't you*
 ERR: This menu is in French. I don't know what {means this word|this word means}. // *This word* is the subject, so it goes before the verb
 GAP: “Who is that man?” “I have no idea who ___. I have never seen him before.” = he is, that is, that man is, the man is | he / be
 GAP: “What time does the pool open?” “I'm not sure what time ___. Let me check.” = it opens, the pool opens, they open | open
@@ -1440,10 +1440,10 @@ GAP: “___ to your arm?” “I fell off my bike.” = What happened, What did 
 GAP: You work on the third floor, ___ you? I think I saw you there. = don't | a tag: the opposite sign
 GAP: The new manager isn't from here, ___ she? = is | a tag: the opposite sign
 GAP: They closed early yesterday, ___ they? = didn't | a tag in the past
-GAP: “Do you know ___ the pharmacy is open now?” “Yes, it is. It never closes.” = if, whether | a word for a question with a yes or a no
+GAP: “Do you know ___ the pharmacy is open now?” “Yes, it is. It never closes.” = if, whether, whether or not | a word for a question with a yes or a no
 ORDER: Could you tell me where the front desk is? | ¿Me puede decir dónde está la recepción?
 ORDER: Who told you about the party? | ¿Quién te contó de la fiesta?
-ORDER: She doesn't work on Saturdays, does she? | Ella no trabaja los sábados, ¿verdad?
+ORDER: Your brother lives in Canada, doesn't he? | Tu hermano vive en Canadá, ¿verdad?
 SPEAK: roleplay | the night clerk of a small hotel | a tired guest who has just arrived | It is midnight. The restaurant is closed, your room is cold and somebody is singing in the next room. | Ask for help politely. Use two polite questions with “Could you tell me” or “Do you know”, one question with “who” or “what” as the subject, and two tags to check something.
 KEYS: could you tell me; do you know; what happened; isn't it; don't you
 WRITE: You are going to stay in a hotel next week. Write a message of 5 sentences to the front desk. Ask two polite questions with “Could you tell me” and “Do you know”, ask one question with “who” as the subject, and check one thing with a tag. => Hello, I have a reservation for two nights, starting on Monday. Could you tell me what time the restaurant closes? Do you know if the airport bus stops near the hotel? My plane lands after midnight, so who will give me the key? You serve breakfast before seven, don't you?
@@ -1465,7 +1465,7 @@ They laugh until Enzo has to sit down. Then he says, “*If you had said* yes, w
 He dries the last plate. “And *if I were* less proud, I *would have come* back the first winter. What time do you open tomorrow?”
 Q: How many restaurants does the family have today? | Two, because Luca said yes | *One, because Luca did not say yes | One, because they sold the second one
 Q: What does Luca say about their father? | *He is not patient, so he did not wait then | He was not patient then, but now he is | He is patient, so he waited for an answer
-TIP: A mixed conditional joins two different times. For a past condition with a result now, use *if* + *had* + participle, and *would* + base verb: *If I had slept, I would feel better now.* For something that is always true, with a result in the past, use *if* + past simple, and *would have* + participle: *If I were taller, I would have reached it.* Decide the time of each part separately. Words like *now* and *last year* help you.
+TIP: A mixed conditional imagines something that is not real, with two different times. For a condition in the past and a result now, use *if* + *had* + participle, and *would* + base verb: *If I had slept, I would feel better now.* For a condition about now or always and a result in the past, use *if* + past simple, and *would have* + participle: *If I were taller, I would have reached it.* Decide the time of each part separately. Words like *now* and *last year* help.
 TABLE: Conditional | Part with “if” | Result
 ROW: Second: now + now | *If* I *were* at home, | I *would be* in bed.
 ROW: Third: past + past | *If* I *had run*, | I *would have caught* the bus.
@@ -1544,7 +1544,7 @@ ERR: {Would I have|Had I} known about the strike, I would have taken a taxi. // 
 ERR: {Did I know|If I knew} the answer, I would tell you. // *Did* cannot replace *if*. Only *had*, *were* and *should* can
 ERR: {Were we cancel|Were we to cancel} the tour, we would lose the deposit. // For an action in an imagined future, use *were* + subject + *to*
 GAP: ___ your guest arrive after midnight, the guard will open the door. = Should | a formal word for something possible
-GAP: ___ I in your place, I would not sign the contract. = Were | be (not real now)
+GAP: ___ my grandfather alive, he would be 100 this year. = Were | be (not real now)
 GAP: Had you ___ me the truth, I would have helped you. = told | tell
 GAP: Had it ___ for your map, we would still be lost. = not been | be (negative)
 GAP: If the client asks, say yes. The same idea, without “if”: ___, say yes. = Should the client ask, Should they ask, Should he ask, Should she ask | ask (possible)
@@ -1578,7 +1578,7 @@ ROW: no sooner … than | had + subject + participle | *No sooner had she* left 
 ROW: hardly … when | had + subject + participle | *Hardly had I* sat down *when* my boss came in.
 ROW: only then, only later | helping verb + subject | *Only then did I* see the sign.
 ROW: under no circumstances, at no time | helping verb + subject | *Under no circumstances should you* touch it.
-ROW: only when, not until + a complete part | the change is in the second part | *Not until I got home did I* read the letter.
+ROW: only when, not until + subject + verb | the change is in the second part | *Not until I got home did I* read the letter.
 EXAMPLE: *Never have I* seen so much snow.
 EXAMPLE: *Rarely does* my boss *send* emails at night.
 EXAMPLE: *Not only did she* find my keys, *but* she *also* washed my car.
@@ -1602,7 +1602,7 @@ GAP: Never ___ seen so many people in this office, and I have worked here for te
 GAP: Leo broke the window and the lamp. Not only ___ the window, but he also broke the lamp. = did he break, did Leo break | he / break (past)
 GAP: They thought that they were alone. Little ___ that we could hear every word. = did they know, did they realize, did they suspect, did they imagine, did they think | they / know (past)
 GAP: I closed my eyes, and one second later the baby started to cry. No sooner ___ my eyes than the baby started to cry. = had I closed, did I close, had I shut, did I shut | I / close (use “had”)
-GAP: I understood the problem when I opened the box. Only when I opened the box ___ the problem. = did I understand | I / understand (past)
+GAP: I understood the problem when I opened the box. Only when I opened the box ___ the problem. = did I understand, did I see, did I realize, did I realise | I / understand (past)
 GAP: You should never share this password. Under no circumstances ___ share it with anyone. = should you, should you ever, must you, can you, are you to | you / should
 GAP: Rarely ___ my father eat at home. He prefers restaurants. = does, will | the helping verb for “he” in the present
 GAP: Hardly had the interview started ___ somebody's phone rang. = when, before | a word for time
@@ -1626,8 +1626,8 @@ On Monday, Yusuf showed us a video that he had made from his balcony, and we wat
 Now there is a new argument. *What we need to know is* whether a dog can score.
 Q: What does “It was a small brown dog that pushed it in” tell us? | A dog and a player did it together | *A dog did it, and not a player | A dog was there, but it did nothing
 Q: What does Dmitri mean by “All I remember is the noise”? | He remembers everything, and the noise too | He remembers that everybody was noisy | *He remembers the noise and nothing else
-TIP: A cleft sentence cuts one idea into two parts, to put the light on one of them. With *what*, the important part goes at the end: *What I need is a vacation*. With *it is* or *it was*, the important part comes next, and then *who* or *that*: *It was Ana who called*. *What* already means “the thing that”, so do not add *it*: *What I need is…* And never start with *was* alone: the verb needs a subject, so say *it was*.
-TABLE: The light is on | Form | Example: Farid sold the car in May
+TIP: A cleft sentence cuts one idea into two parts, to put the focus on one of them. With *what*, the important part goes at the end: *What I need is a vacation*. With *it is* or *it was*, the important part comes next, and then *who* or *that*: *It was Ana who called*. *What* already means “the thing that”, so do not add *it*: *What I need is…* And never start with *was* alone: the verb needs a subject, so say *it was*.
+TABLE: The focus is on | Form | Example: Farid sold the car in May
 ROW: The person | It was … who … | *It was Farid who* sold the car.
 ROW: The thing | What … was … | *What he sold was* the car.
 ROW: The time or the place | It was … that … | *It was in May that* he sold it.
@@ -1652,10 +1652,10 @@ ERR: {Was|It was} Ana who called you this morning, not Sam. // The verb needs a 
 ERR: {The that|What} I want is a house near the sea. // Say *what* or *the thing that*, never *the that*
 ERR: {All what|All} I want is a cup of hot coffee. // After *all*, do not use *what*: say *all I want*
 ERR: It was my brother {which|who} painted the kitchen. // For a person, use *who* or *that*, not *which*
-ERR: What I need {are|is} a little time alone. // *A little time* is singular, so use *is*
+ERR: What we need now {are|is} some good news. // *News* is singular in English, so the verb is *is*
 GAP: The hotel was nice. ___ surprised me most was the price. = What, The thing that, The one thing that, The part that | a question word
 GAP: “Did your dad pay for dinner?” “No, ___ my aunt who paid.” = it was, it is, that was | be (past), with its subject
-GAP: It was in this restaurant ___ we met, ten years ago. = that, where | the word between the two parts
+GAP: It was in this restaurant ___ we met ten years ago. = that, where | the word between the two parts
 GAP: “Why are you late?” “What ___ was that my car didn't start.” = happened, went wrong | happen (past)
 GAP: The ___ I'm calling is that my package has not arrived. = reason, reason why, reason that, main reason, only reason | a word for a cause
 GAP: I don't want a party. All I want ___ a quiet dinner at home. = is | be (present)
@@ -1666,7 +1666,7 @@ ORDER: It was Nora who fixed the heater. | Fue Nora la que arregló el calentado
 ORDER: It was in June that they opened the café. | Fue en junio cuando abrieron el café.
 SPEAK: conversation | Grace, a teammate who remembers the game in another way | another player of the same soccer team | You won yesterday's game with a strange goal, and you and Grace do not agree about who scored it and how. | Tell Grace your version. Say who scored with “It was … who”, explain it with “What happened was that”, and say what your team needs now with “What we need is”.
 KEYS: what I need is; it was; what happened was that; all I want is; the reason why
-WRITE: Write 5 sentences about a small disagreement at home, at work or in a game. Say who did it (It was … who), what happened (What happened was that …), why (The reason why … is that …) and what you want now (All I want is …). => Last week the big plant in our office died, and everybody looked at me. But it was Erik who promised to water it. What happened was that he went on vacation and told nobody. The reason why I'm angry is that he never said sorry. All I want is a new plant and a short note.
+WRITE: Write 5 sentences about a small disagreement at home, at work or in a game. Say who did it (It was … who), what happened (What happened was that …), why (The reason why … is that …) and what you want now (All I want is …). => Last week the big plant in our office died, and everybody looked at me. But it was Erik who promised to water it. What happened was that he went on vacation and didn't tell anybody. The reason why I'm angry is that he never said sorry. All I want is a new plant and a short note.
 
 ## S331 | Participle clauses | library | grammar/advanced | cláusulas de participio
 READ:
@@ -1704,21 +1704,21 @@ SIGNALS: after, before, while, when, without; having just, not knowing, not want
 ERR: Having {finish|finished} the exam, she went out for ice cream. // After *having*, use the participle
 ERR: {No|Not} knowing the answer, he looked at the floor. // To make this form negative, use *not*, never *no*
 ERR: {Chose|Chosen} by the whole team, the new logo is on every truck. // For the passive, use the participle, not the past simple
-ERR: After {to eat|eating}, we went for a walk on the beach. // *After* and *before* take the *-ing form*, not *to*
+ERR: After {to graduate|graduating}, she moved to Monterrey for her first job. // *After* and *before* take the *-ing form*, not *to*
 ERR: {Opening the fridge, the milk|When I opened the fridge, the milk} fell on the floor and made a mess. // The milk did not open the fridge: the subject must be the same
 ERR: {Been|Being} the only doctor in town, she worked every weekend. // For a reason, use the *-ing form*: *being*
 GAP: Having ___ the movie four times, Kenji knew every word. = seen, watched | see
-GAP: ___ to music in the car, I missed my exit on the highway. = Listening, While listening | listen
+GAP: ___ to music in the car, I missed my exit on the highway. = Listening, While listening | listen (one or two words)
 GAP: Not ___ to wake anybody, she took off her shoes at the door. = wanting, wishing | want
-GAP: ___ by the same architect, the two schools look like twins. = Designed, Built, Planned, Created, Having been designed | design (passive)
+GAP: ___ by the same architect, the two schools look like twins. = Designed, Built, Planned, Created, Having been designed | design (passive, one word)
 GAP: Before ___ the contract, ask a lawyer to read it. = signing, you sign, accepting | sign
-GAP: He sat by the phone all morning, ___ for news from the hospital. = waiting, hoping, praying | wait
+GAP: He sat by the phone all morning, ___ for news from the hospital. = waiting, hoping, praying, and waited | wait (one word)
 GAP: Having ___ her keys at the office, she could not get into the house. = left, forgotten, lost | leave
-GAP: ___ in 1605, the book is still read all over the world. = Written, Published, Printed, First published | write (passive)
+GAP: ___ in 1605, the book is still read all over the world. = Written, Published, Printed, First published | write (passive, one word)
 ORDER: Having eaten too much, he fell asleep. | Como había comido demasiado, se quedó dormido.
 ORDER: Not knowing the city, we got lost twice. | Como no conocíamos la ciudad, nos perdimos dos veces.
 ORDER: Made of glass, the bridge scares many tourists. | Hecho de cristal, el puente asusta a muchos turistas.
-SPEAK: interview | the host of a radio program about true stories | the guest of today | You found an old object in your grandparents' house, and the program wants to hear the story. | Say what you were doing when you found it, what you did next and why. Use one sentence with having, one with not knowing and one with another -ing form. Then answer the host's questions.
+SPEAK: interview | the host of a radio program about true stories | today's guest | You found an old object in your grandparents' house, and the program wants to hear the story. | Say what you were doing when you found it, what you did next and why. Use one sentence with having, one with not knowing and one with another -ing form. Then answer the host's questions.
 KEYS: not knowing; having; walking; hoping to; after reading
 WRITE: Write a short story in 5 sentences about an old object, for a family album. Use one sentence with “having”, one with “not” + the -ing form, and one with another -ing form at the beginning. => Cleaning my grandfather's garage, I found an old radio under a blanket. Not knowing if it was safe, I asked a neighbor to look at it. Having changed two wires, he turned it on, and we heard a soccer game. The radio was made in 1958. My grandfather smiled when he saw it on the kitchen table.
 
@@ -1731,8 +1731,8 @@ Her father looked at the prices. “I can do all this myself,” he said. So he 
 On Wednesday, they *had the cable repaired*, and Nora *got her cousin to hang* the lights again. Her mother looked at her husband's hair and *made him wear* a hat in the house. On Friday, he *had his hair cut*. “*Don't let him touch* the cake,” said Nora.
 
 The party was perfect until nine o'clock, when it started to rain. Everybody looked at Nora. Her father smiled and opened the garage. “I *had a tent delivered* on Thursday,” he said.
-Q: What happened to the father's hair on Friday? | He cut it himself again | *Another person cut it | Nobody cut it
-Q: Who put up the lights on Wednesday? | Nora's father | *Nora's cousin | Nora
+Q: What happened to the father's hair on Friday? | *Another person cut it | He cut it himself again | Nobody cut it
+Q: Who put up the lights on Wednesday? | Nora's father | Nora | *Nora's cousin
 TIP: When another person does a job for you, use *have* or *get* + object + participle: *I had my hair cut*. “I cut my hair” usually means that you did it yourself. To name the person, use *have* + person + base verb, or *get* + person + *to* + base verb. With *get*, you often have to convince the person. With *make*, the person has no choice; with *let*, you give permission. After *make* and *let*, use the base verb, never *to*.
 TABLE: Meaning | Form | Example
 ROW: You do it yourself | verb + object | I *washed* the car.
@@ -1755,26 +1755,26 @@ PAIR: Nos están pintando la casa. | We *are having the house painted*.
 PAIR: Convencí a mi hermano de que me ayudara. | I *got my brother to help* me.
 PAIR: Me hicieron esperar una hora. | They *made me wait* for an hour.
 PAIR: No me dejan usar el teléfono. | They *don't let me use* my phone.
-WATCH: "I had cut my hair at the salon" ✗ → "I had my hair *cut* at the salon" ✓
+WATCH: "I had cut my hair at the salon" ✗ → "I had my hair *cut* at the salon" ✓. "I had cut my hair" means that you cut it yourself, earlier.
 SIGNALS: have or get it: fixed, repaired, cut, cleaned, painted, delivered, checked, done
 ERR: My boss made me {to work|work} on Sunday. // After *make* + person, use the base verb, with no *to*
 ERR: My parents never {leave|let} me drive at night. // For permission, use *let*; *leave* means *go away*
-ERR: I got my {neighbor help|neighbor to help} me with the couch. // After *get* + person, use *to* + base verb
-ERR: We had the food {deliver|delivered} to the office. // After *have* + object, use the participle
+ERR: I {got my neighbor help|got my neighbor to help} me with the couch. // After *get* + person, use *to* + base verb
+ERR: We had the food {deliver|delivered} to the office. // The food receives the action, so use the participle: *delivered*
 ERR: You can get {repaired your phone|your phone repaired} at the mall in one hour. // The object goes before the participle
 ERR: Where did you {had|have} your dress made? // After *did*, use the base verb: *have*
 GAP: “Did you cut your hair yourself?” “No, I had ___ at the salon on the corner.” = it cut, my hair cut, it done, my hair done | it + participle
-GAP: The movie was so sad that it made everybody ___. = cry, weep, sob | what people do when they are very sad
+GAP: The movie was so sad that it made my whole family ___ like babies. = cry, sob, weep, bawl | what people do when they are very sad
 GAP: I don't know how to fix the sink, so I am going to ___ a plumber do it. = have, let | the verb for a service, with no “to” after the person
 GAP: He said no five times. How did you get him ___ yes? = to say, to finally say | say
 GAP: When I was a child, my parents never let me ___ TV during dinner. = watch, watch any | look at (a screen)
 GAP: We ___ our passports renewed last month, because we are going to Japan. = had, got | have (past)
 GAP: You can't use the bathroom. We ___ the floor replaced right now. = are having, are getting | have (now)
-GAP: My laptop is very slow. Where can I get it ___? = fixed, repaired, checked, looked at, cleaned | repair
+GAP: The zipper on my backpack broke. Where can I get it ___? = fixed, repaired, replaced, changed | repair
 ORDER: How often do you have your teeth cleaned? | ¿Cada cuándo vas a que te limpien los dientes?
 ORDER: Nobody could get him to wear a tie. | Nadie logró que se pusiera corbata.
 ORDER: The teacher made us write it again. | La maestra nos hizo escribirlo otra vez.
-SPEAK: roleplay | Omar, the manager of your new apartment building | a person who moved in last week | Your apartment has several problems, and Omar is always busy. | Tell Omar about two things that you want to have repaired or cleaned. Ask when he can have somebody do it, and get him to give you a date. Then tell him one thing that the last manager did not let you do.
+SPEAK: roleplay | Omar, the manager of your new apartment building | a person who moved in last week | Your apartment has several problems, and Omar is always busy. | Tell Omar about two things that you want to have repaired or cleaned. Ask when he can have somebody do it, and get him to give you a date. Then tell him one thing that the manager of your old building did not let you do.
 KEYS: are having; get it fixed; have it done; let me; made me
 WRITE: Write a message of 5 sentences to a friend before a big day: a party, a trip or a move. Say two things that other people are doing for you, one thing that you got a person to do, and one thing that somebody did not let you do. => Hi Priya! We are moving on Saturday, and I am already tired. Today we are having the new apartment painted, and tomorrow we are having the internet installed. I got my brother to lend us his truck. My mother did not let me pack the glasses, because I broke two last year. Can you come for pizza on Sunday?
 
@@ -1788,12 +1788,13 @@ And one small request for all of you. I *wish people would answer* the questions
 
 It was a good month anyway. I *hope we get* two more weeks for testing next time, and I *hope nobody works* on a Sunday again.
 Q: What do we know about the bank? | Someone called it in May | *Nobody called it in May | It called the team in May
-Q: What is true about the team today? | Nobody in the team can deploy | *Only one person can deploy | Several people can deploy
+Q: What is true about the team today? | Nobody on the team can deploy | *Only one person can deploy | Several people can deploy
 TIP: After *wish* and *if only*, the verb goes one step back in time, because the situation is not real. For the present, use the past simple: *I wish I knew*. For the past, use *had* and the participle: *I wish I had known*. When you want a person or a thing to change, use *would*: *I wish it would stop*. *If only* is stronger than *wish*. If the thing is still possible, use *hope* with the present: *I hope it works*.
 TABLE: You talk about | Form | Example
-ROW: The present: it is not true now | wish + past simple | I *wish I had* more time.
+ROW: The present: it is not true now | wish + past simple (be: were, or was in conversation) | I *wish I had* more time.
 ROW: The past: you cannot change it | wish + had + participle | I *wish I had asked* earlier.
-ROW: Something that you want to change, but it does not depend on you | wish + would + verb | I *wish it would stop* raining.
+ROW: Something that you want to change, but it does not depend on you | wish + would + base verb | I *wish it would stop* raining.
+ROW: Something that you are not able to do | wish + could + base verb | I *wish I could stay* longer.
 ROW: Something that is still possible | hope + present | I *hope you like* it.
 EXAMPLE: I *wish I had* more time.
 EXAMPLE: *If only we had saved* a copy!
@@ -1806,21 +1807,21 @@ PAIR: Ojalá te vaya bien mañana. | I *hope it goes* well tomorrow.
 WATCH: "I wish I would have more time" ✗ → "I wish I *had* more time" ✓
 SIGNALS: I wish, if only, I regret, unfortunately; for hope: tomorrow, next time, soon
 ERR: I wish I {know|knew} the answer, but I have no idea. // A wish about the present takes the past simple
-ERR: I wish we {tested|had tested} it before last week's launch. // A wish about the past takes *had* + participle
+ERR: I wish we {tested|had tested} it before last week's launch, but there was no time. // A wish about the past takes *had* + participle
 ERR: I wish I {would have|had} a faster laptop. // For your own situation now, use the past simple
 ERR: If only you {would tell|had told} me yesterday! // Yesterday is in the past: *had* + participle
-ERR: I {wish|hope} you have a great vacation next week. // It is still possible, so use *hope*
-ERR: I wish he {doesn't|wouldn't} interrupt me in every meeting. // You want him to change: *would not*
-GAP: I wish I ___ French. I have to use a translator every day. = spoke, knew, could speak, understood | speak
-GAP: I wish I ___ your message last night, but I was asleep. = had seen, had read | see
+ERR: I {wish|hope} you feel better soon. // It is still possible, so use *hope*
+ERR: I wish he {doesn't|wouldn't} interrupt me in every meeting, but he always does. // After *wish*, use *would* or the past for a habit, never the present
+GAP: I wish I ___ French. I can't talk to my new neighbors. = spoke, knew, could speak, understood, could understand | speak
+GAP: I wish I ___ your message last night, but I was asleep. = had seen, had read, had answered, had noticed, had replied to | see
 GAP: It is so noisy here. If only they ___ the music off! = would turn, would switch, turned, switched | turn (you want them to change it)
 GAP: I ___ your interview goes well tomorrow. = hope | a verb for something that is still possible
-GAP: She wishes she ___ the job in Canada. Now it is too late. = had taken, had accepted, had gotten, had got | take
-GAP: I wish my laptop ___ so slow. Every build takes ten minutes. = were not, weren't, was not, wasn't | be (negative)
+GAP: She wishes she ___ the job in Canada. Now it is too late. = had taken, had accepted, had gotten, had got, had applied for | take
+GAP: I wish my laptop ___ so slow. Every build takes ten minutes. = were not, was not | be (negative)
 GAP: If only we ___ a copy of the database before the change! We lost everything. = had made, had saved, had had, had kept, had taken | make
-GAP: I wish you ___ your camera off in every call. I never see your face. = would not turn, wouldn't turn, did not turn, didn't turn, would not switch, wouldn't switch | turn (negative)
+GAP: I wish you ___ your camera off every time I start to talk. I want to see your face. = would not turn, did not turn, would not switch, did not switch | turn (negative)
 ORDER: I wish I had started this course earlier. | Ojalá hubiera empezado este curso antes.
-ORDER: If only we had more time for tests! | ¡Si tan solo tuviéramos más tiempo para las pruebas!
+ORDER: I wish we lived closer to my parents. | Ojalá viviéramos más cerca de mis papás.
 ORDER: I wish the client would answer our emails. | Ojalá el cliente contestara nuestros correos.
 SPEAK: conversation | Amara, a teammate who worked with you on the last project | yourself, one week after the end of a hard project | You and Amara are having coffee, and you talk about the project that just ended. | Tell Amara two things that you wish the team had done, one thing that you wish were different now, and one thing that you hope will happen in the next project.
 KEYS: I wish; if only; I hope; would
@@ -1840,10 +1841,10 @@ We voted: eleven for a new elevator, three against. The technician arrived at te
 Q: What did Chiara say about the old elevator? | That somebody had repaired it again | That nobody could repair it again | *That somebody should repair it again
 Q: What does Leo say about his mother and the stairs? | *She must not use them at all | She does not need to use them | She does not use them anymore
 TIP: After verbs like *suggest*, *recommend*, *ask*, *insist*, *demand* and *require*, and after *it is important that*, formal American English uses the base verb for every person: *I suggest that she go.* There is no *-s* and no past: *I suggested that she go.* The verb *be* does not change: *that he be on time*. In the negative, put *not* before the verb: *that he not be late*. In conversation, people often use *want* or *ask* with a person and *to*: *I want her to go.*
-TABLE: You want to say | Formal, with “that” | Everyday English
-ROW: One person: no -s | I suggest that she *go*. | She *should go*.
+TABLE: Rule | Formal, with “that” | Everyday English
+ROW: He, she, it: no -s | I suggest that she *go*. | She *should go*.
 ROW: The verb be | It is important that he *be* on time. | He *has to be* on time.
-ROW: Negative: not + verb | They ask that we *not smoke*. | They ask us *not to smoke*.
+ROW: Negative: not + base verb | They ask that we *not smoke*. | They ask us *not to smoke*.
 ROW: Passive: be + participle | We demand that it *be repaired*. | We want them *to repair* it.
 ROW: In the past: no change | She insisted that he *pay*. | She told him *to pay*.
 ROW: A fact, not a request: normal verb | She insists that he *was* there. | She is sure that he *was* there.
@@ -1858,13 +1859,13 @@ PAIR: Exigimos que lo reparen. | We demand that it *be repaired*.
 PAIR: Quiero que vengas. | I *want you to come*.
 WATCH: "I suggest you to go" ✗ → "I suggest that you *go*" ✓. In conversation, you can leave out *that*: "I suggest you go" ✓
 SIGNALS: suggest, recommend, ask, insist, demand, require; it is important that, it is essential that
-ERR: My sister {suggested me to sell|suggested that I sell} the car. // After *suggest*, use *that* + subject + base verb
+ERR: My sister {suggested me to sell|suggested that I sell} the car. // *Suggest* does not take a person + *to*: say *suggest that I sell*
 ERR: The dentist {recommended me that|recommended that} I use a softer brush. // Do not put a person between *recommend* and *that*
 ERR: It is essential that he {doesn't be|not be} late for the interview. // The negative is *not* + base verb, without *does*
-ERR: The workers demanded that the company {to pay|pay} for their uniforms. // After *that* + subject, use the base verb without *to*
+ERR: The workers demanded that the company {to pay|pay} for their uniforms. // After *demand that* + subject, use the base verb without *to*
 ERR: The owner asked that the door be {paint|painted} blue. // In the passive, use *be* + participle
 ERR: My mother {wants that I call|wants me to call} her every Sunday. // After *want*, use a person + *to* + base verb, not *that*
-GAP: The doctor insisted that my father ___ smoking immediately. = stop, quit, give up, should stop, should quit | the opposite of “start”
+GAP: The doctor recommended that my father ___ smoking immediately. = stop, quit, give up, should stop, should quit | the opposite of “start”
 GAP: The guide asked that everyone ___ quiet in the temple. = be, stay, keep, remain, should be | the verb of “I am” and “you are”
 GAP: Nobody has repaired the elevator, so the neighbors demand that it ___ this week. = be repaired, be fixed, be replaced, get fixed, should be repaired | repair (passive)
 GAP: My grandmother hates black, so she asked that we ___ it to her wedding. = not wear, should not wear | wear (negative)
@@ -1877,7 +1878,7 @@ ORDER: They asked that he not bring his dog. | Pidieron que no trajera a su perr
 ORDER: It is important that the door be closed at night. | Es importante que la puerta esté cerrada en la noche.
 SPEAK: roleplay | Priya, who leads the meetings of the building where you live | the neighbor from the fifth floor | The elevator has stopped four times this month, and Priya does not want to spend money. | Speak formally. Suggest that the building do something, ask that one thing be repaired, and say what is essential for the older neighbors. Then, in everyday English, tell Priya what you want her to do.
 KEYS: suggest that; ask that; recommend that; it is important that; be repaired
-WRITE: Write a formal message of 5 sentences to the owner of your building about something that does not work. Make three requests with “that” and the base verb, and make one of them negative. => Dear Mr. Novak, The main door of our building has been broken since March. We ask that it be repaired before the end of the month. We also recommend that the company not use the same cheap lock. It is important that every neighbor have a new key, because two packages have disappeared. Please call me if you need more information.
+WRITE: Write a formal message of 5 sentences to the owner of your building about something that does not work. Make three requests with “that” and the base verb, and make one of them negative. => Dear Mr. Novak, The front door of our building has been broken since March. We ask that it be repaired before the end of the month. We also recommend that the company not use the same cheap lock. It is important that every resident have a new key, because two packages have disappeared. Please call me if you need more information.
 
 ## S335 | Ellipsis and substitution | library | grammar/advanced | elipsis y sustitución
 READ:
@@ -1916,12 +1917,12 @@ PAIR: Quiero ir, pero no puedo. | I want to go, but *I can't*.
 PAIR: Me quedo con el azul. | I'll take the blue *one*.
 WATCH: "I think yes" ✗ → "I think *so*" ✓
 SIGNALS: so, neither, too, not, one, ones; I think, I hope, I'm afraid
-ERR: “I work on Saturdays.” “{So I do|So do I}, but only in December.” // After *so*, the helping verb goes before the subject
+ERR: “I work on Saturdays.” “{So I do|So do I}, but only in December.” // When *so* means “too”, the helping verb goes before the subject
 ERR: “I don't like this hotel.” “{Me too|Me neither}. Let's look for another one.” // After a negative sentence, use *me neither*
 ERR: “Is the pharmacy open?” “I think {yes|so}, but you should call first.” // After *think* and *hope*, use *so*, not *yes*
 ERR: “I'm very hungry.” “So {do|am} I. Let's order a pizza.” // After a sentence with *be*, answer with *be*: *So am I*
 ERR: “Would you like to see the photos?” “Yes, {I'd love|I'd love to}!” // Keep *to* for the verb that you leave out
-ERR: These shoes are nice, but I prefer the black {one|ones}. // *Shoes* is plural, so use *ones*
+ERR: “I need a vacation.” “{I also|Me too}! Let's go to the beach in May.” // *I also* is not a complete answer. Say *me too* or *so do I*
 GAP: “I drink my coffee without sugar.” “So ___. I stopped using sugar last year.” = do I | the helping verb and the subject
 GAP: “I didn't like the movie.” “Neither ___ my wife. She left before the end.” = did | do (past)
 GAP: “Is it going to rain tomorrow?” “I hope ___. We have a picnic!” = not, it doesn't, it isn't, it won't | the short negative answer
@@ -1935,7 +1936,7 @@ ORDER: My parents didn't call, and neither did my sister. | Mis papás no llamar
 ORDER: I'm afraid we don't have a smaller one. | Me temo que no tenemos uno más chico.
 SPEAK: conversation | a friendly stranger on a night bus who talks about family, food and work | the passenger in the next seat | It is eleven at night, the trip takes eight hours and you are both awake. | Listen to the stranger and find things that you have in common. Answer with short forms: two with “So … I”, two with “Neither … I”, and one with “I think so” or “I hope not”.
 KEYS: so do I; neither can I; I think so; I hope not; I'd love to
-WRITE: Your friend Marco writes: “I can't dance, and I don't know anybody at the party. Will it rain? Do you want to go with me?” Write an answer of 5 sentences. Use neither, I hope not and I'd love to. => Hi Marco, you can't dance, and neither can I, so let's stay near the food. I don't know anybody there, but my sister does. Will it rain? I hope not, because the party is in the garden. And yes, I'd love to, but we need your car, because the one that I have doesn't start.
+WRITE: Your friend Marco writes: “I can't dance, and I don't know anybody at the party. Will it rain? Do you want to go with me?” Write an answer of 5 sentences. Use neither, I hope not and I'd love to. => Hi Marco, you can't dance, and neither can I, so let's stay near the food. I don't know anybody there, but my sister does. Will it rain? I hope not, because the party is outside. And yes, I'd love to, but we need your car, because the one that I have doesn't start.
 
 ## S336 | Advanced linkers | library | grammar/advanced | conectores discursivos avanzados
 READ:
@@ -1948,14 +1949,14 @@ The train is comfortable, *albeit old*. The beds are short, and the shower works
 Do not take the train *unless you have* three free days. I have already asked my boss for three days in May.
 Q: Was the plane cheaper for the writer? | *No, because the bag was not small enough | Yes, because the bag was very small | Yes, because the bag does not change the price
 Q: What is true about the night with the sheep? | Nobody complained, because there was no long delay | *There was a long delay, but nobody complained | There was a long delay, and people complained
-TIP: Most of these linkers are for formal writing. Look at what comes after each one. *Whereas*, *unless* and *provided that* take a subject and a verb. *Albeit* takes an adjective or a short phrase, without a verb. *Notwithstanding* takes a noun, like *despite*. After *unless* and *provided that*, use the present for the future, not *will*. *Unless* already means “if not,” so do not add another *not*. *Whereas* compares two facts. For two actions at the same time, use *while*.
+TIP: Most of these linkers are for formal writing. Look at what comes after each one. *Whereas*, *unless* and *provided that* take a subject and a verb. *Albeit* takes an adjective or a short phrase, without a verb. *Notwithstanding* takes a noun, like *despite*. After *unless* and *provided that*, use the present for the future, not *will*. *Unless* already means “if not,” so it needs no extra *not*. *Whereas* compares two facts. For two actions at the same time, use *while*.
 TABLE: Linker | What comes after it | Example
 ROW: whereas = but | subject + verb: two different facts | The north is dry, *whereas the south is* green.
 ROW: albeit = although it is (say “all-be-it”) | an adjective or a short phrase | The room is clean, *albeit small*.
 ROW: notwithstanding = in spite of | a noun | *Notwithstanding the rain*, we walked home.
 ROW: provided that = only if | subject + verb in the present | You can go, *provided that you call* me.
-ROW: unless = except if | subject + verb, without *not* | I will go *unless it rains*.
-ROW: The comma | before *whereas* and *albeit*; after the first part, if the linker is at the beginning | *Unless it rains*, I will go.
+ROW: unless = except if | subject + verb, with no extra *not* | I will go *unless it rains*.
+ROW: The comma | before *whereas*, *albeit* and often *provided that*; after the first part, if the linker comes first | *Unless it rains*, I will go.
 EXAMPLE: The flight is short, *whereas* the train takes days.
 EXAMPLE: It was a good idea, *albeit* an expensive one.
 EXAMPLE: *Notwithstanding* the bad weather, the plane left on time.
@@ -1966,15 +1967,15 @@ PAIR: Es un buen hotel, aunque algo caro. | It is a good hotel, *albeit* a littl
 PAIR: Pese a la lluvia, el partido siguió. | *Notwithstanding* the rain, the game went on.
 PAIR: Te lo presto, siempre y cuando me lo regreses. | You can borrow it, *provided that* you give it back.
 PAIR: No voy a firmar a menos que cambien el precio. | I will not sign *unless* they change the price.
-WATCH: "The room was clean, albeit it was small" ✗ → "The room was clean, *albeit* small" ✓
+WATCH: "The room was clean, albeit it was small" ✗ → "The room was clean, *albeit* small" ✓. With a subject and a verb, use *although*: "although it was small" ✓
 ERR: The new office is beautiful, {albeit is|albeit} a little noisy. // After *albeit*, use an adjective or a short phrase, without a verb
 ERR: {Despite of|Despite} the cold, they went for a swim. // *Despite* goes directly before the noun, without *of*
 ERR: We will finish on Friday, provided that the paint {will arrive|arrives} tomorrow. // After *provided that*, use the present, not *will*
-ERR: {Unless you don't|Unless you} hurry, we will miss the bus. // *Unless* already means “if not.” Do not add another *not*
+ERR: {Unless you don't|Unless you} hurry, we will miss the bus. // *Unless* already means “if not”: *unless you hurry* = *if you don't hurry*
 ERR: The phone rang {whereas|while} I was taking a shower. // *Whereas* compares two facts. For the same time, use *while*
 ERR: My brother loves the city, {whereas that|whereas} I prefer the mountains. // *Whereas* goes directly before the subject, without *that*
 GAP: ___ the first hotel had a pool, the second one had only a bathtub. = Whereas, While, Although, Though, Even though | formal: it compares two facts
-GAP: The room is nice, although it is small. The same idea, shorter: The room is nice, albeit ___. = small | only one word, with no verb
+GAP: The movie is good, although it is long. The same idea, shorter: The movie is good, albeit ___. = long | only one word, with no verb
 GAP: It rained, but the concert was full. The same idea: Notwithstanding ___, the concert was full. = the rain, the bad weather, the weather, the fact that it rained | a noun
 GAP: You can take my tools, ___ that you bring them back on Monday. = provided, providing, on condition, on the condition | only if
 GAP: The bank will lend me the money, provided that my father ___ the contract too. = signs, reads, approves | sign
@@ -1992,7 +1993,7 @@ WRITE: Write a review of 5 sentences that compares two ways to do the same thing
 READ:
 We reached the village at two in the morning, and there was not a single light on the street. *So dark was the night that* we read the numbers on the doors with our fingers.
 
-The key was under a flower pot, just as the owner had said, and it opened the door without a problem. *On the table was* a chocolate cake, and *next to it was* a card: “Welcome, Clara!” My name is Tom, and my wife's name is Nadia.
+The key was under a flowerpot, just as the owner had said, and it opened the door without a problem. *On the table was* a chocolate cake, and *next to it was* a card: “Welcome, Clara!” My name is Tom, and my wife's name is Nadia.
 
 “*This I don't understand*,” said Nadia. Then we heard a noise above us, and *down the stairs came* an old man in pajamas, with a shoe in his hand.
 
@@ -2024,7 +2025,7 @@ PAIR: Por raro que suene, extraño la lluvia. | *Strange as it sounds*, I miss t
 PAIR: Este sí me gusta. | *This one I like*.
 WATCH: "Here comes it!" ✗ → "Here *it comes*!" ✓
 ERR: Get your bags. Here {comes it|it comes} now! // With a pronoun, the subject goes before the verb: *here it comes*
-ERR: On my desk {it was|was} a note from the manager. // After a place at the front, do not add *it*
+ERR: On my desk {it was|was} a note from the manager. // The subject is *a note*, after the verb. Do not add *it*
 ERR: {So tired she was|So tired was she} that she slept in the taxi. // After *so* + adjective at the front, the verb goes before the subject
 ERR: In the corner {did stand|stood} an old clock. // After a place, use the verb alone, with no *did*
 ERR: Strange {how|as} it sounds, I enjoy long flights. // The pattern is adjective + *as* + subject + verb
@@ -2036,7 +2037,7 @@ GAP: The coffee was terrible. So bad ___ that nobody finished it. = was the coff
 GAP: The wind was very strong. Such ___ the wind that two trees fell. = was | be (past)
 GAP: Difficult ___ it seems, you can learn this in a week. = as, though | a short word that joins the two parts
 GAP: ___ are the days when people wrote every report by hand. = Gone, Long gone, Over | go (participle): they do not exist now
-GAP: The green jacket I don't like, but the blue one I ___. How much is it? = do, like, love, really like, want | the positive verb, with nothing after it
+GAP: “Do you like these jackets?” “The green one I don't like, but the blue one I ___.” = do, like, love, really like, do like | the positive verb, with nothing after it
 ORDER: Here comes Dad with the birthday cake. | Ahí viene papá con el pastel de cumpleaños.
 ORDER: So cold was the water that nobody went in. | Estaba tan fría el agua que nadie se metió.
 ORDER: On the table were two cups of coffee. | En la mesa había dos tazas de café.

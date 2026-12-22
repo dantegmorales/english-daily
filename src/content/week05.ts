@@ -115,7 +115,7 @@ V: either way | de cualquier forma | in both cases | Either way, we will have fu
 ERR: If it {will rain|rains} on Saturday, we will go to the gym. // After "if", use the present: rains
 ERR: If the weather is nice on Sunday, she {take|will take} them to the park. // Future result (Sunday) → will + verb
 ERR: I always check the {prognostic|forecast} before I go hiking. // Weather report = forecast
-ERR: Unless there {isn't|is} a storm, they never cancel. // "Unless" is already negative: unless there is
+ERR: Unless there {isn't|is} a storm, they never cancel. // "Unless" already means "if not": unless there is a storm
 GAP: If the sky is gray, she always ___ an umbrella with her. = takes, brings, carries, has, keeps | take (zero conditional)
 GAP: I have an umbrella, so if it ___ on Sunday, I won't get wet. = rains, is raining, pours | rain (present)
 GAP: Don't worry: we ___ cancel tomorrow's hike unless there is a storm. = won't, aren't going to | the negative form of "will"
@@ -177,7 +177,7 @@ V: to verify | verificar, comprobar | to check that something is true or correct
 V: guardrail | barrera de seguridad, salvaguarda | a rule or check that stops an AI product from doing something wrong or unsafe | We added a guardrail that blocks answers without a source.
 ERR: If the model {will invent|invents} a package, the risk is bigger. // After "if", don't use "will"
 ERR: If you give it the docs, the answer {is being|will be} more accurate. // If + present, then will + verb
-ERR: {Unless you don't verify|Unless you verify} it, you cannot trust the answer. // "Unless" means "if not": no double negative
+ERR: {Unless you don't verify|Unless you verify} it, you cannot trust the answer. // "Unless" already means "if not": unless you verify it
 ERR: If the model {don't|doesn't} know the answer, it sometimes makes one up. // He, she, it: use doesn't
 GAP: If an answer has no source, the app always ___ a warning on the screen. = shows, displays, gives, prints, puts | show (zero conditional)
 GAP: If you copy the official docs and ___ them into the prompt, the answer will be more accurate. = paste, put, insert, drop | what you do after you copy a text

@@ -121,7 +121,7 @@ V: to treat (something) as | tratar (algo) como | to see something as a certain 
 V: to take (something) for granted | dar (algo) por sentado | to believe that something is true or will not change, without checking it | We took the backups for granted, but nobody was testing them.
 ERR: If the phone {will be|is} null, the app sends an email. // For a fact, use the present after "if": is
 ERR: When the new data {will arrive|arrives}, we will check its type. // This "when" is not a question, so no will: arrives
-ERR: You cannot use an unknown value {unless you don't check|unless you check} it first. // "Unless" is already negative
+ERR: You cannot use an unknown value {unless you don't check|unless you check} it first. // "Unless" already means "if not": unless you check = if you do not check
 ERR: If the value is a string, you {will can|can} call trim on it. // Never "will can": say can, or will be able to
 GAP: If the service ___ a number, readPhone returns null. = sends, returns, gives, provides, sends us, gives us, sends back | send
 GAP: If you use the any type here, TypeScript ___ you about a typo. = will not warn, won't warn, does not warn, doesn't warn, is not going to warn, will not tell, won't tell, does not tell, doesn't tell, cannot warn, can't warn, will never warn, never warns | warn (negative)

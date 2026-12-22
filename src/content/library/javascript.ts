@@ -169,7 +169,7 @@ V: at the same time | al mismo tiempo | together, not one first and then another
 V: to fail | fallar | to not finish correctly, because of a problem | The request fails when the server is down.
 ERR: If the request {will fail|fails}, await throws an error. // Condition with if: use the present, not will
 ERR: When the data {will arrive|arrives}, the page will show it. // When = at the moment that: use the present, not will
-ERR: {Unless you don't catch|Unless you catch} the error, the user will see an empty page. // Unless already means if not: no second negative
+ERR: {Unless you don't catch|Unless you catch} the error, the user will see an empty page. // Unless already means if not: unless you catch = if you do not catch
 ERR: If the two requests start together, the page will {loads|load} faster. // After will, use the base verb: load
 GAP: I am sure that the page ___ ready sooner if you start both requests together. = will be, is going to be, can be, is | be (first conditional)
 GAP: If you ___ the error with try and catch, the function stops at that line. = do not catch, don't catch, do not handle, never catch, cannot catch | catch (negative)
