@@ -5,13 +5,13 @@ import { getState, setState, useStore, useTranslations, type Card } from '../../
 import { keepsResult } from '../../lib/plan';
 import { dueCards, schedule, type Grade } from '../../lib/srs';
 import { matchAnswer, norm, levenshtein, termAnswers, type Match } from '../../lib/text';
-import { cleanPhrase } from '../../lib/chunks';
+import { canBuildPhrase, cleanPhrase, phraseWords } from '../../lib/chunks';
 import { chime, speak, stopSpeaking } from '../../lib/speech';
 import { isAsrError, listenOnce } from '../../lib/asr';
 import { MAX_RECALL_VARIANT_TEXT, type RecallVariant, type RecallVariantRequest } from '../../lib/claudeReview';
 import { AnswerFeedback, Icon, isTyping, matchTone, onControl, useKey } from '../../components/ui';
 import { PracticeButton, PracticeCard, PracticeInput, PracticeTextarea } from '../../components/practice-ui';
-import { canBuildPhrase, phraseWords, WordTiles } from '../../components/WordTiles';
+import { WordTiles } from '../../components/WordTiles';
 import { addScore } from './types';
 import { findRepair, Repair } from './Repair';
 import './recall.css';

@@ -30,36 +30,36 @@ const describeWork = [
 
 const clarify = [
   situation('clarify-scope', 'Clarify a requirement', 'The ticket says “Export all open tasks.” You need to know whether to include subtasks.',
-    'What would you ask?', ['What day do you need the export?', 'Should the export include open subtasks too?'], 1,
+    'What would you ask?', ['When do you need the export of the open tasks?', 'Should the export include open subtasks too?'], 1,
     'Ask about the missing detail that affects what you build. The first question asks about timing.'),
   situation('clarify-deadline', 'Clarify a deadline', 'The export is due “by Friday.” You need to know whether it can go out on Friday afternoon.',
-    'Which question resolves the ambiguity?', ['Do you need it by Friday morning or by the end of the day?', 'Do you need CSV or Excel?'], 0,
-    'Name the two possible times so the other person can clarify which deadline they mean.'),
+    'Which question resolves the ambiguity?', ['Do you need it by Friday morning, or is Friday afternoon OK?', 'Do you need it this Friday, or is next Monday also OK?'], 0,
+    'Name the two possible times so the other person can clarify which deadline they mean. The other question asks about a different day.'),
 ] as const;
 
 const instructions = [
   situation('require-vpn', 'State a requirement', 'The staging database is only accessible through the VPN.',
     'Which instruction makes the VPN mandatory?', ['You should connect to the VPN first.', 'You must connect to the VPN first.'], 1,
     'Must communicates a requirement. Should is usually a recommendation.'),
-  situation('recommend-tests', 'Give a recommendation', 'Running the full test suite is helpful on small changes, but your team does not require it.',
-    'Which instruction communicates advice?', ['You should run the full suite before merging.', 'You must run the full suite before merging.'], 0,
-    'Should gives advice. Must would make the full suite sound like a requirement.'),
+  situation('recommend-tests', 'Give a recommendation', 'Running all the tests is helpful even for small changes, but your team does not require it.',
+    'Which instruction communicates advice?', ['You should run all the tests before you merge.', 'You must run all the tests before you merge.'], 0,
+    'Should gives advice. Must would make it sound like a requirement.'),
 ] as const;
 
 const reportWork = [
   situation('fix-yesterday', 'Report when work happened', 'You’re reconstructing yesterday’s incident. A teammate asks when you fixed the login issue.',
-    'Which reply records when the fix happened?', ['I fixed it yesterday, just before lunch.', 'I’ve already fixed it.'], 0,
-    'Use the past simple with a finished time, such as yesterday. The other reply gives the status without placing the fix on the timeline.'),
+    'Which reply records when the fix happened?', ['I fixed it yesterday, just before lunch.', 'I’ve already fixed it, and it works again.'], 0,
+    'Use the past simple with a finished time, such as yesterday. The other reply gives the status, but it does not say when you fixed it.'),
   situation('fix-status', 'Report the current result', 'A teammate is about to start testing. They need to know whether the login fix is ready now.',
-    'Which reply gives the current status without adding a date?', ['I fixed it during yesterday’s standup.', 'I’ve already fixed it.'], 1,
-    'The present perfect connects a past action to the situation now. The past simple can also report a fix and specifies when it happened here.'),
+    'Which reply gives the current status without adding a date?', ['I fixed it yesterday, just before lunch.', 'I’ve already fixed it, so you can start testing.'], 1,
+    'The present perfect connects a past action to the situation now. The other reply uses the past simple to say when you fixed it.'),
 ] as const;
 
 const explainDelay = [
   situation('delay-current', 'Explain a delay', 'The deployment is blocked because the staging tests are still failing. Your manager asks why it is late.',
     'Which update explains the blocker and gives the next step?',
-    ['We’re running behind, but I’ll keep you posted.', 'Staging tests are still failing, so I’ll rerun them after I fix the setup.'], 1,
-    'A concrete blocker explains why the work is late. A specific next action tells the manager what will happen next.'),
+    ['We have some problems in staging, but I’ll keep you posted on them.', 'Staging tests are failing, so I’ll fix the setup and rerun them.'], 1,
+    'A concrete blocker explains why the work is late. A specific next action tells the manager what will happen next. The other reply is too general.'),
   situation('delay-resolved', 'Update the team after a delay', 'Staging tests caused a delay yesterday. They are now passing and deployment can resume.',
     'Which message makes it clear the blocker is resolved?',
     ['Staging tests failed yesterday, but they’ve passed now. We can deploy.', 'Staging tests failed yesterday, so we paused the deployment.'], 0,
@@ -72,9 +72,9 @@ const respondToFailure = [
     ['If a request times out, the client retries it once.', 'If this request times out, I’ll retry it once.'], 0,
     'Present simple in both clauses describes a general rule. The second reply gives a plan for one possible timeout.'),
   situation('possible-failure', 'Plan for a possible problem', 'The migration might fail tonight. You’re telling the team what you will do in that case.',
-    'Which reply describes your plan for tonight?',
-    ['If a migration fails, the platform logs an error.', 'If the migration fails tonight, I’ll roll it back.'], 1,
-    'Use if plus the present simple for the condition and will for your planned response.'),
+    'Which reply describes your plan?',
+    ['If a migration fails, the platform logs an error.', 'If it fails tonight, I’ll restore the backup.'], 1,
+    'Use if plus the present simple for the condition and will for your planned response. The other reply describes a general rule.'),
 ] as const;
 
 const planWithTeam = [
@@ -82,17 +82,17 @@ const planWithTeam = [
     'Which reply gives the confirmed day?', ['I’ll set up a product demo sometime this week.', 'We’re demoing it to the product team on Thursday.'], 1,
     'The present continuous works for an arrangement already in the calendar. The other reply offers to schedule one.'),
   situation('offer-to-help', 'Offer to help', 'A teammate just asked for someone to check the logs. You decide to do it now.',
-    'Which reply makes an immediate offer?', ['I’ll check the logs now.', 'I’m checking the logs with DevOps tomorrow.'], 0,
+    'Which reply makes an immediate offer?', ['I’ll check the logs now and tell you what I find.', 'I’m checking the logs with the DevOps team tomorrow.'], 0,
     'Will works for a decision made as you speak. The other reply describes a future arrangement.'),
 ] as const;
 
 const askPolitely = [
   situation('ask-about-change', 'Ask about a possible change', 'You need more time and want to ask your manager whether moving the deadline is possible.',
-    'Which message makes a request without assuming approval?', ['Would it be possible to move the deadline to Friday?', 'We’re moving the deadline to Friday.'], 0,
+    'Which message makes a request without assuming approval?', ['Would it be possible to move the deadline to Friday?', 'We’re moving the deadline to Friday, so we have more time.'], 0,
     'Would it be possible asks about an option. The other reply announces a change as if it were already decided.'),
   situation('ask-about-plan', 'Ask about a hypothetical', 'Traffic is stable now. In an interview, you want to ask how a candidate would handle ten times more traffic.',
     'Which question clearly makes this an imagined situation?',
-    ['What did you do when traffic grew tenfold?', 'What would you do if traffic grew tenfold?'], 1,
+    ['What did you do when you had ten times more traffic?', 'What would you do if you had ten times more traffic?'], 1,
     'Use would plus if and a past verb for the imagined case. The other question asks about an event that already happened.'),
 ] as const;
 

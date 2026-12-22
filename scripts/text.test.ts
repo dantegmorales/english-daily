@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { closeAnswer, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, termAnswers, wordCount } from '../src/lib/text';
+import { closeAnswer, hintGivesAnswer, isFormSlip, matchAnswer, pickWordOrder, splitSentences, termAnswers, wordCount } from '../src/lib/text';
 import { SESSIONS, PLAN, isSaturday } from '../src/content';
+import { sentenceWords } from '../src/lib/chunks';
 
 // A small word list for the pure tests. The gap screen passes the course lexicon.
 const known = ['am', 'is', 'show', 'how', 'ever'];
@@ -147,6 +148,27 @@ test('a gap hint that shows the answer is detected', () => {
   assert.equal(hintGivesAnswer('use "have been" + -ing', ['have been working']), false);
   assert.equal(hintGivesAnswer("don't + verb", ["don't"]), true);
   assert.equal(hintGivesAnswer('an article', ['a']), false, 'a word inside another word is not a leak');
+});
+
+test('a sentence does not end after "p.m." or after a question in quotes, if it goes on', () => {
+  assert.deepEqual(splitSentences('Don’t drink coffee after 4 p.m. if you can. It ended at 9 p.m. Then we slept.'), ['Don’t drink coffee after 4 p.m. if you can.', 'It ended at 9 p.m.', 'Then we slept.']);
+  assert.deepEqual(splitSentences('"Is it ready?" is a good question. "Yes!" Ana said.'), ['"Is it ready?" is a good question.', '"Yes!"', 'Ana said.']);
+  assert.deepEqual(splitSentences('We use hooks. useMemo saves a value.'), ['We use hooks.', 'useMemo saves a value.']);
+  assert.deepEqual(splitSentences(''), []);
+});
+
+test('Word order shows a complete sentence, with only one right order when the reading has one', () => {
+  const pick = (text: string, terms: string[] = []) => pickWordOrder([text], terms);
+  assert.equal(pick('TypeORM and Prisma are two popular tools. Many teams use a tool like this.', ['tool']), 'Many teams use a tool like this.');
+  // At the end, the period shows which of the two is the last one.
+  assert.equal(pick('The section explains them with examples and screenshots.'), 'The section explains them with examples and screenshots.');
+  assert.equal(pick('My back or my wrists hurt every day.'), 'My back or my wrists hurt every day.', 'better than no sentence');
+  assert.deepEqual(sentenceWords('Is it really ready for all users?'), ['Is', 'it', 'really', 'ready', 'for', 'all', 'users?']);
+  for (const s of Object.values(SESSIONS)) {
+    if (!s.reading.length) continue;
+    const sentence = pickWordOrder(s.reading, s.vocab.map((v) => v.term));
+    assert.match(sentence, /^["“]?[A-Z0-9].*[.!?]["”]?$/, `S${s.n}`);
+  }
 });
 
 test('Word order sentences are short enough for tiles on a phone', () => {

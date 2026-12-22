@@ -30,7 +30,7 @@ function englishTexts(s: SessionContent): string[] {
 // The others are the verb of an answer in -ed: with "land", the app sees that "lande" is a typo of "landed" and not a form.
 const MORE_FORMS = [
   'begin', 'begun', 'spoken', 'learnt',
-  'carry', 'discover', 'display', 'inform', 'land', 'pick', 'rebook', 'restrict',
+  'assure', 'carry', 'detect', 'develop', 'discover', 'display', 'earn', 'inform', 'land', 'pick', 'rebook', 'remind', 'respond', 'restrict',
 ];
 
 let words: Set<string> | undefined;

@@ -1,16 +1,7 @@
 import { useMemo, useState } from 'react';
-import { cleanPhrase } from '../lib/chunks';
 import { seededShuffle } from '../lib/text';
 import { chime } from '../lib/speech';
 import { AnswerFeedback } from './ui';
-
-export function phraseWords(text: string) {
-  return cleanPhrase(text).replace(/\s+([,;:.!?])/g, '$1').match(/\S+/g) ?? [];
-}
-
-export function canBuildPhrase(words: string[]) {
-  return words.length <= 12 && new Set(words).size > 1;
-}
 
 export function WordTiles({ words, seed, order, onChange, onSolved, onWrong }: {
   words: string[]; seed: string; order: number[]; onChange: (order: number[]) => void; onSolved: (answer: string) => void;

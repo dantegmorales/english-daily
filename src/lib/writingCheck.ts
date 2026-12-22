@@ -152,6 +152,8 @@ const STARTERS = new Set(('the a an i it he she we they you this that these thos
   + 'before first then finally also however now today yesterday last please can could would do does did is are was were have has what why how who where hi hello '
   + 'thanks thank yes no to as since while until all some most many every by from').split(' '));
 const ABBREVIATION = /(?:\b(?:e\.g|i\.e|etc|vs|approx|a\.m|p\.m|dr|mr|mrs|ms|no|v)|\.\.)\.$/i;
+/** The end of a message is a name, so it has no period: "I miss you! Love, Lucía". */
+const SIGNATURE = /(?:[.!?]\s+|\b(?:[Ll]ove|[Bb]est|[Ww]ishes|[Rr]egards|[Tt]hanks|[Yy]ou|[Cc]heers|[Ss]incerely|[Yy]ours|[Ss]oon),?\s+)\p{Lu}[\p{L}'’-]*(?:\s+\p{Lu}[\p{L}'’-]*)?$/u;
 const WITHOUT_SUBJECT = /^(Is|Was)\s+(?:important|necessary|possible|better|easy|easier|difficult|hard|good|bad|very|useful|clear|true|like|more|also|really|too|because)\b/;
 
 function sentenceNotes(text: string): WritingNote[] {
@@ -174,7 +176,7 @@ function sentenceNotes(text: string): WritingNote[] {
   }
   // The last line can be a name ("Thanks,\nAna") or an item of a list.
   const lastLine = text.trim().split('\n').at(-1) ?? '';
-  if (lastLine.split(/\s+/).length > 5 && /[\p{L}\p{N}]$/u.test(lastLine) && !/^\s*(?:[-*•]|\d+[.)])\s/.test(lastLine)) {
+  if (lastLine.split(/\s+/).length > 5 && /[\p{L}\p{N}]$/u.test(lastLine) && !/^\s*(?:[-*•]|\d+[.)])\s/.test(lastLine) && !SIGNATURE.test(lastLine)) {
     const end = lastLine.split(/\s+/).slice(-2).join(' ');
     notes.push({ at: text.trimEnd().length - end.length, wrong: end, right: `${end}.`, why: 'Put a period at the end of the last sentence.' });
   }

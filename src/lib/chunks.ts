@@ -36,6 +36,22 @@ export function cleanPhrase(p: string): string {
     .trim();
 }
 
+/** The words of a phrase, for the word tiles. */
+export function phraseWords(text: string) {
+  return cleanPhrase(text).replace(/\s+([,;:.!?])/g, '$1').match(/\S+/g) ?? [];
+}
+
+/** The words of a complete sentence. The last one keeps its period, so the learner knows where it goes. */
+export function sentenceWords(sentence: string) {
+  const words = phraseWords(sentence);
+  const end = /[.!?]+["”')\]]*$/.exec(sentence.trim())?.[0] ?? '';
+  return words.map((word, i) => (i === words.length - 1 ? word + end : word));
+}
+
+export function canBuildPhrase(words: string[]) {
+  return words.length <= 12 && new Set(words).size > 1;
+}
+
 export function chunkToCard(c: Chunk, session: number): Card {
   return {
     id: c.id,

@@ -222,7 +222,7 @@ export const QUESTIONS: InterviewQuestion[] = [
     id: 'react-3', category: 'react',
     q: 'A page in your React app feels slow. How would you find and fix the problem?',
     focus: 'How you find and fix performance problems in the frontend.',
-    tip: 'Start with measuring: React DevTools Profiler and the network tab. Then options: memoization, moving state down, virtualization, code splitting.',
+    tip: 'Start with measuring: React DevTools Profiler and the network tab. Then options: moving state down, memoization (by hand or with the React Compiler), virtualization, code splitting.',
     followUp: 'When can useMemo make things worse?',
   },
   {

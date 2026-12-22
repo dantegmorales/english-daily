@@ -7,44 +7,44 @@ S is for Situation. Give a little context: where you were working, what the proj
 
 T is for Task. Explain your responsibility: "I was responsible for the payments integration, which had to be ready in two weeks."
 
-A is for Action, and it is the most important part. Describe what you did, step by step, and use "I", not only "we". The interviewer wants to know your contribution. "First, I listed the risks. Then I proposed splitting the integration into two phases, and I organized daily check-ins with the bank's team."
+A is for Action, and it is the most important part. Describe what you did, step by step, and use "I", not only "we". The interviewer wants to know your contribution. "First, I listed the risks. Then I suggested splitting the integration into two phases, and I organized daily check-ins with the bank's team."
 
-R is for Result. Finish with a concrete outcome, ideally with numbers, and what you learned. "As a result, we launched on time, and payment errors dropped by 30%. I learned that early communication with external teams saves a lot of time."
+R is for Result. Finish with a concrete outcome, ideally with numbers, and what you learned. "As a result, we delivered on time, and payment errors dropped by 30%. I learned that early communication with external teams saves a lot of time."
 
 A good STAR answer takes about two minutes. Prepare five or six stories before the interview: a conflict, a mistake, a success, a tight deadline and a time you helped someone. With small changes, they can answer most questions.
-Q: Why do interviewers ask behavioral questions? | To test your grammar | *Because past behavior is a good predictor of future behavior | To know your salary expectations
+Q: Why do interviewers ask behavioral questions? | To check that the dates on your CV are correct | *To predict your future actions from your past ones | To see if you can tell a story under pressure
 Q: Which part of STAR is the most important, according to the text? | Situation | Task | *Action
 OPEN: Why should you use "I" and not only "we" in the Action part? => Because the interviewer wants to know your personal contribution. If you only say "we", they don't know what you did yourself.
 V: behavioral question | pregunta de comportamiento | an interview question about how you acted in a real situation | "Tell me about a conflict" is a behavioral question.
-V: predictor | indicador, predictor | something that helps you guess what will happen | Past behavior is a good predictor.
+V: predictor | indicador, predictor | something that shows what will probably happen | Past behavior is a good predictor.
 V: responsible for | responsable de | having the duty to do or take care of something | I was responsible for the payments module.
 V: contribution | aportación, contribución | what you personally added to a result | What was your contribution?
 V: outcome | resultado | the final result of something | The outcome was a faster release.
 V: tight deadline | fecha límite muy ajustada | a deadline with very little time | We had a tight deadline.
 ERR: Last year I {was work|was working} at a fintech startup. // Action in progress in the past: was + -ing
-ERR: {As result|As a result}, we launched on time. // Fixed phrase: "as a result"
+ERR: {As result|As a result}, we delivered on time. // Fixed phrase: "as a result"
 ERR: I was responsible {of|for} the payments integration. // Responsible for
 ERR: We were preparing a release; {however we|however, we} didn't have enough testers. // Put a comma after however
 GAP: While we ___ preparing the release, the bank changed its API. = were | be
-GAP: ___, I listed all the risks. Then I proposed two phases. = first, firstly, first of all | first / then / finally
-GAP: ___ a result, payment errors dropped by 30%. = as | as
-GAP: ___ the deadline was tight, we delivered on time. = although, even though, though, while | although / however
+GAP: ___ of all, I listed the risks. Then I suggested two phases. = First | the word for number 1 in a list of steps
+GAP: ___ a result, payment errors dropped by 30%. = As | short word in a phrase that means "because of this"
+GAP: ___ the deadline was tight, we delivered on time. = Although, Even though, Though, While | linker for a contrast, before a full sentence
 SPEAK: interview | Megan, a recruiter at a US software company, in a behavioral interview | a candidate practicing STAR answers | Megan asks one behavioral question at a time: a time you had a tight deadline, a time you made a mistake, and a time you disagreed with a decision. After each answer, she asks one follow-up question. | Answer with the STAR structure, use narrative tenses (was working, had already…, then I…) and linkers (first, then, however, as a result).
-WRITE: Write a STAR answer (5–6 sentences) to "Tell me about a time you had a tight deadline." => Situation: last year I was working on an e-commerce app, and we were two weeks away from Black Friday. Task: I was responsible for the new checkout. Action: first, I listed the risks with the team. Then I proposed releasing the most important part first and moving the coupons feature to a later version. Result: as a result, we launched on time, and sales were 20% higher than the previous year.
+WRITE: Write a STAR answer (5–6 sentences) to "Tell me about a time you had a tight deadline." => Situation: last year I was working on an e-commerce app, and we had a tight deadline, because Black Friday was two weeks away. Task: I was responsible for the new checkout. Action: first, I listed the risks with the team. Then I suggested releasing the most important part first and moving the coupons feature to a later version. Result: we released it on time. As a result, sales were 20% higher than the previous year, which was a great outcome for the team.
 
 ## S79 | A production outage | tech
 READ:
 On a Tuesday afternoon, about thirty minutes after a routine deployment, our support team started receiving messages: customers couldn't log in. Within ten minutes, the error rate on the authentication service had gone from almost zero to 40%.
 
-The on-call engineer, Daniela, rolled back the deployment immediately, but the errors didn't stop. That was the first surprise: the problem wasn't the new code. While she was checking the logs, she noticed that the database connection pool was full. Many requests were waiting for a connection, and eventually they timed out.
+The on-call engineer, Daniela, rolled back the deployment immediately (she returned to the previous version), but the errors didn't stop. That was the first surprise: the problem wasn't the new code. While she was checking the logs, she noticed that the database connection pool was full. The pool is a group of open connections that all the requests share. Many requests were waiting for a connection, and eventually they timed out.
 
 After some investigation, the team found the root cause. The day before, a teammate had added a reporting job that ran a heavy query every hour. On Tuesday, the job ran at the same time as a marketing email campaign, so traffic was three times higher than usual. The heavy query kept connections busy, and the pool ran out of connections.
 
 Daniela stopped the reporting job, and the service recovered in two minutes. In total, the outage lasted 38 minutes.
 
-In the postmortem, the team didn't blame anyone. Instead, they agreed on three actions: move reporting queries to a read replica, add an alert when the pool is 80% full, and check the marketing calendar before scheduling heavy jobs. As Daniela said, "We hadn't imagined that two normal things could break the system together."
-Q: Why didn't the rollback fix the problem? | Because the rollback failed | *Because the problem wasn't the new code | Because Daniela rolled back the wrong service
-Q: What was the root cause of the outage? | A bug in the login page | *A heavy reporting job running during high traffic, which filled the connection pool | A marketing email with wrong links
+In the postmortem, the meeting after an incident, the team didn't blame anyone. Instead, they agreed on three actions: move reporting queries to a read replica (a copy of the database only for reads), add an alert when the pool is 80% full, and check the marketing calendar before scheduling heavy jobs. As Daniela said, "We hadn't imagined that two normal things could break the system together."
+Q: Why didn't the rollback fix the problem? | Because the old version had the same bug | *Because the new code wasn't the cause | Because Daniela rolled back the wrong service
+Q: What was the root cause of the outage? | A login bug in the new version of the app | *A heavy reporting job that filled the connection pool | An email campaign that was three times too big
 OPEN: What three actions did the team agree on in the postmortem? => They agreed to move reporting queries to a read replica, add an alert when the connection pool is 80% full, and check the marketing calendar before scheduling heavy jobs.
 V: outage | caída del servicio, interrupción | a period when a service is not working | The outage lasted 38 minutes.
 V: routine | rutinario | normal and regular | It was a routine deployment.
@@ -56,12 +56,12 @@ ERR: While Daniela {checking|was checking} the logs, she noticed the problem. //
 ERR: The day before, a teammate {has added|had added} a reporting job. // Earlier than another past action → had + past participle
 ERR: The service {was recovered|recovered} in two minutes. // Here recover has no object. Do not use was.
 ERR: The rollback didn't fix the errors, {although|so} the team looked for another cause. // For a result, use so. Although = contrast.
-GAP: The pool ___ out of connections. = ran | run
-GAP: While she was checking the logs, she ___ that the pool was full. = noticed, saw, found, realized, discovered | notice
+GAP: At 3:15 p.m., the pool finally ___ out of connections. = ran | run
+GAP: When traffic went up, the heavy query ___ already running. = was | be
 GAP: A teammate ___ added a heavy job the day before. = had | have
-GAP: The team didn't blame anyone. ___, they agreed on three actions. = instead | instead
-SPEAK-READ: roleplay | the engineering team and a director, in a postmortem meeting | the engineer presenting the postmortem | Present the outage from the session reading (or a real one) to the team: timeline, impact, root cause and actions. The director asks follow-up questions, like "Why didn't the rollback work?" and "How will we prevent this?". | Tell the story in order with narrative tenses and linkers, stay blameless and finish with clear action items.
-WRITE-READ: Write the "Summary" of the postmortem from the reading below (4–5 sentences). Include what happened, why, how the service recovered and one action to prevent it. => Summary: on Tuesday afternoon, users couldn't log in for 38 minutes. A reporting job had started a heavy query while traffic was three times higher than usual because of an email campaign. As a result, the database connection pool ran out of connections. We stopped the job, and the service recovered within two minutes. We are moving reports to a read replica and adding a pool alert.
+GAP: ___ of blaming a person, the team agreed on three actions. = Instead | linker: not this action, but the other one
+SPEAK-READ: roleplay | the engineering team and a director, in a postmortem meeting | the engineer presenting the postmortem | Present the outage from the session reading (or a real one) to the team: timeline, impact, root cause and actions. The director asks follow-up questions, like "Why didn't the rollback work?" and "How will we stop this from happening again?". | Tell the story in order with narrative tenses and linkers, don't blame anyone and finish with clear action items.
+WRITE-READ: Write the "Summary" of the postmortem from the reading below (4–5 sentences). Include what happened, why, how the service recovered and one action so that it doesn't happen again. => Summary: on Tuesday afternoon, an outage stopped users from logging in for 38 minutes. The root cause was a reporting job that had started a heavy query while traffic was three times higher than usual because of an email campaign. As a result, the database ran out of connections, and many requests timed out. We stopped the job, and the service recovered within two minutes. We are moving reports to a read replica and adding a pool alert.
 
 ## S80 | Writing good PR descriptions and tickets | tech
 READ:
@@ -74,8 +74,8 @@ Compare these two descriptions. The first says only "Fix bug". The second says: 
 Tickets follow similar principles. A good bug ticket includes the steps to reproduce, the expected result, the actual result and the environment. A good feature ticket explains the user problem, not only the solution, and lists clear acceptance criteria.
 
 Writing clearly is a skill that becomes even more important in remote teams, where your text often speaks for you before you do.
-Q: What four questions should a good PR description answer? | Who, where, when and how much | *What it does, why it is needed, how it was implemented and how to test it | Only what changed
-Q: How did the developer fix the duplicate orders problem? | By deleting duplicate orders every night | *By disabling the button while the request is pending and adding an idempotency key | By asking users not to double-click
+Q: What four questions should a good PR description answer? | Who wrote it, when, in which branch and for which client | *What it does, why, how it works and how to test it | What the bug is, who found it, where and on what date
+Q: How did the developer fix the duplicate orders problem? | With a job that deletes the duplicate orders at night | *With a disabled button and an idempotency key | With a message that tells users to click once
 OPEN: What should a good bug ticket include? => A good bug ticket includes the steps to reproduce, the expected result, the actual result and the environment, for example the browser and the version.
 V: description | descripción | a text that explains what something is or does | Please add a description to your PR.
 V: to guess | adivinar | to try to give an answer without being sure | The reviewer shouldn't need to guess.
@@ -87,12 +87,12 @@ ERR: The description is short; {however it|however, it} explains everything. // 
 ERR: When users double-clicked, two orders {was|were} created. // "Two orders" is plural → were
 ERR: The {actual|current} version of the app is 2.3. // Now = current. Actual = real.
 ERR: I disabled the button {for prevent|to prevent} duplicate requests. // For a reason, use to + verb: to prevent
-GAP: Two requests were sent, ___ two orders were created. = so, and | so / because
-GAP: ___ two requests arrive, only one order is saved. = even if, if, even when, when | even if
-GAP: Expected result: one order. ___ result: two orders. = actual | actual
-GAP: I added screenshots ___ the change affects the UI. = because, since, as | because / so
+GAP: Two requests were sent, ___ two orders were created. = so, and, and so | linker for a result
+GAP: Only one order is saved, even ___ two requests arrive. = if, when, though | small word after "even", for a condition
+GAP: Expected result: one order. ___ result: two orders. = Actual | adjective for what really happened
+GAP: The PR has no screenshots ___ it doesn't change the UI. = because, since, as | linker that gives a reason
 SPEAK: roleplay | Grace, a reviewer who is reading your pull request on a call | the author explaining the PR | Your PR fixes the duplicate orders problem. Grace asks: what caused the bug, why you chose an idempotency key, how you tested it, and what would happen if the network failed after the order was saved. | Explain the change clearly with linkers (because, so, however, as a result) and tell the "story" of the bug in order.
-WRITE: Write a complete PR description (5–6 sentences) for a bug fix you made or can imagine. => Fixes the missing emails problem (#215). Users didn't receive the confirmation email when the email provider was slow, because the request timed out after five seconds. I moved the email to a background queue, so the checkout no longer waits for it. I also added three retries with a delay. To test it, create an order on staging and check the queue dashboard.
+WRITE: Write a complete PR description (5–6 sentences) for a bug fix you made or can imagine. => Fixes the missing emails problem (#215). Expected result: every customer gets a confirmation email. Actual result: no email arrived when the provider was slow, because the request timed out after five seconds. I moved the email to a background queue, so the checkout no longer waits for it. I also added an idempotency key, so a retry never sends the same email twice. To test it, create an order on staging and check that the email goes from "pending" to "sent" in the queue dashboard.
 
 ## S81 | A memorable experience | general
 READ:
@@ -107,8 +107,8 @@ Then something unexpected happened. One of the investors laughed and said, "Don'
 Although the demo never worked that day, the investors liked the conversation, and they asked for a second meeting. Two months later, they invested in the company.
 
 I learned two lessons. First, always have a backup video of your demo. Second, people remember stories, not slides.
-Q: Why was the author terrified before the presentation? | Because the app didn't work | *Because it was their first presentation in English | Because the investors were angry
-Q: What happened after the Wi-Fi stopped working? | The meeting was cancelled | *An investor made a joke, and the author talked about the problem the app solved | The author showed a backup video
+Q: Why was the author terrified before the presentation? | Because it was the first day of a new job | *Because it was their first presentation in English | Because the boss asked them to memorize every word
+Q: What happened after the Wi-Fi stopped working? | The author finished the demo with a backup video | *An investor made a joke, and the author relaxed | A colleague fixed it, and the demo continued as planned
 OPEN: What two lessons did the author learn, and do you agree with them? => The author learned to always have a backup video of the demo and that people remember stories, not slides. I agree, because stories are easier to remember and they connect with people.
 V: terrified | aterrado, muy asustado | extremely afraid | I was terrified before my first talk.
 V: to memorize | memorizar | to learn something so you can remember it exactly | I had memorized every word.
@@ -121,11 +121,11 @@ ERR: I had practiced for a week, {but|so} I knew every word. // For a result, us
 ERR: {Despite|Although} the demo never worked, they liked the conversation. // Although + full sentence. Despite + noun or -ing.
 ERR: Two months later, they invested {on|in} the company. // Invest in
 GAP: I ___ practiced for a whole week before the presentation. = had | have
-GAP: While my colleague was fixing the Wi-Fi, I ___ about the problem. = talked, spoke, was talking, was speaking | talk
-GAP: ___ the demo didn't work, the investors liked the meeting. = although, even though, though | although / despite
-GAP: I was showing the login screen when, ___, the Wi-Fi stopped working. = suddenly, all of a sudden, unfortunately | suddenly / although
+GAP: While my colleague was fixing the Wi-Fi, I ___ to the investors about the problem. = talked, spoke, was talking, was speaking | talk
+GAP: ___ the demo didn't work, the investors liked the meeting. = Although, Even though, Though, While | linker for a contrast, before a full sentence
+GAP: I was showing the login screen when, ___, the Wi-Fi stopped working. = suddenly, all of a sudden, unexpectedly, unfortunately, out of nowhere | adverb: fast, when you don't expect it
 SPEAK: conversation | Liam and Sophie, two international friends you meet at a conference dinner | yourself, telling a story | At dinner, everybody tells a funny or memorable story. Tell yours (real or invented): a trip, a first day at work, a presentation that went wrong… Then listen to theirs and react. | Tell your story with narrative tenses (was doing, had done, did) and linkers (suddenly, then, although, in the end), and react naturally to their stories (No way! That's hilarious!).
-WRITE: Write a short story (5–6 sentences) about a memorable day in your life. Use the past continuous, the past perfect and at least two linkers. => It was my first day at my first job, and I was very nervous. I had prepared my clothes the night before, but I had forgotten to charge my phone. While I was looking for the office, my phone died. I was completely lost, so I asked a woman for directions, and luckily she was going to the same building. In the end, she was my new manager, and we laughed about it for years.
+WRITE: Write a short story (5–6 sentences) about a memorable day in your life. Use the past continuous, the past perfect and at least two linkers. => It was my first day at my first job, and I was terrified. I had prepared my clothes and memorized the address the night before, but I had forgotten to charge my phone. While I was looking for the office, my phone suddenly died. I was completely lost, so I asked a woman for directions, and luckily she was going to the same building. Then something unexpected happened: she was my new manager! In the end, we laughed about it for years.
 
 ## S82 | Case study: a slow dashboard | tech
 READ:
@@ -133,15 +133,15 @@ READ:
 
 Situation: our analytics dashboard, built with React and a NestJS API on PostgreSQL, was taking twelve seconds to load for large customers. Customers were complaining, and one of them had threatened to cancel their contract.
 
-First, I measured instead of guessing. The browser's network tab showed that the main API call took nine seconds, so the backend was the biggest problem. However, the React Profiler also showed that the charts re-rendered six times during the first load.
+First, I measured where the time went, instead of guessing (deciding without data). The browser's network tab showed that the main API call took nine seconds, so the backend was the biggest problem. However, the React Profiler, a tool that counts the renders of each component, also showed that the charts rendered six times during the first load.
 
-On the backend, I ran EXPLAIN ANALYZE on the main query. It was scanning a table with 40 million events, because the filter on customer_id and date had no index. I added a composite index on those two columns, and the query went from eight seconds to 300 milliseconds. Then, since the dashboard showed data for the last 30 days and old data never changed, I created a daily summary table, which made the most common query even faster.
+On the backend, I ran EXPLAIN ANALYZE on the main query. It was scanning a table with 40 million events, because the filter on customer_id and date had no index. I added a composite index on those two columns, and the query went from eight seconds to 300 milliseconds. Then, since the old data in the dashboard never changed, I created a daily summary table, which made the most common query even faster.
 
-On the frontend, I moved the date filter state into the filter component and memoized the chart data. As a result, the charts rendered only once.
+On the frontend, I moved the date filter state into the filter component and saved the chart data with useMemo, so React didn't calculate it again. As a result, the charts rendered only once.
 
 In the end, the dashboard loaded in under two seconds. The customer renewed their contract, and the summary-table approach became a pattern that we later reused in three other reports.
-Q: What did the author do first? | Added an index | *Measured instead of guessing | Rewrote the frontend
-Q: Why did the author create a daily summary table? | Because the index didn't work | *Because the dashboard showed the last 30 days and old data never changed | Because the customer asked for it
+Q: What did the author do first? | Added an index to the main table | *Measured where the time went | Moved the date filter in the frontend
+Q: Why did the author create a daily summary table? | Because the new index made the query slower | *Because the old data in the dashboard never changed | Because the customer asked for one every day
 OPEN: Summarize the result of the case study in two sentences, with numbers. => The dashboard went from twelve seconds to under two seconds. The main query went from eight seconds to 300 milliseconds, and the customer renewed their contract.
 V: case study | caso de estudio | a detailed description of a real situation | This case study is a good model for interviews.
 V: to complain | quejarse | to say that you are not happy with something | Customers were complaining about speed.
@@ -150,15 +150,15 @@ V: composite index | índice compuesto | an index on two or more columns | We ad
 V: summary table | tabla de resumen | a table that stores pre-calculated results | The summary table is updated every night.
 V: to renew | renovar | to continue a contract for another period | The customer renewed their contract.
 ERR: The main API call {take|took} nine seconds. // Past of take → took
-ERR: First, I measured {instead to guess|instead of guessing}. // Instead of + -ing → instead of guessing
+ERR: First, I measured the load time {instead to guess|instead of guessing} the cause. // Instead of + -ing → instead of guessing
 ERR: One customer {has threatened|had threatened} to cancel before I started. // Earlier than another past action → had + past participle
 ERR: The customer {renovated|renewed} their contract. // A contract → renew. Renovate = fix up a house.
-GAP: Customers ___ complaining about the dashboard. = were, had been | be
-GAP: The backend was the biggest problem; ___, the charts also re-rendered too often. = however | however / therefore
-GAP: ___ a result, the charts rendered only once. = as | as
-GAP: ___ the end, the dashboard loaded in under two seconds. = in | in
+GAP: Customers ___ still complaining about the dashboard when I joined the team. = were | be (past continuous)
+GAP: The main query was fast now; ___, the charts still rendered six times. = however, nevertheless, nonetheless, even so, unfortunately | linker for a contrast, with a comma after it
+GAP: As a ___, the charts rendered only once. = result, consequence | noun: what happens because of an action
+GAP: ___ the end, the dashboard loaded in under two seconds. = In, By | preposition: the phrase means "finally"
 SPEAK: interview | Daniel, a senior engineer in a technical-behavioral interview | a candidate telling a performance story | Daniel asks: "Tell me about a performance problem you solved." Then he asks follow-ups: How did you find the cause? What alternatives did you consider? How did you measure the result? What would you do differently? | Tell a clear STAR story with numbers, narrative tenses and linkers (first, then, however, as a result, in the end).
-WRITE: Write your own performance story (5–6 sentences), real or realistic, following STAR. => Situation: our product list took five seconds to load on mobile. Task: I was responsible for improving it before a sales campaign. Action: first, I measured with the Profiler and found that we were loading 2,000 products at once. Then I added pagination on the API and virtualization in the list. Result: as a result, the page loaded in under one second, and the conversion rate increased by 8%.
+WRITE: Write your own performance story (5–6 sentences), real or realistic, following STAR. => Situation: customers were complaining because our product list took five seconds to load on mobile. Task: I was responsible for improving it before a sales campaign. Action: first, I measured and found that the API returned 2,000 products at once and that the main query had no index. Then I added pagination and a composite index on category and price. Result: the page loaded in under one second, and our biggest customer renewed their contract.
 
 ## S83 | The day an agent broke staging | ai
 READ:
@@ -172,8 +172,8 @@ In the retrospective, we checked the audit log and realized that the agent had d
 
 Although the day was stressful, it taught us an important lesson: an agent is only as safe as the environment you give it.
 READ-CHECK: 2 | What was the team doing while the agent deleted the tables? | They were chatting about their weekend plans.
-Q: Why could the agent delete the tables? | Because it had a bug | *Because nobody had limited its permissions | Because the QA lead asked it to
-Q: Which safeguard did the team introduce? | They stopped using agents | *Agents run in a sandbox, and destructive commands need human approval | They deleted the audit log
+Q: Why could the agent delete the tables? | Because the QA lead gave it the wrong task | *Because nobody had limited its permissions | Because the team had turned off the audit log
+Q: Which safeguard did the team introduce? | An admin now runs every script for the agents | *A human now approves every destructive command | The agents now ask the QA team for a backup
 OPEN: Retell the incident in 3–4 sentences using first, then, however and as a result. => First, we gave the agent a task to clean test data. Then it ran a script with admin permissions and deleted important tables. However, we had a backup, so we restored most of the data. As a result, we now run agents in a sandbox.
 V: permission | permiso | the right to do an action in a system | The agent only has read permission on production.
 V: destructive | destructivo | that deletes or damages data or things | DROP TABLE is a destructive command.
@@ -181,14 +181,14 @@ V: audit log | registro de auditoría | a record of who did what in a system, an
 V: safeguard | salvaguarda, medida de protección | something that protects against damage or mistakes | Human approval is our main safeguard.
 V: sandbox | entorno aislado (sandbox) | an isolated environment where code can run without affecting real systems | The agent runs in a sandbox with fake data.
 V: dry run | simulacro, ejecución de prueba | running a process to see what it would do, without making real changes | The dry run showed that 40 tables would be deleted.
-ERR: While we {chatted|were chatting}, the agent deleted the tables. // Action in progress in the background → were + -ing
+ERR: While we {chatted|were chatting}, the agent deleted the tables. // Action in progress when another one happened → were + -ing
 ERR: Luckily, we {made|had made} a backup the night before. // Earlier than another past moment → had made
 ERR: {Despite|Although} the day was stressful, it taught us a lesson. // Although + full sentence. Despite + noun.
 ERR: We {were noticing|noticed} the problem when the QA lead sent a message. // Short, single action → simple past: noticed
-GAP: We ___ for the weekend when the agent started. = were preparing, were getting ready | prepare (past continuous)
-GAP: Nobody ___ its permissions before the test. = had limited, had restricted | limit (past perfect)
-GAP: The data was lost. ___, we introduced three safeguards. = As a result, Therefore | linker (consequence)
-GAP: ___ the day was stressful, we learned a lot. = Although, Even though, Though | linker (contrast)
+GAP: We ___ for the weekend when the agent started. = were preparing, were getting ready, were leaving, were planning, were packing | prepare (past continuous)
+GAP: When the agent started, nobody ___ its permissions to the test data. = had limited, had restricted | limit (past perfect)
+GAP: The agent had admin permissions. ___ of this, it could delete every table. = Because, As a result, As a consequence | linker (cause)
+GAP: ___ we had a backup, the QA team lost a full day of work. = Although, Even though, Though, While | linker (contrast)
 SPEAK: interview | Nina, a hiring manager who asks behavioral questions | a candidate with experience using AI tools | Nina asks: "Tell me about a time when something went wrong with a new tool or process. What happened, and what did you learn?" Use the agent story from the reading or a real story. | Tell a clear STAR story with the past continuous for the background, the past simple for actions, the past perfect for earlier events, and linkers (first, however, as a result).
 WRITE: Write a short incident summary (4–5 sentences) about the agent that deleted data. => On Friday, a coding agent deleted several tables in staging. We were testing it, and nobody had limited its permissions. We restored most of the data from a backup, although the QA team lost a day of work. As a result, agents now run in a sandbox and destructive commands need human approval.
 

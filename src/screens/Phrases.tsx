@@ -2,13 +2,13 @@ import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CHUNKS, CHUNK_GROUPS, type Chunk, type ChunkGroup } from '../content/chunks';
 import { useStore, useTranslations, setState, getState } from '../lib/storage';
-import { chunkToCard, groupChunks, groupProgress, phraseOfTheDay } from '../lib/chunks';
+import { canBuildPhrase, chunkToCard, groupChunks, groupProgress, phraseOfTheDay, phraseWords } from '../lib/chunks';
 import { currentSession } from '../lib/plan';
 import { chime, speak, stopSpeaking } from '../lib/speech';
 import { seededShuffle } from '../lib/text';
 import { fadeUp, stagger, slide, reveal, press } from '../lib/motion';
 import { AnswerFeedback, Icon, toast, useKey, isTyping, onControl } from '../components/ui';
-import { canBuildPhrase, phraseWords, WordTiles } from '../components/WordTiles';
+import { WordTiles } from '../components/WordTiles';
 import { YourAnswer } from './blocks/items';
 
 const sessionNow = () => currentSession(getState());

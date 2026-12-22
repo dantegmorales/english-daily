@@ -6,7 +6,8 @@ import { gapWords, matchGap } from '../../lib/lexicon';
 import { chime } from '../../lib/speech';
 import { AnswerFeedback, isTyping, matchTone, useKey } from '../../components/ui';
 import { ReadingReference } from '../../components/ReadingReference';
-import { WordTiles, phraseWords } from '../../components/WordTiles';
+import { WordTiles } from '../../components/WordTiles';
+import { sentenceWords } from '../../lib/chunks';
 import { orderAccuracy } from './types';
 import { ease, dur, spring, stagger, reveal as revealV } from '../../lib/motion';
 
@@ -271,7 +272,7 @@ export function WordOrderView({ sentence, result, onCheck, saved }: {
   saved: { order: number[]; setOrder: (order: number[]) => void; firstTry: number | null; setFirstTry: (value: number) => void };
 }) {
   const { order, setOrder, firstTry, setFirstTry } = saved;
-  const words = useMemo(() => phraseWords(sentence), [sentence]);
+  const words = useMemo(() => sentenceWords(sentence), [sentence]);
   if (result) {
     const percent = Math.round(result.accuracy * 100);
     return (

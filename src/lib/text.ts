@@ -189,8 +189,18 @@ export function diffWords(target: string, typed: string) {
   return { words: t.map((w, k) => ({ w, ok: ok[k] })), accuracy: t.length ? hits / t.length : 0 };
 }
 
+/** A sentence can go on after these: "after 4 p.m. if you can", "“Is it ready?” is a good question". */
+const CAN_GO_ON = /(?:\b(?:[ap]\.m|e\.g|i\.e|etc|vs)\.|[.!?]+["”')\]]+)$/;
+
 export function splitSentences(text: string): string[] {
-  return text.trim().match(/.+?(?:[.!?]+["”')\]]*(?=\s|$)|$)/gs)?.map((s) => s.trim()).filter(Boolean) ?? [];
+  const parts = text.trim().match(/.+?(?:[.!?]+["”')\]]*(?=\s|$)|$)/gs)?.map((s) => s.trim()).filter(Boolean) ?? [];
+  const sentences: string[] = [];
+  for (const part of parts) {
+    const last = sentences.at(-1);
+    if (last && /^[a-z]/.test(part) && CAN_GO_ON.test(last)) sentences[sentences.length - 1] = `${last} ${part}`;
+    else sentences.push(part);
+  }
+  return sentences;
 }
 
 export const wordCount = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
@@ -255,15 +265,23 @@ export function highlightTerms<T extends { term: string }>(text: string, vocab: 
   return parts;
 }
 
-/** Picks a sentence to put in order: 6–12 words (12 tiles fit on a phone), preferably with a target term. */
+/**
+ * "TypeORM and Prisma are popular" and "Prisma and TypeORM are popular" are both right. Near the end of the sentence
+ * this is not a problem, because the last tile has the period.
+ */
+const TWO_ORDERS = /\b(?:and|or)\b(?!(?:\s+\S+){1,3}$)/i;
+
+/** Picks a sentence to put in order: 6–12 words (12 tiles fit on a phone), with one right order and a target term if possible. */
 export function pickWordOrder(paragraphs: string[], terms: string[]): string {
   const sentences = paragraphs.flatMap(splitSentences).filter((s) => {
     const n = wordCount(s);
     return n >= 6 && n <= 12 && !/[:;(]|"/.test(s);
   });
   const res = terms.map((t) => new RegExp(`\\b${termPattern(t)}`, 'i'));
+  const withTerm = (list: string[]) => list.find((s) => res.some((r) => r.test(s)));
+  const oneOrder = sentences.filter((s) => !TWO_ORDERS.test(s));
   const shortest = paragraphs.flatMap(splitSentences).filter((s) => wordCount(s) >= 6).sort((a, b) => wordCount(a) - wordCount(b))[0];
-  return sentences.find((s) => res.some((r) => r.test(s))) ?? sentences[0] ?? shortest ?? pickDictation(paragraphs, terms);
+  return withTerm(oneOrder) ?? oneOrder[0] ?? withTerm(sentences) ?? sentences[0] ?? shortest ?? pickDictation(paragraphs, terms);
 }
 
 /** Picks a dictation sentence: 7–18 words, preferably containing a target term. */

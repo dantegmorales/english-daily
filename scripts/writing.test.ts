@@ -88,6 +88,7 @@ test('the check stays silent when a sentence only looks like a mistake', () => {
     'Is this a REST API? It is an SQL query in a JSON file.', 'Thanks,\nAna', 'I had had the same problem before.', 'She said that that page was slow.',
     'The company has 30 years of experience.', 'I made some of the questions easier.', 'Please assist the team in the meeting.', 'I look forward to work and rest.',
     'The team sends Lucía a text file, and José is an expert.', 'René is in Bogotá at ten.',
+    "I'll send you the times when I book my flights. I miss you! Love, Lucía", 'The build is green again, so we can release today. Best regards, Ana López',
   ];
   for (const text of right) assert.deepEqual(notes(text), [], text);
 });
