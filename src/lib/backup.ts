@@ -2,6 +2,8 @@ import { CONTENT_SESSIONS, WEEKS } from '../content/weeks';
 import type { AppState, Settings } from './storage';
 
 type Check = (value: unknown) => boolean;
+/** Checks one entry of a keyed collection. The key is given too: a record must sit under its own number. */
+type EntryCheck = (value: unknown, key: string) => boolean;
 
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -76,41 +78,176 @@ const draftFields = shape({
 const draft: Check = (value) => object(value) && draftFields(value)
   && object(value.rec) && value.n === value.rec.n;
 
-const settings = shape({
-  name: optional(string), coachProjectUrl: optional(string), intention: optional(string),
+// "HH:MM" on the 24-hour clock: the two reminder times follow the same rule.
+const clockTime: Check = (value) => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+/**
+ * The longest "About you" text (Settings > You). The text goes into the prompts for ChatGPT,
+ * and with this length the link that opens ChatGPT with a prompt inside is still short enough.
+ */
+export const ABOUT_MAX = 300;
+const aboutText: Check = (value) => typeof value === 'string' && value.length <= ABOUT_MAX;
+const settingFields: Record<string, Check> = {
+  name: optional(string), about: optional(aboutText), coachProjectUrl: optional(string), intention: optional(string),
   theme: optional(oneOf('system', 'dark', 'light')), voiceURI: optional(string), rate: optional(range(0.1, 10)),
   sounds: optional(boolean), quietDesk: optional(boolean), showTranslations: optional(boolean),
-  reminderTime: optional((value) => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)),
+  reminderTime: optional(clockTime), callReminderTime: optional(clockTime),
   reminderAlarm: optional(count),
-});
+};
 
-const backupFields = shape({
-  v: (value) => value === 1, schema: optional(integer(1, 99)), created: optional(timestamp), settings: optional(settings),
-  records: (value) => object(value) && Object.entries(value).every(([key, record]) =>
-    object(record) && sessionRecord(record) && key === String(record.n)),
-  cards: optional(map(shape({
+/**
+ * One rule per saved field. isBackup() needs every rule to pass.
+ * recoverBackup() uses the same rules to keep the valid parts of damaged data.
+ */
+type Rule =
+  | { kind: 'whole'; check: Check } // one value: kept or dropped as a whole
+  | { kind: 'fields'; fields: Record<string, Check> } // an object: each field is checked alone
+  | { kind: 'keyed'; entry: EntryCheck; required?: boolean } // a collection by key: each entry is checked alone
+  | { kind: 'list'; item: Check }; // a list: each item is checked alone
+
+const whole = (check: Check): Rule => ({ kind: 'whole', check });
+const keyed = (entry: EntryCheck): Rule => ({ kind: 'keyed', entry });
+const listOf = (item: Check): Rule => ({ kind: 'list', item });
+
+const rules: Record<string, Rule> = {
+  v: whole((value) => value === 1), schema: whole(optional(integer(1, 99))), saves: whole(optional(count)), created: whole(optional(timestamp)),
+  settings: { kind: 'fields', fields: settingFields },
+  records: { kind: 'keyed', required: true, entry: (record, key) => object(record) && sessionRecord(record) && key === String(record.n) },
+  cards: keyed(shape({
     id: string, kind: oneOf('vocab', 'fix', 'custom', 'chunk'), front: string, back: string,
     es: optional(string), example: optional(string), session: sessionNumber, box: integer(0, 6),
     due: day, reps: count, lapses: count, created: day,
-  }))),
-  parked: optional(array(shape({ id: string, text: string, when: string, created: timestamp, done: boolean, session: optional(sessionNumber) }))),
-  reflections: optional(map(shape({ week: weekNumber, good: string, improve: string, intention: string, date: timestamp }))),
-  active: optional(draft), pausedSession: optional(draft),
-  coachReady: optional(boolean), lastBackup: optional(timestamp), reminderExported: optional(timestamp),
-  breaks: optional(array(shape({ id: string, date: timestamp, minutes: count, seconds: range(0, Infinity), correct: count, total: count, completed: optional(boolean) }))),
-  stories: optional(array(shape({ id: string, title: string, situation: string, task: string, action: string, result: string, tags: strings, updated: timestamp }))),
-  interview: optional(map(shape({ count, last: timestamp, score: optional(range(1, 5)), storyId: optional(string), notes: optional(string) }))),
-  journal: optional(map(shape({ date: day, mood: integer(0, 5), energy: optional(rating), text: string, corrected: optional(string), tags: optional(strings), updated: timestamp }))),
-  pronounce: optional(map(shape({ tries: count, best: range(0, 1), last: timestamp }))),
-  goalHints: optional(map(boolean)),
-  goalAttempts: optional(map(shape({ day, correct: boolean, hinted: boolean }))),
-});
+  })),
+  parked: listOf(shape({ id: string, text: string, when: string, created: timestamp, done: boolean, session: optional(sessionNumber) })),
+  reflections: keyed(shape({ week: weekNumber, good: string, improve: string, intention: string, date: timestamp })),
+  active: whole(optional(draft)), pausedSession: whole(optional(draft)),
+  coachReady: whole(optional(boolean)), lastBackup: whole(optional(timestamp)), reminderExported: whole(optional(timestamp)),
+  breaks: listOf(shape({ id: string, date: timestamp, minutes: count, seconds: range(0, Infinity), correct: count, total: count, completed: optional(boolean) })),
+  stories: listOf(shape({ id: string, title: string, situation: string, task: string, action: string, result: string, tags: strings, updated: timestamp })),
+  interview: keyed(shape({ count, last: timestamp, score: optional(range(1, 5)), storyId: optional(string), notes: optional(string) })),
+  journal: keyed(shape({ date: day, mood: integer(0, 5), energy: optional(rating), text: string, corrected: optional(string), tags: optional(strings), updated: timestamp })),
+  pronounce: keyed(shape({ tries: count, best: range(0, 1), last: timestamp })),
+  goalHints: keyed(boolean),
+  goalAttempts: keyed(shape({ day, correct: boolean, hinted: boolean })),
+};
+
+/** True when the whole field follows its rule. Only records are required. */
+function follows(rule: Rule, value: unknown): boolean {
+  if (rule.kind === 'whole') return rule.check(value);
+  if (value === undefined) return !(rule.kind === 'keyed' && rule.required);
+  if (rule.kind === 'list') return Array.isArray(value) && value.every((item) => rule.item(item));
+  if (!object(value)) return false;
+  if (rule.kind === 'keyed') return Object.entries(value).every(([key, item]) => rule.entry(item, key));
+  return Object.entries(rule.fields).every(([key, check]) => check(value[key]));
+}
 
 export type Backup = Partial<Omit<AppState, 'settings'>> & Pick<AppState, 'v' | 'records'> & {
   settings?: Partial<Settings>;
 };
 
 export function isBackup(value: unknown): value is Backup {
-  if (!object(value) || !backupFields(value)) return false;
+  if (!object(value) || !Object.entries(rules).every(([field, rule]) => follows(rule, value[field]))) return false;
   return !object(value.active) || !object(value.pausedSession) || value.active.practice !== value.pausedSession.practice;
+}
+
+/**
+ * What the app kept and lost when it could not read all the saved data.
+ * Each number is a count of entries for one saved field ('all' = the whole field was damaged).
+ * The recovery notice shows these facts. They are saved next to the copy of the old data.
+ */
+export interface RecoveryFacts {
+  kept: Record<string, number>;
+  lost: Record<string, number | 'all'>;
+  newer?: boolean; // the data comes from a newer version of the app
+}
+
+const recoveryFacts = shape({
+  kept: map(count), lost: map((value) => value === 'all' || count(value)), newer: optional(boolean),
+});
+
+export function isRecoveryFacts(value: unknown): value is RecoveryFacts {
+  return recoveryFacts(value);
+}
+
+// Plain words for the saved fields that the recovery notice names: [one, many], the most important first.
+// Fields with the same words are counted together. A field that is not here is a small detail.
+const fieldWords: Partial<Record<keyof AppState, [string, string]>> = {
+  records: ['session', 'sessions'],
+  active: ['unfinished session', 'unfinished sessions'],
+  pausedSession: ['unfinished session', 'unfinished sessions'],
+  cards: ['review card', 'review cards'],
+  journal: ['journal entry', 'journal entries'],
+  parked: ['parked thought', 'parked thoughts'],
+  reflections: ['weekly reflection', 'weekly reflections'],
+  stories: ['interview story', 'interview stories'],
+  interview: ['interview practice result', 'interview practice results'],
+  breaks: ['practice break', 'practice breaks'],
+  pronounce: ['pronunciation result', 'pronunciation results'],
+  goalAttempts: ['weekly goal result', 'weekly goal results'],
+  settings: ['setting', 'settings'],
+};
+
+/**
+ * The kept or lost counts of RecoveryFacts in plain words for the learner: "12 sessions", "1 review card".
+ * With withDetails, the fields that have no words are named together as "some small details".
+ */
+export function countsInWords(counts: Record<string, number | 'all'>, withDetails = false): string[] {
+  const totals = new Map<string, { one: string; count: number | 'all' }>();
+  for (const [field, [one, many]] of Object.entries(fieldWords)) {
+    const count = Object.hasOwn(counts, field) ? counts[field] : 0;
+    if (!count) continue;
+    const before = totals.get(many)?.count ?? 0;
+    totals.set(many, { one, count: before === 'all' || count === 'all' ? 'all' : before + count });
+  }
+  const words = [...totals].map(([many, { one, count }]) => (count === 'all' ? `all your ${many}` : `${count} ${count === 1 ? one : many}`));
+  const details = withDetails && Object.keys(counts).some((field) => !Object.hasOwn(fieldWords, field));
+  return details ? [...words, 'some small details'] : words;
+}
+
+/** The valid part of one field (undefined when nothing is left), with the entries kept and dropped. */
+function validPart(rule: Rule, value: unknown): [part: unknown, kept: number, lost: number | 'all'] {
+  if (rule.kind === 'whole') return rule.check(value) ? [value, 1, 0] : [undefined, 0, 1];
+  if (rule.kind === 'list') {
+    if (!Array.isArray(value)) return [undefined, 0, 'all'];
+    const good = value.filter((item) => rule.item(item));
+    return [good, good.length, value.length - good.length];
+  }
+  if (!object(value)) return [undefined, 0, 'all'];
+  const entries = Object.entries(value);
+  if (rule.kind === 'keyed') {
+    const good = entries.filter(([key, item]) => rule.entry(item, key));
+    return [Object.fromEntries(good), good.length, entries.length - good.length];
+  }
+  // isBackup() does not check a field that the app does not know, so it stays and is not counted.
+  const known = entries.filter(([key]) => Object.hasOwn(rule.fields, key));
+  const bad = known.filter(([key, item]) => !rule.fields[key](item)).map(([key]) => key);
+  return [Object.fromEntries(entries.filter(([key]) => !bad.includes(key))), known.length - bad.length, bad.length];
+}
+
+/**
+ * Keeps every valid part of saved data that isBackup() rejects, with the same rules:
+ * a damaged entry is dropped alone, and a damaged value is left out, so it gets its default.
+ * Returns null when nothing can be kept.
+ */
+export function recoverBackup(value: unknown): { backup: Backup; facts: RecoveryFacts } | null {
+  if (!object(value)) return null;
+  const facts: RecoveryFacts = { kept: {}, lost: {} };
+  // Built from entry lists, not with assignments: a saved key such as "__proto__" must stay a plain key.
+  const fields = Object.entries(value).flatMap(([field, item]): [string, unknown][] => {
+    if (item === undefined) return []; // the same as a missing field
+    const rule = Object.hasOwn(rules, field) ? rules[field] : undefined;
+    if (!rule) return [[field, item]]; // isBackup() accepts fields that it does not know, so they stay
+    const [part, kept, lost] = validPart(rule, item);
+    if (kept) facts.kept[field] = kept;
+    if (lost) facts.lost[field] = lost;
+    return part === undefined ? [] : [[field, part]];
+  });
+  const backup: Record<string, unknown> = { v: 1, records: {}, ...Object.fromEntries(fields) };
+  // Two drafts in the same mode cannot both be right. The one in use stays.
+  if (object(backup.active) && object(backup.pausedSession) && backup.active.practice === backup.pausedSession.practice) {
+    delete backup.pausedSession;
+    delete facts.kept.pausedSession;
+    facts.lost.pausedSession = 1;
+  }
+  // The strict check has the last word: the app never loads data that it would reject in a backup.
+  return isBackup(backup) ? { backup, facts } : null;
 }

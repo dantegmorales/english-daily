@@ -500,7 +500,9 @@ function Sentences({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
     if (!focusId) return;
     const i = list.findIndex((x) => x.id === focusId);
     if (i >= 0) setIdx(i);
-  }, [focusId, list]);
+    // Only when the focus changes. The list is a new one each time another tab saves, and the learner can be at another sentence.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusId]);
   const item = list[Math.min(idx, list.length - 1)];
   if (!item)
     return (

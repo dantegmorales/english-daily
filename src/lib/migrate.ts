@@ -4,6 +4,12 @@ import { blockLayout, legacyLayout, LAYOUT_VERSION } from './layouts';
 /** Increase with each change to saved data, and add the step to migrate(). */
 export const SCHEMA = 2;
 
+/** True for saved data from a newer version of the app: this version may not read all of it. */
+export function fromNewerVersion(saved: unknown): boolean {
+  const schema = typeof saved === 'object' && saved !== null ? (saved as { schema?: unknown }).schema : undefined;
+  return typeof schema === 'number' && schema > SCHEMA;
+}
+
 type Draft = NonNullable<Backup['active']>;
 
 /** Moves a draft saved with the old block order to the same blocks in the new order. */

@@ -42,6 +42,16 @@ const fmt = (sec: number) => {
   return `${sec < 0 ? '+' : ''}${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
+/** Seconds between two saves of the clock. */
+const SAVE_EVERY = 5;
+
+/**
+ * The seconds in a block: what this tab counted there. Another tab can have the same session open too. So it is the
+ * saved time when this tab did not count in that block yet, or when it is a whole save behind.
+ */
+const timeIn = (block: string, counted: { block: string; secs: number }, saved: number) =>
+  counted.block === block && saved < counted.secs + SAVE_EVERY ? counted.secs : saved;
+
 export function Session({ onExit }: { onExit: () => void }) {
   const activeMaybe = useStore((s) => s.active);
   const active = activeMaybe ?? EMPTY;
@@ -53,7 +63,17 @@ export function Session({ onExit }: { onExit: () => void }) {
   const [paused, setPaused] = useState(false);
   const [park, setPark] = useState(false);
   const parkOpener = useRef<HTMLElement | null>(null);
-  const [secs, setSecs] = useState(active.elapsed[step] ?? 0);
+  const saved = active.elapsed[step] ?? 0;
+  const place = `${active.startedAt}:${active.practice}:${step}`;
+  const [counted, setCounted] = useState({ block: place, secs: saved });
+  const secs = timeIn(place, counted, saved);
+  // The saved clock when this tab was last on screen. When it changes while this tab is hidden, the learner is in the
+  // session in another tab. Then this tab does not count and does not ring.
+  const clock = `${place}:${saved}`;
+  const onScreen = useRef(clock);
+  useEffect(() => {
+    if (!document.hidden) onScreen.current = clock;
+  });
   const chimed = useRef(false);
   const prevStep = useRef(step);
   const dir = step >= prevStep.current ? 1 : -1;
@@ -73,30 +93,45 @@ export function Session({ onExit }: { onExit: () => void }) {
 
   useEffect(() => {
     if (paused || park || !blockId) return;
-    const t = setInterval(() => setSecs((x) => x + 1), 1000);
+    const t = setInterval(() => {
+      const savedNow = getState().active?.elapsed[step] ?? 0;
+      if (document.hidden && onScreen.current !== `${place}:${savedNow}`) return;
+      setCounted((c) => ({ block: place, secs: timeIn(place, c, savedNow) + 1 }));
+    }, 1000);
     return () => clearInterval(t);
-  }, [paused, park, step, blockId]);
+  }, [paused, park, place, step, blockId]);
 
-  // persist elapsed time every 5 s
+  // Saves the clock every 5 s, and when this tab leaves the screen. A hidden tab counts (in Part 2 the call can be in
+  // another tab), but it does not save: only the tab that the learner uses changes the saved data.
   useEffect(() => {
-    if (secs % 5 !== 0) return;
-    setState((st) => {
-      if (!st.active) return st;
-      const elapsed = [...st.active.elapsed];
-      elapsed[step] = secs;
-      return { ...st, active: { ...st.active, elapsed } };
-    });
-  }, [secs, step]);
+    const saveClock = () => {
+      if (secs <= saved) return;
+      onScreen.current = `${place}:${secs}`;
+      setState((st) => {
+        if (!st.active) return st;
+        const elapsed = [...st.active.elapsed];
+        elapsed[step] = secs;
+        return { ...st, active: { ...st.active, elapsed } };
+      });
+    };
+    if (secs % SAVE_EVERY === 0 && !document.hidden) saveClock();
+    const onHide = () => {
+      if (document.hidden) saveClock();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, [secs, saved, place, step]);
 
   const planned = (block?.minutes ?? 0) * 60;
   const remaining = planned - secs;
   useEffect(() => {
     if (blockId && remaining <= 0 && !chimed.current) {
       chimed.current = true;
-      chime('end');
+      if (!document.hidden || onScreen.current === clock) chime('end');
       // one gentle pulse, never a loop
       if (!reduce && remaining === 0 && timerScope.current) runTimer(timerScope.current, { scale: [1, 1.08, 1] }, { duration: 0.5, ease });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remaining, blockId, reduce, runTimer, timerScope]);
 
   const openPark = () => {
@@ -116,10 +151,7 @@ export function Session({ onExit }: { onExit: () => void }) {
   }, []);
 
   const goTo = (i: number) => {
-    if (i !== step) {
-      setSecs(getState().active?.elapsed[i] ?? 0);
-      chime('advance');
-    }
+    if (i !== step) chime('advance');
     setState((st) => {
       if (!st.active) return st;
       const elapsed = [...st.active.elapsed];

@@ -29,18 +29,26 @@ function saveEntry(date: string, patch: Partial<JournalEntry>) {
 }
 
 /* ======================= Editor ======================= */
+/** The two texts of an entry that the learner types. */
+type Typing = Partial<Pick<JournalEntry, 'text' | 'corrected'>>;
+
 function Editor({ date }: { date: string }) {
   const entry = useStore((s) => s.journal[date]);
   const saveFailed = useSaveFailure();
-  const [text, setText] = useState(entry?.text ?? '');
+  // The field with the cursor shows what the learner types. A field without the cursor shows what is saved,
+  // so it follows a change that comes from another tab.
+  const [typing, setTyping] = useState<Typing>({});
+  const text = typing.text ?? entry?.text ?? '';
+  const corrected = typing.corrected ?? entry?.corrected ?? '';
   const [selectedText, setSelectedText] = useState('');
   const [saved, setSaved] = useState<'idle' | 'saved' | 'done'>('idle');
   const [fixes, setFixes] = useState('');
   const [showFix, setShowFix] = useState(!!entry?.corrected);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const pendingText = useRef<string | undefined>(undefined);
+  const pending = useRef<Typing>({}); // the typing that is not saved yet
   const savedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const area = useRef<HTMLTextAreaElement>(null);
+  const correctedArea = useRef<HTMLTextAreaElement>(null);
   const isToday = date === today();
 
   const flash = (kind: 'saved' | 'done') => {
@@ -50,8 +58,9 @@ function Editor({ date }: { date: string }) {
   };
   const save = (patch: Partial<JournalEntry>, kind: 'saved' | 'done' = 'saved') => {
     clearTimeout(timer.current);
-    pendingText.current = undefined;
-    if (saveEntry(date, { text, ...patch })) {
+    const typed = pending.current;
+    pending.current = {};
+    if (saveEntry(date, { ...typed, ...patch })) {
       flash(kind);
       if (kind === 'done') toast('Journal saved');
     } else {
@@ -60,21 +69,45 @@ function Editor({ date }: { date: string }) {
     }
   };
 
-  const onText = (value: string) => {
-    setText(value);
-    setSelectedText('');
+  /** The learner changes a field: it is saved after a short pause, or when the cursor leaves the field. */
+  const type = (field: keyof Typing, value: string) => {
     setSaved('idle');
+    const boxes = { text: area.current, corrected: correctedArea.current };
+    const other = field === 'text' ? 'corrected' : 'text';
+    // One Undo can change the two fields (text that was dragged from one to the other), but this event is for one of them.
+    const both = !!boxes[other] && boxes[other].value !== (other === 'text' ? text : corrected);
+    // Undo and the sentence starters can change a field that does not have the cursor: that is saved now.
+    if (both || document.activeElement !== boxes[field]) {
+      setTyping((t) => ({ ...t, [field]: undefined, ...(both && { [other]: undefined }) }));
+      return save({ [field]: value, ...(both && { [other]: boxes[other]!.value }) });
+    }
+    setTyping((t) => ({ ...t, [field]: value }));
+    pending.current[field] = value;
     clearTimeout(timer.current);
-    pendingText.current = value;
-    timer.current = setTimeout(() => save({ text: value }), 400);
+    timer.current = setTimeout(() => save({}), 400);
+  };
+  /**
+   * The cursor leaves a field: its text is saved, if it is not yet, and the field shows the saved entry again.
+   * The other field can have new typing already: when Undo goes to that field, Chrome changes it before this event.
+   */
+  const leave = (field: keyof Typing) => {
+    const value = typing[field];
+    // A change that was undone is not saved, now or later: it could replace what another tab saved.
+    delete pending.current[field];
+    if (value !== undefined && value !== (entry?.[field] ?? '')) save({ [field]: value });
+    else if (!Object.keys(pending.current).length) clearTimeout(timer.current);
+    setTyping((t) => ({ ...t, [field]: undefined }));
+  };
+  const onText = (value: string) => {
+    type('text', value);
+    setSelectedText('');
   };
   useEffect(() => {
     const flushDraft = () => {
       clearTimeout(timer.current);
-      const draft = pendingText.current;
-      if (draft === undefined) return;
-      pendingText.current = undefined;
-      saveEntry(date, { text: draft });
+      const typed = pending.current;
+      pending.current = {};
+      if (Object.keys(typed).length) saveEntry(date, typed);
     };
     window.addEventListener('pagehide', flushDraft);
     return () => {
@@ -86,7 +119,6 @@ function Editor({ date }: { date: string }) {
 
   const saveNow = () => save({}, 'done');
   const downloadDraft = () => {
-    const corrected = getState().journal[date]?.corrected;
     const contents = corrected ? `${text}\n\nCorrected version\n\n${corrected}` : text;
     downloadText(`english-daily-journal-draft-${date}.txt`, contents, 'text/plain;charset=utf-8');
   };
@@ -182,6 +214,7 @@ function Editor({ date }: { date: string }) {
           ref={area}
           value={text}
           onChange={(e) => onText(e.target.value)}
+          onBlur={() => leave('text')}
           onSelect={(e) => {
             const { value, selectionStart, selectionEnd } = e.currentTarget;
             setSelectedText(value.slice(selectionStart, selectionEnd).trim());
@@ -263,10 +296,10 @@ function Editor({ date }: { date: string }) {
                 <label className="field">
                   <span>Paste the corrected version</span>
                   <textarea
-                    defaultValue={entry?.corrected ?? ''}
-                    onBlur={(e) => {
-                      if (e.target.value !== (entry?.corrected ?? '')) save({ corrected: e.target.value });
-                    }}
+                    ref={correctedArea}
+                    value={corrected}
+                    onChange={(e) => type('corrected', e.target.value)}
+                    onBlur={() => leave('corrected')}
                     placeholder="CORRECTED: …"
                     style={{ minHeight: 90, fontFamily: 'var(--font-read)', fontSize: 15.5 }}
                   />
@@ -446,11 +479,10 @@ export function Journal() {
           <h1>Journal</h1>
           <p className="help">Write one paragraph a day in English: how you felt and how your day was. Nobody grades it.</p>
         </div>
-        {hasAny && (
-          <button className="btn sm" onClick={() => (downloadText(`english-daily-journal-${today()}.md`, journalMarkdown(getState().journal)), toast('Journal downloaded'))}>
-            <Icon name="download" /> Download journal
-          </button>
-        )}
+        {/* It has its place before the first entry too. Without this, the first save moves the page under a click. */}
+        <button className="btn sm" style={{ visibility: hasAny ? undefined : 'hidden' }} onClick={() => (downloadText(`english-daily-journal-${today()}.md`, journalMarkdown(getState().journal)), toast('Journal downloaded'))}>
+          <Icon name="download" /> Download journal
+        </button>
       </div>
 
       {date !== today() && (

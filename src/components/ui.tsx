@@ -4,6 +4,17 @@ import { copyText } from '../lib/clipboard';
 import { chime, isPreparingVoice, stopSpeaking, subscribeVoicePreparation } from '../lib/speech';
 import { dur, ease, spring } from '../lib/motion';
 
+/* ---------- Question ---------- */
+/**
+ * Asks the learner before the app deletes something. While the question is open, this tab cannot take what another tab
+ * saves, and the other tab would undo a change of old data. So this tab takes those saves before the change.
+ */
+export async function ask(question: string): Promise<boolean> {
+  if (!confirm(question)) return false;
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  return true;
+}
+
 /* ---------- Toast ---------- */
 let toastMsg = '';
 let toastTimer: ReturnType<typeof setTimeout> | undefined;

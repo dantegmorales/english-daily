@@ -7,6 +7,7 @@ import { loadVoices, stopSpeaking } from './lib/speech';
 import { currentSession, doneCount } from './lib/plan';
 import { TOTAL_SESSIONS, positionOf } from './content';
 import { Icon, Toaster } from './components/ui';
+import { RecoveryNotice } from './components/RecoveryNotice';
 import { Today } from './screens/Today';
 import { Session } from './screens/Session';
 import { Plan } from './screens/Plan';
@@ -91,6 +92,7 @@ export function App() {
 
   return (
     <>
+      <RecoveryNotice />
       <AnimatePresence mode="wait" initial={false}>
         {inSession ? (
           <motion.div
