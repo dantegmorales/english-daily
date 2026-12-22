@@ -538,11 +538,13 @@ table.data.timing th.num, table.data.timing td.num { text-align: right; }
 .library-glyph { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--shape-small); color: var(--lamp); background: var(--lamp-soft); }
 .library-glyph.is-done { color: var(--good); background: var(--good-soft); }
 .library-results { padding: 4px 4px var(--space-4); }
+.library-kinds { align-self: flex-start; }
 .library-link { color: inherit; text-decoration: none; }
 .library-link .grow { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .library-link > svg { flex: none; color: var(--ink-3); }
 .library-link:hover strong { text-decoration: underline; }
 .tenses .group th { padding-top: var(--space-4); color: var(--lamp); }
+.tenses { margin-top: var(--space-4); }
 /* On a phone, each tense is a small block, so its example is not out of the screen. */
 @media (max-width: 620px) {
   .tenses, .tenses tbody { display: block; }
@@ -624,6 +626,11 @@ table.data.timing th.num, table.data.timing td.num { text-align: right; }
   .sheet .seg button { padding-inline: 7px; }
   .plan-s { grid-template-columns: 24px minmax(0, 1fr) auto; }
   .plan-s .dname { display: none; }
+  /* In the Library, the buttons go under the text, so the title has all the width. */
+  .library-item > .list-row { flex-wrap: wrap; align-items: flex-start; row-gap: 8px; }
+  .library-item > .list-row > .grow { flex-basis: calc(100% - 46px); }
+  .library-item > .list-row > .grow + .btn { margin-left: 46px; }
+  .library-kinds button { padding-inline: 8px; }
   /* Notches and home bars, when the app is on the home screen. */
   .topbar { padding-top: max(10px, env(safe-area-inset-top)); }
   .sidebar { padding-top: max(12px, env(safe-area-inset-top)); }

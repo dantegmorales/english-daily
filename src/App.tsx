@@ -1,4 +1,4 @@
-import { useEffect, type ReactElement } from 'react';
+import { useEffect, useRef, type ReactElement } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { page, spring, dur, ease } from './lib/motion';
 import { useStore } from './lib/storage';
@@ -57,6 +57,41 @@ function useTheme() {
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
   }, [theme]);
+}
+
+function Menu({ current }: { current: Route }) {
+  const bar = useRef<HTMLElement>(null);
+  // On a phone the menu is one row that scrolls: keep the button of the open page in view.
+  useEffect(() => {
+    const nav = bar.current;
+    const box = nav?.querySelector('[aria-current="page"]')?.getBoundingClientRect();
+    if (!nav || !box) return;
+    const row = nav.getBoundingClientRect();
+    nav.scrollTo({ left: nav.scrollLeft + box.left - row.left - (row.width - box.width) / 2 });
+  }, [current]);
+  return (
+    <nav className="nav" aria-label="Main" ref={bar}>
+      {navigation.map(({ title, items }) => (
+        <div key={title} className="nav-group">
+          <h2>{title}</h2>
+          {items.map((item) => {
+            const on = current === item.id;
+            return (
+              <motion.button
+                key={item.id}
+                aria-current={on ? 'page' : undefined}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => go(item.id)}
+              >
+                {on && <motion.span layoutId="nav-pill" className="nav-selected" aria-hidden="true" transition={spring} />}
+                <span className="nav-label"><Icon name={item.icon} size={17} />{item.label}</span>
+              </motion.button>
+            );
+          })}
+        </div>
+      ))}
+    </nav>
+  );
 }
 
 export function App() {
@@ -120,27 +155,7 @@ export function App() {
                 <span className="brand-mark" aria-hidden="true"><Icon name="notebook" /></span>
                 <b>English Daily</b>
               </div>
-              <nav className="nav" aria-label="Main">
-                {navigation.map(({ title, items }) => (
-                  <div key={title} className="nav-group">
-                    <h2>{title}</h2>
-                    {items.map((item) => {
-                      const on = pageKey === item.id;
-                      return (
-                        <motion.button
-                          key={item.id}
-                          aria-current={on ? 'page' : undefined}
-                          whileTap={{ scale: 0.98 }}
-                          onClick={() => go(item.id)}
-                        >
-                          {on && <motion.span layoutId="nav-pill" className="nav-selected" aria-hidden="true" transition={spring} />}
-                          <span className="nav-label"><Icon name={item.icon} size={17} />{item.label}</span>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </nav>
+              <Menu current={pageKey} />
               <button className="sidebar-foot" onClick={() => go('progress')}>
                 <span className="spread"><strong>Course progress</strong><span className="num">{completed}/{TOTAL_SESSIONS}</span></span>
                 <span className="sidebar-meter"><motion.span animate={{ scaleX: completed / TOTAL_SESSIONS }} transition={spring} /></span>

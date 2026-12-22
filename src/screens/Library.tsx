@@ -88,7 +88,7 @@ function Links({ topic }: { topic: TopicId }) {
         <p className="help">Real English from other sites. Each link opens in a new tab.</p>
       </div>
       {kinds.length > 1 && (
-        <div className="seg" role="group" aria-label="Type of link">
+        <div className="seg library-kinds" role="group" aria-label="Type of link">
           <button aria-pressed={!kind} onClick={() => setKind(undefined)}>All</button>
           {kinds.map((id) => <button key={id} aria-pressed={kind === id} onClick={() => setKind(id)}>{KINDS[id].name}</button>)}
         </div>
@@ -101,7 +101,7 @@ function Links({ topic }: { topic: TopicId }) {
 /** All the tenses by what the learner wants to say: the same groups as the lessons. */
 function TensesTable({ topic }: { topic: Topic }) {
   return (
-    <details className="panel stack">
+    <details className="panel">
       <summary><strong>All the tenses in one table</strong></summary>
       <table className="data tenses">
         <thead><tr><th>Tense</th><th>Use it for</th><th>Form</th><th>Example</th></tr></thead>
