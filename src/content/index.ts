@@ -17,6 +17,7 @@ import w11 from './week11';
 import w12 from './week12';
 import w13 from './week13';
 
+import { VISUALS } from './visuals';
 import grammar from './library/grammar';
 import questions from './library/questions';
 import javascript from './library/javascript';
@@ -38,6 +39,12 @@ for (const s of library) if (s.reuse) s.vocab = s.reuse.flatMap((term) => words.
 
 export const SESSIONS: Record<number, SessionContent> = Object.fromEntries(all.map((s) => [s.n, s]));
 export const DIAGNOSTIC = SESSIONS[1];
+
+// Each explanation gets its drawings.
+for (const [key, visuals] of Object.entries(VISUALS)) {
+  const note = key.startsWith('w') ? WEEKS[Number(key.slice(1)) - 1] : SESSIONS[Number(key)]?.grammar;
+  if (note) note.visuals = visuals;
+}
 
 /** The full lessons and the short texts of a topic, in order. */
 export const topicLessons = (topic: TopicId): SessionContent[] => library.filter((s) => s.topic === topic && !isShortText(s.n));
