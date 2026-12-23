@@ -4,6 +4,7 @@ import type { AppState } from './storage';
 import { today } from './storage';
 import { BREAK_SPECS, ORDER_PASS, finishedContentSessions, itemFromKey, itemKey } from './breaks';
 import type { BreakItem, BreakLength, BreakPlan } from './breaks';
+import { HIDDEN_LIMIT, secondsBetween } from './session';
 
 export const BREAK_DRAFT_KEY = 'english-daily:break';
 /** A break that was left for an hour is over: its draft is not used again. */
@@ -30,6 +31,24 @@ export interface BreakDraft extends BreakProgress {
   plan: BreakPlan;
   started: number; // when the break started: a duplicated tab has the same break, and the log keeps it once
   open: boolean; // true while the break is on screen, false after the learner went to another screen
+}
+
+/** The clock of a break between two ticks: when it counted last (in ms), and the seconds it counted since the tab was hidden. */
+export interface BreakClock {
+  last: number;
+  away: number;
+}
+
+/**
+ * One tick of the clock. A browser delays the timers of a hidden tab, so a tick adds the real time since the last one.
+ * As in a session, the time that the computer was asleep does not count, and a hidden tab counts for an hour at most.
+ */
+export function tickBreak({ last, away }: BreakClock, now: number, hidden: boolean): { clock: BreakClock; add: number } {
+  const passed = secondsBetween(last, now);
+  const add = Math.min(passed, HIDDEN_LIMIT - away);
+  // Less than half a second waits for the next tick. After a sleep, the clock starts again from now.
+  const next = passed ? last + passed * 1000 : Math.abs(now - last) < 1000 ? last : now;
+  return { clock: { last: next, away: hidden ? away + add : 0 }, add };
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
