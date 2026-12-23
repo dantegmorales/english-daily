@@ -171,6 +171,7 @@ export interface AppState {
   goalHints?: Record<string, boolean>;
   goalAttempts?: Record<string, GoalAttempt>;
   reminderExported?: string; // ISO date when the .ics was downloaded
+  recommendationHidden?: string; // YYYY-MM-DD: the learner hid the recommended lesson for that day
   schema?: number; // saved data version (see migrate.ts); older data has none
   saves?: number; // how many times this data was saved: persist() writes it, and only syncFromOtherTab() uses it
 }

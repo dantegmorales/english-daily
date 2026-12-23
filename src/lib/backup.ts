@@ -125,6 +125,7 @@ const rules: Record<string, Rule> = {
   reflections: keyed(shape({ week: weekNumber, good: string, improve: string, intention: string, date: timestamp })),
   active: whole(optional(draft)), pausedSession: whole(optional(draft)),
   coachReady: whole(optional(boolean)), lastBackup: whole(optional(timestamp)), reminderExported: whole(optional(timestamp)),
+  recommendationHidden: whole(optional(day)),
   breaks: listOf(shape({ id: string, date: timestamp, minutes: count, seconds: range(0, Infinity), correct: count, total: count, completed: optional(boolean) })),
   stories: listOf(shape({ id: string, title: string, situation: string, task: string, action: string, result: string, tags: strings, updated: timestamp })),
   interview: keyed(shape({ count, last: timestamp, score: optional(range(1, 5)), storyId: optional(string), notes: optional(string) })),
