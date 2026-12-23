@@ -3,7 +3,7 @@ import { motion, useIsPresent } from 'motion/react';
 import { fadeUp } from '../../lib/motion';
 import { getState, setState, useStore, useTranslations, type Card } from '../../lib/storage';
 import { keepsResult } from '../../lib/plan';
-import { dueCards, schedule, type Grade } from '../../lib/srs';
+import { dueCards, roundCards, schedule, type Grade } from '../../lib/srs';
 import { matchAnswer, norm, levenshtein, termAnswers, type Match } from '../../lib/text';
 import { canBuildPhrase, cleanPhrase, phraseWords } from '../../lib/chunks';
 import { chime, speak, stopSpeaking } from '../../lib/speech';
@@ -93,25 +93,32 @@ export function RecallDeck({
   const present = useIsPresent();
   const emptyDeck = useRef<HTMLDivElement>(null);
   const progressKey = sessionStep === undefined ? undefined : `${sessionStep}:recallProgress`;
+  const queueKey = `${sessionStep}:queue`; // where the Recall block of a session keeps its queue
   const active = useStore((state) => progressKey === undefined ? undefined : state.active);
   const olderPosition = active?.rec.score.recall?.[1] ?? 0;
   const savedProgress = progressKey === undefined ? undefined : active?.scratch[progressKey] as RecallProgress | undefined;
-  const ids = queue ?? [];
-  const progress = progressKey === undefined ? localProgress : savedProgress ?? { ...emptyProgress, pos: Math.min(olderPosition, ids.length) };
-  const { pos } = progress;
-  const card = useStore((state) => state.cards[ids[pos]]);
+  const cards = useStore((state) => state.cards);
+  const stored = progressKey === undefined ? localProgress : savedProgress ?? { ...emptyProgress, pos: Math.min(olderPosition, queue?.length ?? 0) };
+  const { pos } = stored;
+  // Deleted cards leave the round. The saved queue follows with the next answer, so until then queue[pos] is
+  // the card of the saved attempt: when it is not there any more, the next card starts with an empty attempt.
+  const ids = roundCards(queue ?? [], pos, cards);
+  const card: Card | undefined = cards[ids[pos]];
+  const progress = ids[pos] === queue?.[pos] ? stored : { ...emptyProgress, pos };
 
   const saveAttempt = (change: AttemptChange) => {
     if (progressKey === undefined) {
-      setLocalProgress((current) => current.pos === pos ? { ...current, ...change } : current);
+      if (ids.length !== queue?.length) setQueue(ids);
+      setLocalProgress((current) => current.pos !== pos ? current : { ...(progress === stored ? current : progress), ...change });
       return;
     }
     setState((state) => {
       const current = state.active;
       if (!current || current.startedAt !== active?.startedAt || current.step !== sessionStep) return state;
-      const stored = current.scratch[progressKey] as RecallProgress | undefined;
-      if (stored && stored.pos !== pos) return state;
-      return { ...state, active: { ...current, scratch: { ...current.scratch, [progressKey]: { ...(stored ?? progress), ...change } } } };
+      const saved = current.scratch[progressKey] as RecallProgress | undefined;
+      if (saved && saved.pos !== pos) return state;
+      const attempt = { ...(progress === stored && saved ? saved : progress), ...change };
+      return { ...state, active: { ...current, scratch: { ...current.scratch, [queueKey]: ids, [progressKey]: attempt } } };
     });
   };
 
@@ -121,11 +128,13 @@ export function RecallDeck({
     let graded = false;
     setState((state) => {
       const current = state.active;
-      const stored = progressKey === undefined ? undefined : current?.scratch[progressKey] as RecallProgress | undefined;
-      if (progressKey !== undefined && (!current || current.startedAt !== active?.startedAt || current.step !== sessionStep || stored?.pos !== pos)) return state;
+      const saved = progressKey === undefined ? undefined : current?.scratch[progressKey] as RecallProgress | undefined;
+      if (progressKey !== undefined && (!current || current.startedAt !== active?.startedAt || current.step !== sessionStep || saved?.pos !== pos)) return state;
+      // Another tab deleted this card a moment ago: it does not come back.
+      if (!Object.hasOwn(state.cards, card.id)) return state;
       // A repeat of a finished session must not change the review schedule.
       const repeat = progressKey !== undefined && !!current && !keepsResult(state, current);
-      const cards = repeat ? state.cards : { ...state.cards, [card.id]: schedule(state.cards[card.id] ?? card, value) };
+      const cards = repeat ? state.cards : { ...state.cards, [card.id]: schedule(state.cards[card.id], value) };
       graded = true;
       if (progressKey === undefined || !current) return { ...state, cards };
       return {
@@ -134,7 +143,7 @@ export function RecallDeck({
         active: {
           ...current,
           rec: addScore(current.rec, 'recall', value !== 'again'),
-          scratch: { ...current.scratch, [progressKey]: next },
+          scratch: { ...current.scratch, [queueKey]: ids, [progressKey]: next },
         },
       };
     });
@@ -143,6 +152,7 @@ export function RecallDeck({
     chime('advance');
     if (progressKey === undefined) {
       localPosition.current = next.pos;
+      if (ids.length !== queue?.length) setQueue(ids);
       setLocalProgress(next);
       onScore?.(value !== 'again', card);
     }

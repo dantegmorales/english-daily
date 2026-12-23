@@ -33,6 +33,14 @@ export function dueCards(s: AppState, limit: number): Card[] {
     .slice(0, limit);
 }
 
+/**
+ * The cards of a review round, without the ones that were deleted before their turn.
+ * The first `pos` cards are reviewed. They stay in the list, also when they were deleted later, so that the counts are right.
+ */
+export function roundCards(queue: string[], pos: number, cards: AppState['cards']): string[] {
+  return queue.filter((id, i) => i < pos || Object.hasOwn(cards, id));
+}
+
 export function vocabToCard(v: VocabItem, session: number): Card {
   return {
     id: v.id,
