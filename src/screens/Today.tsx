@@ -10,6 +10,8 @@ import { go, openLibrary, openQuickBreak } from '../lib/route';
 import { resumePoint } from '../lib/resume';
 import { deckStats } from '../lib/srs';
 import { SESSIONS, TOTAL_SESSIONS, positionOf, sessionName, topicOf, unitName, weekSessions, weekOf, WEEKS } from '../content';
+import { DailyChoice } from '../components/DailyChoice';
+import { RecommendedLesson } from '../components/RecommendedLesson';
 import { StreakCard } from '../components/StreakCard';
 import { startPractice } from '../components/startPractice';
 import { moreForToday } from '../lib/library';
@@ -174,6 +176,8 @@ export function Today() {
             <motion.img className="today-art" src={art} alt="" width={550} height={537} draggable={false} variants={fadeUp} />
           </motion.section>
 
+          <DailyChoice />
+          <RecommendedLesson />
           {sessionToday && <MoreForToday />}
           <WeeklyGoal key={week} week={week} />
           <section className="course-path" aria-label={`Week ${week} lesson path`}>
