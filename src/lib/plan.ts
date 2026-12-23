@@ -1,4 +1,4 @@
-import { SESSIONS, weekOf, dayIndexOf, PLAN, FINAL_SESSION, isExtra, isGrammarLesson, isLibrary, positionOf, topicOf, unitName } from '../content';
+import { SESSIONS, weekOf, dayIndexOf, PLAN, FINAL_SESSION, isExtra, isGrammarLesson, isLibrary, isShortText, positionOf, topicOf, unitName } from '../content';
 import type { SessionContent } from '../content';
 import type { ActiveSession, AppState, SessionRecord } from './storage';
 import { today } from './storage';
@@ -230,6 +230,21 @@ export function sessionDoneToday(s: AppState): boolean {
   const isToday = (iso?: string) => !!iso && today(new Date(iso)) === t;
   return Object.values(s.records).some((r) => PLAN.includes(r.n) && isSessionDone(r) && (isToday(r.finishedAt) || isToday(r.part2FinishedAt)));
 }
+
+/** A complete lesson: its first time can be the session of the day. A short text is not enough. */
+export const isLibraryLesson = (n: number) => isLibrary(n) && !isShortText(n);
+
+/** The last lesson of the library finished today. A repeat does not change the record, so it does not count here. */
+export function libraryLessonToday(s: AppState): SessionRecord | undefined {
+  const t = today();
+  return Object.values(s.records)
+    .filter((r) => isLibraryLesson(r.n) && isSessionDone(r) && !!r.finishedAt && today(new Date(r.finishedAt)) === t)
+    .sort((a, b) => Date.parse(a.finishedAt!) - Date.parse(b.finishedAt!))
+    .at(-1);
+}
+
+/** True when the session of the day is done: a session of the plan or a lesson of the library. */
+export const dayDone = (s: AppState): boolean => sessionDoneToday(s) || !!libraryLessonToday(s);
 
 const DAY_FULL = ['day 1', 'day 2', 'day 3', 'day 4', 'AI day', 'review day'];
 

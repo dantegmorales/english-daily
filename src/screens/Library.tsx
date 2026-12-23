@@ -174,7 +174,7 @@ export function Library() {
     <div className="stack-lg">
       <div className="page-head">
         <h1>Library</h1>
-        <p className="help">More to read, write and watch when today’s session is done, or when you need one topic. Your first result in each lesson and text is saved. Nothing here changes your plan.</p>
+        <p className="help">More to read, write and watch by topic. The first time you finish a lesson, it counts as your session of the day. A short text is extra. Your first result in each one is saved, and your plan keeps its place.</p>
       </div>
       <div className="chips" role="group" aria-label="Topics">
         {TOPICS.map((topic) => {

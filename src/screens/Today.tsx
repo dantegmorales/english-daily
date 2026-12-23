@@ -4,7 +4,7 @@ import { JournalTodayCard } from './Journal';
 import { PhraseOfTheDay } from './Phrases';
 import { useStore, exportBackup, setState } from '../lib/storage';
 import { exportReminder, reminderTimes, reminderSummary } from '../lib/ics';
-import { blocksFor, currentSession, courseDone, keepsResult, startOptions, sessionMinutes, doneToday, sessionDoneToday, doneCount, kindLabel, isSessionDone, partDone, pendingPart, partMinutes, PART_LABEL, PART_HELP, PARTS, type BlockId, type BlockDef, type Part } from '../lib/plan';
+import { blocksFor, currentSession, courseDone, keepsResult, startOptions, sessionMinutes, doneToday, dayDone, doneCount, kindLabel, isSessionDone, partDone, pendingPart, partMinutes, PART_LABEL, PART_HELP, PARTS, type BlockId, type BlockDef, type Part } from '../lib/plan';
 import { startSession, discardDraft, sessionDraft } from '../lib/session';
 import { go, openLibrary, openQuickBreak } from '../lib/route';
 import { resumePoint } from '../lib/resume';
@@ -72,7 +72,7 @@ export function Today() {
   const resume = active ? resumePoint(active) : undefined;
   const sunday = new Date().getDay() === 0;
   const already = doneToday(st);
-  const sessionToday = sessionDoneToday(st);
+  const sessionToday = dayDone(st);
   const deck = deckStats(st);
   const openParked = st.parked.filter((p) => !p.done).length;
   const week = weekOf(heroN);
@@ -176,7 +176,7 @@ export function Today() {
             <motion.img className="today-art" src={art} alt="" width={550} height={537} draggable={false} variants={fadeUp} />
           </motion.section>
 
-          <DailyChoice />
+          <DailyChoice planN={heroN} />
           <RecommendedLesson />
           {sessionToday && <MoreForToday />}
           <WeeklyGoal key={week} week={week} />
