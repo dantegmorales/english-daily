@@ -58,6 +58,14 @@ test('a lesson finished today is not recommended again', () => {
   assert.equal(recommendedLesson(st, [point(314), point(317)])?.lesson.n, 317);
 });
 
+test('new lessons go before a repeat, and a repeat is recommended only some days after the mistake', () => {
+  const st = state([...first, 314]);
+  const daysAgo = (n: number) => new Date(Date.now() - n * 864e5).toISOString();
+  assert.equal(recommendedLesson(st, [point(314, { last: NOW }), point(317)])?.lesson.n, 317);
+  assert.equal(recommendedLesson(st, [point(314, { last: daysAgo(2) })])?.lesson.n, 314);
+  assert.notEqual(recommendedLesson(st, [point(314, { last: daysAgo(20) })])?.lesson.n, 314);
+});
+
 test('with no mistakes, it is a lesson for the week of the plan, and the reason says so', () => {
   const found = recommendedLesson(state(beforeWeek(4)), []);
   assert.equal(found?.lesson.n, 319);
@@ -68,11 +76,12 @@ test('with no mistakes, it is a lesson for the week of the plan, and the reason 
   }
 });
 
-test('with the lessons of the week done, it is the next one by level, then the tenses, then nothing', () => {
+test('with the lessons of the week done, it is the next one from B1, then the tenses, then the basic ones, then nothing', () => {
   const found = recommendedLesson(state([...beforeWeek(4), 319]), []);
-  assert.equal(found?.lesson.n, grammar[0]);
+  assert.equal(found?.lesson.n, 313);
   assert.equal(found?.reason, 'Next in Grammar.');
-  assert.equal(recommendedLesson(state([...beforeWeek(4), ...grammar]), [])?.reason, 'Next in Verb tenses.');
+  assert.equal(recommendedLesson(state([...beforeWeek(4), ...grammar.filter((n) => n > 312)]), [])?.reason, 'Next in Verb tenses.');
+  assert.equal(recommendedLesson(state([...beforeWeek(4), ...grammar.filter((n) => n > 312), ...tenses]), [])?.lesson.n, 301);
   assert.equal(recommendedLesson(state([...beforeWeek(4), ...grammar, ...tenses]), []), undefined);
 });
 

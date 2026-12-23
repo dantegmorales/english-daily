@@ -2,7 +2,7 @@ import { PLAN, SESSIONS, topicLessons, topicOf, weekOf } from '../content';
 import type { SessionContent } from '../content';
 import { currentSession, isSessionDone, sessionDoneToday } from './plan';
 import { sessionDraft } from './session';
-import { today, type AppState } from './storage';
+import { addDays, today, type AppState } from './storage';
 import { weakPoints, type WeakPoint } from './weakPoints';
 
 export interface Recommendation {
@@ -27,6 +27,9 @@ const WEEK_LESSONS: Record<number, number[]> = {
   12: [313, 315, 336, 152, 153],
   13: [320],
 };
+
+/** A finished lesson is recommended again only for this many days after a new mistake. */
+const REPEAT_DAYS = 7;
 
 /** The name of a point inside a sentence: "Present perfect" is "the present perfect". A name with a question goes in quotes. */
 function inSentence(name: string): string {
@@ -55,7 +58,11 @@ export function recommendedLesson(state: AppState, points: WeakPoint[] = weakPoi
   const recommend = (lesson: SessionContent, reason: string): Recommendation =>
     ({ lesson, reason, open: sessionDraft(state, true)?.n === lesson.n });
 
-  const point = points.find((p) => p.mistakes > 0 && !p.lessonDone && SESSIONS[p.lesson] && !doneThatDay(p.lesson));
+  const pending = points.filter((p) => p.mistakes > 0 && !p.lessonDone && SESSIONS[p.lesson] && !doneThatDay(p.lesson));
+  // A repeat of a finished lesson saves no result, so its point stays pending. New lessons go first, and a repeat is
+  // recommended only in the days after the mistake.
+  const recent = (p: WeakPoint) => !!p.last && today(new Date(p.last)) >= addDays(day, -REPEAT_DAYS);
+  const point = pending.find((p) => !isSessionDone(state.records[p.lesson])) ?? pending.find(recent);
   if (point) return recommend(SESSIONS[point.lesson], mistakesReason(point));
 
   // After the session of the day, "More for today" already offers more work. Only a mistake is a reason for a second panel.
@@ -65,6 +72,9 @@ export function recommendedLesson(state: AppState, points: WeakPoint[] = weakPoi
   const week = weekOf(session);
   const ofWeek = WEEK_LESSONS[week]?.map((n) => SESSIONS[n]).find(isOpen);
   if (ofWeek) return recommend(ofWeek, `It goes with the grammar of week ${week} in your plan.`);
-  const next = [...topicLessons('grammar'), ...topicLessons('tenses')].find(isOpen);
+  // The course is for level B1, so the basic lessons (A1–A2) come last.
+  const grammar = topicLessons('grammar');
+  const basic = (s: SessionContent) => s.unit === 'basic';
+  const next = [...grammar.filter((s) => !basic(s)), ...topicLessons('tenses'), ...grammar.filter(basic)].find(isOpen);
   return next && recommend(next, `Next in ${topicOf(next.topic!).name}.`);
 }
