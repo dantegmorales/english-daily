@@ -1,3 +1,4 @@
+import { WeakPoints } from '../components/WeakPoints';
 import { WeeklyGoal } from '../components/WeeklyGoal';
 import { useStore, type ScoreKey } from '../lib/storage';
 import { deckStats } from '../lib/srs';
@@ -110,6 +111,8 @@ export function Progress() {
           <div className="l">Current week of 13</div>
         </motion.div>
       </motion.div>
+
+      <WeakPoints />
 
       <motion.div className="panel stack" {...inView}>
         <h2>Accuracy by week</h2>

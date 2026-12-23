@@ -26,6 +26,8 @@ You do **one session a day, Monday to Saturday**: 6 sessions a week, 78 in total
 
 Each week also has **1 extra lesson** (13 in total). They are not part of the plan. Open them in *Plan* when you want more practice. The app saves your result the first time. For more to read and write by topic, open the **Library**.
 
+**The session of the day** can be the session of the plan or a lesson from the Library: you choose in *Today*, and both are worth the same. A Library lesson counts the first time you finish it; a short text or a repeat does not. The session of the plan waits for your next study day, so the plan loses nothing: it only gets longer.
+
 Every session has two parts:
 
 - **Part 1 · Desk (about 36 min):** quiet keyboard work. No microphone or headphones. With **Settings → Quiet Part 1 · Desk and breaks** (on by default) the app makes no sounds in this part or on the Breaks screen.
@@ -98,8 +100,10 @@ They are optional and **do not move your 78-session plan**.
   - The technical topics go from **basic** to **intermediate** and **advanced**. The verb tenses go by what you want to say: past events, habits, things that are happening now, things that started in the past and are still true, and the future. One table shows all the tenses.
   - A **lesson** (about 30 min) has a reading, 6 new words, exercises and a writing task. A **short text** (about 15 min) has a reading with 4 questions and a writing task that uses words of the course again.
   - **Grammar** has 37 lessons, from the first steps (A1) to the structures of an advanced speaker (C2). **Questions** has 22 lessons about how to ask in English: in every tense, with the right word order, in a real conversation, and with modals and conditionals. A **grammar lesson** (about 20 min) studies one structure: a short text with the structure in color, an explanation with a table, the same sentences in Spanish and in English, 17 exercises (6 mistakes to find, 8 gaps and 3 sentences to put in order) and a writing task.
-  - Your first result in each one is saved, and the new words and your mistakes become review cards. When you finish the session of the day, Today offers you three short texts.
+  - Your first result in each one is saved, and the new words and your mistakes become review cards. A lesson (not a short text) can be your session of the day. When the session of the day is done, Today offers you three short texts.
   - **Extra: blogs and videos** has links to other sites. They are optional: every topic is taught by its own lessons, which work without the internet. The links open in a new tab and need the internet.
+- **Where you make mistakes** (in Progress): the points of grammar with the most mistakes, each with the lesson that explains it. It counts the answers in grammar exercises, not questions about a text or new words. Word order, breaks and repeats do not count, because the app does not save their mistakes by topic.
+- **Recommended lesson** (in Today): one lesson, chosen by your mistakes. With no mistakes, it goes with the week of your plan. "Not now" hides it until the next day.
 - **Color themes**: in **Settings → Colors**, choose English Daily, Claude, Codex, Dracula, Tokyo Night, Catppuccin, Nord, Gruvbox, Rosé Pine, One, Solarized or GitHub. Each theme has dark colors and light colors, and the Theme buttons (System, Dark, Light) choose between them. **Your colors** lets you choose the page, the cards, the text, the buttons and the colors of the blocks, one set for dark and one for light. If a text would be hard to read on your colors, the app changes that color a little and tells you. The theme is saved with your settings and it is part of the backup.
 - **Quick check** (in every writing task): finds typical mistakes of Spanish speakers at once, without AI and without the internet, and counts your words and the words of the lesson that you used. It does not know every mistake. For a score and a full correction, use ChatGPT or Claude.
 - **Breaks**: 3, 5 or 10-minute breaks with things you already studied: due cards and mixed exercises (the ones you missed come first). The 5 and 10-minute breaks add a sentence to put in order, and the 10-minute break also adds words to use in a sentence. Use them between work tasks or in free time. If you reload the page, the break continues where you left it, in the same tab and for up to 60 minutes. The minutes show as extra time in Progress.
@@ -276,7 +280,7 @@ src/
     breaks.ts          ← builds breaks from finished sessions
     breakDraft.ts      ← keeps the break in progress, so a reload does not lose it
     lexicon.ts         ← words of the course, to tell a typo from a wrong form
-    library.ts         ← what to do next in a topic, and the short texts that Today offers
+    library.ts         ← what to do next in a topic, the lesson that Today offers as the session of the day, and the short texts that Today offers
     writingCheck.ts    ← the quick check of a text: typical mistakes, without AI
     themes.ts          ← the color themes, and the colors that the app makes from your own
     showTheme.ts       ← puts the chosen colors on the page

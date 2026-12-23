@@ -9,6 +9,7 @@ import { currentSession, doneCount } from './lib/plan';
 import { SESSIONS, TOTAL_SESSIONS, positionOf } from './content';
 import { Icon, Toaster } from './components/ui';
 import { RecoveryNotice } from './components/RecoveryNotice';
+import { SaveNotice } from './components/SaveNotice';
 import { Today } from './screens/Today';
 import { Session } from './screens/Session';
 import { Library } from './screens/Library';
@@ -131,6 +132,8 @@ export function App() {
   return (
     <>
       <RecoveryNotice />
+      {/* The Journal has its own message, next to the text that was not saved. */}
+      {(inSession || pageKey !== 'journal') && <SaveNotice />}
       <AnimatePresence mode="wait" initial={false}>
         {inSession ? (
           <motion.div

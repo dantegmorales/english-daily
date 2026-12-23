@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
 import { slide, reveal, fadeUp, stagger, ease } from '../lib/motion';
 import { getState, setState, useStore, type ActiveSession, type SessionRecord, type ScoreKey } from '../lib/storage';
-import { blocksFor, hasTwoParts, keepsResult, partBlocks, partStart, blockSecondsOf, sessionOf, sessionLabel, STRAND_LABEL, PART_LABEL, partPosition, type BlockId } from '../lib/plan';
+import { dayDone, isLibraryLesson, blocksFor, hasTwoParts, keepsResult, partBlocks, partStart, blockSecondsOf, sessionOf, sessionLabel, STRAND_LABEL, PART_LABEL, partPosition, type BlockId } from '../lib/plan';
 import { chime, stopSpeaking } from '../lib/speech';
 import { nextInTopic } from '../lib/library';
 import { speakPrompt } from '../lib/prompts';
@@ -322,6 +322,8 @@ function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () 
   const { topic, speak } = SESSIONS[n];
   const nextHere = useStore((s) => (topic ? nextInTopic(s, topic, n) : undefined));
 
+  const countsToday = useStore((s) => isLibraryLesson(n) && !!s.active && keepsResult(s, s.active) && !dayDone(s));
+
   const finish = () => {
     chime('complete');
     setState((st) => {
@@ -346,7 +348,7 @@ function Close({ totalPlanned, onFinish }: { totalPlanned: number; onFinish: () 
       <motion.div className="block-head" style={{ marginBottom: 0 }} variants={fadeUp}>
         <div className="step">{sessionName(n)} complete</div>
         <h1>{minutes > 0 ? `Nice work. That's ${minutes} minute${minutes === 1 ? '' : 's'} of English.` : 'Nice work.'}</h1>
-        <p className="help">Plan: {totalPlanned} min. You do not need to be perfect.{isLibrary(n) ? '' : ' Just come back tomorrow.'}</p>
+        <p className="help">Plan: {totalPlanned} min. You do not need to be perfect.{isLibrary(n) ? (countsToday ? ' This lesson counts as your session of the day.' : '') : ' Just come back tomorrow.'}</p>
       </motion.div>
 
       {(scores.length > 0 || rec.speakScore || rec.writeScore) ? (

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } fro
 import { motion, AnimatePresence } from 'motion/react';
 import { useStore, useTranslations, setState, getState } from '../lib/storage';
 import { buildBreak, breakStats, finishedContentSessions, logBreak, BREAK_SPECS, ORDER_PASS, type BreakLength, type BreakPlan, type BreakItem } from '../lib/breaks';
-import { clearBreakDraft, loadBreakDraft, saveBreakDraft, type BreakProgress, type ItemResult } from '../lib/breakDraft';
+import { clearBreakDraft, loadBreakDraft, saveBreakDraft, tickBreak, type BreakProgress, type ItemResult } from '../lib/breakDraft';
 import { chime, enterQuietZone, stopSpeaking, speak } from '../lib/speech';
 import { takeQuickBreakRequest } from '../lib/route';
 import { fadeUp, stagger, slide, reveal, press } from '../lib/motion';
@@ -229,9 +229,18 @@ function Runner({ minutes, plan, started, from, onFinish, onStop }: { minutes: B
   const ended = useRef(false);
 
   useEffect(() => {
-    const t = setInterval(() => setSecs((s) => s + 1), 1000);
+    let clock = { last: Date.now(), away: 0 };
+    const count = () => {
+      const tick = tickBreak(clock, Date.now(), document.hidden);
+      clock = tick.clock;
+      if (tick.add) setSecs((s) => s + tick.add);
+    };
+    const t = setInterval(count, 1000);
+    // Back on screen: this adds the time since the last tick at once.
+    document.addEventListener('visibilitychange', count);
     return () => {
       clearInterval(t);
+      document.removeEventListener('visibilitychange', count);
       stopSpeaking();
     };
   }, []);

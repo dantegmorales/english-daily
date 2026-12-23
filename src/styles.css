@@ -541,6 +541,17 @@ mark { background: none; color: var(--lamp-text); font-weight: 640; }
   color: var(--ink); font-size: 13px; background: var(--hero); border: 1px solid var(--glass-border); box-shadow: var(--shadow);
 }
 
+/* It stays in view on a long page. The page root grows with the page then, because a sticky box cannot leave its parent. */
+.save-notice {
+  position: sticky; top: 0; z-index: 21; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding: 10px clamp(16px, 4vw, 64px); padding-top: max(10px, env(safe-area-inset-top));
+  background: linear-gradient(var(--bad-soft), var(--bad-soft)), var(--bg-0); border-bottom: 1px solid var(--glass-border);
+}
+.save-notice p { flex: 1 1 260px; }
+#root:has(> .save-notice) { height: auto; min-height: 100%; }
+#root:has(> .save-notice) :is(.topbar, .sidebar) { position: static; }
+html:has(.save-notice) { scroll-padding-top: 140px; }
+
 /* Lists & tables */
 .list { display: grid; }
 .list-row { display: flex; align-items: center; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--hairline); }
