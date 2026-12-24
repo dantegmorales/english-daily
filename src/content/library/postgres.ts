@@ -77,7 +77,7 @@ ERR: You {must to say|must say} which columns match. // After must, use the base
 ERR: {No use|Don't use} count in the WHERE clause. // Negative instruction: don't + base form
 ERR: The query {cans return|can return} the rows in any order. // Can never takes -s: the query can return
 ERR: You {need add|need to add} DESC to see the biggest number first. // Need + to + base form
-GAP: ___ SELECT * in this report; choose only the columns that Ana needs. = Don't use, Do not use, Never use, Avoid using, Avoid, Don't write | use (negative instruction, no subject)
+GAP: ___ SELECT * in this report; choose only the columns that Ana needs. = Don't use, Do not use, Never use, Avoid using, Avoid, Don't write, Never write, Avoid writing | use (negative instruction, no subject)
 GAP: You need ___ the tickets by date, because Ana only asked about November. = to filter | filter
 GAP: To ask us a question, Ana ___ know SQL; plain English is enough. = doesn't need to, does not need to, doesn't have to, does not have to, needn't, need not | negative: it is not necessary
 GAP: Without ORDER BY, the first three rows ___ the right ones, but PostgreSQL does not guarantee it. = may be, might be, could be, can be | be (it is possible)

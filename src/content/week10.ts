@@ -54,8 +54,8 @@ ERR: Try {to don't take|not to take} the comments personally. // Negative: "not 
 ERR: I suggest {to extract|extracting} this logic into a function. // Suggest + -ing → suggest extracting
 ERR: Thanks for {review|reviewing} my pull request so quickly! // After for, use -ing → reviewing
 ERR: The reviewer finished {to read|reading} the PR in ten minutes. // Finish + -ing → finished reading
-GAP: I recommend ___ this logic to a separate function. = moving, extracting, delegating, adding, refactoring, converting | move
-GAP: Do you mind ___ a screenshot to the description? = adding, attaching, uploading, appending | add
+GAP: I recommend ___ this logic to a separate function. = moving, extracting, delegating, adding, refactoring, converting, transferring, you move, we move, that you move, that we move | move
+GAP: Do you mind ___ a screenshot to the description? = adding, attaching, uploading, appending, if I add, if I attach | add
 GAP: We need ___ sure that the tests pass before we merge. = to make, to be | make
 GAP: I'm not good at ___ no to big pull requests. = saying | say
 SPEAK: roleplay | Viktor, a very direct senior developer who left 15 comments on your pull request, some of them quite harsh | the author of the pull request | Some of Viktor's comments are useful, some are just style preferences, and one ("This whole approach is wrong") feels unfair. Talk to him: thank him, ask questions about the big comment, and agree on what you are going to change. | Stay calm and professional, use gerunds and infinitives naturally (I'd like to understand…, I'm happy to change…, I suggest keeping…) and reach an agreement.
@@ -149,7 +149,7 @@ ERR: Instead of {choose|choosing} a library first, list your state. // Instead o
 ERR: TanStack Query is good at {handle|handling} caching and errors. // After at, use -ing → handling
 GAP: We decided ___ a look at Zustand before choosing a library. = to take, to have | take
 GAP: Start by ___ a list of the state your app really has. = making, writing, writing down, creating, preparing, building, compiling, putting together, drawing up | make
-GAP: Do you mind ___ the modal state local? = keeping, making, leaving | keep
+GAP: Do you mind ___ the modal state local? = keeping, making, leaving, if I keep, if we keep, if I leave, if we leave | keep
 GAP: For large apps, Redux Toolkit is worth ___ at. = looking, taking a look, having a look | look
 SPEAK: roleplay | Andrea, a frontend developer who wants to add Redux to a medium-size app "because everybody uses it" | a developer who thinks the app needs something simpler | The app has 25 screens, mostly forms and tables that load data from a NestJS API. Andrea wants Redux for everything. Discuss the state the app really has and agree on a solution (e.g. TanStack Query + Context or Zustand). | Compare options using gerunds and infinitives (I suggest using…, We need to decide…, It's worth trying…) and reach a decision together.
 WRITE: Write a short technical recommendation (4–5 sentences) about state management for a project you know. => I recommend using TanStack Query for all the server state in our app. It handles caching and loading states, so we can stop writing that boilerplate by hand. For the small amount of global client state, like the theme and the current user, React's built-in Context is enough. If the client state grows, we can consider adding Zustand later. I'd avoid adding Redux for now.
@@ -182,7 +182,7 @@ ERR: I'm used to {read|reading} every line of AI code. // Be used to + -ing → 
 ERR: We decided {staying|to stay} in control of every merge. // Decide + to + verb → decided to stay
 ERR: Thanks for {review|reviewing} the AI-generated tests. // After for, use -ing → reviewing
 GAP: I enjoy ___ AI for the boring parts. = using, having | use
-GAP: I recommend ___ to solve the problem yourself for ten minutes first. = trying, attempting | try
+GAP: I recommend ___ to solve the problem yourself for ten minutes first. = trying, attempting, you try, that you try | try
 GAP: We agreed ___ a human in the loop for every merge. = to keep, to have, to put, to include, to require, to leave, to maintain, to add, to use, on keeping, on having | keep
 GAP: I'm not afraid of ___ mistakes when I practice without AI. = making | make
 SPEAK: interview | Tom, a senior engineer interviewing you for a team that uses AI tools every day | a candidate for a fullstack role | Tom asks: "How do you use AI tools in your work? How do you make sure the code is good? What do you avoid doing?" Answer with real examples. | Use gerunds and infinitives correctly (I avoid …ing, I decided to…, I'm used to …ing), and show that you stay in control of the code.

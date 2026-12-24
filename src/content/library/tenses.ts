@@ -215,7 +215,7 @@ GAP: ___ you use to play an instrument when you were a child? = Did | do (past)
 GAP: I ___ use to like coffee, but now I drink it every day. = did not, didn't | do (past, negative)
 GAP: Amara starts work at six, so she is used to ___ up early. = getting, waking | get
 GAP: Every summer, my grandmother ___ tell us the same story, and we loved it. = would, used to | a past habit, before the base verb
-GAP: The new keyboard was strange at first, but now I ___ used to it. = am, have gotten, am getting | be
+GAP: The new keyboard was strange at first, but now I ___ used to it. = am, have gotten, am getting, have got, have grown, have become | be
 GAP: It took me a month to ___ used to the new schedule. = get, become, grow | not be, but a verb for a change
 SPEAK: interview | Megan, a recruiter who wants to know you better | a candidate with a few years of experience | The technical part of the interview is over. Megan asks what your work was like in your first job and how it is different now. | Say what you used to do in your first job, describe a normal day there with would, and explain what you are used to doing now.
 WRITE: Write 5 sentences about a job or a school from your past. Say what you used to do and what is different now. => When I was a student, I used to work in a shoe store. My shift would start at five, and I would study on the bus. Back then, I slept only six hours a night. It was hard, but I learned to work under pressure. Now I usually finish at six, and I am used to having free evenings.

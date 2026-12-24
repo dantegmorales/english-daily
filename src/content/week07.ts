@@ -83,7 +83,7 @@ V: feedback | retroalimentación | information about how good something is, used
 V: flaky | inestable, poco fiable (prueba) | that fails sometimes for no clear reason | This flaky test fails once a week.
 ERR: The developer {which|who} pushed the change gets a notification. // For people, use who
 ERR: A pipeline is a series of steps {what|that} run automatically. // For things, use that or which, never what
-ERR: The tests that {runs|run} in the pipeline must be reliable. // "Tests" is plural → run
+ERR: The tests that {runs|run} in the pipeline are reliable. // "Tests" is plural → run
 ERR: GitHub Actions uses YAML files, {that|which} live in the repository. // After a comma, use which
 GAP: A flaky test is a test ___ sometimes fails for no clear reason. = that, which | relative pronoun (thing)
 GAP: The developer ___ broke the build fixed it in ten minutes. = who, that | relative pronoun (person)

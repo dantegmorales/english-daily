@@ -51,11 +51,11 @@ ERR: {Do you are|Are you} tired after the trip? // The verb *be* makes questions
 ERR: What {you are|are you} doing at the office so late? // In a question, *are* goes before the subject
 ERR: {Where your parents|Where do your parents} live now? // *Live* needs *do* or *does* in a question, also after *where*
 ERR: {Are you knowing|Do you know} the name of this street? // *Know* is a state, so it takes *do*, not the *-ing form*
-GAP: “What time ___ on Sundays?” “I get up at ten.” = do you get up, do you usually get up, do you wake up | you / get up (present)
+GAP: “What time ___ on Sundays?” “I get up at ten.” = do you get up, do you usually get up, do you wake up, do you normally get up | you / get up (present)
 GAP: “What kind of car ___ your sister have?” “She has an old red truck.” = does | do (present)
 GAP: “What does your brother ___ for a living?” “He's an engineer.” = do | the base verb of “does”
 GAP: “What ___ at?” “I'm laughing at your shoes. They don't match!” = are you laughing | you / laugh (now)
-GAP: “How often ___ with the team?” “She meets with them every Monday.” = does she meet | she / meet (present)
+GAP: “How often ___ with the team?” “She meets with them every Monday.” = does she meet, does she usually meet | she / meet (present)
 GAP: “Does this bus go downtown?” “No, it ___. Take the 14.” = doesn't, doesn't go there, doesn't go downtown | do (negative)
 GAP: “You're very quiet. ___ tired?” “Yes, I am. It was a long day.” = Are you, Are you feeling | you / be
 GAP: “Why ___ her coat inside?” “She's wearing it because the window is broken.” = is she wearing | she / wear (now)
@@ -360,7 +360,7 @@ GAP: “I need the car on Friday morning. Will you have fixed it ___ then?” = 
 GAP: “How many people ___ arrived by noon tomorrow?” “About thirty.” = will have | have (in the future)
 GAP: “Will they have left by ten?” “No, they ___. The bus comes at eleven.” = won't, won't have, won't have left, won't have left yet | will (negative)
 GAP: “When ___ they have finished the new road?” “They'll have finished it by August.” = will | a helping verb for the future
-GAP: “By ___ will you have decided?” “By Monday morning.” = when, what day, which day, what time, what date | a question word for the time
+GAP: “By ___ will you have decided?” “By Monday morning.” = when, what day, which day, what time, what date, which date | a question word for the time
 ORDER: Will you have eaten by the time we pick you up? | ¿Ya habrás comido cuando pasemos por ti?
 ORDER: How many pages will the team have translated by Friday? | ¿Cuántas páginas habrá traducido el equipo para el viernes?
 ORDER: What will have changed in ten years? | ¿Qué habrá cambiado dentro de diez años?

@@ -150,7 +150,7 @@ ERR: I will {to write|write} a test for this bug. // After will, use the base ve
 GAP: Next sprint we ___ finally going to test the checkout flow. = are | be
 GAP: Don't worry, I ___ add a test for this bug now. = will, can, am going to, could | modal verb (decision now)
 GAP: E2E tests ___ a real user in a browser. In other words, they act like one. = simulate, imitate, mimic, copy, emulate, replicate, behave like | the verb form of "simulation"
-GAP: In the testing pyramid, there are ___ E2E tests than unit tests. = fewer | few (comparative)
+GAP: In the testing pyramid, there are ___ E2E tests than unit tests. = fewer, far fewer, a lot fewer | few (comparative)
 SPEAK: roleplay | Omar, your team lead, who wants 100% test coverage by next month | a developer who thinks the goal is unrealistic | Omar announces that the team is going to reach 100% coverage next month. You agree that tests are important, but you think 100% is not the right goal. Propose a realistic strategy: what you are going to test first, and how. | Discuss plans with future forms, compare types of tests and agree on a realistic strategy.
 WRITE: Write a short testing plan (4–5 sentences) for a feature you are building, with future forms. => For the new password reset flow, we are going to write unit tests for the token logic first. Then we will add integration tests for the reset endpoint with a real database. Next week, Ana is writing one end-to-end test with Playwright for the whole flow. We expect to finish everything before the release on Friday.
 
@@ -179,7 +179,7 @@ ERR: Next quarter we {going|are going} to build an assistant. // Going to needs 
 ERR: Nobody has time? OK, {I write|I'll write} the script today. // Deciding or promising now → use will: "I'll write"
 ERR: We {are present|are presenting} the plan on Monday. // A plan with a day → are + -ing: "are presenting"
 ERR: The model will {answers|answer} from our knowledge base. // After will, use the base verb, no -s: answer
-GAP: Which vector database are you going to use? We ___ pgvector. = are going to use, will use, are using | the verb of the question (plan)
+GAP: Which vector database are you going to use? We ___ pgvector. = are going to use, will use, are using, will be using | the verb of the question (plan)
 GAP: Nobody has tested the search yet? No problem, I ___ test it now. = will, can, am going to, could | modal verb (decision now)
 GAP: When are you starting the prototype? We ___ it on Tuesday, the day after the meeting. = are starting, are going to start, will start, start, will be starting | the verb of the question: be + -ing (plan with a date)
 GAP: I'm sure that next quarter the hardest part ___ keeping the docs up to date. = will be, is going to be | be (prediction)

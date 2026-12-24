@@ -23,7 +23,7 @@ ERR: SQL is {more expressive that|more expressive than} most NoSQL languages. //
 ERR: Redis is {the more fast|the fastest} option for simple lookups. // Short word: the + -est → the fastest
 ERR: With NoSQL, the database gives you {fewer|less} protection against bad data. // You cannot count protection → less
 ERR: MongoDB is {more easy|easier} to start with. // Easy → easier
-GAP: Document databases are ___ flexible than relational databases. = more, much more, a lot more, often more, usually more | the opposite of "less"
+GAP: Document databases are ___ flexible than relational databases. = more, much more, a lot more, often more, usually more, far more | the opposite of "less"
 GAP: We tested a simple lookup in three databases, and Redis was the ___ one. = fastest, quickest, best | fast (superlative)
 GAP: NoSQL databases check ___ rules than SQL databases, so your code must check more. = fewer, far fewer, a lot fewer | few (comparative)
 GAP: Complex reports are much ___ to write in SQL. = easier, simpler, faster, quicker | easy (comparative)
@@ -52,8 +52,8 @@ ERR: GraphQL servers are {more complex that|more complex than} REST servers. // 
 ERR: REST is {the most simplest|the simplest} option for a CRUD API. // Use "most" or "-est", never both: the simplest
 ERR: This endpoint returns {much|many} fields that the screen doesn't use. // You can count fields → many
 ERR: Caching is {more hard|harder} with GraphQL. // Hard → harder
-GAP: GraphQL is ___ flexible than REST for complex screens. = more, much more, a lot more | the opposite of "less"
-GAP: For a simple API, REST is usually ___ to maintain than GraphQL. = easier, much easier, simpler, cheaper | easy (comparative)
+GAP: GraphQL is ___ flexible than REST for complex screens. = more, much more, a lot more, far more | the opposite of "less"
+GAP: For a simple API, REST is usually ___ to maintain than GraphQL. = easier, much easier, simpler, cheaper, a lot easier, far easier | easy (comparative)
 GAP: For this screen, GraphQL needs one request and REST needs six, so GraphQL makes ___ requests. = fewer, far fewer, a lot fewer | few (comparative)
 GAP: REST has been the ___ popular style for many years. = most | the opposite of "least"
 SPEAK: roleplay | Hannah, a frontend lead who wants to move the whole API to GraphQL | a backend developer who prefers to keep REST for now | In an architecture meeting, Hannah says that the mobile app needs six requests to load the home screen and that GraphQL will fix everything. You agree there is a problem, but you think that moving the whole API to GraphQL is too expensive. Discuss options (a GraphQL layer, a new REST endpoint for the home screen). | Compare options with comparatives, accept good points and suggest a balanced solution.
@@ -83,10 +83,10 @@ ERR: Microservices are {more hard|harder} to operate than a monolith. // Hard �
 ERR: A network call is {more slow|slower} than a function call. // Slow → slower
 ERR: For small teams, a monolith is {the more simple|the simplest} option. // Simple → the simplest
 ERR: Microservices need {much|many} more pipelines. // You can count pipelines → many more
-GAP: Debugging is ___ difficult with microservices than with a monolith. = more, much more, a lot more | the opposite of "less"
-GAP: A monolith costs less to run, so it is ___ than microservices for a small team. = cheaper, much cheaper, less expensive, better | cheap (comparative)
+GAP: Debugging is ___ difficult with microservices than with a monolith. = more, much more, a lot more, far more | the opposite of "less"
+GAP: A monolith costs less to run, so it is ___ than microservices for a small team. = cheaper, much cheaper, less expensive, better, a lot cheaper, far cheaper | cheap (comparative)
 GAP: Netflix is one of the ___ famous examples of microservices. = most | superlative: many, more, …
-GAP: A network call can fail, so it is ___ reliable than a function call. = less, much less, a lot less | the opposite of "more"
+GAP: A network call can fail, so it is ___ reliable than a function call. = less, much less, a lot less, far less | the opposite of "more"
 SPEAK: roleplay | Mr. Brooks, the CTO of a growing company | a senior developer giving your opinion | Mr. Brooks read that microservices are "the best architecture" and wants to split your NestJS monolith into eight services. Your team has six developers. He asks for your honest opinion. | Compare the two options with data and comparatives, be respectful, and suggest a middle path (modular monolith first).
 WRITE: Write an email to your CTO (4–5 sentences) recommending a modular monolith instead of microservices. => Hi Mr. Brooks, thank you for sharing the article. In my opinion, microservices would be more expensive and harder to operate for a team of six. A modular monolith would give us clear boundaries between modules with much less infrastructure. If one module needs to scale later, we can extract it into a service. I'd be happy to discuss it this week.
 
@@ -115,7 +115,7 @@ ERR: The contract was {more expensive that|more expensive than} the other plans.
 ERR: The coverage was {worst|worse} outside the city. // Bad → worse → the worst
 ERR: There were {more options that|more options than} he expected. // Compare with "than"
 GAP: At 95 dollars a month, the second plan was the ___ expensive of the three. = most | the opposite of "least"
-GAP: The first plan had 20 GB and the third had 50 GB, so the third had ___ data. = more, much more, a lot more | the opposite of "less"
+GAP: The first plan had 20 GB and the third had 50 GB, so the third had ___ data. = more, much more, a lot more, far more | the opposite of "less"
 GAP: The third plan wasn't the cheapest, but it was the best ___ for the money. = value, option, choice, deal, plan, one | what you get for the price you pay
 GAP: The coverage was a little ___ outside the city than downtown. = worse, weaker, poorer | bad (comparative)
 SPEAK: roleplay | a salesperson in an electronics store in Chicago | a customer who wants to buy new headphones for work calls and music | You need headphones for long video calls and for music on the bus. Your budget is 150 dollars. Ask the salesperson to compare three models: price, battery, comfort and microphone quality. | Ask comparison questions (Which one is lighter? Is this one better than…?), compare options and decide.
@@ -179,10 +179,10 @@ ERR: The large model is {more smart|smarter} than the small one. // Short word: 
 ERR: Shorter prompts cost {fewer|less} money. // You cannot count money → less
 ERR: This is the {most cheap|cheapest} model in the list. // Short word: the + -est → the cheapest
 ERR: Small models are {more fast|faster}, so their latency is lower. // Fast → faster
-GAP: Small models cost ___ than large ones. = less, much less, a lot less | little (comparative)
-GAP: Long prompts use ___ tokens than short ones. = more, many more, a lot more | many (comparative)
+GAP: Small models cost ___ than large ones. = less, much less, a lot less, far less | little (comparative)
+GAP: Long prompts use ___ tokens than short ones. = more, many more, a lot more, far more | many (comparative)
 GAP: It solved the hardest questions: this is the ___ capable model we tested. = most | superlative: much, more, …
-GAP: The large model is ___ than the small one: it takes four seconds. = slower, much slower, a lot slower | slow (comparative)
+GAP: The large model is ___ than the small one: it takes four seconds. = slower, much slower, a lot slower, far slower | slow (comparative)
 SPEAK: roleplay | Helen, the CTO, who has to approve the monthly AI budget | the developer who tested three models | Helen asks which model you recommend for the new support assistant. She cares about cost, speed and quality. You tested a small, a medium and a large model. | Compare the three options with comparatives, superlatives and quantifiers (fewer, less, more), and give a clear recommendation.
 WRITE: Write 4–5 sentences comparing two AI models for a feature in your app. => For our search feature, the lightweight model is faster and cheaper than the large one. Its latency is under one second, and it uses fewer tokens. The large model gives better answers, but it is the most expensive option. I suggest the lightweight model for most requests and the large model only for complex questions.
 

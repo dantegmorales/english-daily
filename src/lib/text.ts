@@ -104,7 +104,9 @@ function cutEnding(typed: string, answer: string, isReal: (word: string) => bool
 }
 
 /** Why a near miss is not a typo: it is another form of the word, or another real word. */
-function otherWord(typed: string, answer: string, { hint = '', isWord }: MatchOptions): 'form' | 'word' | undefined {
+function otherWord(typedText: string, answerText: string, { hint = '', isWord }: MatchOptions): 'form' | 'word' | undefined {
+  // A hyphen is read as a space: "pre-traineds" is another form of "pre-trained".
+  const [typed, answer] = [typedText, answerText].map((text) => text.replace(/-/g, ' '));
   // The same letters with one space more or less (how ever) are a typing slip.
   if (typed.replace(/ /g, '') === answer.replace(/ /g, '')) return undefined;
   const words = wordsIn(typed);

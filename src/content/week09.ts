@@ -23,7 +23,7 @@ ERR: Can you give me {an advice|some advice} about the data model? // You cannot
 ERR: We store the {informations|information} about payments in a separate table. // Information has no plural. No -s.
 ERR: {Most of students|Most students} prefer short lessons. // For people in general: "most students" (no "of")
 ERR: A course has {much|many} lessons. // You can count lessons → many
-GAP: Each lesson belongs to ___ course, but a course can have many lessons. = one, a, only one, just one, a single | number or article (singular)
+GAP: Each lesson belongs to ___ course, but a course can have many lessons. = one, a, only one, just one, a single, exactly one | number or article (singular)
 GAP: All the ___ about payments is stored in one table. = information, data, info | uncountable noun: facts about something
 GAP: Every enrollment has ___ ID, for example E-4521. = an, its own, a unique, one | article (before vowel sounds)
 GAP: How ___ data do we store per student? = much | quantity word (uncountable)
@@ -87,7 +87,7 @@ ERR: Negative feedback should be given in {the private|private}. // Fixed phrase
 ERR: I have {an one-on-one|a one-on-one} with my manager tomorrow. // "One" starts with a "w" sound → a
 GAP: Can you give me ___ example? = an, another, one | article (before vowel sounds)
 GAP: Thank you for ___ feedback that you gave me yesterday. = the, all the | article (specific)
-GAP: Positive feedback can be public, but negative feedback should be ___. = private, in private, given in private | the opposite of "public"
+GAP: Positive feedback can be public, but negative feedback should be ___. = private, in private, given in private, kept private, given privately | the opposite of "public"
 GAP: Can I give you a ___ of advice? = piece, bit, word, little bit | noun that helps you count "advice"
 SPEAK: roleplay | Michelle, your manager, in your monthly one-on-one | a developer receiving feedback | Michelle tells you that your technical work is excellent, but in meetings you rarely speak and your written updates are too short, so stakeholders don't know your progress. Receive the feedback well, ask for examples, and agree on two actions. | Listen, ask clarifying questions, thank her, and use articles and uncountable nouns correctly (some feedback, an example, the information).
 WRITE: Write a short piece of specific, fair feedback for a teammate using SBI (Situation, Behavior, Impact). => In yesterday's sprint review (situation), you explained the new search feature with a live demo and three specific examples (behavior). The client understood the feature immediately and approved the next phase in the meeting (impact). Your demo was really valuable for the whole team. Thank you!
@@ -129,7 +129,7 @@ More than a billion people in the world live with some form of disability. Web a
 
 The main reference is the WCAG, the Web Content Accessibility Guidelines. Many companies aim for level AA, and in many countries accessibility is a legal requirement for public services. In the European Union, the law also covers private services, like online stores and banks.
 
-The most common accessibility problems are simple to fix. Images need alternative text, so screen readers can describe them. Buttons should be real button elements, not divs with an onClick function, because a div is not focusable: you can't reach it with the keyboard. Every input needs a label, and text needs enough contrast with the background: at least 4.5 to 1 for normal text.
+The most common accessibility problems are simple to fix. Images need alternative text, so screen readers can describe them. Buttons should be real button elements, not divs with an onClick function, because a div can't get focus: you can't reach it with the keyboard. Every input needs a label, and text needs enough contrast with the background: at least 4.5 to 1 for normal text.
 
 Keyboard navigation is a great quick test. Put your mouse away and try to use your app with the Tab, Enter and Escape keys. Can you see where the focus is? Can you open and close every modal? Many developers are surprised by how much breaks.
 

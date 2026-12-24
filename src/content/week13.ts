@@ -94,7 +94,7 @@ ERR: She asked when {could we|we could} deliver it. // Reported question: subjec
 ERR: He asked {that|if} we had used TypeScript before. // Yes or no question → if or whether
 ERR: The client {said me|told me} that the budget was approved. // Say "told me". Never "said me".
 GAP: She ___ us that the designs were ready. = told, said to, informed, assured, reminded, promised, convinced, showed, explained to, mentioned to, confirmed to | tell / say
-GAP: "We will send the designs next week." → Last month the client said they ___ send the designs the following week. = would | will (one tense back)
+GAP: "We will send the designs next week." → Last month the client said they ___ send the designs the following week. = would, were going to | will (one tense back)
 GAP: "Can you start in January?" → He asked ___ we could start in January. = if, whether, whether or not, us if, us whether, me if, me whether | the word for a reported yes/no question
 GAP: She ___ to us about the bugs in the last release. = complained, talked, spoke, wrote, reported, replied, responded, came, reached out, got back | complain
 SPEAK: roleplay | your team (played by the AI as Laura, the team lead) in a short meeting | the developer who attended the client meeting | You just had a call with an important client. They said they wanted a dark mode, that they had found two bugs in the reports, that they would increase the budget, and they asked if the team could deliver by March. Report all this to Laura and answer her questions. | Use reported speech correctly (They said that…, She asked if…, They told me…) and a variety of reporting verbs.

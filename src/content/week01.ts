@@ -97,8 +97,8 @@ ERR: This week we {try|are trying} a new rule for pull requests. // "This week" 
 ERR: I {made|asked} a question in the pull request. // Say "ask a question", not "make a question"
 ERR: Git {don't|doesn't} merge the branches when there is a conflict. // He, she, it: use doesn't
 GAP: My teammate ___ my pull request right now, so I am waiting for her comments. = is reviewing, is checking, is reading, is looking at, is testing | review
-GAP: Git ___ the history of your code, so you never lose old versions. = saves, stores, keeps, tracks, records, maintains | save
-GAP: We can't merge yet: we ___ two approvals, and we only have one. = need, require, must have | verb: it is necessary to have something
+GAP: Git ___ the history of your code, so you never lose old versions. = saves, stores, keeps, tracks, records, maintains, preserves | save
+GAP: We can't merge yet: we ___ two approvals, and we only have one. = need, require, must have, still need | verb: it is necessary to have something
 GAP: Why ___ the pipeline fail every time I push? = does | do
 SPEAK: roleplay | Laura, the team lead, running a quick daily standup on a video call | a fullstack developer on the team | It is the daily standup. Laura asks each person what they are working on, what they finished and if they have any blockers. You are working on a login form and you have a merge conflict. | Give a clear update (now / next / blockers) and ask Laura for help with the merge conflict.
 WRITE: Write a commit message and a short pull request description (3–4 sentences) for a login form you added. => Commit: "Add login form with email validation". This pull request adds a login form to the home page. The form validates the email and shows an error message when the password is too short. The branch is up to date with main, so there are no merge conflicts. Please test the form on mobile before you give your approval.
@@ -126,9 +126,9 @@ ERR: The meeting {is taking|takes} fifteen minutes every day. // Every day (rout
 ERR: People in the meeting {is|are} very friendly. // "People" is plural → are
 ERR: He {is agree|agrees} with his manager about the new process. // "Agree" is a verb: say "I agree", not "I am agree"
 GAP: Marco usually ___ for a short walk at lunchtime. = goes, goes out | go
-GAP: These days Marco's team ___ on a new payment service. = is working, is focusing, is focused | work
+GAP: These days Marco's team ___ on a new payment service. = is working, is focusing, is focused, has been working | work
 GAP: What time ___ your workday usually start? = does | do
-GAP: I can't talk now. I ___ dinner with my family. = am having, am eating, am making, am cooking, am preparing | have
+GAP: I can't talk now. I ___ dinner with my family. = am having, am eating, am making, am cooking, am preparing, am at | have
 SPEAK: conversation | Sam, a friendly coworker from the US, chatting before a meeting starts | yourself | It is Friday. Before the meeting starts, Sam asks about your week, your plans for the weekend and your hobbies. Keep it light and natural, like real small talk. | Keep the conversation going: answer with details, ask follow-up questions and use expressions like "These days I'm…" or "I usually…".
 WRITE: Describe your typical workday in 4–5 sentences. Use the present simple for routines and the present continuous for something that is happening these days. => I usually start work at nine and I check my messages first. Then I have a short meeting with my team. In the afternoon I focus on coding and I turn off notifications. These days I am learning NestJS, and I am also practicing English every evening.
 
@@ -158,7 +158,7 @@ ERR: Right now we {test|are testing} a new AI feature. // "Right now" → use am
 ERR: An LLM {is knowing|knows} only what its training data contains. // "Know" does not use -ing: say knows
 ERR: {Is|It is} not a person; it is a program. // English needs a subject: say "It is"
 GAP: A model ___ from many examples, like a student. = learns | learn
-GAP: These days my team ___ an LLM to our support app. = is adding, is connecting | add
+GAP: These days my team ___ an LLM to our support app. = is adding, is connecting, has been adding | add
 GAP: Why ___ AI models sometimes make mistakes? = do | helper verb for a question about "they"
 GAP: Look! The model ___ this long ticket in three lines right now. = is summarizing, is summing up, is explaining, is describing, is rewriting | summarize
 SPEAK: explain | your aunt, who uses ChatGPT every day but has no idea how it works | yourself, a developer | At a family dinner, your aunt asks: "How does ChatGPT know everything? Is it searching Google?" Explain what an AI model is with simple words and an everyday comparison, like the autocomplete on her phone. | Explain what an LLM does with the present simple, correct the idea that it always searches the internet, and check that she understood.

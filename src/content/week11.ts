@@ -20,12 +20,12 @@ V: redirect | redirección | a response that sends the browser to another URL | 
 V: collision | colisión | when two different inputs produce the same value | Random codes can cause collisions.
 V: to clarify | aclarar | to make something clearer by asking or explaining | Always clarify the requirements first.
 ERR: If the system {would create|created} 100 million links a day, we would need many more servers. // Not real: if + past → created
-ERR: I {will|would} add a cache if reads were much more frequent. // Not real result → would
+ERR: I {will|would} add a cache if I were you. // Advice with "if I were you" → would
 ERR: If I were you, I {would asked|would ask} about the scale first. // After would, use the base verb: ask
 ERR: {What you would do|What would you do} if two links got the same code? // In questions, put would before you: What would you do?
 GAP: If traffic grew a lot, I ___ add more instances. = would, could, might, would have to, would need to | modal verb for an imagined result
 GAP: If you designed this system, how ___ you generate unique codes? = would, could, might | modal verb in a question about an imagined situation
-GAP: If links ___ after a year, we would need a cleanup job. = expired, stopped working, became invalid, were deleted, were removed | expire (second conditional)
+GAP: If links ___ after a year, we would need a cleanup job. = expired, stopped working, became invalid, were deleted, were removed, were to expire, could expire | expire (second conditional)
 GAP: I would choose Redis ___ it is very fast for lookups. = because, since, as | linking word that gives a reason
 SPEAK: interview | Arjun, a staff engineer running a 30-minute system design interview | a candidate | Arjun asks you to design a URL shortener. He expects you to ask clarifying questions, describe the main components in words, and discuss what you would do if traffic grew 100 times. | Think out loud, use the second conditional (If…, I would…), ask questions first and explain your trade-offs.
 WRITE: Describe the basic design of a URL shortener in 4–5 sentences, including one "If…, I would…" sentence. => The core of the service is simple: one endpoint creates a short link, and another one does the redirect. When a user sends a long URL, we generate a random code, check for collisions, save it in PostgreSQL and return the short link. When someone opens the link, we look up the code in Redis first and, if it is not there, in the database. If traffic grew a lot, I would add more API instances behind a load balancer.
@@ -51,7 +51,7 @@ V: object storage | almacenamiento de objetos | a service for storing files, lik
 V: connection pooling | pool de conexiones | reusing a group of open database connections | Connection pooling reduced the errors.
 V: read replica | réplica de lectura | a copy of the database used only for reads | Reports run on a read replica.
 ERR: If the API were the bottleneck, we {would can|could} add more instances. // Never "would can". Say "could".
-ERR: If we stored sessions on one server, users {will lose|would lose} them. // Not real result → would lose
+ERR: Our sessions are in Redis. If they were on one server, users {will lose|would lose} them. // Not real result → would lose
 ERR: If I {would have|had} more time, I would add read replicas. // Imagined situation: after if, use the past, not would. Say "If I had".
 ERR: Without data, you would probably {optimizing|optimize} the wrong thing. // After would, use the base verb: optimize
 GAP: If the email took two seconds, I ___ move it to a queue. = would, could, might, would have to, would need to | modal verb for an imagined result
@@ -63,7 +63,7 @@ WRITE: Answer the question "What would you do if traffic increased 10 times?" in
 
 ## S73 | Saying no to scope creep | soft
 READ:
-Scope creep happens when a project slowly grows beyond what was agreed. "Could you also add a filter?" "Would it be possible to export this to PDF?" Each request looks small, but together they can make you miss a deadline.
+Scope creep happens when a project keeps growing beyond what was agreed. "Could you also add a filter?" "Would it be possible to export this to PDF?" Each request looks small, but together they can make you miss a deadline.
 
 Saying no is difficult, especially for developers who want to be helpful. But a team that says yes to everything ends up delivering everything late. The key is to say no to the request, not to the person, and to offer options.
 
@@ -113,7 +113,7 @@ V: to miss (someone) | extrañar (a alguien) | to feel sad because someone is no
 V: adventure | aventura | an exciting and unusual experience | Living in Japan would be an adventure.
 V: imaginary | imaginario | not real; only in the mind | The second conditional is for imaginary situations.
 ERR: If I {could to live|could live} anywhere, I would choose Lisbon. // After could, no "to": could live
-ERR: If she lived there, she {will|would} work in the mornings. // Not real result → would
+ERR: Sofía lives in Monterrey. If she lived in Lisbon, she {will|would} work in the mornings. // Not real result → would
 ERR: Lisbon has {a mild weather|mild weather} in winter. // Weather is uncountable: no "a". Say "mild weather" or "a mild climate".
 ERR: If he {would move|moved} to Kyoto, he would study Japanese. // Imagined situation: after if, use the past, not would → moved
 GAP: If I ___ more money, I would buy a house near the mountains. = had, made, earned, got, saved | have / earn (second conditional)
@@ -127,7 +127,7 @@ WRITE: Write 4–5 sentences: if you could have any job in the world for one yea
 READ:
 Two of the oldest web vulnerabilities are still among the most common: SQL injection and cross-site scripting (XSS). Both happen for the same reason: the application treats user input as code.
 
-SQL injection occurs when user input is concatenated directly into a query. Imagine a login query built like this: "SELECT * FROM users WHERE email = '" + email + "'". If an attacker typed ' OR '1'='1 as the email, the query would return all the users. With more effort, they could read, change or delete the whole database. The solution is simple: always use parameterized queries. Libraries like TypeORM and Prisma, which write the SQL for you, do this by default, but you can still create the problem if you build raw queries with string concatenation.
+SQL injection occurs when user input is concatenated into a query. Imagine a login query built like this: "SELECT * FROM users WHERE email = '" + email + "'". If an attacker typed ' OR '1'='1 as the email, the query would return all the users. With more effort, they could read, change or delete the whole database. The solution is simple: always use parameterized queries. Libraries like TypeORM and Prisma, which write the SQL for you, do this by default, but you can still create the problem if you build raw queries with string concatenation.
 
 XSS happens when an application shows user input on a page without escaping it. If someone wrote a comment that contained a script tag, every visitor who opened the page would run that script. It could steal session cookies or perform actions as the victim. React escapes values by default, which protects you in most cases, but dangerouslySetInnerHTML turns that protection off, as the name warns.
 
@@ -149,7 +149,7 @@ ERR: Always use parameterized queries {for avoid|to avoid} SQL injection. // To 
 ERR: React escapes values {by defect|by default}. // Fixed phrase: "by default"
 GAP: If we added user input directly to a raw query, we ___ create a vulnerability. = could, would, might | modal verb for a possible result
 GAP: An attacker ___ steal session cookies with XSS. = could, can, might, may | modal verb for something that is possible
-GAP: Never ___ strings with user input to build a query. = concatenate, join, combine, mix, use, merge, create | technical verb: to put two texts together
+GAP: Never ___ strings with user input to build a query. = concatenate, join, combine, mix, use, merge, create, interpolate | technical verb: to put two texts together
 GAP: If every developer ___ twice about unexpected input, these bugs would not exist. = thought, had thought | think (second conditional)
 SPEAK: roleplay | Hassan, a security engineer, running a "what if" security exercise with your team | a developer answering hypothetical scenarios | Hassan asks hypothetical questions: What would happen if someone put a script tag in a product review? What would you do if you found raw SQL in an old endpoint? What would you do if a customer reported that their account was used by someone else? | Answer each scenario with the second conditional (It would…, I would…), explain risks and suggest concrete fixes.
 WRITE: Explain SQL injection to a junior developer in 4–5 sentences, with a "what would happen if" example. => SQL injection happens when user input is concatenated directly into a query. For example, if an attacker typed ' OR '1'='1 in the email field, an unsafe query would return all the users. They could even delete tables. To avoid it, always use parameterized queries. Libraries like TypeORM and Prisma do this for you, so never build SQL with string concatenation.
@@ -179,7 +179,7 @@ ERR: If I {would design|designed} an AI feature, I would show a clear label. // 
 ERR: If I {am|were} you, I would ask the security team first. // To give advice: "If I were you"
 ERR: Would it be possible {check|to check} the privacy settings? // Possible + to + verb → to check
 ERR: What would you do if a teammate {will paste|pasted} customer data into a chatbot? // Imagined situation: after if, use the past, not will → pasted
-GAP: If we ___ customer data with a third party, we would break our privacy policy. = shared | share (second conditional)
+GAP: If we ___ customer data with a third party, we would break our privacy policy. = shared, were to share | share (second conditional)
 GAP: If a model filtered candidates, it ___ reject good people. = could, might, would | modal verb for a possible result
 GAP: ___ it be possible to add a confirmation step? = Would, Could, Might, Will, Wouldn't | modal verb for a polite question
 GAP: If this ___ my project, I would ask the security team first. = were, was | be (second conditional)

@@ -32,7 +32,9 @@ function englishTexts(s: SessionContent): string[] {
 // Invented forms like "worser" or "eated" are here too: they are grammar mistakes, not typos, so they must count as wrong.
 const MORE_FORMS = [
   'begin', 'begun', 'spoken', 'learnt', 'known', 'rise', 'rises',
-  'assure', 'carry', 'detect', 'develop', 'discover', 'display', 'earn', 'inform', 'land', 'pick', 'rebook', 'remind', 'respond', 'restrict',
+  'arrange', 'assess', 'assure', 'attach', 'carry', 'categorize', 'comprise', 'decline', 'detect', 'develop', 'discard', 'discontinue', 'discover',
+  'display', 'divide', 'earn', 'examine', 'exclude', 'incorporate', 'inform', 'land', 'mend', 'pick', 'rebook', 'refuse', 'remind', 'respond',
+  'restrict', 'retire', 'supply', 'tie',
   'arise', 'arose', 'arisen', 'awoke', 'awoken', 'bear', 'bore', 'borne', 'beaten', 'bend', 'bent', 'bet', 'bite', 'bitten', 'bleed', 'bled',
   'blow', 'blew', 'blown', 'breed', 'bred', 'brought', 'burnt', 'cling', 'clung', 'crept', 'dealt', 'dug', 'drew', 'drawn', 'dreamed', 'dreamt',
   'fallen', 'feed', 'fed', 'fight', 'fought', 'flee', 'fled', 'fly', 'flew', 'forbid', 'forbade', 'forgive', 'forgave', 'forgiven', 'froze',

@@ -86,7 +86,7 @@ ERR: Right now, the user {looks|is looking} at the email field. // Right now: us
 ERR: By default, the browser {is loading|loads} the page again when the user submits a form. // By default = the normal behavior: use the present simple
 ERR: After preventDefault, the browser {don't load|doesn't load} the page again. // It: doesn't + base verb
 GAP: The value prop ___ the field what to show. = tells | tell
-GAP: Kenji can't join the call now. He ___ the form with Priya. = is testing | test
+GAP: Kenji can't join the call now. He ___ the form with Priya. = is testing, is still testing | test
 GAP: "___ the form send the data without an @?" "No, it doesn't." = Does | a form of do
 GAP: Kenji ___ the page to load again, so he calls preventDefault. = does not want, doesn't want | want (negative)
 SPEAK: roleplay | Priya, a designer who is testing your form | the developer who is building the form | Priya types an email without an @ and clicks the button. The error appears at the top of the page, and she does not see it. | Ask her what she sees, explain where the error appears now, and tell her what you are changing today.
@@ -129,7 +129,7 @@ ERR: When the user {will pick|picks} another order, React closes the old connect
 ERR: You do not need an effect {unless you don't connect|unless you connect} to something outside React. // Unless already means "if not"
 ERR: If we do not fix this today, the server {has|will have} more open connections tomorrow. // A result in the future: will + verb
 GAP: React will run the cleanup one last time when the user ___ the map. = closes, has closed | close
-GAP: If an effect ___ a cleanup function, the old connection stays open. = does not return, doesn't return, does not have, doesn't have | return (negative)
+GAP: If an effect ___ a cleanup function, the old connection stays open. = does not return, doesn't return, does not have, doesn't have, never returns | return (negative)
 GAP: The old connection will stay open forever ___ you write a cleanup function. = unless | except if, in one word
 GAP: I am sure that if we merge this today, users ___ two drivers on the map tomorrow. = will see, are going to see | see
 SPEAK: roleplay | Sam, a teammate who wrote the delivery map | the reviewer of his pull request | Sam's effect opens a connection for each order, but it does not return a cleanup function. He says that the map works well on his laptop. | Explain what will happen if the user looks at five orders, tell him how Strict Mode shows the problem, and ask him to add the cleanup function.
@@ -265,7 +265,7 @@ ERR: The new page sends {fewer|less} JavaScript to the browser. // JavaScript is
 ERR: The reviews are {more slow|slower} than the product data. // Short adjective: add -er
 ERR: The new page is faster {that|than} the old one. // Comparison: than, not that
 ERR: Of all our services, this is the {more|most} expensive one. // One in a group of many: the most
-GAP: The new page is lighter: the browser downloads ___ files than before. = fewer | few (comparative)
+GAP: The new page is lighter: the browser downloads ___ files than before. = fewer, far fewer, a lot fewer, many fewer | few (comparative)
 GAP: The wait is ___ on a cheap phone than on a new laptop. = longer, much longer, a lot longer, far longer | long
 GAP: The reviews come from the ___ service of all. = slowest | slow
 GAP: How ___ JavaScript does this page send? = much | the question asks for an amount

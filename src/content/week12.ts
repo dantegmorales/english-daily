@@ -87,7 +87,7 @@ ERR: The description is short; {however it|however, it} explains everything. // 
 ERR: When users double-clicked, two orders {was|were} created. // "Two orders" is plural → were
 ERR: The {actual|current} version of the app is 2.3, and the next one will be 2.4. // Now = current. Actual = real.
 ERR: I disabled the button {for prevent|to prevent} duplicate requests. // To say why you do an action, use to + verb: to prevent
-GAP: Two requests were sent, ___ two orders were created. = so, and, and so, and therefore, and as a result, which is why, and that is why | short linker for a result, after a comma
+GAP: Two requests were sent, ___ two orders were created. = so, and, and so, and therefore, and as a result, which is why, and that is why, thus, hence | short linker for a result, after a comma
 GAP: Only one order is saved, even ___ two requests arrive. = if, when, though | small word after "even", for a condition
 GAP: Expected result: one order. ___ result: two orders. = Actual | adjective for what really happened
 GAP: The PR has no screenshots ___ it doesn't change the UI. = because, since, as | linker that gives a reason

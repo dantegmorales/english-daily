@@ -42,10 +42,10 @@ ERR: First, the text is {cutted|cut} into small pieces. // The three forms are t
 ERR: Each token is {replace|replaced} by a number. // Passive: be + past participle (replaced)
 ERR: The tokens in the answer {is|are} counted too. // The subject is plural: the tokens are
 ERR: Last month, the guide was {send|sent} with every question. // Send is irregular: send, sent, sent
-GAP: Every time you send a text, it ___ into tokens. = is split, gets split, will be split | split (passive)
+GAP: Every time you send a text, it ___ into tokens. = is split, gets split, will be split, is cut, gets cut, is divided, is broken | split (passive)
 GAP: With this tool, the tokens ___ before you send the request. = are counted, can be counted, get counted, will be counted | count (passive)
-GAP: Last week, the long guide ___ into twelve sections. = was divided, got divided | divide (passive)
-GAP: Usually, common words ___ into pieces, so they need only one token. = are not cut, aren't cut, do not get cut, don't get cut | cut (passive, negative)
+GAP: Last week, the long guide ___ into twelve sections. = was divided, got divided, was split, got split, was cut | divide (passive)
+GAP: Usually, common words ___ into pieces, so they need only one token. = are not cut, aren't cut, do not get cut, don't get cut, are not split, aren't split, do not get split, don't get split | cut (passive, negative)
 SPEAK: explain | Sam, a product manager who pays the bill for the AI features | a developer on the chat team | The bill for the chat is much higher this month. Sam does not understand why, because the questions are short. | Explain what a token is, tell Sam why sending the help guide makes the bill so high, and say what your team is going to change.
 WRITE: The bill for the chat is too high. Write 4 or 5 sentences to your team. Explain the reason and what should change. => I wanted to find out why our bill is so high. The complete guide is sent with every question, and we pay for all those tokens. Most questions can be answered with one section, so the other pages are not needed. The guide should be divided into short sections. Then only the right one will be sent, and we will be charged much less.
 GRAMMAR: week 4
@@ -88,7 +88,7 @@ ERR: The category must {to be|be} one of three values. // After must, use the ve
 ERR: You {need check|need to check} the order in your database. // Need + verb takes "to": need to check
 ERR: You {don't must|must not} parse an incomplete answer. // The negative of must is must not
 ERR: {To send|Send} the email to a person if the order is wrong. // Instructions start with the base verb: Send
-GAP: This JSON is incomplete, so the code ___ parse it. = cannot, can't | can (negative)
+GAP: This JSON is incomplete, so the code ___ parse it. = cannot, can't, must not, mustn't, should not, shouldn't | can (negative)
 GAP: You need ___ sure that the answer is complete. = to make | make
 GAP: ___ save the ticket before you check the order number. = Do not, Don't, Never | do (negative instruction)
 GAP: Every ticket ___ have a category, because the field is required. = must, has to, needs to | modal verb (it is necessary)
@@ -122,9 +122,9 @@ ERR: With caching, the answer can start {more soon|sooner}. // Short word: soon 
 ERR: With streaming, the complete answer costs the same {than|as} before. // Say "the same as", not "the same than"
 ERR: The smaller model needs {fewer|less} time for each answer. // You cannot count time → less
 ERR: Caching was the {better|best} of the four changes. // One of four: use the superlative, the best
-GAP: A request in a batch is ___ than a normal one, but you wait longer for the results. = cheaper, less expensive, much cheaper, a lot cheaper, much less expensive | cheap (comparative)
+GAP: A request in a batch is ___ than a normal one, but you wait longer for the results. = cheaper, less expensive, much cheaper, a lot cheaper, much less expensive, far cheaper, far less expensive | cheap (comparative)
 GAP: Of the four changes, streaming was the ___ to add. = easiest, easiest one, easiest change | easy (superlative)
-GAP: The small model needs ___ time than the large one to write an answer. = less, much less, a lot less | little (comparative)
+GAP: The small model needs ___ time than the large one to write an answer. = less, much less, a lot less, far less, even less | little (comparative)
 GAP: How ___ requests are there in one batch? = many | quantifier for things that you can count
 SPEAK: interview | an interviewer for a senior fullstack job | a developer who improved an AI assistant | The interviewer wants to know how you made the assistant faster and cheaper, and asks about the downside of each change. | Compare two changes, explain the downside of each one, and say which change is the worst option for a live chat.
 WRITE: Your team wants a faster and cheaper assistant. Write 4 or 5 sentences. Compare two changes and recommend one. => I think we should start with prompt caching. Every request begins with the same manual, so caching will probably bring by far the biggest savings. A smaller model is cheaper too, but the downside is that it makes more mistakes. With caching, the answers are as good as before. Later, we can send the old reports in a batch that runs overnight.

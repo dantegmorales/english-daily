@@ -24,9 +24,9 @@ ERR: The request {is handle|is handled} by a controller method. // Passive: be +
 ERR: The page {renders by|is rendered by} the browser. // With "by" (who does it), use the passive
 ERR: Most of the time nobody {notice|notices} it. // "Nobody" is like "he" → add -s: notices
 GAP: On most sites, the data ___ with TLS before it is sent, so other people can't read it. = is encrypted, is protected, is secured | encrypt (passive)
-GAP: A query ___ to the database, and then the results are returned to the controller. = is sent, is made, is passed, goes | send (passive)
+GAP: A query ___ to the database, and then the results are returned to the controller. = is sent, is made, is passed, goes, is submitted, is issued | send (passive)
 GAP: Next, the results ___ to JSON, and the response is sent to the browser. = are converted, are changed, are transformed, are serialized, are mapped | convert or serialize (passive)
-GAP: When you open a page, its CSS and JavaScript files ___ from the server by the browser. = are downloaded, are fetched, are requested, are loaded | download (passive)
+GAP: When you open a page, its CSS and JavaScript files ___ from the server by the browser. = are downloaded, are fetched, are requested, are loaded, are retrieved | download (passive)
 SPEAK: explain | Mrs. Patel, who has a small bakery and hired a developer to build her online shop | the developer of her website | Mrs. Patel asks: "Why is my website sometimes slow? What happens when a customer opens it?" Explain the journey of a request in simple words, without heavy technical terms. | Explain the steps in order using the passive voice (the request is sent…, the data is read…) and simple comparisons.
 WRITE: Explain in 4–5 sentences what happens when a user submits a login form in an app you know. Use at least three passive forms. => When the user clicks "Log in", the form data is sent to the server over an encrypted connection. The request is handled by the /auth/login route, where the password is checked. If it is correct, a token is created and returned to the browser. All of this takes less than a second, so most users never notice it.
 
@@ -55,7 +55,7 @@ ERR: The token {is send|is sent} in the Authorization header. // Send → sent (
 ERR: A JWT {is consisted of|consists of} three parts: a header, a payload and a signature. // "Consist of" is never passive: consists of
 ERR: Sensitive data should never {put|be put} in a token. // Passive after should: should be + past participle
 GAP: After the token is created, it ___ with a secret key. = is signed | sign (passive)
-GAP: Yesterday my token expired, so the request ___ with a 401 error. = was rejected, was denied, was blocked, failed, ended | reject or deny (passive, past)
+GAP: Yesterday my token expired, so the request ___ with a 401 error. = was rejected, was denied, was blocked, failed, ended, was refused, was declined | reject or deny (passive, past)
 GAP: When the access token expires, a refresh token is ___ to get a new one. = used, needed, required, necessary, sent | use (participle)
 GAP: Passwords should never ___ as plain text in the database. = be stored, be saved, be kept, be written, appear | store (passive)
 SPEAK: roleplay | Nadia, a security engineer doing a review of your login feature | the developer who built the authentication | Nadia asks how your login works: how passwords are stored, how tokens are created and sent, how long they last and what happens if one is stolen. | Describe the process with the passive voice and answer her security questions with confidence.
@@ -85,10 +85,10 @@ ERR: All the user code {is place|is placed} in the UsersModule. // Passive: be +
 ERR: The business logic {written|is written} in services. // The passive needs "be": is written
 ERR: The service {is create|is created} by NestJS. // Past participle: created
 ERR: Controllers should {staying|stay} thin. // After should, use the base verb: stay
-GAP: With a decorator such as @Get(), each method ___ to a route by NestJS. = is connected, is mapped, is linked, is bound, is assigned | connect (passive)
+GAP: With a decorator such as @Get(), each method ___ to a route by NestJS. = is connected, is mapped, is linked, is bound, is assigned, is attached, is tied | connect (passive)
 GAP: The service ___ into the controller by NestJS, through the constructor. = is injected, is passed, is inserted, is put | inject (passive)
 GAP: In unit tests, the real service can ___ by a mock. = be replaced, be substituted | replace (passive)
-GAP: NestJS ___ by Angular. = is inspired, was inspired, is influenced, was influenced | inspire / influence (passive)
+GAP: NestJS ___ by Angular. = is inspired, was inspired, is influenced, was influenced, has been inspired, has been influenced, is heavily inspired | inspire / influence (passive)
 SPEAK: roleplay | Alex, a teammate pair programming with you on a call | a developer designing a new endpoint with Alex | You need to add a GET /orders/:id endpoint to an existing NestJS app. Discuss with Alex where each piece of code should go (module, controller, service), how the data is fetched and how errors are handled. | Think out loud, explain your decisions with the passive voice and ask Alex for his opinion.
 WRITE: Describe the structure of a NestJS feature you know (4–5 sentences). Mention the module, controller and service. => The products feature is organized in a ProductsModule. Requests to /products are handled by the ProductsController. The controller is thin: it only calls the ProductsService, where the business logic is written. The service is injected through the constructor, and the data is read from PostgreSQL.
 
@@ -100,7 +100,7 @@ First, your order is received by the online store and the payment is confirmed. 
 
 Next, the package is loaded onto a truck and taken to a sorting center. There, thousands of packages are scanned every hour, and then they are sorted by destination. Your package is moved from one center to another until it reaches the local delivery station in your city.
 
-On the last day, the package is given to a driver. This part is called "the last mile", and it is the most expensive part of the whole process. When the package is delivered, a photo is often taken as proof.
+On the last day, the package is given to a driver. This part is called "the last mile", and it is the most expensive part of the whole process. Finally, a photo is taken as proof of delivery.
 
 Sometimes things go wrong: a package is damaged, sent to the wrong address or lost. In that case, a claim must be opened with customer service, and a refund or a replacement is usually offered.
 Q: Why is "the last mile" important, according to the text? | It is the part where packages are sorted by city | *It is the part that costs the most money | It is the part where robots pick the products
@@ -118,8 +118,8 @@ ERR: The package {was lose|was lost} during the trip. // Lose → lost (irregula
 ERR: The box {was arrived|arrived} damaged. // "Arrive" has no passive: arrived
 GAP: First, your order ___ by the online store, and then the payment is confirmed. = is received, is accepted, is processed, is confirmed | receive (passive)
 GAP: Before the package leaves, a label with your address ___ and attached to the box. = is printed, is created, is made, is prepared, is generated | print (passive)
-GAP: My package ___ yesterday, but nobody was at home. = was delivered, arrived, came | deliver (passive)
-GAP: At this center, thousands of packages ___ by destination every hour. = are sorted, are classified, are grouped, are organized, are separated | sort (passive)
+GAP: My package ___ yesterday, but nobody was at home. = was delivered, arrived, came, got here, was dropped off, showed up | deliver (passive)
+GAP: At this center, thousands of packages ___ by destination every hour. = are sorted, are classified, are grouped, are organized, are separated, are categorized, are divided, are arranged | sort (passive)
 SPEAK: roleplay | an agent from an online store's customer service, on the phone | a customer whose package was marked as delivered but never arrived | Your package with a new keyboard was marked as "delivered" two days ago, but you never received it. Your neighbors don't have it either. Explain the situation and ask for a solution. | Explain what happened with the passive voice (it was marked as delivered, it was left…), stay polite and get a refund or a replacement.
 WRITE: Write a short complaint email (4–5 sentences) about a package that arrived damaged. => Hello, I am writing about order #48213. The package was delivered yesterday, but the box was damaged and the keyboard inside was broken. A photo of the box is attached as proof. Could you please send a replacement or give me a refund? Thank you, Dante.
 
@@ -148,7 +148,7 @@ ERR: Every page {must read|must be read}. // Passive after must: must be + past 
 ERR: The query {was took|took} three seconds. // Here the query does the action: took
 ERR: The table {grow|grows} by 10,000 rows every day. // He, she, it: add -s → grows
 GAP: Each index ___ on disk by PostgreSQL, so it uses extra space. = is stored, is saved, is kept, is written | store (passive)
-GAP: There are several plans, and EXPLAIN shows the one ___ by PostgreSQL. = chosen, selected, picked, used | choose (participle)
+GAP: There are several plans, and EXPLAIN shows the one ___ by PostgreSQL. = chosen, selected, picked, used, that is chosen, that is used, that was chosen, which is chosen, preferred | choose (participle)
 GAP: Columns that are often used in WHERE clauses should be ___. = indexed | index (participle)
 GAP: An index must ___ by PostgreSQL every time a row is inserted. = be updated, be changed, be modified | update or modify (passive)
 SPEAK: roleplay | Grace, an experienced DBA (database administrator) | a developer whose query is slow | The query that loads a customer's orders takes 3 seconds in production. Grace asks questions: what the query does, how big the table is, which columns are used in the WHERE clause, and if any indexes have been created. Together you decide what to do. | Describe the problem with the passive voice and technical vocabulary, and agree on a solution with Grace.
@@ -179,10 +179,10 @@ ERR: The data {is clean|is cleaned} by a script before training. // Passive: is 
 ERR: The model {was fine-tune|was fine-tuned} with labeled examples. // Past participle: fine-tuned
 ERR: A lot of compute {is need|is needed} for pre-training. // Past participle: needed
 ERR: The weights {are adjust|are adjusted} every time the model is wrong. // Past participle: adjusted
-GAP: The data is cleaned: duplicates ___ from the dataset, and dangerous content is filtered out. = are removed, are deleted, are eliminated, are dropped, are filtered | remove / eliminate (passive)
-GAP: Last year, the model ___ on thousands of GPUs for weeks. = was trained, was run, ran | train (passive, past)
-GAP: Before its release, every model must ___ with benchmarks. = be evaluated, be tested, be checked, be measured, be validated | evaluate (passive)
-GAP: A training dataset ___ of public web pages, books and code. = is made up, is made, consists, is composed | make up (passive)
+GAP: The data is cleaned: duplicates ___ from the dataset, and dangerous content is filtered out. = are removed, are deleted, are eliminated, are dropped, are filtered, are excluded, are discarded | remove / eliminate (passive)
+GAP: Last year, the model ___ on thousands of GPUs for weeks. = was trained, was run, ran, was pre-trained | train (passive, past)
+GAP: Before its release, every model must ___ with benchmarks. = be evaluated, be tested, be checked, be measured, be validated, be assessed, be examined | evaluate (passive)
+GAP: A training dataset ___ of public web pages, books and code. = is made up, is made, consists, is composed, is comprised | make up (passive)
 SPEAK: explain | a non-technical manager who wants to fine-tune a model "with all our company data by Friday" | an engineer on the AI team | Your manager thinks fine-tuning is fast and cheap. Explain how a model is trained and fine-tuned, what data is needed and why it takes time. Suggest a simpler first step, like a better prompt. | Use the passive voice to describe the process (data is collected, the model is tuned…), and manage the manager's expectations politely.
 WRITE: In 4–5 sentences, explain the difference between pre-training and fine-tuning. Use the passive voice at least three times. => In pre-training, a model is trained on a very large dataset of public text. It is asked to predict the next word billions of times, and its weights are adjusted. In fine-tuning, the model is trained on a much smaller set of labeled examples. This step is used to make it a helpful assistant or to adapt it to a specific task.
 

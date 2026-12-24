@@ -56,7 +56,7 @@ ERR: I don't {trust in|trust} data that comes from the client. // Say "trust dat
 ERR: If a property {are|is} not in the DTO, it is removed. // "A property" is one thing → is
 GAP: With forbidNonWhitelisted, if you send an extra field, the request always ___. = fails | fail (zero conditional)
 GAP: If you send wrong data to this API, you always ___ a clear error message. = see, get, receive | the present simple of "saw"
-GAP: If you don't validate the input, you will ___ up with bad data in your database. = end, wind | phrasal verb with "up": to finally be in a situation you did not plan
+GAP: If you don't validate the input, you will ___ up with bad data in your database. = end, wind, finish | phrasal verb with "up": to finally be in a situation you did not plan
 GAP: ___ you enable the ValidationPipe, the decorators do nothing. = Unless, Until, Before | a word that means "if not"
 SPEAK: roleplay | Martina, a QA tester who found a bug | the backend developer responsible for the orders API | Martina reports that she could create an order with quantity -5 and an empty address, and that the app showed a 500 error. Ask her questions to understand the bug, explain the cause (no validation) and tell her what you will do. | Ask clear questions, explain the cause with conditionals (If the DTO doesn't…, the database…) and promise a concrete fix.
 WRITE: Write a bug report (4–5 sentences) for invalid data that reached the database. Include the steps to reproduce it, the expected result and the actual result (what really happens). => Title: Orders with a negative quantity reach the database. Steps: send POST /orders with "quantity": -5 and an empty address. Expected result: the ValidationPipe rejects the request and returns a 400 error. Actual result: the order ends up in the database, and later the app shows a mysterious 500 error. If a customer does this, the invoice will be wrong.
@@ -82,11 +82,11 @@ V: risky | arriesgado | dangerous; something could go wrong | Big releases are r
 V: to roll back | revertir | to go back to a previous version | We rolled back the deployment in five minutes.
 V: owner | responsable, dueño | the person who is responsible for something | Every flag needs an owner.
 ERR: If the flag {will be|is} enabled, users see the new page. // A real condition: after "if", use the present, not "will" → is
-ERR: If we {forgot|forget} to remove the old flags next month, the code will be hard to read. // A possible future: after "if", use the present → forget
+ERR: If we {will forget|forget} to remove the old flags next month, the code will be hard to read. // A possible future: after "if", use the present, not "will" → forget
 ERR: Each flag {add|adds} a new path to the code. // He, she, it: add -s → adds
 ERR: Flags are useful. {Otherwise|However}, they have a cost. // For a contrast, use "however"
-GAP: If the error rate increases, we always ___ the flag off. = turn, switch | the verb you use with "off" for a light or a TV
-GAP: If you enable the flag for only 5% of users, you will ___ the risk. = reduce, lower, limit, decrease, minimize, cut | make smaller
+GAP: If the error rate increases, we always ___ the flag off. = turn, switch, shut | the verb you use with "off" for a light or a TV
+GAP: If you enable the flag for only 5% of users, you will ___ the risk. = reduce, lower, limit, decrease, minimize, cut, lessen, mitigate | make smaller
 GAP: Turn on the flag; ___, nobody will see the feature. = otherwise, if not | a linking word: "if you don't do it"
 GAP: If you turn off the flag, nobody needs to ___ back the last deployment. = roll | what a ball does when you push it
 SPEAK: roleplay | Daniel, a product manager who wants the new checkout ready by Friday | a developer who needs one more week | Daniel wants the new checkout live on Friday for a campaign. You think it is too risky: the payment tests are not finished. Propose a solution with a feature flag: release it on Friday to 5% of users, or move the date. Negotiate. | Explain consequences with first conditionals (If we release it on Friday, …), offer alternatives and reach an agreement politely.
@@ -115,7 +115,7 @@ V: either way | de cualquier forma | in both cases | Either way, we will have fu
 ERR: If it {will rain|rains} on Saturday, we will go to the gym. // A possible future: after "if", use the present, not "will" → rains
 ERR: If the weather is nice on Sunday, she {take|will take} them to the park. // Future result (Sunday) → will + verb
 ERR: I always check the {prognostic|forecast} before I go hiking. // Weather report = forecast
-ERR: Unless there {isn't|is} a storm, they never cancel. // "Unless" already means "if not": unless there is a storm
+ERR: {Unless there isn't|Unless there is} a storm, they never cancel. // "Unless" already means "if not": unless there is a storm
 GAP: If the sky is gray, she always ___ an umbrella with her. = takes, brings, carries, has, keeps | take (zero conditional)
 GAP: I have an umbrella, so if it ___ on Sunday, I won't get wet. = rains, is raining, pours | rain (present)
 GAP: Don't worry: we ___ cancel tomorrow's hike unless there is a storm. = won't, aren't going to | the negative form of "will"
@@ -148,7 +148,7 @@ ERR: If the price changes tomorrow, users {see|will see} the old price until the
 ERR: Redis is very fast {because of|because} it stores data in memory. // Because + sentence. Because of + noun
 ERR: Caching {sound|sounds} easy, but it isn't. // He, she, it: add -s → sounds
 GAP: If the data isn't in the cache, this ___ called a cache miss. = is | be (zero conditional)
-GAP: If you choose a short TTL, users ___ see stale data for long. = won't, don't, never, will never, shouldn't | the negative form of "will"
+GAP: If you choose a short TTL, users ___ see stale data for long. = won't, don't, never, will never, shouldn't, aren't going to | the negative form of "will"
 GAP: There are two hard things in computer science: cache invalidation and ___ things. = naming | name (-ing form)
 GAP: ___ you measure the endpoint, you won't know if the cache helps. = Unless, Until, Before | a word that means "if not"
 SPEAK: roleplay | Olivia, a tech lead, in a technical discussion | a developer who has analyzed a slow endpoint | The /products endpoint takes 800 ms. A teammate wants to add Redis. You measured it: the problem is a missing index, not the lack of a cache. Discuss with Olivia whether to add a cache, an index or both. | Use conditionals to compare options (If we add a cache, … ; If we only add an index, …) and defend your recommendation with data.

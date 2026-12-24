@@ -473,7 +473,7 @@ ERR: {Always I|I always} lose my keys when I travel. // *Always* goes after the 
 GAP: My boss is always on time. She ___ arrives late, not even when it snows. = never | the opposite of “always”
 GAP: My grandfather is very healthy. He ___ gets sick, maybe once every five years. = rarely, hardly ever, almost never, seldom, very rarely | the opposite of “often”
 GAP: I take this pill ___ a day, with breakfast and with dinner. = twice, two times | one time more than “once”
-GAP: “___ do you travel for work?” “Every two months.” = How often | a question about frequency
+GAP: “___ do you travel for work?” “Every two months.” = How often, How frequently | a question about frequency
 GAP: The lamp is old, and it comes from China. In two words, it is an ___ lamp. = old Chinese | age, then origin
 GAP: My jacket is made of leather. It is black, and it is new. In three words, it is a ___ jacket. = new black leather | age, color, material
 GAP: My sister is tall, and my two brothers are ___, too. = tall, very tall | the same adjective
@@ -932,7 +932,7 @@ GAP: If my dad drinks coffee at night, he never ___ well. = sleeps, rests, feels
 GAP: If you tell me the truth, I promise that I ___ angry. = will not be, will not get, will not become, am not going to be, am not going to get | be (negative)
 GAP: It is still raining. If the rain ___ by noon, we will cancel the game. = does not stop, has not stopped, does not end, has not ended, is not over | stop (negative)
 GAP: We will go to the beach on Sunday ___ it rains. In that case, we will go to the museum. = unless, except if | one word for “if … not”
-GAP: The meeting ends at three. ___ it ends, I will be free, so call me then. = When, After, Once, As soon as | you are sure that it will happen
+GAP: The meeting ends at three. ___ it ends, I will be free, so call me then. = When, After, Once, As soon as, The moment, The minute | you are sure that it will happen
 GAP: If you smell gas, please ___ the windows and leave the house. = open | the opposite of “close”
 GAP: If I finish early, I ___ to the gym. I will decide later. = might go, may go, could go, can go, will probably go | go (possible, not sure)
 GAP: The baby is asleep. We will eat when she ___ up. = wakes, gets, is | wake
@@ -1268,7 +1268,7 @@ ERR: The printer {ran out paper|ran out of paper} during the meeting. // Before 
 ERR: I am looking {after|for} my glasses. Have you seen them? // *Look for* is *try to find*; *look after* is *take care of*
 ERR: It was cold, so he {put his coat|put on his coat}. // For clothes, use *put on*; *put* alone needs a place
 ERR: I {woke me up|woke up} at five because of the rain. // *Wake up* needs no object when you talk about yourself
-GAP: The TV is too loud, and the baby is asleep. Please turn ___ a little. = it down, the TV down, the volume down, down the volume, down the TV | it / the opposite of “up”
+GAP: The TV is too loud, and the baby is asleep. Please turn ___ a little. = it down, the TV down, the volume down, down the volume, down the TV, that down, the sound down | it / the opposite of “up”
 GAP: My dog can't come on the trip, so my aunt is going to look ___ this weekend. = after him, after it, after her, after my dog | him / the small word for “take care of”
 GAP: I don't know this word. I am going to look ___ on my phone. = it up, for it, that up, the word up, up the word | it / the opposite of “down”
 GAP: “Did your flight depart on time?” “Yes, the plane ___ at nine, and I slept the whole way.” = took off, left, departed | take (past)
@@ -1493,7 +1493,7 @@ GAP: Ravi is a vegetarian. If he ___ one, he would have tried my tacos last nigh
 GAP: Chloe hates crowds, so she did not come to the concert. If she liked crowds, she ___ with us. = would have come, would have gone, would have been, might have come, could have come | come (a past result)
 GAP: We turned left at the bridge, and that was a mistake. If we ___ right, we would not be lost now. = had turned, had gone, had made a, had taken a | turn
 GAP: If you had stayed in your first job, where ___ now? = would you be living, would you live, would you be | you / live
-GAP: My sister speaks Japanese, and that is why she got the job in Osaka. If she ___ it, she would not have gotten the job. = did not speak, could not speak, did not know, had not learned, had not spoken | speak (negative)
+GAP: My sister speaks Japanese, and that is why she got the job in Osaka. If she ___ it, she would not have gotten the job. = did not speak, could not speak, did not know, had not learned, had not spoken, had not learnt | speak (negative)
 GAP: I kept your number for ten years. If I had lost it, we ___ talking now. = would not be, might not be, could not be | be (negative)
 ORDER: If we had left earlier, we would be at the beach now. | Si hubiéramos salido más temprano, ahora estaríamos en la playa.
 ORDER: If I were braver, I would have asked for help. | Si yo fuera más valiente, habría pedido ayuda.
@@ -1600,7 +1600,7 @@ ERR: Only when I got home {I noticed|did I notice} that my wallet was gone. // A
 ERR: No sooner {the movie had started|had the movie started} than my dad fell asleep. // After *no sooner*, *had* goes before the subject
 GAP: Never ___ seen so many people in this office, and I have worked here for ten years. = have I, have I ever, before have I, had I, have we | I / have
 GAP: Leo broke the window and the lamp. Not only ___ the window, but he also broke the lamp. = did he break, did Leo break | he / break (past)
-GAP: They thought that they were alone. Little ___ that we could hear every word. = did they know, did they realize, did they suspect, did they imagine, did they think | they / know (past)
+GAP: They thought that they were alone. Little ___ that we could hear every word. = did they know, did they realize, did they suspect, did they imagine, did they think, did they realise | they / know (past)
 GAP: I closed my eyes, and one second later the baby started to cry. No sooner ___ my eyes than the baby started to cry. = had I closed, did I close, had I shut, did I shut | I / close (use “had”)
 GAP: I understood the problem when I opened the box. Only when I opened the box ___ the problem. = did I understand, did I see, did I realize, did I realise | I / understand (past)
 GAP: You should never share this password. Under no circumstances ___ share it with anyone. = should you, should you ever, must you, can you, are you to | you / should
@@ -1770,7 +1770,7 @@ GAP: He said no five times. How did you get him ___ yes? = to say, to finally sa
 GAP: When I was a child, my parents never let me ___ TV during dinner. = watch, watch any | look at (a screen)
 GAP: We ___ our passports renewed last month, because we are going to Japan. = had, got | have (past)
 GAP: You can't use the bathroom. We ___ the floor replaced right now. = are having, are getting | have (now)
-GAP: The zipper on my backpack broke. Where can I get it ___? = fixed, repaired, replaced, changed | repair
+GAP: The zipper on my backpack broke. Where can I get it ___? = fixed, repaired, replaced, changed, mended | repair
 ORDER: How often do you have your teeth cleaned? | ¿Cada cuándo vas a que te limpien los dientes?
 ORDER: Nobody could get him to wear a tie. | Nadie logró que se pusiera corbata.
 ORDER: The teacher made us write it again. | La maestra nos hizo escribirlo otra vez.

@@ -23,10 +23,10 @@ ERR: Last month we {have released|released} version 3.0. // "Last month" is a fi
 ERR: We {improved|have improved} search since the last release. // "Since" → use have/has + past participle
 ERR: The login page {crashs|crashed} yesterday. // Past of crash: crashed
 ERR: A changelog {group|groups} changes into categories. // He, she, it: add -s → groups
-GAP: In version 2.3 we ___ the old API, so nobody can use it now. = removed, deleted, dropped, eliminated, disabled, turned off | remove / eliminate
-GAP: The app is more stable now: we ___ several bugs since the last release. = have fixed, have resolved, have corrected, have solved, have removed | fix / resolve
-GAP: ___ you seen the release notes yet? = Have | helper verb of the present perfect
-GAP: Version 3.0 is already available: the team ___ it last month. = released, published, launched, shipped, deployed, finished | release
+GAP: In version 2.3 we ___ the old API, so nobody can use it now. = removed, deleted, dropped, eliminated, disabled, turned off, retired, shut down, discontinued, replaced, got rid of | remove / eliminate
+GAP: The app is more stable now: we ___ several bugs since the last release. = have fixed, have resolved, have corrected, have solved, have removed, have addressed, have patched, have eliminated | fix / resolve
+GAP: ___ you seen the release notes yet? = Have, Haven't | helper verb of the present perfect
+GAP: Version 3.0 is already available: the team ___ it last month. = released, published, launched, shipped, deployed, finished, announced, delivered, completed | release
 SPEAK: roleplay | Laura, the team lead, running the daily standup | a developer reporting on yesterday's work | Laura asks what you did yesterday, what you have finished this week and what you will do today. Yesterday you fixed a bug in the checkout page and reviewed two pull requests. This week you have also updated the changelog. | Use the past simple for yesterday and the present perfect for this week's results; answer Laura's follow-up questions with details.
 WRITE: Write 4–5 lines of a changelog for a new version of an app you know. Use the categories Added, Changed and Fixed. => Release 1.3.0 (no breaking changes). Added: users can now export their tasks as a CSV file. Added: dark mode. Changed: the dashboard loads faster because we added pagination. Fixed: the app crashed when the task title was empty.
 
@@ -55,9 +55,9 @@ ERR: Since then, most developers {wrote|have written} components as functions. /
 ERR: Last week I {find|found} a bug in the profile page. // Past of find: found
 ERR: The effect {didn't ran|didn't run} again. // After didn't, use the base verb: run
 GAP: I ___ userId to the dependency array, and the bug disappeared. = added | add
-GAP: ___ you ever used useReducer? = Have | helper verb for questions about your experience
-GAP: The component ___ the wrong profile on the screen when we changed the user. = showed, displayed, rendered, loaded, kept | show
-GAP: Last year this ESLint rule found a serious bug. Since then, I ___ it enabled in every project. = have kept, have always kept, have had, have left | keep
+GAP: ___ you ever used useReducer? = Have, Haven't | helper verb for questions about your experience
+GAP: The component ___ the wrong profile on the screen when we changed the user. = showed, displayed, rendered, loaded, kept, was showing, was displaying, was rendering | show
+GAP: Last year this ESLint rule found a serious bug. Since then, I ___ it enabled in every project. = have kept, have always kept, have had, have left, have always had, have always left | keep
 SPEAK: explain | Priya, a product manager who wants to understand why a bug happened | the developer who fixed the bug | Yesterday users saw the wrong profile when they switched accounts. You found the cause (a missing dependency in useEffect) and fixed it. Priya is not technical; explain what happened, what you did and what you have done to avoid it in the future. | Tell the story in order with the past simple, use the present perfect for the current result, and avoid heavy jargon.
 WRITE: Describe a bug you fixed recently (real or invented) in 4–5 sentences: what happened, the cause, the fix and the current situation. => Last week the orders page showed old data when users changed the date. I found the cause in a useEffect: it fetched the orders, but the date was missing from the dependency array. I added the date, and the problem disappeared. Since then, we have not received any new reports.
 
@@ -85,7 +85,7 @@ ERR: On Monday our monitoring tool {has sent|sent} an alert. // "On Monday" is a
 ERR: Since that day we {found|have found} two more N+1 problems. // "Since" → use have/has + past participle
 ERR: The response time {droped|dropped} to 200 milliseconds. // Drop → dropped (two p's)
 ERR: I {didn't saw|didn't see} any errors in the logs. // After didn't, use the base verb: see
-GAP: First, I ___ at the logs, but there were no errors. = looked | look
+GAP: First, I ___ at the logs, but there were no errors. = looked, took a look, had a look | look
 GAP: We ___ the fix to production the same afternoon. = deployed, released, shipped, pushed, sent, moved | deploy
 GAP: We fixed the query on Monday. Since then, the orders page ___ fast: it loads in 200 milliseconds. = has been, has stayed, has remained, has become | be / remain
 GAP: "Have you deployed the fix?" "Not ___. We are still testing it." = yet | adverb: it has not happened, but you expect it
@@ -117,7 +117,7 @@ ERR: Since 2015 the language {received|has received} new features every year. //
 ERR: Node.js allowed developers {run|to run} JavaScript on the server. // Allow + person + to + verb
 ERR: I {work|have worked} with JavaScript for six years. // From the past until now (for…) → have worked
 GAP: It ___ Brendan Eich only ten days to write the first version. = took | take
-GAP: TypeScript appeared in 2012. Since then, it ___ a standard tool for web developers. = has become, has been, has turned into | become
+GAP: TypeScript appeared in 2012. Since then, it ___ a standard tool for web developers. = has become, has been, has turned into, has grown into, has evolved into, has developed into | become
 GAP: In 2006, jQuery ___ extremely popular. = became, was, got | become
 GAP: I love React: I have used it ___ 2021 for all my personal projects. = since | preposition: it started then and it continues now
 SPEAK: interview | Rachel, a technical recruiter, in a relaxed first call | a fullstack developer talking about your career | Rachel asks you to tell the story of your career: when and how you started programming, which technologies you learned first, your previous jobs and what you have learned so far. | Tell your career story in order (In 20XX I…, then…, since then I have…), mixing the past simple and the present perfect correctly.
@@ -129,7 +129,7 @@ Last summer I traveled to Vancouver for a tech conference. I had planned everyth
 
 First, my flight from Mexico City was delayed for three hours, so I missed my connection in Los Angeles. I went to the airline counter and explained the situation. The agent was very kind: she booked me on the next flight and gave me a voucher for dinner.
 
-I arrived in Vancouver at midnight. When I got to the hotel, the receptionist couldn't find my reservation. I showed her the confirmation email on my phone, and after ten minutes she found the problem: they had written my last name incorrectly. Finally, I got my room, but it was next to the elevator and it was very noisy. I asked for a different room, and they moved me the next morning.
+I arrived in Vancouver at midnight, and when I got to the hotel, the receptionist couldn't find my reservation. I showed her the confirmation email on my phone, and after ten minutes she found the problem: they had written my last name incorrectly. Finally, I got my room, but it was next to the elevator and it was very noisy. I asked for a different room, and they moved me the next morning.
 
 In the end, the conference was fantastic. I met developers from many countries, and I practiced my English every day. I have traveled a lot since then, and I have learned two lessons: always keep your documents on your phone, and be polite but clear when you need help.
 Q: Why did the author miss the connection in Los Angeles? | The agent booked the wrong flight | *The first flight was three hours late | The author waited three hours at the counter
@@ -178,8 +178,8 @@ ERR: {Did you ever used|Have you ever used} an AI code assistant? // "Ever" with
 ERR: Last year I {have accepted|accepted} a bad suggestion. // "Last year" → use the past: accepted
 GAP: My productivity ___ a lot since I started using AI: I finish tasks faster now. = has improved, has increased, has grown, has gone up, has risen, has changed | improve
 GAP: Yesterday the chatbot ___ me a very clear explanation. = gave, sent, wrote, offered, showed | give
-GAP: Since that day, I have never ___ AI code into the main branch without a review. = merged, integrated, put, pushed, accepted | merge / integrate (participle)
-GAP: ___ you tried the new code assistant yet? = Have | helper verb of the present perfect (not "did")
+GAP: Since that day, I have never ___ AI code into the main branch without a review. = merged, integrated, put, pushed, accepted, incorporated, introduced | merge / integrate (participle)
+GAP: ___ you tried the new code assistant yet? = Have, Haven't | helper verb of the present perfect (not "did")
 SPEAK: conversation | Priya, a product manager at a tech meetup who is curious about how developers use AI | yourself, a fullstack developer | At a tech meetup, Priya asks how AI tools have changed your work: what you used at first, what has improved, and if anything went wrong. | Contrast the past simple (in 2023, last month) with the present perfect (since then, so far, never), and tell one concrete story.
 WRITE: Write 4–5 sentences about your experience with AI tools: when you started, what has changed and one lesson you have learned. => I started using an AI code assistant last year. At first, I only used it for autocomplete. Since then, I have used it to generate tests and explain errors. My productivity has improved, but I have learned to review every suggestion. Last month a generated query was wrong, and a test caught it.
 

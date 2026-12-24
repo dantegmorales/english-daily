@@ -34,7 +34,7 @@ ERR: In JavaScript, a block {is starting|starts} with a curly brace. // A fact, 
 ERR: The return line {don't need|doesn't need} the variable price. // It: doesn't need
 GAP: Every function ___ its own scope. = has, gets, creates | have
 GAP: The linter usually checks only the new files, but right now it ___ all the files. = is checking | check
-GAP: I can't talk now. I ___ on a scope bug. = am working | work
+GAP: I can't talk now. I ___ on a scope bug. = am working, am still working | work
 GAP: Modern code ___ usually use var. = does not, doesn't | do (negative)
 SPEAK: explain | Marco, a junior developer who is new to JavaScript | a senior developer who helps him | Marco declares the variable total inside the loop, and the return line gives the error "total is not defined". He shares his screen and asks for help. | Explain what scope is, tell him where to declare the variable, and say when to use const and when to use let.
 WRITE: Explain to a new teammate when to use const and when to use let. Write 3 or 4 sentences. => Use const for most variables. With const, the name always points to the same value, so the code is easy to follow. Use let only when you need to reassign the variable, like a total in a loop. Please do not use var, because we are replacing it in all the old files this month.
@@ -265,7 +265,7 @@ ERR: The class syntax is {more short|shorter} than the old one. // Short word: a
 ERR: One shared method needs less memory {that|than} a thousand copies. // Compare with than, not that
 ERR: Classes need {fewer|less} code than the old syntax. // You cannot count code: use less, not fewer
 ERR: Of all the mistakes with classes, this is {the more common|the most common}. // Compared with all the others: the most common
-GAP: More copies of the method mean ___ memory for other things. = less, much less | little (comparative)
+GAP: More copies of the method mean ___ memory for other things. = less, much less, a lot less, far less, even less | little (comparative)
 GAP: How ___ copies of the method are there? Only one. = many | quantifier (you can count copies)
 GAP: The first bug was bad, but the second one was even ___: the whole store was down. = worse, bigger, more serious | bad (comparative)
 GAP: For new developers, an arrow function is much ___ to read than bind. = easier, simpler, clearer | easy (comparative)

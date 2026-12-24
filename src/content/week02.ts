@@ -25,7 +25,7 @@ ERR: {Runs|Run} npm install before you start the server. // Instructions start w
 ERR: This file {list|lists} all the dependencies of the project. // He, she, it: add -s → lists
 GAP: ___ a terminal and run node -v. = Open, Start, Launch | imperative: the opposite of "close"
 GAP: You ___ commit node_modules, because it makes the repository too big. = should not, must not, cannot, should never, must never | modal verb, negative: this is a bad idea
-GAP: You ___ to restart the terminal, or the nvm command will not work. = need, have, will need, will have | verb: it is necessary (before "to")
+GAP: You ___ to restart the terminal, or the nvm command will not work. = need, have, will need, will have, ought | verb: it is necessary (before "to")
 GAP: It is your choice: you ___ install Node from the website or with nvm. = can, may, could | modal verb: it is possible
 SPEAK: roleplay | Diego, a new teammate who just joined and cannot run the project on his laptop | a developer helping a new teammate | Diego cloned the repository but the app does not start. He has an old Node version and no .env file. Guide him step by step. | Give clear instructions with imperatives and modals (you need to, you should, don't…) and check that he understands each step.
 WRITE: Write 4–5 setup instructions for a project you know, as if they were in a README. Use imperatives and at least two modal verbs. => Clone the repository and open the folder in your terminal. You need to install Node.js 24 or a newer LTS version. Run npm install to install the dependencies. Copy .env.example to .env and add your database URL. You should not commit the .env file.
@@ -54,10 +54,10 @@ ERR: You {mustn't to|mustn't} commit secrets to Git. // After mustn't, use the v
 ERR: The app {get|gets} the port from an environment variable. // He, she, it: add -s → gets
 ERR: I deleted the key {for mistake|by mistake}. // Say "by mistake"
 ERR: You {should rotating|should rotate} the token immediately. // After should, use the base verb: rotate
-GAP: ___ the .env.example file and name the new file .env. = Copy, Duplicate | imperative: make a second file with the same content
+GAP: ___ the .env.example file and name the new file .env. = Copy, Duplicate, Make a copy of | imperative: make a second file with the same content
 GAP: You ___ never commit secrets, even in a private repository. = must, should | modal verb for a strong rule
 GAP: "Is it OK to commit .env.example?" "Yes, you ___. It has no real values." = can, may, should | modal verb for permission
-GAP: If you commit a key by mistake, you ___ rotate it immediately. = should, must, need to, have to, will need to, will have to | modal verb: this action is necessary
+GAP: If you commit a key by mistake, you ___ rotate it immediately. = should, must, need to, have to, will need to, will have to, ought to, had better | modal verb: this action is necessary
 SPEAK: roleplay | Diego, a new teammate who just pushed a file with a real API key and does not know what to do | a developer who knows the rules about secrets | Diego calls you. He committed his .env file by mistake and pushed it to GitHub ten minutes ago. The file has the real API key of your payment service. The repository is private, so he thinks that he can just delete the file. Help him step by step. | Explain the risk and guide Diego with modal verbs (you must…, you should…, you can…): first rotate the key, then agree on how to keep secrets safe next time. Check that he understands each step.
 WRITE: Write a short message to a new teammate explaining 3 rules about secrets in your project. Use must, should and can. => Hi Diego! Three quick rules about secrets: you must never commit the .env file, because it has real passwords. You should copy .env.example and fill in your own values. If you have a problem with a key, you can ask me and we can rotate it together.
 
@@ -88,7 +88,7 @@ ERR: You can {passing|pass} functions as props. // After can, use the base verb:
 GAP: This component is too long. ___ it into smaller pieces. = Split, Break, Divide, Separate, Cut, Refactor | imperative: make several small parts from one big part
 GAP: This is how props ___: the parent passes them, and the child reads them. = work, function, behave, operate | verb for a machine or a system that is not broken
 GAP: "Can a child component change its props?" "No, it ___. Props are read-only." = cannot, must not, should not, may not | modal verb, negative: it is not allowed
-GAP: The parent ___ the data to the child. = passes, sends, gives, provides, hands, transfers | pass / provide
+GAP: The parent ___ the data to the child. = passes, sends, gives, provides, hands, transfers, passes down, supplies | pass / provide
 SPEAK: explain | Sofía, a junior developer who is learning React and is confused about props and state | a senior developer mentoring her | Sofía built a counter, but she tries to change a prop to update the number and it does not work. She asks you to explain what props are and what she should do. | Explain props and state with a simple analogy, give 2–3 clear recommendations (you should…, don't…) and check that she understands.
 WRITE: Explain the difference between props and state in 3–4 sentences, as if you were writing a comment in a code review. => Props are the data that a parent passes to a child component, and they are read-only. State is data that a component keeps and can change over time. In this component, the counter value should be in state, not in props. You can use useState to store it and update it on every click.
 
@@ -117,7 +117,7 @@ ERR: You {should to run|should run} the formatter before every commit. // After 
 ERR: Nobody {need|needs} to discuss tabs versus spaces anymore. // "Nobody" is like "he" → add -s: needs
 ERR: I would like to {discuss about|discuss} this rule with the team. // Say "discuss this", not "discuss about this"
 GAP: ___ the linter before you push your code. = Run, Use, Execute, Start | imperative: what you do with a command or a script
-GAP: If the code does not pass, you ___ fix the problems first. = must, have to, need to, should, will have to, will need to | modal verb for an obligation
+GAP: If the code does not pass, you ___ fix the problems first. = must, have to, need to, should, will have to, will need to, ought to, had better | modal verb for an obligation
 GAP: Please ___ disable a rule without talking to the team. = do not, never | imperative, negative: this is not allowed
 GAP: A formatter ___ look for bugs; it only changes the format. = does not, cannot, will not | do (negative)
 SPEAK: roleplay | Kevin, a senior developer who wants to add a very strict ESLint rule that blocks all "any" types | a developer who thinks the rule is too strict for now | In a team call, Kevin proposes the new rule. You agree that "any" is bad, but the project has 300 "any" types and a deadline next week. Disagree politely and propose a compromise. | Disagree politely (I see your point, but…; I'm not sure we should…; What if we…?) and agree on a plan.
@@ -129,13 +129,13 @@ Developers spend most of the day sitting in front of a screen, so their health n
 
 First, take short breaks. A popular rule is the 20-20-20 rule: every 20 minutes, look at something 20 feet (about 6 meters) away for 20 seconds. It helps your eyes rest. You should also stand up and walk for a few minutes every hour.
 
-Second, check your desk setup. The top of your screen should be at eye level, and your feet should be flat on the floor. If your back or your wrists hurt, don't ignore it. A good chair and a separate keyboard can make a big difference.
+Second, check your desk setup. The top of your screen should be at eye level, and your feet should be flat on the floor. If your back hurts, don't ignore it. A good chair and a separate keyboard can make a big difference.
 
 Third, protect your sleep. Try not to look at your phone in bed, and don't drink coffee after 4 p.m. if you have trouble falling asleep.
 
 Finally, move your body. You don't need to run a marathon; a 30-minute walk or a short workout three times a week is a great start. As one developer says, "My brain works better when my body moves."
 Q: What does the 20-20-20 rule help with? | It helps your back and wrists | *It helps your eyes rest | It helps you fall asleep
-Q: According to the text, what can help if your back or wrists hurt? | A 20-second break every 20 minutes | *A good chair and a separate keyboard | A short workout three times a week
+Q: According to the text, what can help if your back hurts? | A 20-second break every 20 minutes | *A good chair and a separate keyboard | A short workout three times a week
 OPEN: Which of these habits do you already have, and which one should you start? => I already take a walk almost every day. I should start using the 20-20-20 rule, because my eyes are often tired at the end of the day.
 V: break | descanso, pausa | a short time when you stop working | Let's take a five-minute break.
 V: setup | configuración, acomodo | the way your desk, chair and devices are arranged | I improved my desk setup with a new chair.
