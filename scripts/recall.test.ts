@@ -208,3 +208,10 @@ test('shouldRefreshQueue rebuilds only at position 0 with no saved attempt', () 
   assert.equal(shouldRefreshQueue(['a'], 0, { pos: 0, typedText: '', match: null, revealed: false, tileOrder: [0] }), false, 'tile order saved');
   assert.equal(shouldRefreshQueue(['a'], 0, { pos: 0, typedText: '', match: null, revealed: false, variant: { prompt: 'p', answer: 'a' } }), false, 'variant saved');
 });
+
+test('phrase cards accept British spelling, also in a completed sentence', () => {
+  assert.equal(matchPhrase('Give me a second to organise my thoughts.', 'Give me a second to organize my thoughts.'), 'exact');
+  assert.equal(matchPhrase("What's the expected behaviour when the user is offline?", "What's the expected behavior when…?"), 'exact');
+  assert.equal(matchPhrase("What's the expected behavior if the user is offline?", "What's the expected behavior when…?"), 'wrong');
+  assert.equal(matchPhrase('Yesterday I worked', 'Yesterday I worked on…'), 'wrong');
+});

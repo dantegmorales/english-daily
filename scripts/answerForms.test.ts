@@ -60,6 +60,8 @@ test('British spelling rules work from American to British, including multi-word
   exact('analyse', 'analyze');
   exact('analysed', 'analyzed');
   exact('analysing', 'analyzing');
+  exact('emphasise', 'emphasize');
+  exact('synthesised', 'synthesized');
   // Double l for the listed verbs.
   for (const [uk, us] of [
     ['travelled', 'traveled'], ['travelling', 'traveling'], ['traveller', 'traveler'],

@@ -2,7 +2,7 @@
 import type { Card } from './storage';
 import { cleanPhrase } from './chunks';
 import { isKnownWord } from './lexicon';
-import { levenshtein, matchAnswer, norm, termAnswers, type Match } from './text';
+import { levenshtein, matchAnswer, norm, sameText, termAnswers, type Match } from './text';
 
 export interface RecallAttempt {
   pos: number;
@@ -51,7 +51,7 @@ function hasDifferentKnownWord(typed: string, target: string): boolean {
   return a.some((word, i) => {
     const typedWord = bareWord(word);
     const targetWord = bareWord(b[i]);
-    return typedWord !== targetWord && isKnownWord(typedWord) && !isFinalSSlip(typedWord, targetWord);
+    return !sameText(typedWord, targetWord) && isKnownWord(typedWord) && !isFinalSSlip(typedWord, targetWord);
   });
 }
 
@@ -86,7 +86,7 @@ function matchBlankPhrase(input: string, phrase: string, maxEdits: number): Matc
     let foundAt = -1;
     let foundEdits = 0;
     for (let i = cursor; i <= lastStart; i++) {
-      if (part.every((word, j) => words[i + j] === word)) {
+      if (part.every((word, j) => sameText(words[i + j] ?? '', word))) {
         foundAt = i;
         break;
       }
@@ -123,7 +123,7 @@ export function matchPhrase(input: string, phrase: string): Match {
   const a = norm(cleanInput);
   const b = norm(cleanTarget);
   if (!a) return 'wrong';
-  if (a === b) return 'exact';
+  if (sameText(a, b)) return 'exact';
   const allowed = phraseAllowed(b);
   const completed = ELLIPSIS.test(phrase) ? matchBlankPhrase(input, phrase, allowed) : 'wrong';
   if (completed === 'exact') return 'exact';

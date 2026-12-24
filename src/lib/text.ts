@@ -177,7 +177,8 @@ export function shortFormAtEnd(input: string, accepted: string[], opts?: MatchOp
 /** One edit away from an accepted answer that is long enough to allow a typo. */
 const isNear = (typed: string, answer: string) => answer.length > 4 && levenshtein(typed, answer) <= 1;
 
-const NO_ISE = /(?:siz|priz|seiz|capsiz)(?:e[sd]?|ers?|ing)$/;
+/** These have no British -ise form: size, prize, seize. "Emphasize" has one. */
+const NO_ISE = /^(?:(?:re|over|under|down|up|cap)?siz|priz|seiz)(?:e[sd]?|ers?|ing)$/;
 const DOUBLE_L = /^(?:re|un)?(?:travel|cancel|model|label|signal|level|channel|fuel|total|tunnel)(?:ed|ing|ers?)$/;
 const VERB_BEFORE_LICENSE = /^(?:to|do|does|did|will|would|can|could|may|might|must|shall|should|not|i|you|we|they|he|she|it)$/;
 const US_TO_UK: Record<string, string> = {
@@ -221,6 +222,9 @@ function matchesBritish(typed: string, answer: string): boolean {
   return true;
 }
 
+/** True when a typed text (after norm) is the answer, in American or in British spelling. */
+export const sameText = (typed: string, answer: string) => typed === answer || matchesBritish(typed, answer);
+
 /**
  * Compares a typed answer with accepted answers. "close" = one typo in a longer word.
  * With opts, a near miss that is another form of the word (a final -s or -d more or less),
@@ -235,7 +239,7 @@ export function matchAnswer(input: string, accepted: string[], opts?: MatchOptio
   let best: Match = 'wrong';
   for (const acc of accepted) {
     const b = norm(acc);
-    if (typed.some((a) => a === b || matchesBritish(a, b))) return 'exact';
+    if (typed.some((a) => sameText(a, b))) return 'exact';
     if (typed.some((a) => isNear(a, b) && !(opts && otherWord(a, b, opts))) || lacksApostrophe(input, acc, opts)) best = 'close';
   }
   return best;
