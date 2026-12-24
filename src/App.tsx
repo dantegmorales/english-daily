@@ -82,7 +82,12 @@ function Menu({ current }: { current: Route }) {
                 key={item.id}
                 aria-current={on ? 'page' : undefined}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => go(item.id)}
+                onClick={(e) => {
+                  // A mouse or touch click leaves the focus on this button, and Enter would press it again.
+                  // The keyboard keeps its focus (detail is 0 for a key press).
+                  if (e.detail > 0) e.currentTarget.blur();
+                  go(item.id);
+                }}
               >
                 {on && <motion.span layoutId="nav-pill" className="nav-selected" aria-hidden="true" transition={spring} />}
                 <span className="nav-label"><Icon name={item.icon} size={17} />{item.label}</span>

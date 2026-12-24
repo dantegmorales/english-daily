@@ -101,7 +101,7 @@ function Home({ onStart }: { onStart: (m: BreakLength) => void }) {
   const stats = breakStats(st);
 
   useKey((e) => {
-    if (isTyping(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.repeat || isTyping(e) || e.metaKey || e.ctrlKey || e.altKey) return;
     const byDigit: BreakLength | undefined = e.key === '1' ? 3 : available && e.key === '2' ? 5 : available && e.key === '3' ? 10 : undefined;
     const minutes = byDigit ?? (e.key === 'Enter' && !onControl(e) ? (available ? 5 : 3) : undefined);
     if (!minutes) return;
@@ -197,7 +197,7 @@ function Home({ onStart }: { onStart: (m: BreakLength) => void }) {
 /* ======================= Runner ======================= */
 function Foot({ onNext, label }: { onNext: () => void; label: string }) {
   useKey((e) => {
-    if (e.key === 'Enter' && !isTyping(e) && !onControl(e) && !e.defaultPrevented) onNext();
+    if (e.key === 'Enter' && !e.repeat && !isTyping(e) && !onControl(e) && !e.defaultPrevented) onNext();
   }, [onNext]);
   return (
     <div className="block-foot">
@@ -430,7 +430,7 @@ function SayItem({ v, answer, onReveal }: { v: { term: string; es: string; def: 
 /* ======================= Done ======================= */
 function Done({ minutes, seconds, correct, total, onHome, onAgain }: { minutes: BreakLength; seconds: number; correct: number; total: number; onHome: () => void; onAgain: () => void }) {
   useKey((e) => {
-    if (e.key === 'Enter' && !isTyping(e) && !onControl(e)) onHome();
+    if (e.key === 'Enter' && !e.repeat && !isTyping(e) && !onControl(e)) onHome();
   }, []);
   const mins = Math.max(1, Math.round(seconds / 60));
   return (

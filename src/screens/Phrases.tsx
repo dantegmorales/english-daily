@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CHUNKS, CHUNK_GROUPS, type Chunk, type ChunkGroup } from '../content/chunks';
 import { useStore, useTranslations, setState, getState } from '../lib/storage';
-import { canBuildPhrase, chunkToCard, groupChunks, groupProgress, phraseOfTheDay, phraseWords } from '../lib/chunks';
+import { canBuildPhrase, chunkToCard, groupChunks, groupProgress, missedChunkCards, phraseOfTheDay, phraseWords } from '../lib/chunks';
 import { currentSession } from '../lib/plan';
 import { chime, speak, stopSpeaking } from '../lib/speech';
 import { seededShuffle } from '../lib/text';
@@ -90,7 +90,7 @@ function Practice({ group, onExit }: { group: ChunkGroup; onExit: () => void }) 
     if (ok) setGot((g) => g + 1);
     else {
       setMissed((m) => m + 1);
-      addChunks([c]);
+      setState((s) => ({ ...s, cards: missedChunkCards(s.cards, c, currentSession(s)) }));
     }
     stopSpeaking();
     chime(idx + 1 === queue.length ? 'complete' : 'advance');
@@ -106,7 +106,8 @@ function Practice({ group, onExit }: { group: ChunkGroup; onExit: () => void }) 
 
   useKey(
     (e) => {
-      if (e.repeat || e.defaultPrevented || isTyping(e) || onControl(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+      // A focused button already handles Enter and space. The keys 1 and 2 still work there.
+      if (e.repeat || e.defaultPrevented || isTyping(e) || ((e.key === 'Enter' || e.key === ' ') && onControl(e)) || e.metaKey || e.ctrlKey || e.altKey) return;
       if (done) {
         if (e.key === 'Enter') onExit();
         return;

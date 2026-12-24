@@ -44,6 +44,7 @@ export function ParkSheet({ session, onClose }: { session?: number; onClose: () 
         animate={{ opacity: 1, y: 0, scale: 1, transition: spring }}
         exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.12, ease } }}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby="park-title"
         onKeyDown={(e) => {

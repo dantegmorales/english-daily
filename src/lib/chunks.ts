@@ -1,7 +1,7 @@
 // Helpers for the Phrases feature (formulaic sequences / "chunks").
 import { CHUNKS, type Chunk, type ChunkGroup } from '../content/chunks';
 import { getState, addDays, today, type AppState, type Card } from './storage';
-import { stageOf } from './srs';
+import { schedule, stageOf } from './srs';
 
 /** Days since a fixed epoch, so the pick changes every calendar day. */
 function dayIndex(iso: string): number {
@@ -67,6 +67,15 @@ export function chunkToCard(c: Chunk, session: number): Card {
     lapses: 0,
     created: today(),
   };
+}
+
+/**
+ * "Not yet" on a phrase. A phrase that is already in the deck is scheduled as missed, so it comes back tomorrow.
+ * A phrase that is not in the deck yet is added to it.
+ */
+export function missedChunkCards(cards: AppState['cards'], c: Chunk, session: number): AppState['cards'] {
+  const card = cards[c.id];
+  return { ...cards, [c.id]: card ? schedule(card, 'again') : chunkToCard(c, session) };
 }
 
 export function groupChunks(g: ChunkGroup): Chunk[] {
