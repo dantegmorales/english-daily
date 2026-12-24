@@ -1,6 +1,6 @@
 import type { Backup } from './backup';
 import { FINAL_SESSION, PLAN } from '../content/weeks';
-import { blockLayout, legacyLayout, LAYOUT_VERSION, partOf } from './layouts';
+import { blockLayout, legacyLayout, LAYOUT_VERSION, partOf, type BlockId } from './layouts';
 
 /** Increase with each change to saved data, and add the step to migrate(). */
 export const SCHEMA = 3;
@@ -13,10 +13,124 @@ export function fromNewerVersion(saved: unknown): boolean {
 
 type Draft = NonNullable<Backup['active']>;
 
+const OLD_PER_WEEK = 6;
+const OLD_MAX_SESSION = 13 * OLD_PER_WEEK; // 78
+const SESSION_ID = /^s([1-9]\d*)-(.*)$/;
+const SCRATCH_ID_MAPS = new Set(['answers', 'mc', 'open', 'shown']);
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Maps an old 6-sessions-per-week number (1–78) to its 7-sessions-per-week number (1–91). */
+function renumberSession(n: number): number {
+  if (n < 1 || n > OLD_MAX_SESSION) return n;
+  const week = Math.ceil(n / OLD_PER_WEEK);
+  const day = (n - 1) % OLD_PER_WEEK;
+  return (week - 1) * 7 + (day === OLD_PER_WEEK - 1 ? 7 : day + 1);
+}
+
+function idSession(id: string): number | undefined {
+  const match = SESSION_ID.exec(id);
+  return match ? Number(match[1]) : undefined;
+}
+
+function renumberId(id: string): string {
+  const match = SESSION_ID.exec(id);
+  if (!match) return id;
+  const n = Number(match[1]);
+  return n <= OLD_MAX_SESSION ? `s${renumberSession(n)}-${match[2]}` : id;
+}
+
+/** True only when the saved data clearly uses the old 6-per-week numbering (S1–S78). */
+function usesOldNumbers(state: Backup): boolean {
+  if (state.schema !== undefined) return false;
+  const settings = state.settings as Record<string, unknown> | undefined;
+  if (!settings || settings.showSpanish === undefined || settings.showTranslations !== undefined) return false;
+
+  const over = (n: number | undefined) => n !== undefined && n > OLD_MAX_SESSION;
+  const recordOver = (rec: Backup['records'][number]) =>
+    over(rec.n)
+    || rec.wrong.some((id) => over(idSession(id)))
+    || (rec.open !== undefined && Object.keys(rec.open).some((id) => over(idSession(id))));
+  const draftOver = (draft: Draft | undefined): boolean => {
+    if (!draft) return false;
+    if (over(draft.n) || recordOver(draft.rec)) return true;
+    return Object.entries(draft.scratch).some(([key, value]) => {
+      const field = key.slice(key.indexOf(':') + 1);
+      if (SCRATCH_ID_MAPS.has(field) && isRecord(value)) return Object.keys(value).some((id) => over(idSession(id)));
+      if (field === 'queue' && Array.isArray(value)) return value.some((id) => typeof id === 'string' && over(idSession(id)));
+      if (field === 'readingStage' && typeof value === 'string') return over(idSession(value));
+      return false;
+    });
+  };
+
+  if (Object.entries(state.records).some(([key, rec]) => over(Number(key)) || recordOver(rec))) return false;
+  if (Object.entries(state.cards ?? {}).some(([key, card]) => over(card.session) || over(idSession(key)) || over(idSession(card.id)))) return false;
+  if ((state.parked ?? []).some((item) => over(item.session))) return false;
+  if (draftOver(state.active) || draftOver(state.pausedSession)) return false;
+  return true;
+}
+
+/** Renumbers every saved session number and s<n>-... id from the old 6-per-week plan to 7-per-week. */
+function renumberOldBackup(state: Backup): Backup {
+  const renumberRecord = (rec: Backup['records'][number]) => ({
+    ...rec,
+    n: renumberSession(rec.n),
+    wrong: rec.wrong.map(renumberId),
+    ...(rec.open ? { open: Object.fromEntries(Object.entries(rec.open).map(([id, text]) => [renumberId(id), text])) } : {}),
+  });
+  const renumberDraft = (draft: Draft): Draft => ({
+    ...draft,
+    n: renumberSession(draft.n),
+    rec: renumberRecord(draft.rec),
+    scratch: Object.fromEntries(Object.entries(draft.scratch).map(([key, value]) => {
+      const field = key.slice(key.indexOf(':') + 1);
+      if (SCRATCH_ID_MAPS.has(field) && isRecord(value)) {
+        return [key, Object.fromEntries(Object.entries(value).map(([id, item]) => [renumberId(id), item]))];
+      }
+      if (field === 'queue' && Array.isArray(value)) {
+        return [key, value.map((id) => (typeof id === 'string' ? renumberId(id) : id))];
+      }
+      if (field === 'readingStage' && typeof value === 'string') {
+        return [key, renumberId(value)];
+      }
+      return [key, value];
+    })),
+  });
+
+  const records = Object.fromEntries(Object.values(state.records).map((rec) => {
+    const moved = renumberRecord(rec);
+    return [moved.n, moved];
+  }));
+  const cards = state.cards && Object.fromEntries(
+    Object.entries(state.cards).map(([key, card]) => [
+      renumberId(key),
+      { ...card, id: renumberId(card.id), session: renumberSession(card.session) },
+    ]),
+  );
+  const parked = state.parked?.map((item) =>
+    item.session === undefined ? item : { ...item, session: renumberSession(item.session) });
+  const active = state.active && renumberDraft(state.active);
+  const pausedSession = state.pausedSession && renumberDraft(state.pausedSession);
+  return {
+    ...state,
+    records,
+    ...(cards ? { cards } : {}),
+    ...(parked ? { parked } : {}),
+    active,
+    pausedSession,
+  };
+}
+
+/** The blocks of a draft with the old numbers, after its number changed. Only the normal lessons had another order then. */
+function sixDayLayout(n: number): BlockId[] {
+  const ids = legacyLayout(n);
+  return ids[0] === 'read' ? ['recall', 'words', 'read', 'focus', 'retell', 'speak', 'write'] : ids;
+}
+
 /** Moves a draft saved with the old block order to the same blocks in the new order. */
-export function migrateDraft(draft: Draft): Draft {
+export function migrateDraft(draft: Draft, oldIds = legacyLayout(draft.n)): Draft {
   if ((draft.layout ?? 1) >= LAYOUT_VERSION) return draft;
-  const oldIds = legacyLayout(draft.n);
   const newIds = blockLayout(draft.n).map(([id]) => id);
   const indexOf = (key: string) => Number(key.slice(0, key.indexOf(':')));
   // A draft made by a test build with the new order but without the layout mark.
@@ -78,16 +192,19 @@ function backToNewWords(draft: Draft, records: Backup['records']): Draft {
 export function migrate(state: Backup): Backup {
   const from = state.schema ?? 1;
   if (from >= SCHEMA) return state;
-  let { cards, active, pausedSession } = state;
+  const oldNumbers = usesOldNumbers(state);
+  const base = oldNumbers ? renumberOldBackup(state) : state;
+  let { cards, active, pausedSession } = base;
   if (from < 2) {
     // Version 2: the review intervals lost their first box (0 days), so each card moves down one box
     // and keeps the same gap before its next review. The blocks also have another order.
     cards = cards && Object.fromEntries(Object.entries(cards).map(([id, card]) => [id, { ...card, box: Math.max(0, card.box - 1) }]));
-    active = active && migrateDraft(active);
-    pausedSession = pausedSession && migrateDraft(pausedSession);
+    const move = (draft: Draft) => (oldNumbers ? migrateDraft(draft, sixDayLayout(draft.n)) : migrateDraft(draft));
+    active = active && move(active);
+    pausedSession = pausedSession && move(pausedSession);
   }
   // Version 3: other questions in the final test, and the first time in an extra lesson keeps its result.
-  active = active && backToNewWords(restartFinalTest(active), state.records);
-  pausedSession = pausedSession && backToNewWords(restartFinalTest(pausedSession), state.records);
-  return { ...state, schema: SCHEMA, ...(cards ? { cards } : {}), active, pausedSession };
+  active = active && backToNewWords(restartFinalTest(active), base.records);
+  pausedSession = pausedSession && backToNewWords(restartFinalTest(pausedSession), base.records);
+  return { ...base, schema: SCHEMA, ...(cards ? { cards } : {}), active, pausedSession };
 }

@@ -73,9 +73,11 @@ export function finishRecord(active: ActiveSession, selfRating: number | undefin
 }
 
 export function discardDraft(draft: ActiveSession) {
+  // Another tab can replace state objects while the confirm dialog is open, so match by draft identity fields.
+  const same = (d?: ActiveSession) => !!d && d.n === draft.n && d.practice === draft.practice && d.startedAt === draft.startedAt;
   setState((s) => ({
     ...s,
-    active: s.active === draft ? undefined : s.active,
-    pausedSession: s.pausedSession === draft ? undefined : s.pausedSession,
+    active: same(s.active) ? undefined : s.active,
+    pausedSession: same(s.pausedSession) ? undefined : s.pausedSession,
   }));
 }

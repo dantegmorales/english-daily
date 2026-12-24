@@ -563,8 +563,10 @@ export function watchOtherTabs() {
 watchOtherTabs();
 
 export function exportBackup() {
-  downloadText(`english-daily-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json');
-  setState((s) => ({ ...s, lastBackup: new Date().toISOString() }));
+  const now = new Date();
+  const lastBackup = now.toISOString();
+  downloadText(`english-daily-backup-${today(now)}.json`, JSON.stringify({ ...state, lastBackup }, null, 2), 'application/json');
+  setState((s) => ({ ...s, lastBackup }));
 }
 
 export function previousBackup(): string | null {
@@ -573,6 +575,27 @@ export function previousBackup(): string | null {
   } catch {
     return null;
   }
+}
+
+function sameValue(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+  if (Array.isArray(a) || Array.isArray(b)) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => sameValue(v, b[i]));
+  }
+  const ao = a as Record<string, unknown>;
+  const bo = b as Record<string, unknown>;
+  const keys = new Set([...Object.keys(ao), ...Object.keys(bo)]);
+  for (const key of keys) {
+    if (!sameValue(ao[key], bo[key])) return false;
+  }
+  return true;
+}
+
+function sameBackupData(a: AppState, b: AppState, includeCreated: boolean): boolean {
+  const strip = ({ saves: _s, lastBackup: _b, created, ...rest }: AppState) =>
+    (includeCreated ? { ...rest, created } : rest);
+  return sameValue(strip(a), strip(b));
 }
 
 export async function importBackup(file: File): Promise<string | null> {
@@ -586,6 +609,10 @@ export async function importBackup(file: File): Promise<string | null> {
   if (held) return 'The app is not saving now. First follow the notice at the top of the page. Then restore the backup again.';
 
   const restored = withDefaults(parsed);
+  // Restoring the same file twice must not overwrite the saved copy of the earlier progress.
+  if (sameBackupData(restored, state, parsed.created !== undefined)) {
+    return setState((s) => s) ? null : 'Could not save the restored backup. Check browser storage and try again.';
+  }
   const priorCopy = previousBackup();
   try {
     localStorage.setItem(PREVIOUS_BACKUP_KEY, JSON.stringify(state));
