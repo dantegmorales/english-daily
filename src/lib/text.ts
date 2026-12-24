@@ -175,6 +175,50 @@ export function shortFormAtEnd(input: string, accepted: string[], opts?: MatchOp
 /** One edit away from an accepted answer that is long enough to allow a typo. */
 const isNear = (typed: string, answer: string) => answer.length > 4 && levenshtein(typed, answer) <= 1;
 
+const NO_ISE = /(?:siz|priz|seiz|capsiz)(?:e[sd]?|ers?|ing)$/;
+const DOUBLE_L = /^(?:re|un)?(?:travel|cancel|model|label|signal|level|channel|fuel|total|tunnel)(?:ed|ing|ers?)$/;
+const VERB_BEFORE_LICENSE = /^(?:to|do|does|did|will|would|can|could|may|might|must|shall|should|not|i|you|we|they|he|she|it)$/;
+const US_TO_UK: Record<string, string> = {
+  color: 'colour', colors: 'colours', colored: 'coloured', coloring: 'colouring',
+  behavior: 'behaviour', behaviors: 'behaviours',
+  favor: 'favour', favors: 'favours', favored: 'favoured', favoring: 'favouring',
+  favorite: 'favourite', favorites: 'favourites',
+  honor: 'honour', honors: 'honours', honored: 'honoured', honoring: 'honouring',
+  neighbor: 'neighbour', neighbors: 'neighbours', neighborhood: 'neighbourhood', neighborhoods: 'neighbourhoods',
+  labor: 'labour', labors: 'labours', labored: 'laboured', laboring: 'labouring',
+  center: 'centre', centers: 'centres', centered: 'centred',
+  catalog: 'catalogue', catalogs: 'catalogues', cataloged: 'catalogued', cataloging: 'cataloguing',
+  gray: 'grey', grays: 'greys', grayed: 'greyed', graying: 'greying',
+};
+
+/** The British spelling of an American word, when the two differ. Never runs the other way, so "exercize" stays wrong. */
+function britishForm(word: string, prev = ''): string | undefined {
+  if (Object.hasOwn(US_TO_UK, word)) return US_TO_UK[word];
+  if ((word === 'license' || word === 'licenses') && !VERB_BEFORE_LICENSE.test(prev)) {
+    return word === 'license' ? 'licence' : 'licences';
+  }
+  if (DOUBLE_L.test(word)) return word.replace(/l(ed|ing|ers?)$/, 'll$1');
+  if (/^[a-z]+(?:iz|yz)(?:e[sd]?|ers?|ing|ations?)$/.test(word) && !NO_ISE.test(word)) {
+    return word.replace(/([iy])z(e[sd]?|ers?|ing|ations?)$/, '$1s$2');
+  }
+  return undefined;
+}
+
+/** True when typed matches an American accepted answer using British spelling for one or more words. */
+function matchesBritish(typed: string, answer: string): boolean {
+  const a = typed.split(/([^a-z]+)/);
+  const b = answer.split(/([^a-z]+)/);
+  if (a.length !== b.length) return false;
+  let prev = '';
+  for (let i = 0; i < b.length; i++) {
+    const x = a[i];
+    const y = b[i];
+    if (x !== y && (!/^[a-z]+$/.test(y) || britishForm(y, prev) !== x)) return false;
+    if (/^[a-z]+$/.test(y)) prev = y;
+  }
+  return true;
+}
+
 /**
  * Compares a typed answer with accepted answers. "close" = one typo in a longer word.
  * With opts, a near miss that is another form of the word (a final -s or -d more or less),
@@ -189,7 +233,7 @@ export function matchAnswer(input: string, accepted: string[], opts?: MatchOptio
   let best: Match = 'wrong';
   for (const acc of accepted) {
     const b = norm(acc);
-    if (typed.includes(b)) return 'exact';
+    if (typed.some((a) => a === b || matchesBritish(a, b))) return 'exact';
     if (typed.some((a) => isNear(a, b) && !(opts && otherWord(a, b, opts))) || lacksApostrophe(input, acc, opts)) best = 'close';
   }
   return best;
@@ -230,7 +274,12 @@ export function termAnswers(term: string): string[] {
   const slot = /\((someone|something|someone's|her)\)/.exec(term);
   const filled = slot ? (/^some\w+$/.test(slot[1]) ? OBJECTS : OWNERS).map((word) => term.replace(slot[0], word)) : [];
   const forms = [term, term.replace(/[()]/g, ''), term.replace(/\s*\([^()]*\)/g, ''), ...(short ? [short] : []), ...filled];
-  return [...new Set(forms.flatMap((form) => [form, form.replace(/^to /, '')]))];
+  return [...new Set(forms.flatMap((form) => {
+    const bare = form.replace(/^to /, '');
+    // Also accept spaces in place of hyphens, which is what speech recognition returns (one-on-one → one on one).
+    // Only between two letters or numbers: in a card of the learner, "-1" is not "1".
+    return [form, bare, form.replace(/\b-\b/g, ' '), bare.replace(/\b-\b/g, ' ')];
+  }))];
 }
 
 /** True when a gap hint already shows one of the answers, so the app keeps it hidden. */
@@ -400,12 +449,14 @@ const alternateVerbForms: Record<string, string> = {
   take: 'took', teach: 'taught', tear: 'tore|torn', tell: 'told', think: 'thought', throw: 'threw', understand: 'understood', undo: 'undid|undone', wake: 'woke|woken',
   wear: 'wore|worn', win: 'won', write: 'wrote|written',
 };
-/** After these words, the object of a phrasal verb can stand before them: throw it away, call you back. */
-const PARTICLE = /^(?:away|back|out|up|down|off|over|on|in|through|apart|aside)$/i;
+/** After these words, the object of a phrasal verb can stand before them: throw it away, call you back, take it seriously. */
+const PARTICLE = /^(?:away|back|out|up|down|off|over|on|in|through|apart|aside|seriously)$/i;
 const OBJECT = "(?:[\\w’'-]+\\s+){0,3}";
 
 /** Builds a forgiving regex for a vocab term so inflected forms match (rotate → rotated). */
 export function termPattern(term: string): string {
+  // React "props" is often used in the singular ("a prop"), while its card id stays v:props.
+  if (/^props$/i.test(term)) return 'props?\\b';
   const verb = /^to /i.test(term);
   const words = term.replace(/^to /i, '').replace(/…|\.\.\./g, '').match(/\([^)]*\)|\S+/g) ?? [];
   if (words.at(-1)?.startsWith('(')) words.pop();

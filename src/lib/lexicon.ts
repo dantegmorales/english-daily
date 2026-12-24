@@ -29,6 +29,7 @@ function englishTexts(s: SessionContent): string[] {
 // Words that no text of the course has. The first ones are one letter from an accepted answer: begin for began, spoken for spoke.
 // The next ones are the verb of an answer in -ed: with "land", the app sees that "lande" is a typo of "landed" and not a form.
 // The last ones are forms of irregular verbs: "you sung" for "you sang" is a wrong form, not a typo.
+// Invented forms like "worser" or "eated" are here too: they are grammar mistakes, not typos, so they must count as wrong.
 const MORE_FORMS = [
   'begin', 'begun', 'spoken', 'learnt', 'known', 'rise', 'rises',
   'assure', 'carry', 'detect', 'develop', 'discover', 'display', 'earn', 'inform', 'land', 'pick', 'rebook', 'remind', 'respond', 'restrict',
@@ -39,6 +40,7 @@ const MORE_FORMS = [
   'shone', 'shoot', 'shrank', 'shrunk', 'sung', 'sank', 'sunk', 'slid', 'spin', 'spun', 'sprang', 'sprung', 'sting', 'stung', 'struck',
   'swear', 'swore', 'sworn', 'sweep', 'swept', 'swam', 'swum', 'swing', 'swung', 'tear', 'tore', 'torn', 'woken', 'worn', 'wept', 'wound',
   'withdraw', 'withdrew', 'withdrawn',
+  'worser', 'eated', 'taked', 'drived', 'gived', 'maked', 'heared', 'broked', 'chosed', 'spoked', 'rised',
 ];
 
 let words: Set<string> | undefined;
