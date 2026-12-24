@@ -100,6 +100,16 @@ export interface Story {
   updated: string;
 }
 
+/** Unsaved edits to a STAR story (key = story id, or 'new' for a new story). */
+export interface StoryDraft {
+  title: string;
+  situation: string;
+  task: string;
+  action: string;
+  result: string;
+  tags: string[];
+}
+
 /** Practice log per interview question id. */
 export interface QuestionPractice {
   count: number;
@@ -165,6 +175,7 @@ export interface AppState {
   lastBackup?: string;
   breaks: BreakLog[];
   stories: Story[];
+  storyDrafts?: Record<string, StoryDraft>;
   interview: Record<string, QuestionPractice>;
   journal: Record<string, JournalEntry>;
   pronounce: Record<string, PronounceLog>;

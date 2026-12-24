@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { setState, useStore, uid, type Story } from '../lib/storage';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useIsPresent } from 'motion/react';
+import { getState, setState, useStore, uid, type AppState, type Story, type StoryDraft } from '../lib/storage';
 import { QUESTIONS, CATEGORY_LABEL, CATEGORY_HELP, STORY_TAGS, TAG_HELP, type QCategory, type InterviewQuestion, type StoryTag } from '../content/interview';
 import { questionPrompt, storyFeedbackPrompt, tailorPrompt, fullMockPrompt, STORY_WORDS, storyLength } from '../lib/interviewPrompts';
 import { CHATGPT_URL, getCoachProjectUrl } from '../lib/prompts';
@@ -208,7 +208,70 @@ function PracticeTab({ startWith, clearStart }: { startWith: string | null; clea
   );
 }
 
-type Phase = 'ready' | 'running' | 'done';
+export type Phase = 'ready' | 'running' | 'done';
+
+/** Records one completed practice pass for an interview question. */
+export function recordQuestionPractice(
+  s: AppState,
+  qId: string,
+  data: { score?: number; storyId?: string; notes?: string },
+  now = new Date().toISOString(),
+): AppState {
+  const old = s.interview[qId];
+  return {
+    ...s,
+    interview: {
+      ...s.interview,
+      [qId]: {
+        count: (old?.count ?? 0) + 1,
+        last: now,
+        score: data.score ?? old?.score,
+        storyId: data.storyId ?? old?.storyId,
+        notes: data.notes?.trim() || old?.notes,
+      },
+    },
+  };
+}
+
+/** What Enter does on a question card, or null when the key should be ignored. */
+export function questionCardKeyAction(params: {
+  key: string;
+  repeat: boolean;
+  present: boolean;
+  left: boolean;
+  typing: boolean;
+  onControl: boolean;
+  phase: Phase;
+}): 'start' | 'finish' | 'next' | null {
+  if (!params.present || params.left || params.repeat || params.key !== 'Enter' || params.typing || params.onControl) return null;
+  if (params.phase === 'ready') return 'start';
+  if (params.phase === 'running') return 'finish';
+  return 'next';
+}
+
+/** One-shot guard shared by Next question and card unmount so an answer is saved and left at most once. */
+export function createQuestionLeaveGuard(onSave: () => void, onAdvance: () => void) {
+  let left = false;
+  // Not the same as left: the browser can bring back a page that saved on its way out, and Next question must still work there.
+  let saved = false;
+  return {
+    hasLeft: () => left,
+    next: (phase: Phase) => {
+      if (left) return false;
+      left = true;
+      if (phase !== 'ready' && !saved) onSave();
+      saved = true;
+      onAdvance();
+      return true;
+    },
+    saveOnLeave: (phase: Phase) => {
+      if (saved || phase !== 'done') return false;
+      saved = true;
+      onSave();
+      return true;
+    },
+  };
+}
 
 function QuestionCard({ q, stories, prev, onNext }: { q: InterviewQuestion; stories: Story[]; prev?: { count: number; score?: number; notes?: string }; onNext: () => void }) {
   const matches = useMemo(() => storiesFor(q, stories), [q, stories]);
@@ -219,6 +282,14 @@ function QuestionCard({ q, stories, prev, onNext }: { q: InterviewQuestion; stor
   const [storyId, setStoryId] = useState<string | undefined>(matches[0]?.id);
   const [showStory, setShowStory] = useState(false);
   const story = stories.find((s) => s.id === storyId);
+  const present = useIsPresent();
+  const latest = useRef({ phase, score, notes, storyId, onNext });
+  latest.current = { phase, score, notes, storyId, onNext };
+  const guard = useRef<ReturnType<typeof createQuestionLeaveGuard> | null>(null);
+  guard.current ??= createQuestionLeaveGuard(
+    () => setState((s) => recordQuestionPractice(s, q.id, latest.current)),
+    () => latest.current.onNext(),
+  );
 
   useEffect(() => {
     if (phase !== 'running') return;
@@ -231,39 +302,41 @@ function QuestionCard({ q, stories, prev, onNext }: { q: InterviewQuestion; stor
     return () => clearTimeout(t);
   }, [phase, left]);
 
-  const save = () => {
-    setState((s) => {
-      const old = s.interview[q.id];
-      return {
-        ...s,
-        interview: {
-          ...s.interview,
-          [q.id]: {
-            count: (old?.count ?? 0) + 1,
-            last: new Date().toISOString(),
-            score: score ?? old?.score,
-            storyId: storyId ?? old?.storyId,
-            notes: notes.trim() || old?.notes,
-          },
-        },
-      };
-    });
-  };
+  // Save a finished answer if the learner leaves the card without clicking Next question.
+  // Empty deps keep re-renders (rating, notes, timer) from running this cleanup.
+  useEffect(() => {
+    const saveOnLeave = () => {
+      guard.current!.saveOnLeave(latest.current.phase);
+    };
+    window.addEventListener('pagehide', saveOnLeave);
+    return () => {
+      window.removeEventListener('pagehide', saveOnLeave);
+      saveOnLeave();
+    };
+  }, []);
 
   const next = () => {
-    if (phase !== 'ready') save();
-    onNext();
+    guard.current!.next(latest.current.phase);
   };
 
   useKey(
     (e) => {
-      if (e.key !== 'Enter' || isTyping(e) || onControl(e)) return;
+      const action = questionCardKeyAction({
+        key: e.key,
+        repeat: e.repeat,
+        present,
+        left: guard.current!.hasLeft(),
+        typing: isTyping(e),
+        onControl: onControl(e),
+        phase,
+      });
+      if (!action) return;
       e.preventDefault();
-      if (phase === 'ready') setPhase('running');
-      else if (phase === 'running') setPhase('done');
+      if (action === 'start') setPhase('running');
+      else if (action === 'finish') setPhase('done');
       else next();
     },
-    [phase, score, notes, storyId],
+    [present, phase],
   );
 
   return (
@@ -370,6 +443,81 @@ function QuestionCard({ q, stories, prev, onNext }: { q: InterviewQuestion; stor
 }
 
 /* ======================= Stories ======================= */
+export const NEW_STORY_DRAFT = 'new';
+
+export const storyDraftKey = (id: string) => id || NEW_STORY_DRAFT;
+
+export function toStoryDraft(s: Pick<Story, 'title' | 'situation' | 'task' | 'action' | 'result' | 'tags'>): StoryDraft {
+  return {
+    title: s.title,
+    situation: s.situation,
+    task: s.task,
+    action: s.action,
+    result: s.result,
+    tags: [...s.tags],
+  };
+}
+
+/** True when a draft differs from the saved story, or has any text or tag for a new story. */
+export function storyDraftChanged(draft: StoryDraft, saved?: Story): boolean {
+  if (!saved) {
+    return !!(draft.title.trim() || draft.situation.trim() || draft.task.trim() || draft.action.trim() || draft.result.trim() || draft.tags.length);
+  }
+  const sameTags = draft.tags.length === saved.tags.length && draft.tags.every((t) => saved.tags.includes(t));
+  return (
+    draft.title !== saved.title ||
+    draft.situation !== saved.situation ||
+    draft.task !== saved.task ||
+    draft.action !== saved.action ||
+    draft.result !== saved.result ||
+    !sameTags
+  );
+}
+
+export function hasStoryDraft(drafts: Record<string, StoryDraft> | undefined, saved?: Story): boolean {
+  const draft = drafts?.[storyDraftKey(saved?.id ?? '')];
+  return !!draft && storyDraftChanged(draft, saved);
+}
+
+/** Returns the story with any saved draft applied on top so the editor resumes where the learner left off. */
+export function openStoryWithDraft(story: Story, drafts?: Record<string, StoryDraft>): Story {
+  const draft = drafts?.[storyDraftKey(story.id)];
+  return draft ? { ...story, ...draft, tags: [...draft.tags] } : story;
+}
+
+export function dropStoryDraft(s: AppState, id: string): AppState {
+  const key = storyDraftKey(id);
+  if (!s.storyDrafts || !(key in s.storyDrafts)) return s;
+  const next = { ...s.storyDrafts };
+  delete next[key];
+  if (Object.keys(next).length === 0) {
+    const { storyDrafts: _removed, ...rest } = s;
+    return rest;
+  }
+  return { ...s, storyDrafts: next };
+}
+
+export function putStoryDraft(s: AppState, id: string, draft: StoryDraft): AppState {
+  const key = storyDraftKey(id);
+  const saved = id ? s.stories.find((x) => x.id === id) : undefined;
+  // Another tab can delete the story while its editor is open here: its draft goes too.
+  if ((id && !saved) || !storyDraftChanged(draft, saved)) return dropStoryDraft(s, id);
+  return { ...s, storyDrafts: { ...s.storyDrafts, [key]: toStoryDraft(draft) } };
+}
+
+export function saveStoryState(s: AppState, d: Story, now = new Date().toISOString()): AppState {
+  const draftId = d.id;
+  const saved: Story = { ...d, id: d.id || uid(), title: d.title.trim(), updated: now };
+  const stories = s.stories.some((x) => x.id === saved.id)
+    ? s.stories.map((x) => (x.id === saved.id ? saved : x))
+    : [...s.stories, saved];
+  return dropStoryDraft({ ...s, stories }, draftId);
+}
+
+export function deleteStoryState(s: AppState, id: string): AppState {
+  return dropStoryDraft({ ...s, stories: s.stories.filter((x) => x.id !== id) }, id);
+}
+
 const EMPTY_STORY = (): Story => ({ id: '', title: '', situation: '', task: '', action: '', result: '', tags: [], updated: '' });
 
 const FIELDS: { key: 'situation' | 'task' | 'action' | 'result'; label: string; help: string; rows: number }[] = [
@@ -383,7 +531,15 @@ const storyWords = (s: Story) => wordCount([s.situation, s.task, s.action, s.res
 
 function StoriesTab() {
   const stories = useStore((s) => s.stories);
-  const [editing, setEditing] = useState<Story | null>(null);
+  const drafts = useStore((s) => s.storyDrafts);
+  const [editing, setEditing] = useState<{ key: string; seq: number } | null>(null);
+  const openEditor = (key: string) => setEditing((cur) => (cur?.key === key ? cur : { key, seq: (cur?.seq ?? 0) + 1 }));
+  const editingStory = !editing
+    ? null
+    : editing.key === NEW_STORY_DRAFT
+      ? EMPTY_STORY()
+      : stories.find((s) => s.id === editing.key) ?? null;
+  const hasNewDraft = hasStoryDraft(drafts);
 
   return (
     <div className="stack-lg">
@@ -391,20 +547,20 @@ function StoriesTab() {
         <p className="muted" style={{ maxWidth: '62ch' }}>
           Write 5–6 real stories once. With small changes they answer most behavioral questions. Aim for {STORY_WORDS.min}–{STORY_WORDS.max} words: about two minutes out loud.
         </p>
-        <MotionButton className="btn primary" onClick={() => setEditing(EMPTY_STORY())}>
-          New story
+        <MotionButton className="btn primary" onClick={() => openEditor(NEW_STORY_DRAFT)}>
+          {hasNewDraft ? 'Continue your story' : 'New story'}
         </MotionButton>
       </div>
 
-      <AnimatePresence initial={false}>
-        {editing && (
-          <motion.div key={editing.id || 'new'} variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
-            <StoryEditor story={editing} onClose={() => setEditing(null)} />
+      <AnimatePresence mode="wait" initial={false}>
+        {editing && editingStory && (
+          <motion.div key={`${editing.key}-${editing.seq}`} variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
+            <StoryEditor story={editingStory} onClose={() => setEditing(null)} />
           </motion.div>
         )}
       </AnimatePresence>
 
-      {stories.length === 0 && !editing ? (
+      {stories.length === 0 && !editingStory ? (
         <div className="panel stack">
           <h3>No stories yet</h3>
           <p className="help">
@@ -416,10 +572,14 @@ function StoriesTab() {
           {stories.map((s) => {
             const fits = QUESTIONS.filter((q) => q.tags?.some((t) => s.tags.includes(t)));
             const words = storyWords(s);
+            const hasDraft = hasStoryDraft(drafts, s);
             return (
               <motion.div key={s.id} className="panel stack" variants={fadeUp} layout>
                 <div className="spread">
-                  <h3>{s.title || '(no title)'}</h3>
+                  <div className="row" style={{ gap: 8 }}>
+                    <h3>{s.title || '(no title)'}</h3>
+                    {hasDraft && <span className="small" style={{ color: 'var(--lamp-text)' }}>Unsaved changes</span>}
+                  </div>
                   <span className={`small num ${storyLength(words) === 'good' ? 'muted' : 'faint'}`}>{words} words</span>
                 </div>
                 {s.tags.length > 0 && (
@@ -435,7 +595,7 @@ function StoriesTab() {
                   </p>
                 )}
                 <div className="row">
-                  <button className="btn sm" onClick={() => setEditing(s)}>Edit</button>
+                  <button className="btn sm" onClick={() => openEditor(s.id)}>Edit</button>
                   <CopyButton text={storyFeedbackPrompt(s)} label="Copy story for feedback" done="Copied. Paste it in your English Coach project" className="btn sm" />
                 </div>
               </motion.div>
@@ -448,27 +608,76 @@ function StoriesTab() {
 }
 
 function StoryEditor({ story, onClose }: { story: Story; onClose: () => void }) {
-  const [d, setD] = useState<Story>(story);
+  const [d, setD] = useState<Story>(() => openStoryWithDraft(story, getState().storyDrafts));
+  const present = useIsPresent();
+  const draftRef = useRef(d);
+  const pending = useRef<StoryDraft | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const closed = useRef(false); // after Save, Cancel or Delete the editor still works while it leaves the screen
   const words = storyWords(d);
   const length = storyLength(words);
-  const set = (patch: Partial<Story>) => setD((x) => ({ ...x, ...patch }));
   const canSave = !!d.title.trim() && !!d.action.trim();
 
-  const save = () => {
-    const saved: Story = { ...d, id: d.id || uid(), title: d.title.trim(), updated: new Date().toISOString() };
-    setState((s) => ({
-      ...s,
-      stories: s.stories.some((x) => x.id === saved.id) ? s.stories.map((x) => (x.id === saved.id ? saved : x)) : [...s.stories, saved],
-    }));
-    toast('Story saved');
+  const flushDraft = () => {
+    clearTimeout(timer.current);
+    const draft = pending.current;
+    pending.current = null;
+    if (draft) setState((s) => putStoryDraft(s, story.id, draft));
+  };
+
+  const set = (patch: Partial<Story>) => {
+    if (closed.current) return;
+    const next = { ...draftRef.current, ...patch };
+    draftRef.current = next;
+    setD(next);
+    pending.current = toStoryDraft(next);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(flushDraft, 400);
+  };
+
+  // Flush as soon as the editor starts leaving so switching stories or tabs never loses recent typing.
+  useEffect(() => {
+    if (!present) flushDraft();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [present]);
+
+  useEffect(() => {
+    window.addEventListener('pagehide', flushDraft);
+    return () => {
+      window.removeEventListener('pagehide', flushDraft);
+      flushDraft();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [story.id]);
+
+  /** The draft is finished: nothing writes it again. */
+  const close = () => {
+    closed.current = true;
+    clearTimeout(timer.current);
+    pending.current = null;
     onClose();
   };
 
+  const save = () => {
+    if (closed.current) return;
+    setState((s) => saveStoryState(s, draftRef.current));
+    toast('Story saved');
+    close();
+  };
+
+  const cancel = async () => {
+    const saved = story.id ? getState().stories.find((x) => x.id === story.id) : undefined;
+    if (storyDraftChanged(toStoryDraft(draftRef.current), saved) && !(await ask('Discard your unsaved changes to this story?'))) return;
+    if (closed.current) return;
+    setState((s) => dropStoryDraft(s, story.id));
+    close();
+  };
+
   const remove = async () => {
-    if (!d.id || !(await ask(`Delete the story "${d.title || 'no title'}"?`))) return;
-    setState((s) => ({ ...s, stories: s.stories.filter((x) => x.id !== d.id) }));
+    if (!d.id || !(await ask(`Delete the story "${d.title || 'no title'}"?`)) || closed.current) return;
+    setState((s) => deleteStoryState(s, d.id));
     toast('Story deleted');
-    onClose();
+    close();
   };
 
   const toggleTag = (t: StoryTag) => set({ tags: d.tags.includes(t) ? d.tags.filter((x) => x !== t) : [...d.tags, t] });
@@ -525,7 +734,7 @@ function StoryEditor({ story, onClose }: { story: Story; onClose: () => void }) 
         <MotionButton className="btn primary" onClick={save} disabled={!canSave}>
           <Icon name="check" /> Save story
         </MotionButton>
-        <button className="btn ghost" onClick={onClose}>Cancel</button>
+        <button className="btn ghost" onClick={cancel}>Cancel</button>
         <span className="grow" />
         {story.id && (
           <button className="btn ghost sm" onClick={remove}>

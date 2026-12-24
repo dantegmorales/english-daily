@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useStore, useSaveFailure, setState, getState, today, type JournalEntry } from '../lib/storage';
 import { MOODS, moodWord, moodColor, TAGS, startersFor, WORD_TARGET, longDate, shortDate, journalPrompt, journalMarkdown, journalStats } from '../lib/journal';
@@ -13,6 +13,28 @@ import { LineChart } from '../components/LineChart';
 import { ClaudeReview } from '../components/ClaudeReview';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+/** True when a journal entry has nothing saved yet. */
+export function isEmptyJournalEntry(entry?: JournalEntry): boolean {
+  if (!entry) return true;
+  return !entry.text.trim() && !entry.mood && !entry.energy && !entry.tags?.length && !entry.corrected?.trim();
+}
+
+/**
+ * When the Journal comes back into view on a new day, move to the new day only if it was showing
+ * the old today, that entry is empty, and nothing is being typed. Otherwise leave the date alone.
+ */
+export function nextJournalDate(params: {
+  date: string;
+  prevToday: string;
+  now: string;
+  entry?: JournalEntry;
+  typing: boolean;
+}): string {
+  const { date, prevToday, now, entry, typing } = params;
+  if (now === prevToday || date !== prevToday || typing || !isEmptyJournalEntry(entry)) return date;
+  return now;
+}
 
 function saveEntry(date: string, patch: Partial<JournalEntry>) {
   return setState((s) => {
@@ -32,7 +54,7 @@ function saveEntry(date: string, patch: Partial<JournalEntry>) {
 /** The two texts of an entry that the learner types. */
 type Typing = Partial<Pick<JournalEntry, 'text' | 'corrected'>>;
 
-function Editor({ date }: { date: string }) {
+function Editor({ date, typingRef }: { date: string; typingRef?: RefObject<boolean> }) {
   const entry = useStore((s) => s.journal[date]);
   const saveFailed = useSaveFailure();
   // The field with the cursor shows what the learner types. A field without the cursor shows what is saved,
@@ -50,6 +72,15 @@ function Editor({ date }: { date: string }) {
   const area = useRef<HTMLTextAreaElement>(null);
   const correctedArea = useRef<HTMLTextAreaElement>(null);
   const isToday = date === today();
+  if (typingRef) {
+    typingRef.current = !!(
+      typing.text?.trim() ||
+      typing.corrected?.trim() ||
+      fixes.trim() ||
+      pending.current.text?.trim() ||
+      pending.current.corrected?.trim()
+    );
+  }
 
   const flash = (kind: 'saved' | 'done') => {
     setSaved(kind);
@@ -457,8 +488,39 @@ function MoodChart() {
 /* ======================= Page ======================= */
 export function Journal() {
   const journal = useStore((s) => s.journal);
-  const [date, setDate] = useState(today());
+  const [date, setDate] = useState(today);
+  const [, setDay] = useState(date);
   const [q, setQ] = useState('');
+  const dayRef = useRef(date);
+  const dateRef = useRef(date);
+  dateRef.current = date;
+  const editorTyping = useRef(false);
+
+  // Move to the new day when the page comes back into view after midnight, if nothing was written yet.
+  useEffect(() => {
+    const checkDay = () => {
+      if (document.visibilityState === 'hidden') return;
+      const now = today();
+      if (now === dayRef.current) return;
+      const prevToday = dayRef.current;
+      const d = dateRef.current;
+      const typing = editorTyping.current;
+      const next = nextJournalDate({ date: d, prevToday, now, entry: getState().journal[d], typing });
+      dayRef.current = now;
+      if (next !== d) {
+        setDay(now);
+        setDate(next);
+      } else if (!typing) {
+        setDay(now);
+      }
+    };
+    window.addEventListener('focus', checkDay);
+    document.addEventListener('visibilitychange', checkDay);
+    return () => {
+      window.removeEventListener('focus', checkDay);
+      document.removeEventListener('visibilitychange', checkDay);
+    };
+  }, []);
   const list = useMemo(
     () =>
       Object.values(journal)
@@ -493,7 +555,7 @@ export function Journal() {
           <span className="hint">You can fill in past days if you forgot.</span>
         </div>
       )}
-      <Editor key={date} date={date} />
+      <Editor key={date} date={date} typingRef={editorTyping} />
 
       <div className="two-col">
         <Calendar selected={date} onPick={pick} />
