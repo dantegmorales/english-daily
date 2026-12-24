@@ -3,6 +3,7 @@ import { WeeklyGoal, PedagogyReview } from '../components/WeeklyGoal';
 import { JournalTodayCard } from './Journal';
 import { PhraseOfTheDay } from './Phrases';
 import { useStore, exportBackup, setState } from '../lib/storage';
+import { useToday } from '../lib/useToday';
 import { exportReminder, reminderTimes, reminderSummary } from '../lib/ics';
 import { blocksFor, currentSession, courseDone, keepsResult, startOptions, sessionMinutes, doneToday, dayDone, doneCount, kindLabel, isSessionDone, partDone, pendingPart, partMinutes, PART_LABEL, PART_HELP, PARTS, type BlockId, type BlockDef, type Part } from '../lib/plan';
 import { startSession, discardDraft, sessionDraft } from '../lib/session';
@@ -61,6 +62,7 @@ function MoreForToday() {
 }
 
 export function Today() {
+  useToday(); // Re-render when the day changes so the greeting, status and child cards stay current.
   const st = useStore((s) => s);
   const finishedAll = courseDone(st);
   const active = sessionDraft(st);
@@ -104,6 +106,12 @@ export function Today() {
   }, [heroN, relaxed, finishedAll]);
 
   const counts = practice && keepsResult(st, practice); // not a repeat: the answers are the first ones
+  const discardActive = async () => {
+    if (!active) return;
+    const part = blocks[Math.min(active.step, blocks.length - 1)].part;
+    const saved = part === 'call' && partDone(currentRecord, 'desk') ? ' Part 1 stays saved.' : '';
+    if (await ask(`Discard your answers in ${PART_LABEL[part]} of ${sessionName(heroN)}, “${s.title}”? Only the answers of this part are deleted.${saved}`)) discardDraft(active);
+  };
   const discardPractice = async () => {
     if (practice && (!counts || (await ask(`Discard your answers in “${SESSIONS[practice.n].title}”?`)))) discardDraft(practice);
   };
@@ -159,11 +167,18 @@ export function Today() {
                 {heroMeta}
               </motion.p>
               <motion.div className="row today-actions" variants={fadeUp}>
-                <MotionButton className="btn primary big" onClick={() => startSession(heroN)}>
-                  <Icon name="play" />
-                  {active ? `Resume · ${resume?.label}` : `Start ${PART_LABEL[nextPart]}`}
-                  {!relaxed && <span className="kbd">⏎</span>}
-                </MotionButton>
+                <div className="row">
+                  <MotionButton className="btn primary big" onClick={() => startSession(heroN)}>
+                    <Icon name="play" />
+                    {active ? `Resume · ${resume?.label}` : `Start ${PART_LABEL[nextPart]}`}
+                    {!relaxed && <span className="kbd">⏎</span>}
+                  </MotionButton>
+                  {active && (
+                    <button className="btn sm ghost" style={{ color: 'var(--hero-copy)' }} onClick={() => void discardActive()}>
+                      Discard
+                    </button>
+                  )}
+                </div>
                 {active && <p className="today-resume-cue">{resume?.cue}</p>}
                 {deskAhead && (
                   <button className="btn today-ahead" onClick={() => startSession(deskAhead.n)}>

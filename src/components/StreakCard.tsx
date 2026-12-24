@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { today, useStore } from '../lib/storage';
+import { useStore } from '../lib/storage';
+import { useToday } from '../lib/useToday';
 import { localDate, studyStreak } from '../lib/streak';
 import { Icon } from './ui';
 
@@ -57,7 +58,7 @@ let lastAnimatedDay = '';
 export function StreakCard({ celebrate = false }: { celebrate?: boolean }) {
   const records = useStore((s) => s.records);
   const breaks = useStore((s) => s.breaks);
-  const [date, setDate] = useState(today);
+  const date = useToday();
   const [burst, setBurst] = useState(0);
   const reduce = useReducedMotion();
   useEffect(() => {
@@ -66,15 +67,6 @@ export function StreakCard({ celebrate = false }: { celebrate?: boolean }) {
   const streak = useMemo(() => studyStreak(records, breaks, date), [records, breaks, date]);
   const charge = chargeDays.filter((days) => streak.current >= days).length - 1;
   const nextCharge = chargeDays[charge + 1];
-  useEffect(() => {
-    const refresh = () => setDate(today());
-    const timer = window.setInterval(refresh, 60_000);
-    window.addEventListener('focus', refresh);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener('focus', refresh);
-    };
-  }, []);
   useEffect(() => {
     if (!celebrate || !streak.doneToday || lastAnimatedDay === date) return;
     lastAnimatedDay = date;

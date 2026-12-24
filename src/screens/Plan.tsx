@@ -33,7 +33,8 @@ function Detail({ n, st, next }: { n: number; st: AppState; next: number }) {
   const draft = sessionDraft(st);
   const inProgress = draft?.n === n;
   const practiceInProgress = sessionDraft(st, true)?.n === n;
-  const option = draft ? undefined : startOptions(st).find((o) => o.n === n);
+  const waiting = startOptions(st).find((o) => o.n === n); // it can start when no part is open
+  const option = draft ? undefined : waiting;
   const canStart = inProgress || !!option;
   const extra = isExtra(n);
   const blocks = blocksFor(n);
@@ -81,7 +82,7 @@ function Detail({ n, st, next }: { n: number; st: AppState; next: number }) {
             <button className="btn" disabled>
               Start
             </button>
-            <span className="hint">{draft ? `Finish or discard session ${positionOf(draft.n)} first` : `Finish session ${positionOf(next)} first`}</span>
+            <span className="hint">{draft && waiting ? `Finish the open part of session ${positionOf(draft.n)} first, or discard it in Today` : `Finish session ${positionOf(next)} first`}</span>
             <button className="btn ghost sm" onClick={() => void startPractice(n)}>
               {practiceInProgress ? 'Continue practice' : 'Preview as practice'}
             </button>
