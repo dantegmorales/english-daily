@@ -24,6 +24,7 @@ Object.defineProperty(globalThis, 'localStorage', {
   },
 });
 
+const { SESSIONS } = await import('../src/content');
 const { isBackup } = await import('../src/lib/backup');
 const { migrate, SCHEMA } = await import('../src/lib/migrate');
 const { createDraft, discardDraft } = await import('../src/lib/session');
@@ -378,4 +379,19 @@ test('exportBackup includes its own lastBackup date inside the file and matches 
   assert.equal(getState().lastBackup, undefined);
   assert.equal(await importBackup(new File([text], 'backup.json', { type: 'application/json' })), null);
   assert.equal(getState().lastBackup, stateDate);
+});
+
+test('the word cards say which numbers a file has: in the first files with seven sessions a week, nothing moves', () => {
+  const file = (id: string) => ({
+    v: 1, created: stamp, settings: { showSpanish: true },
+    records: { 5: oldRecord(5), 8: oldRecord(8) },
+    cards: { [id]: oldCard(id, 8) },
+  });
+  const move = (id: string) => migrate(file(id) as unknown as Parameters<typeof migrate>[0]);
+  const word = SESSIONS[8].vocab[0].id; // S8 has this word now, so the file already has the new numbers.
+  assert.deepEqual(Object.keys(move(word).records), ['5', '8']);
+  assert.equal(move(word).cards?.[word].session, 8);
+  const later = SESSIONS[9].vocab[0].id; // The word of S9 in a card of session 8: this is an old number.
+  assert.deepEqual(Object.keys(move(later).records), ['5', '9']);
+  assert.equal(move(later).cards?.[later].session, 9);
 });

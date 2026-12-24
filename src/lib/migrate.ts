@@ -1,4 +1,5 @@
 import type { Backup } from './backup';
+import { SESSIONS } from '../content';
 import { FINAL_SESSION, PLAN } from '../content/weeks';
 import { blockLayout, legacyLayout, LAYOUT_VERSION, partOf, type BlockId } from './layouts';
 
@@ -68,7 +69,9 @@ function usesOldNumbers(state: Backup): boolean {
   if (Object.entries(state.cards ?? {}).some(([key, card]) => over(card.session) || over(idSession(key)) || over(idSession(card.id)))) return false;
   if ((state.parked ?? []).some((item) => over(item.session))) return false;
   if (draftOver(state.active) || draftOver(state.pausedSession)) return false;
-  return true;
+  // The first files with seven sessions a week have the same settings. There, a word card is in the session that has its word.
+  return !Object.values(state.cards ?? {}).some((card) =>
+    card.session > OLD_PER_WEEK - 1 && SESSIONS[card.session]?.vocab.some((word) => word.id === card.id));
 }
 
 /** Renumbers every saved session number and s<n>-... id from the old 6-per-week plan to 7-per-week. */
