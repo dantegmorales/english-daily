@@ -66,6 +66,10 @@ const BASE: Record<string, string> = {
   changed: 'change', asked: 'ask', called: 'call', checked: 'check', helped: 'help', opened: 'open', closed: 'close', failed: 'fail', happened: 'happen', arrived: 'arrive',
 };
 const PARTICIPLE = '(?:\\w+ed|been|done|gone|seen|written|taken|made|found|sent|told|had|got|gotten|read|put|run|built|left|met|lost|kept|begun|broken|chosen|come|become|given|known|shown|spoken|thought|bought|brought|taught|felt|forgotten|understood|won|held|paid|spent|heard|slept|sold|led)';
+/** "They are closing tickets opened since Monday": the time goes with the participle. In "I am feeling (very) tired since Monday" it goes with the verb. */
+const NOUN_AND_PARTICIPLE = new RegExp(`\\w(?<!\\b(?:very|so|really|too|quite|bit|more|and|in))\\s+(?!(?:bed|red|led|feed|speed|run)$)(?=[a-z])(?:${PARTICIPLE}|rewritten|present|open|live|active|down|pending|missing)$`);
+/** A time that is finished. It does not go with the present perfect. */
+const FINISHED = `(?:yesterday(?!['’])|(?<!\\bthe )last\\s+(?:night|week|month|year|${DAY})(?!['’])|(?:${NUMBER}|an?)\\s+${TIME}\\s+ago)`;
 const COUNTABLE = 'errors|bugs|people|users|things|problems|tests|files|times|days|weeks|months|years|hours|questions|words|changes|features|companies|developers|projects|meetings|ideas|options|mistakes|tasks';
 
 const any = (words: Record<string, string>) => Object.keys(words).sort((a, b) => b.length - a.length).join('|');
@@ -112,7 +116,7 @@ const pastForms = (verb: string) => {
   return [DOUBLES.test(verb) ? `${verb}${verb.at(-1)}ed` : `${verb}ed`];
 };
 /** After "did not", a word in -ed is a past form, but these are base verbs. */
-const BASE_IN_ED = 'need|feed|seed|heed|weed|speed|bleed|breed|proceed|exceed|succeed|embed|shed|shred|wed|sled|indeed';
+const BASE_IN_ED = 'reseed|need|feed|seed|heed|weed|speed|bleed|breed|proceed|exceed|succeed|embed|shed|shred|wed|sled|indeed';
 for (const verb of REGULAR) for (const past of pastForms(verb)) BASE[past] ??= verb;
 /**
  * A past form after "did": one of the list, or any other word in -ed. "Left join" and "to found a company" have a base
@@ -162,19 +166,20 @@ const RULES: Rule[] = [
   { find: /\b(make|makes|made|making)\s+(a|some|two|three|many)\s+(questions?)\b(?!\s+(?:easier|harder|simpler|clearer|shorter|longer|optional|required|mandatory|disappear|go away|for|marks?)\b)/gi, right: (_, verb, many, noun) => `${change({ make: 'ask', makes: 'asks', made: 'asked', making: 'asking' })(verb)} ${many} ${noun}`, why: 'We ask questions.' },
   { find: new RegExp(`(?:(?<=\\b(I|you|we|they|he|she|it)\\s*)|(?<!\\b(?:will|would|to|can|could|may|might|must|should|not|n['’]t)\\s+))(have|has|had|['’]ve)\\s+${AGE}\\s+years\\s+old\\b`, 'gi'), right: (_, who, verb, age) => { const be = beForAge(who, verb); return be ? `${be} ${age} years old` : ''; }, why: 'For the age, use the verb “be”: I am 30 years old.' },
   { find: new RegExp(`\\bsince\\s+(${NUMBER}\\s+${TIME})\\b(?!\\s+(?:ago|before|after|is|are|was|were|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|have|has|had|will|would|won['’]t)\\b)`, 'gi'), right: 'for $1', why: 'Use “for” with a length of time, and “since” with the start: since 2022.' },
-  { find: new RegExp(`\\b(I|we|you|they|he|she|it)(?:\\s*${AM})\\s+(?!(?:interesting|amazing|exciting|surprising|nothing|something)\\b)(\\w+ing)\\b((?:(?!\\b(?:has|have|had|was|were|that|which|who|what|all|the|every|each|everything|any)\\b)[^.!?;,]){0,40}?)\\s+since\\s+(\\d{4}|last\\s+(?:night|week|month|year|${DAY})|yesterday|${DAY}|${MONTH})\\b(?!['’]s|\\s+(?:is|are|was|were|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|will|won['’]t|would|has|have|had|can|could|works?|looks?|seems?|feels?|i|we|you|they|he|she|it)\\b)`, 'gi'), right: (_, who, verb, middle, time) => `${who} ${/^(he|she|it)$/i.test(who) ? 'has' : 'have'} been ${verb}${middle} since ${time}`, why: 'It started in the past and continues now: use the present perfect.' },
+  { find: new RegExp(`\\b(I|we|you|they|he|she|it)(?:\\s*${AM})\\s+(?!(?:interesting|amazing|exciting|surprising|nothing|something)\\b)(\\w+ing)\\b((?:(?!\\b(?:has|have|had|was|were|that|which|who|what|all|the|every|each|everything|any)\\b)[^.!?;,]){0,40}?)\\s+since\\s+(\\d{4}|last\\s+(?:night|week|month|year|${DAY})|yesterday|${DAY}|${MONTH})\\b(?!['’]s|\\s+(?:is|are|was|were|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|will|won['’]t|would|has|have|had|can|could|works?|looks?|seems?|feels?|i|we|you|they|he|she|it)\\b|\\s+(?!(?:and|but|so|or|because|when|while|if|then|now|here|there|still|too|already|in|on|at|to|for|with|from|by|of|as|about|into|over|under|after|before|until|during|without|only|just|almost|even|not|no|i|we|you|they|he|she|it)\\b)\\w+\\s+(?:(?!(?:and|but|so|or|because|when|while|if)\\b)\\w+\\s+)?(?:is|are|was|were|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|will|won['’]t|would|has|have|had|can|could|do(?:es)?|don['’]t|doesn['’]t|did(?:n['’]t)?|works?|looks?|seems?|feels?|gets?|takes?|starts?|ends?|runs?|causes?|tends?|costs?|fails?|breaks?|makes?|brings?|lasts?|moves?|keeps?|leaves?|means?|needs?|gives?|helps?|shows?|usually|often|always|never)\\b)`, 'gi'), right: (_, who, verb, middle, time) => (NOUN_AND_PARTICIPLE.test(middle) ? null : `${who} ${/^(he|she|it)$/i.test(who) ? 'has' : 'have'} been ${verb}${middle} since ${time}`), why: 'It started in the past and continues now: use the present perfect.' },
+  // "I have noticed that last week…" is right, so with "that" the time must end the sentence.
   // "Should I have told her yesterday?" is a question with a modal: its "have" is not the present perfect.
-  { find: new RegExp(`(?<!\\b(?:should|could|would|might|may|must|can|will|shall)(?:n['’]t)?\\s+)\\b(I|we|you|they|he|she|it)(?:\\s+have|\\s+has|['’]ve)\\s+(?:already\\s+|just\\s+|also\\s+)?${PARTICIPLE}(?:\\s+(?:(?:it|them|this|that|him|her|you|us|me)|(?:the|an?|my|our|your|his|her|their|this|that|these|those|${NUMBER})\\s+(?:(?!${PARTICIPLE}\\b)[\\w-]+\\s+)?(?!${PARTICIPLE}\\b)[\\w-]+))?(?:\\s+(?:in|at|on|to|with)\\s+(?:(?:the|my|our|a)\\s+)?\\w+)?\\s+(?:yesterday(?!['’])|(?<!\\bthe )last\\s+(?:night|week|month|year|${DAY})(?!['’])|(?:${NUMBER}|an?)\\s+${TIME}\\s+ago)\\b`, 'gi'), right: '', why: 'The time is finished, so use the past simple, without “have” or “has”: I fixed it yesterday.' },
+  { find: new RegExp(`(?<!\\b(?:should|could|would|might|may|must|can|will|shall)(?:n['’]t)?\\s+)\\b(I|we|you|they|he|she|it)(?:\\s+have|\\s+has|['’]ve)\\s+(?:already\\s+|just\\s+|also\\s+)?${PARTICIPLE}(?:\\s+(?:(?:it|them|this|him|her|you|us|me|that(?=\\s+${FINISHED}\\s*(?:[.!?\\n]|$)))|(?:the|an?|my|our|your|his|her|their|this|(?<!\\b(?:noticed|learned|reali[sz]ed|discovered|decided)\\s+)that|these|those|${NUMBER})\\s+(?:(?!(?:${PARTICIPLE}|the|an?|my|our|your|his|her|their|this|that|these|those)\\b)[\\w-]+\\s+)?(?!(?:${PARTICIPLE}|since|from|of|for|before|after|until|till|through|by|during|about|that|and|or|but|so|because|when|while|where|who|which|if|as|than)\\b)[\\w-]+))?(?:\\s+(?:in|at|on|to|with)\\s+(?:(?:the|my|our|a)\\s+)?(?!(?:since|from|for|after|before|until|by|about|because|and|but|so)\\b)\\w+)?\\s+${FINISHED}\\b`, 'gi'), right: '', why: 'The time is finished, so use the past simple, without “have” or “has”: I fixed it yesterday.' },
   { find: new RegExp(`\\bmore\\s+(${COMPARATIVES})(?=\\s+(?:than|to|for|and|but|because|when|if|now)\\b|\\s*[.;!?]|\\s*$)`, 'gi'), right: '$1', why: 'This form already means “more”.' },
   { find: new RegExp(`(?<!\\b(?:do|does|did|doing|done)\\s+)\\bmore\\s+(${any(LONGER)})(?!\\s+than\\s+(?:harm|good|bad)\\b)(?=\\s+(?:than|to|for|but|because|when|if|now)\\b|\\s*[.;!?]|\\s*$)`, 'gi'), right: (_, word) => LONGER[word.toLowerCase()], why: 'Short adjectives take -er, and good and bad are irregular.' },
   { find: new RegExp(`(?<!-)\\bmost\\s+(${SUPERLATIVES})\\b(?!-|\\s+practices?\\b)`, 'gi'), right: '$1', why: 'This form already means “the most”.' },
-  { find: new RegExp(`((?:^|[.!?]\\s+|\\n|\\b(?:because|when|if|but|so|although|while)\\s+)(?:he|she|it))\\s+(${any(WITH_S)})\\b(?!['’]|(?<=need)\\s+not\\b)`, 'gi'), right: (_, start, verb) => `${start.replace(/^[.!?\s]+/, '')} ${WITH_S[verb.toLowerCase()]}`, why: 'With he, she and it, the present simple takes -s.' },
+  { find: new RegExp(`((?:^|[.!?]\\s+|\\n|\\b(?:because|when|if|but|so|although|while)\\s+)(?:he|she|it))\\s+(${any(WITH_S)})\\b(?!['’]|(?<=need)\\s+not\\b)`, 'gi'), right: (_, start, verb) => /\bIT$/.test(start) ? null : `${start.replace(/^[.!?\s]+/, '')} ${WITH_S[verb.toLowerCase()]}`, why: 'With he, she and it, the present simple takes -s.' },
   { find: new RegExp(`\\b(didn['’]t|did not)\\s+${PAST_AFTER_DID}`, 'gi'), right: (_, did, verb) => (BASE[verb.toLowerCase()] ? `${did} ${BASE[verb.toLowerCase()]}` : ''), why: 'After “did”, use the base verb: I did not go.' },
   { find: new RegExp(`(?<!\\b(?:I|we|you|they|he|she|it)\\s+)\\b(did)\\s+(you|he|she|they|we)\\s+${PAST_AFTER_DID}`, 'gi'), right: (_, did, who, verb) => (BASE[verb.toLowerCase()] ? `${did} ${who} ${BASE[verb.toLowerCase()]}` : ''), why: 'After “did”, use the base verb: Did you go?' },
   // "The script that did it worked" is right, so with "it" and "I" the rule reads only a question.
-  { find: new RegExp(`(?<=^|\\n\\s*|[.!?]\\s+|\\b(?:what|why|when|where|how|who)\\s+)(did)\\s+(it|I)\\s+${PAST_AFTER_DID}`, 'gi'), right: (_, did, who, verb) => (BASE[verb.toLowerCase()] ? `${did} ${who} ${BASE[verb.toLowerCase()]}` : ''), why: 'After “did”, use the base verb: Did you go?' },
+  { find: new RegExp(`(?<=^|\\n\\s*|[.!?]\\s+|\\b(?:what|why|when|where|how)\\s+)(did)\\s+(it|I)\\s+${PAST_AFTER_DID}`, 'gi'), right: (_, did, who, verb) => (BASE[verb.toLowerCase()] ? `${did} ${who} ${BASE[verb.toLowerCase()]}` : ''), why: 'After “did”, use the base verb: Did you go?' },
   { find: /(?<!\ba )\b([Mm]ust|[Ss]hould|may|[Mm]ight|[Cc]an['’]t|[Cc]annot|[Ww]on['’]t|[Mm]ustn['’]t|[Ss]houldn['’]t)\s+to\s+(?=[a-z])/g, right: '$1 ', why: 'After this verb, use the base verb without “to”.' },
-  { find: new RegExp(`(?<!\\bhow\\s)\\bmuch\\s+(?!(?<=\\b(?:not|so|nothing)\\smuch\\s)changes)(${COUNTABLE})\\b|(?<=\\bhow\\s)much\\s+(${COUNTABLE})(?=\\s+(?:do|does|did|are|were)\\b)`, 'gi'), right: (_, a, b) => `many ${a ?? b}`, why: 'Use “many” with things that you can count.' },
+  { find: new RegExp(`(?<!\\bhow\\s)\\bmuch\\s+(?!(?<=(?:\\bnot|n['’]t|\\b(?:is|was|there)|['’]s|\\bthere(?:\\s+(?:is|was)|['’]s)\\s+so)\\s+much\\s+)\\w+\\s+(?:can|could)\\b)(?!(?<=\\b(?:not|so|nothing)\\smuch\\s)changes)(${COUNTABLE})\\b|(?<=\\bhow\\s)much\\s+(${COUNTABLE})(?=\\s+(?:do|does|did|are|were)\\b)`, 'gi'), right: (_, a, b) => `many ${a ?? b}`, why: 'Use “many” with things that you can count.' },
   { find: /\b(every|each)\s+(days|weeks|months|years|times|developers|teams|users|files|sprints|projects)\b(?!\s+out\b)/gi, right: (_, every, noun) => `${every} ${noun.slice(0, -1)}`, why: 'After “every” and “each”, use the singular.' },
   { find: /(?<!\b(?:the|this|that|first|second|third|last|next|inner|outer|nested|extra|another|one|each)\s)\b(because|if)\s+(is|was)\s+(?=(?:a|an|the|not|very|too|more|important|necessary|possible|better|easy|easier|difficult|hard|good|bad|useful|clear|true|safe)\b)/gi, right: '$1 it $2 ', why: 'The verb needs a subject in English: it, he, she…' },
   { find: new RegExp(`${THANKS}\\bfor\\s+(${PURPOSE}|use|review|share|invite|join|answer|take|give|let|tell|show|write|call)\\s+(?=(?:the|a|an|my|our|your|this|that|these|it|them|me|us)\\b)`, 'gi'), right: (_, verb) => `for ${ing(verb)} `, why: 'After “for”, the verb takes -ing.' },
@@ -187,7 +192,7 @@ const RULES: Rule[] = [
   { find: /\b(I|we|they|you)\s+very\s+(like|love|want|need)\b/gi, right: '$1 really $2', why: 'Before a verb, use “really”, not “very”.' },
   { find: /\b(assist|assisted|assists|assisting)\s+to\s+(?=(?:the|a|an|my|our|this|that)\s+(?:\w+\s+)?(?:meeting|class|conference|course|event|call|interview|party|talk|workshop)s?\b)/gi, right: (_, verb) => `${change({ assist: 'attend', assisted: 'attended', assists: 'attends', assisting: 'attending' })(verb)} `, why: 'For a meeting or a class, use “attend” or “go to”.' },
   { find: /\b(actuali[sz])(e|ed|es|ing)\b/gi, right: (_, stem, end) => change({ actualize: 'update', actualized: 'updated', actualizes: 'updates', actualizing: 'updating' })(`${stem.slice(0, -1)}z${end}`), why: 'In software, the word is “update”.' },
-  { find: /\b((?:work|works|worked|working)\s+as)\s+((?:(?:software|frontend|backend|fullstack|full-stack|senior|junior|web|mobile)\s+)*(?:developer|engineer|teacher|designer|manager|student|programmer|freelancer|consultant|tester|architect|intern))\b(?!\s+(?:advocate|trainee|assistant|volunteer)s)/gi, right: (_, work, job) => `${work} ${/^[aeiou]/i.test(job) ? 'an' : 'a'} ${job}`, why: 'A job needs “a” or “an”.' },
+  { find: /\b((?:work|works|worked|working)\s+as)\s+((?:(?:software|frontend|backend|fullstack|full-stack|senior|junior|web|mobile)\s+)*(?:developer|engineer|teacher|designer|manager|student|programmer|freelancer|consultant|tester|architect|intern))\b(?!\s+(?:of\b|(?:advocate|trainee|assistant|volunteer)s))/gi, right: (_, work, job) => `${work} ${/^[aeiou]/i.test(job) ? 'an' : 'a'} ${job}`, why: 'A job needs “a” or “an”.' },
   // No \b here: after a name such as "Sofía", it would read the last letter as the word "a" and miss a real "a a" after it.
   { find: /(?<![\p{L}\p{N}])(the|a|an|to|of|and|are|we|i|with|my|he|she|by|from|or|but|not)\s+\1(?![\p{L}\p{N}-])/giu, right: '$1', why: 'This word is here two times.' },
   // "?fields=name,email" and "name,email,date" are code, so the rule leaves a list without any space.
@@ -197,9 +202,9 @@ const RULES: Rule[] = [
 /* ---------- a or an ---------- */
 // Words after a letter that is a name: "option a and option b".
 const NOT_A_NOUN = /^(?:and|or|is|are|in|if|as|at|on|of|equals|also|instead|already|into|it|else|than|always|i|e|o|u|us)$/;
-const SAYS_YOU = /^(?:uni(?!n|m|dent|diom|ron|sol|ssu|ll)|una(?:ry|nim)|ukrain|urugu|umask|us(?:e|a|u)|ut(?:i|e)|ubiq|uranium|eu|one$|one-|once|ewe)/;
+const SAYS_YOU = /^(?:uni(?!n|m|dent|diom|ron|sol|ssu|ll)|una(?:ry|nim)|ukrain|urugu|umask|us(?:e|a|u)|ut(?:i|e)|ubiq|uranium|eu|one$|one-|once|ewe|uku|ugand|utah|uto)/;
 const SILENT_H = /^(?:hour|honest|honor|honour|heir)/;
-const SAYS_LETTERS_VOWEL = /^(?:API|HTTP|HTTPS|HTML|LLM|ORM|ID|IDE|MVP|SSL|SSH|XML|IP|AI|MCP|RSS|SDK|OS|SLA|ETL|AWS|npm|FAQ|RSA|HMAC|href)$/i;
+const SAYS_LETTERS_VOWEL = /^(?:API|HTTP|HTTPS|HTML|LLM|ORM|ID|IDE|MVP|SSL|SSH|XML|IP|AI|MCP|RSS|SDK|OS|SLA|ETL|AWS|npm|FAQ|RSA|HMAC|href|nvidia(?:-.+)?)$/i;
 const SAYS_LETTERS_CONSONANT = /^(?:URL|URI|UID|UDP|UI|UX|UUID|USB|CPU|GPU|PR|JWT|DTO|CLI|CSS|CSV|PDF|DB|VPN|TV)$/i;
 
 function articleNotes(text: string): WritingNote[] {
@@ -230,7 +235,9 @@ function articleNotes(text: string): WritingNote[] {
 const STARTERS = new Set(('the a an i it he she we they you this that these those there my your his her our their in on at for with when if but and so because after '
   + 'before first then finally also however now today yesterday last please can could would do does did is are was were have has what why how who where hi hello '
   + 'thanks thank yes no to as since while until all some most many every by from').split(' '));
-const ABBREVIATION = /(?:\b(?:e\.g|i\.e|w\.r\.t|etc|vs|approx|a\.m|p\.m|dr|mr|mrs|ms|no|v|inc|corp|ltd|jr|sr|mon|tues?|wed|thu(?:rs)?|fri)|\.\.|(?:^|\n)\s*\d+)\.$|\s[.!?]+$|^[.!?]+$|\bYahoo!$/i;
+const ABBREVIATION = /(?:\b(?:e\.g|i\.e|w\.r\.t|etc|vs|approx|a\.m|p\.m|dr|mr|mrs|ms|no|v|inc|corp|ltd|jr|sr|mon|tues?|wed|thu(?:rs)?|fri|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|mins?|secs?|hrs?|a\.k\.a)|\.\.|(?:^|\n)\s*\d+)\.$|\s[.!?]+$|^[.!?]+$|\bYahoo!$/i;
+/** With a small letter, these are words: we sat, in the sun. */
+const WEEKEND = /\b(?:Sat|Sun)\.$/;
 const INITIAL = /(?<!\p{L})\p{Lu}\.$/u;
 /** The end of a message is a name, so it has no period: "I miss you! Love, Lucía". */
 const SIGNATURE = /(?:[.!?]\s+|\b(?:[Ll]ove|[Bb]est|[Ww]ishes|[Rr]egards|[Tt]hanks|[Yy]ou|[Cc]heers|[Ss]incerely|[Yy]ours|[Ss]oon),?\s+)\p{Lu}[\p{L}'’-]*(?:\s+\p{Lu}[\p{L}'’-]*)?$/u;
@@ -244,13 +251,14 @@ function sentenceNotes(text: string): WritingNote[] {
     const at = match.index + match[1].length + match[2].length;
     const word = match[3];
     const before = text.slice(0, match.index + match[1].trimEnd().length);
-    if (/^[.!?]/.test(match[1]) && (ABBREVIATION.test(before) || INITIAL.test(before))) continue;
+    if (/^[.!?]/.test(match[1]) && (ABBREVIATION.test(before) || WEEKEND.test(before) || INITIAL.test(before))) continue;
     if (STARTERS.has(word) && word !== 'i') {
       notes.push({ at, wrong: word, right: word[0].toUpperCase() + word.slice(1), why: 'Start a sentence with a capital letter.' });
     }
     const sentence = /^(?:[^.!?\n]|[.!?](?=\S))*[.!?\n]?/.exec(text.slice(at))![0];
+    // A question in quotes can end before the sentence: “Is better testing possible?” my boss asked.
     const missing = WITHOUT_SUBJECT.exec(sentence);
-    if (missing && !sentence.endsWith('?')) {
+    if (missing && !sentence.endsWith('?') && !/^[^?"“”(]*\?["”)]/.test(sentence)) {
       notes.push({ at, wrong: missing[0], right: `It ${missing[0][0].toLowerCase()}${missing[0].slice(1)}`, why: 'The verb needs a subject in English: it, he, she…' });
     }
   }
