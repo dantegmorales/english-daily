@@ -12,6 +12,7 @@ import {
   installLocalModel,
   listenOnce,
   stopListening,
+  cancelListening,
   isAsrError,
   scoreSpeech,
   verdict,
@@ -47,6 +48,12 @@ const hashId = (t: string) => {
   return h.toString(36);
 };
 
+/** Stop any active recognition before playing audio so the microphone cannot score the app's own voice. */
+function listen(text: string, opts?: Parameters<typeof speak>[1]) {
+  cancelListening();
+  speak(text, opts);
+}
+
 /* ---------- Say it (mic → score) ---------- */
 type SayState =
   | { kind: 'idle' }
@@ -58,6 +65,8 @@ type SayState =
 function SayIt({
   id,
   target,
+  heardAs,
+  contrast,
   mode,
   label = 'Say it',
   hotkey = false,
@@ -65,23 +74,40 @@ function SayIt({
 }: {
   id: string;
   target: string;
+  heardAs?: string[];
+  contrast?: string;
   mode: AsrMode;
   label?: string;
   hotkey?: boolean;
   onDone?: (score: number) => void;
 }) {
   const [st, setSt] = useState<SayState>({ kind: 'idle' });
-  const request = useRef(0);
+  const pending = useRef<AbortController | null>(null);
   const present = useIsPresent();
+  const abort = () => {
+    pending.current?.abort();
+    pending.current = null;
+  };
   useEffect(() => {
     setSt({ kind: 'idle' });
-    return () => { request.current++; stopListening(); };
+    return abort;
   }, [id]);
   useEffect(() => {
     if (present) return;
-    request.current++;
-    if (st.kind === 'listening') stopListening();
-  }, [present, st.kind]);
+    abort();
+    // The screen can come back while it leaves: it must not show a try that has ended.
+    setSt((s) => (s.kind === 'listening' ? { kind: 'idle' } : s));
+  }, [present]);
+
+  const stop = () => {
+    const controller = pending.current;
+    if (!controller) return;
+    if (!stopListening(controller.signal)) {
+      controller.abort();
+      pending.current = null;
+      setSt({ kind: 'idle' });
+    }
+  };
 
   const start = async () => {
     stopSpeaking();
@@ -89,15 +115,22 @@ function SayIt({
       setSt({ kind: 'self' });
       return;
     }
+    abort();
+    const controller = new AbortController();
+    pending.current = controller;
     setSt({ kind: 'listening' });
-    const current = ++request.current;
-    const r = await listenOnce({ maxMs: Math.min(12000, 4000 + wordCount(target) * 600) });
-    if (request.current !== current) return;
+    const r = await listenOnce({ maxMs: Math.min(12000, 4000 + wordCount(target) * 600), signal: controller.signal });
+    if (pending.current !== controller) return;
+    pending.current = null;
+    if (controller.signal.aborted || (isAsrError(r) && r.error === 'aborted')) {
+      setSt({ kind: 'idle' });
+      return;
+    }
     if (isAsrError(r)) {
       setSt({ kind: 'error', message: r.message });
       return;
     }
-    const sc = scoreSpeech(target, r.alternatives.length ? r.alternatives : [r.transcript]);
+    const sc = scoreSpeech(target, r.alternatives.length ? r.alternatives : [r.transcript], { heardAs, contrast });
     chime(speechTones[verdict(sc.score).tone]);
     logTry(id, sc.score);
     setSt({ kind: 'result', score: sc });
@@ -119,14 +152,14 @@ function SayIt({
         start();
       }
     },
-    [present, hotkey, st.kind, target, mode],
+    [present, hotkey, st.kind, target, mode, heardAs, contrast],
   );
 
   return (
     <div className="stack" style={{ gap: 10 }}>
       <div className="row">
         {st.kind === 'listening' ? (
-          <button className="btn primary" onClick={() => stopListening()} aria-label="Stop listening">
+          <button className="btn primary" onClick={stop} aria-label="Stop listening">
             <motion.span
               aria-hidden="true"
               style={{ width: 9, height: 9, borderRadius: 9, background: 'currentColor', display: 'inline-block' }}
@@ -195,10 +228,10 @@ function ResultView({ score }: { score: SpeechScore }) {
 function ListenButtons({ text, compact }: { text: string; compact?: boolean }) {
   return (
     <div className="row">
-      <button className={`btn ${compact ? 'sm' : ''}`} onClick={() => speak(text)} aria-label={`Listen: ${text}`}>
+      <button className={`btn ${compact ? 'sm' : ''}`} onClick={() => listen(text)} aria-label={`Listen: ${text}`}>
         <Icon name="speaker" /> Listen
       </button>
-      <button className={`btn ghost ${compact ? 'sm' : ''}`} onClick={() => speak(text, { rate: 0.7 })} aria-label={`Listen slowly: ${text}`}>
+      <button className={`btn ghost ${compact ? 'sm' : ''}`} onClick={() => listen(text, { rate: 0.7 })} aria-label={`Listen slowly: ${text}`}>
         <Icon name="turtle" /> Slower
       </button>
     </div>
@@ -210,7 +243,7 @@ function Stepper({ idx, total, setIdx }: { idx: number; total: number; setIdx: (
   const move = (next: number) => {
     if (next < 0 || next >= total) return;
     stopSpeaking();
-    stopListening();
+    cancelListening();
     chime('advance');
     setIdx(next);
   };
@@ -239,7 +272,7 @@ function Stepper({ idx, total, setIdx }: { idx: number; total: number; setIdx: (
 }
 
 /* ---------- Tech words ---------- */
-function Words({ mode, log, focusId }: { mode: AsrMode; log: Record<string, PronounceLog>; focusId?: string }) {
+function Words({ mode, log, focus }: { mode: AsrMode; log: Record<string, PronounceLog>; focus?: { id: string } }) {
   const [filter, setFilter] = useState<'all' | 'new' | 'work'>('all');
   const list = useMemo(() => {
     if (filter === 'new') return PRON_WORDS.filter((w) => !log[`w:${w.id}`]);
@@ -247,17 +280,16 @@ function Words({ mode, log, focusId }: { mode: AsrMode; log: Record<string, Pron
     return PRON_WORDS;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter]);
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(() => Math.max(0, focus ? PRON_WORDS.findIndex((w) => `w:${w.id}` === focus.id) : -1));
   const [dir, setDir] = useState(1);
   useEffect(() => {
-    if (!focusId) return;
-    const i = PRON_WORDS.findIndex((w) => `w:${w.id}` === focusId);
+    if (!focus) return;
+    const i = PRON_WORDS.findIndex((w) => `w:${w.id}` === focus.id);
     if (i >= 0) {
       setFilter('all');
       setIdx(i);
     }
-  }, [focusId]);
-  useEffect(() => setIdx(0), [filter]);
+  }, [focus]);
   const go = (i: number) => (setDir(i > idx ? 1 : -1), setIdx(i));
   const w: PronWord | undefined = list[Math.min(idx, list.length - 1)];
 
@@ -266,7 +298,7 @@ function Words({ mode, log, focusId }: { mode: AsrMode; log: Record<string, Pron
       <div className="spread">
         <div className="seg" role="group" aria-label="Filter words">
           {(['all', 'new', 'work'] as const).map((f) => (
-            <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+            <button key={f} aria-pressed={filter === f} onClick={() => { if (f !== filter) { setFilter(f); setIdx(0); } }}>
               {f === 'all' ? 'All' : f === 'new' ? 'Not practiced' : 'Needs work'}
             </button>
           ))}
@@ -287,7 +319,7 @@ function Words({ mode, log, focusId }: { mode: AsrMode; log: Record<string, Pron
               <p className="help" style={{ fontSize: 15 }}>{w.tip}</p>
             </div>
             <ListenButtons text={w.word} />
-            <SayIt id={`w:${w.id}`} target={w.word} mode={mode} hotkey />
+            <SayIt id={`w:${w.id}`} target={w.word} heardAs={w.heardAs} mode={mode} hotkey />
             <div className="inset stack" style={{ gap: 10 }}>
               <p style={{ fontFamily: 'var(--font-read)', fontSize: 18 }}>{w.example}</p>
               <ListenButtons text={w.example} compact />
@@ -301,17 +333,17 @@ function Words({ mode, log, focusId }: { mode: AsrMode; log: Record<string, Pron
 }
 
 /* ---------- Minimal pairs ---------- */
-function Pairs({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
+function Pairs({ mode, focus }: { mode: AsrMode; focus?: { id: string } }) {
   const order = useMemo(() => seededShuffle(MINIMAL_PAIRS, `pairs${new Date().toDateString()}`), []);
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(() => Math.max(0, focus ? order.findIndex((p) => `p:${p.id}` === focus.id) : -1));
   const [dir, setDir] = useState(1);
   const [played, setPlayed] = useState<'a' | 'b' | null>(null);
   const [picked, setPicked] = useState<'a' | 'b' | null>(null);
   useEffect(() => {
-    if (!focusId) return;
-    const i = order.findIndex((p) => `p:${p.id}` === focusId);
+    if (!focus) return;
+    const i = order.findIndex((p) => `p:${p.id}` === focus.id);
     if (i >= 0) setIdx(i);
-  }, [focusId, order]);
+  }, [focus, order]);
   const p: MinimalPair | undefined = order[idx];
   useEffect(() => {
     setPlayed(null);
@@ -321,7 +353,7 @@ function Pairs({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
   const play = () => {
     const which = played ?? (Math.random() < 0.5 ? 'a' : 'b');
     setPlayed(which);
-    speak(which === 'a' ? p!.a : p!.b, { rate: 0.85 });
+    listen(which === 'a' ? p!.a : p!.b, { rate: 0.85 });
   };
   const pick = (x: 'a' | 'b') => {
     if (!played || picked || !p) return;
@@ -344,7 +376,9 @@ function Pairs({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
   );
 
   if (!p) return <p className="muted">The pairs are loading. Come back in a moment.</p>;
-  const other = played === 'a' ? p.b : p.a;
+  const otherSide = played === 'a' ? 'b' : 'a';
+  const other = p[otherSide];
+  const contrast = played === 'a' ? p.a : p.b;
   const ok = picked && picked === played;
   return (
     <div className="stack-lg">
@@ -392,14 +426,14 @@ function Pairs({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
                   Now say <b style={{ color: 'var(--ink)' }}>{other}</b>, then the sentence: <span style={{ fontFamily: 'var(--font-read)' }}>{p.sentence}</span>
                 </p>
                 <div className="row">
-                  <button className="btn sm" onClick={() => speak(other)}>
+                  <button className="btn sm" onClick={() => listen(other)}>
                     <Icon name="speaker" /> {other}
                   </button>
-                  <button className="btn sm ghost" onClick={() => speak(p.sentence)}>
+                  <button className="btn sm ghost" onClick={() => listen(p.sentence)}>
                     <Icon name="speaker" /> Sentence
                   </button>
                 </div>
-                <SayIt id={`p:${p.id}`} target={other} mode={mode} label={`Say “${other}”`} hotkey />
+                <SayIt id={`p:${p.id}`} target={other} heardAs={p.heardAs?.[otherSide]} contrast={contrast} mode={mode} label={`Say “${other}”`} hotkey />
                 <SayIt id={`ps:${p.id}`} target={p.sentence} mode={mode} label="Say the sentence" />
               </motion.div>
             )}
@@ -436,7 +470,7 @@ function Sounds({ mode }: { mode: AsrMode }) {
                     {t.examples.map((ex, i) => (
                       <div className="list-row" key={ex} style={{ flexWrap: 'wrap' }}>
                         <span className="grow" style={{ fontFamily: 'var(--font-read)', fontSize: 18 }}>{ex}</span>
-                        <button className="btn sm" onClick={() => speak(ex)} aria-label={`Listen: ${ex}`}>
+                        <button className="btn sm" onClick={() => listen(ex)} aria-label={`Listen: ${ex}`}>
                           <Icon name="speaker" /> Listen
                         </button>
                         <div style={{ flexBasis: '100%' }}>
@@ -492,17 +526,17 @@ function useMySentences() {
   }, [records, cards]);
 }
 
-function Sentences({ mode, focusId }: { mode: AsrMode; focusId?: string }) {
+function Sentences({ mode, focus }: { mode: AsrMode; focus?: { id: string } }) {
   const list = useMySentences();
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(() => Math.max(0, focus ? list.findIndex((x) => x.id === focus.id) : -1));
   const [dir, setDir] = useState(1);
   useEffect(() => {
-    if (!focusId) return;
-    const i = list.findIndex((x) => x.id === focusId);
+    if (!focus) return;
+    const i = list.findIndex((x) => x.id === focus.id);
     if (i >= 0) setIdx(i);
     // Only when the focus changes. The list is a new one each time another tab saves, and the learner can be at another sentence.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focusId]);
+  }, [focus]);
   const item = list[Math.min(idx, list.length - 1)];
   if (!item)
     return (
@@ -540,7 +574,7 @@ export function Pronounce() {
   const [mode, setMode] = useState<AsrMode | null>(null);
   const [model, setModel] = useState<LocalModel>('unknown');
   const [installing, setInstalling] = useState(false);
-  const [focus, setFocus] = useState<string | undefined>();
+  const [focus, setFocus] = useState<{ id: string } | undefined>();
 
   useEffect(() => {
     let alive = true;
@@ -548,7 +582,7 @@ export function Pronounce() {
     localModelStatus().then((m) => alive && setModel(m));
     return () => {
       alive = false;
-      stopListening();
+      cancelListening();
       stopSpeaking();
     };
   }, []);
@@ -632,7 +666,7 @@ export function Pronounce() {
       <div className="spread">
         <div className="seg" role="group" aria-label="Section">
           {SECTIONS.map((s) => (
-            <button key={s.id} aria-pressed={section === s.id} onClick={() => (setSection(s.id), setFocus(undefined))}>
+            <button key={s.id} aria-pressed={section === s.id} onClick={() => { stopSpeaking(); cancelListening(); setSection(s.id); setFocus(undefined); }}>
               {s.label}
             </button>
           ))}
@@ -647,10 +681,10 @@ export function Pronounce() {
       ) : (
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={section} variants={fadeUp} initial="hidden" animate="show" exit={{ opacity: 0, transition: { duration: 0.12 } }}>
-            {section === 'words' && <Words mode={mode} log={safeLog} focusId={focus} />}
-            {section === 'pairs' && <Pairs mode={mode} focusId={focus} />}
+            {section === 'words' && <Words mode={mode} log={safeLog} focus={focus} />}
+            {section === 'pairs' && <Pairs mode={mode} focus={focus} />}
             {section === 'sounds' && <Sounds mode={mode} />}
-            {section === 'sentences' && <Sentences mode={mode} focusId={focus} />}
+            {section === 'sentences' && <Sentences mode={mode} focus={focus} />}
           </motion.div>
         </AnimatePresence>
       )}
@@ -661,7 +695,7 @@ export function Pronounce() {
           <p className="help">Items you found hard (under 60%). Practice them again another day.</p>
           <div className="chips">
             {needsWork.map((x) => (
-              <button key={x.id} className="chip" style={{ cursor: 'pointer', color: 'inherit', font: 'inherit' }} onClick={() => (setSection(x.section), setFocus(x.id))}>
+              <button key={x.id} className="chip" style={{ cursor: 'pointer', color: 'inherit', font: 'inherit' }} onClick={() => { stopSpeaking(); cancelListening(); setSection(x.section); setFocus({ id: x.id }); }}>
                 {x.label}
               </button>
             ))}
