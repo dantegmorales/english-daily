@@ -34,11 +34,11 @@ export function dueCards(s: AppState, limit: number): Card[] {
 }
 
 /**
- * The cards of a review round, without the ones that were deleted before their turn.
- * The first `pos` cards are reviewed. They stay in the list, also when they were deleted later, so that the counts are right.
+ * The cards of a review round, without the ones that were deleted or reviewed before their turn.
+ * The first `pos` cards are reviewed. They stay in the list, also when they were deleted or rescheduled later, so that the counts are right.
  */
-export function roundCards(queue: string[], pos: number, cards: AppState['cards']): string[] {
-  return queue.filter((id, i) => i < pos || Object.hasOwn(cards, id));
+export function roundCards(queue: string[], pos: number, cards: AppState['cards'], day = today()): string[] {
+  return queue.filter((id, i) => i < pos || (Object.hasOwn(cards, id) && cards[id].due <= day));
 }
 
 export function vocabToCard(v: VocabItem, session: number): Card {

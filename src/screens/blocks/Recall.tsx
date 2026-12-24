@@ -1,11 +1,12 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
 import { motion, useIsPresent } from 'motion/react';
 import { fadeUp } from '../../lib/motion';
-import { getState, setState, useStore, useTranslations, type Card } from '../../lib/storage';
+import { getState, setState, today, useStore, useTranslations, type Card } from '../../lib/storage';
 import { keepsResult } from '../../lib/plan';
 import { dueCards, roundCards, schedule, type Grade } from '../../lib/srs';
-import { matchAnswer, norm, levenshtein, termAnswers, type Match } from '../../lib/text';
-import { canBuildPhrase, cleanPhrase, phraseWords } from '../../lib/chunks';
+import { checkCard, shouldRefreshQueue } from '../../lib/recall';
+import type { Match } from '../../lib/text';
+import { canBuildPhrase, phraseWords } from '../../lib/chunks';
 import { chime, speak, stopSpeaking } from '../../lib/speech';
 import { isAsrError, listenOnce } from '../../lib/asr';
 import { MAX_RECALL_VARIANT_TEXT, type RecallVariant, type RecallVariantRequest } from '../../lib/claudeReview';
@@ -46,22 +47,6 @@ const situation = {
   placeholder: 'Write a sentence for this situation',
 };
 
-/** Phrase matching ignores “…” and end punctuation, and tolerates small typos. */
-function matchPhrase(input: string, phrase: string): Match {
-  const a = norm(cleanPhrase(input));
-  const b = norm(cleanPhrase(phrase));
-  if (!a) return 'wrong';
-  if (a === b) return 'exact';
-  const allowed = b.length > 12 ? Math.max(1, Math.floor(b.length * 0.08)) : 1;
-  return levenshtein(a, b) <= allowed ? 'close' : matchAnswer(input, [phrase]);
-}
-
-function checkCard(card: Card, value: string): Match {
-  return card.kind === 'chunk'
-    ? matchPhrase(value, card.back)
-    : matchAnswer(value, termAnswers(card.back));
-}
-
 export function RecallDeck({
   limit,
   queue,
@@ -82,12 +67,6 @@ export function RecallDeck({
   /** False in Part 1 Desk: no microphone options, keyboard only. */
   mic?: boolean;
 }) {
-  useEffect(() => {
-    if (queue === null) setQueue(dueCards(getState(), limit).map((card) => card.id));
-    // Take a snapshot of the queue when a review starts.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const [localProgress, setLocalProgress] = useState(emptyProgress);
   const localPosition = useRef(0);
   const present = useIsPresent();
@@ -100,8 +79,18 @@ export function RecallDeck({
   const cards = useStore((state) => state.cards);
   const stored = progressKey === undefined ? localProgress : savedProgress ?? { ...emptyProgress, pos: Math.min(olderPosition, queue?.length ?? 0) };
   const { pos } = stored;
-  // Deleted cards leave the round. The saved queue follows with the next answer, so until then queue[pos] is
-  // the card of the saved attempt: when it is not there any more, the next card starts with an empty attempt.
+
+  useEffect(() => {
+    if (queue === null || (sessionStep !== undefined && shouldRefreshQueue(queue, pos, savedProgress, olderPosition))) {
+      const next = dueCards(getState(), limit).map((item) => item.id);
+      if (queue === null || next.length !== queue.length || next.some((id, i) => id !== queue[i])) setQueue(next);
+    }
+    // Take a snapshot of the queue when a review starts, and refresh it if a session opens at card 0 with no saved attempt.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Deleted or already-reviewed cards leave the round. The saved queue follows with the next answer, so until then
+  // queue[pos] is the card of the saved attempt: when it is not there any more, the next card starts with an empty attempt.
   const ids = roundCards(queue ?? [], pos, cards);
   const card: Card | undefined = cards[ids[pos]];
   const progress = ids[pos] === queue?.[pos] ? stored : { ...emptyProgress, pos };
@@ -130,8 +119,8 @@ export function RecallDeck({
       const current = state.active;
       const saved = progressKey === undefined ? undefined : current?.scratch[progressKey] as RecallProgress | undefined;
       if (progressKey !== undefined && (!current || current.startedAt !== active?.startedAt || current.step !== sessionStep || saved?.pos !== pos)) return state;
-      // Another tab deleted this card a moment ago: it does not come back.
-      if (!Object.hasOwn(state.cards, card.id)) return state;
+      // Another tab deleted or already reviewed this card a moment ago: it does not come back or get scheduled again.
+      if (!Object.hasOwn(state.cards, card.id) || state.cards[card.id].due > today()) return state;
       // A repeat of a finished session must not change the review schedule.
       const repeat = progressKey !== undefined && !!current && !keepsResult(state, current);
       const cards = repeat ? state.cards : { ...state.cards, [card.id]: schedule(state.cards[card.id], value) };

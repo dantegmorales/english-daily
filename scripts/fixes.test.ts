@@ -13,6 +13,7 @@ Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => null
 
 const { tickBreak } = await import('../src/lib/breakDraft');
 const { roundCards, vocabToCard } = await import('../src/lib/srs');
+const { today } = await import('../src/lib/storage');
 const { HIDDEN_LIMIT } = await import('../src/lib/session');
 
 /** Runs ticks at these times (in ms) and gives the seconds that the break counted. */
@@ -41,7 +42,7 @@ test('the clock of a break does not count sleep, a clock that goes back, or more
 });
 
 test('a review round goes on without the deleted cards, and reviewed cards still count', () => {
-  const deck = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, vocabToCard({ id, term: id, es: id, def: id, example: id }, 1)]));
+  const deck = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, { ...vocabToCard({ id, term: id, es: id, def: id, example: id }, 1), due: today() }]));
   const queue = ['a', 'b', 'c'];
   assert.deepEqual(roundCards(queue, 1, deck('a', 'b', 'c')), queue);
   assert.deepEqual(roundCards(queue, 1, deck('a', 'c')), ['a', 'c'], 'the current card');
