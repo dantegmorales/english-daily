@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MAX_REVIEW_TEXT, type NaturalPhrasing, type RetellAnalysis, type ReviewCorrection, type ReviewRequest, type ReviewResult, type WritingAnalysis } from '../lib/claudeReview';
-import { fixToCard } from '../lib/srs';
+import { fixToCard, hasCard } from '../lib/srs';
 import { setState, useStore } from '../lib/storage';
 import { speak } from '../lib/speech';
 import { PracticeButton, PracticeCard, PracticeInput } from './practice-ui';
@@ -49,10 +49,10 @@ function Correction({ item, session, speaking }: { item: ReviewCorrection; sessi
 
 function SaveToRecall({ wrong, right, session }: { wrong: string; right: string; session: number }) {
   const card = fixToCard(wrong, right, session);
-  const saved = useStore((state) => Boolean(state.cards[card.id]));
+  const saved = useStore((state) => hasCard(state.cards, card));
   return (
     <PracticeButton className="sm" disabled={saved} onClick={() => {
-      setState((state) => state.cards[card.id] ? state : { ...state, cards: { ...state.cards, [card.id]: card } });
+      setState((state) => hasCard(state.cards, card) ? state : { ...state, cards: { ...state.cards, [card.id]: card } });
       toast('Added to Recall');
     }}>
       {saved ? 'Saved to Recall' : 'Save to Recall'}

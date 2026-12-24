@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useStore, useSaveFailure, setState, getState, today, type JournalEntry } from '../lib/storage';
 import { MOODS, moodWord, moodColor, TAGS, startersFor, WORD_TARGET, longDate, shortDate, journalPrompt, journalMarkdown, journalStats } from '../lib/journal';
-import { parseFixes } from '../lib/srs';
+import { hasCard, parseFixes } from '../lib/srs';
 import { currentSession } from '../lib/plan';
 import { downloadText } from '../lib/clipboard';
 import { go } from '../lib/route';
@@ -141,7 +141,7 @@ function Editor({ date }: { date: string }) {
     setState((s) => {
       const cards = { ...s.cards };
       parsed.forEach((c) => {
-        if (!cards[c.id]) {
+        if (!hasCard(cards, c)) {
           cards[c.id] = c;
           added++;
         }

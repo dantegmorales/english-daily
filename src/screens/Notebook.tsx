@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { reveal, fadeIn, ease, dur } from '../lib/motion';
 import { setState, useStore, useTranslations, uid, today, addDays, type Card } from '../lib/storage';
-import { deckStats, parseFixes, stageOf, type Stage } from '../lib/srs';
+import { deckStats, hasCard, parseFixes, stageOf, type Stage } from '../lib/srs';
 import { currentSession } from '../lib/plan';
 import { RecallDeck } from './blocks/Recall';
 import { ask, Icon, toast } from '../components/ui';
@@ -18,10 +18,13 @@ const STAGE_LABEL = { learning: 'Learning', familiar: 'Familiar', mastered: 'Mas
 /** The stage of a card in words, with the same rule as the numbers on Progress. */
 export const boxLabel = (b: number) => STAGE_LABEL[stageOf(b)];
 
+const REVIEW_LIMIT = 30;
+
 export function Notebook() {
   const translations = useTranslations();
   const st = useStore((s) => s);
   const stats = deckStats(st);
+  const dueNow = Math.min(stats.due, REVIEW_LIMIT);
   const [reviewing, setReviewing] = useState(false);
   const [queue, setQueue] = useState<string[] | null>(null);
   const [front, setFront] = useState('');
@@ -63,7 +66,7 @@ export function Notebook() {
     setState((s) => {
       const cards = { ...s.cards };
       parsed.forEach((c) => {
-        if (!cards[c.id]) {
+        if (!hasCard(cards, c)) {
           cards[c.id] = c;
           ids.push(c.id);
           added++;
@@ -72,7 +75,16 @@ export function Notebook() {
       return { ...s, cards };
     });
     if (ids.length) setRecent((r) => [...ids, ...r]);
-    toast(added ? `${added} card${added === 1 ? '' : 's'} added` : parsed.length ? 'Those fixes are already in your deck' : 'No lines with an arrow (→) found');
+    const hasArrow = /→|->/.test(fixText);
+    toast(
+      added
+        ? `${added} card${added === 1 ? '' : 's'} added`
+        : parsed.length
+          ? 'Those fixes are already in your deck'
+          : hasArrow
+            ? 'No corrections found in those lines'
+            : 'No lines with an arrow (→) found',
+    );
     if (added) setFixText('');
   };
 
@@ -114,7 +126,7 @@ export function Notebook() {
           {reviewing ? (
             <motion.div key="deck" variants={reveal} initial="hidden" animate="show" exit="exit" style={{ overflow: 'hidden' }}>
               <RecallDeck
-                limit={30}
+                limit={REVIEW_LIMIT}
                 queue={queue}
                 setQueue={setQueue}
                 onEmptyDone={() => {
@@ -127,7 +139,7 @@ export function Notebook() {
           ) : stats.due > 0 ? (
             <motion.div key="start" className="row" variants={fadeIn} initial="hidden" animate="show" exit={{ opacity: 0, transition: { duration: dur.fast } }}>
               <motion.button className="btn primary" onClick={() => setReviewing(true)} whileTap={{ scale: 0.97 }}>
-                <Icon name="play" /> Review {stats.due} due card{stats.due === 1 ? '' : 's'}
+                <Icon name="play" /> Review {dueNow} due card{dueNow === 1 ? '' : 's'}
               </motion.button>
             </motion.div>
           ) : (
@@ -189,6 +201,7 @@ export function Notebook() {
           </div>
         </div>
         {cards.length ? (
+          <div className="table-scroll">
           <table className="data">
             <thead>
               <tr>
@@ -226,6 +239,7 @@ export function Notebook() {
               </AnimatePresence>
             </tbody>
           </table>
+          </div>
         ) : (
           <p className="muted">
             {!stats.total ? 'No cards yet. Finish a session to add your first words.' : q ? 'No cards match your search.' : 'No cards of this kind yet.'}

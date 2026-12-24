@@ -58,9 +58,32 @@ export function vocabToCard(v: VocabItem, session: number): Card {
   };
 }
 
+/** Short 32-bit hash so long fix cards that share their first 60 characters keep distinct ids. */
+function shortHash(text: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
+}
+
+/**
+ * True when a card is already in the deck, including old long fix cards saved
+ * under the truncated id without a hash.
+ */
+export function hasCard(cards: AppState['cards'], card: Card): boolean {
+  if (Object.hasOwn(cards, card.id)) return true;
+  if (card.kind !== 'fix') return false;
+  const key = card.back.toLowerCase();
+  if (key.length <= 60) return false;
+  const legacyId = `fix:${key.slice(0, 60)}`;
+  const legacy = Object.hasOwn(cards, legacyId) ? cards[legacyId] : undefined;
+  return !!legacy && legacy.kind === 'fix' && legacy.back === card.back;
+}
+
 export function fixToCard(wrong: string, right: string, session: number): Card {
+  const key = right.toLowerCase();
+  const id = key.length <= 60 ? `fix:${key}` : `fix:${key.slice(0, 60)}:${shortHash(key)}`;
   return {
-    id: `fix:${right.toLowerCase().slice(0, 60)}`,
+    id,
     kind: 'fix',
     front: wrong,
     back: right,
@@ -75,17 +98,29 @@ export function fixToCard(wrong: string, right: string, session: number): Card {
 
 /** Parses "❌ wrong → ✅ right" lines pasted from ChatGPT into fix cards. */
 export function parseFixes(text: string, session: number): Card[] {
+  // Single quotes around the text; an apostrophe between letters can be inside ("don't").
+  const singleQuoted = /^'((?:[^']|\b'\b)*)'$/;
+  const clean = (s: string) =>
+    s
+      .replace(/\*\*/g, '')
+      // Before a mark, all of this is list format. In the sentence, only a list mark or a list number goes: "3 tests" stays.
+      .replace(/^[\s\-–•*\d.)\uFE0F\u20E3]+(?=[❌✅✔✓✗✘])/u, '')
+      .replace(/[❌✅✔️✓✗✘]/gu, '')
+      .replace(/^\s*(?:[-–•*]\s*|\d+[.)](?:\s+|(?=[^\da-z])))*/, '')
+      .trim()
+      // Quotes around the whole text go. A quote inside the sentence stays.
+      .replace(/^["“”]?([^"“”]*)["“”]?$/, '$1')
+      .replace(singleQuoted, '$1')
+      .trim();
   return text
     .split('\n')
-    .map((l) => l.trim())
+    .map((l) => l.trim().replace(singleQuoted, '$1'))
     .filter((l) => /→|->/.test(l))
     .map((l) => {
       const [w, r] = l.split(/→|->/);
-      const clean = (s: string) =>
-        s.replace(/[❌✅✔️✓✗✘]/gu, '').replace(/^[\s\-–•*\d.)]+/, '').replace(/^["“”']|["“”']$/g, '').trim();
       return { wrong: clean(w || ''), right: clean(r || '') };
     })
-    .filter((f) => f.wrong && f.right && f.wrong.toLowerCase() !== f.right.toLowerCase())
+    .filter((f) => f.wrong && f.right && f.wrong !== f.right)
     .map((f) => fixToCard(f.wrong, f.right, session));
 }
 
