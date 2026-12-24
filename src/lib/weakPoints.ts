@@ -122,8 +122,9 @@ export function weakPoints(state: AppState): WeakPoint[] {
     if (!key) continue;
     // The question of week 12 is about the past perfect.
     const lesson = key === 'duration' ? 314 : key === '12' ? 315 : WEEK_LESSON[Number(key)];
-    const noon = Date.parse(`${attempt.day}T12:00:00`);
-    add(lesson, attempt.correct, noon ? new Date(noon).toISOString() : undefined);
+    // The attempt saves only the day, so use its start: a lesson done that day counts as after it.
+    const start = Date.parse(`${attempt.day}T00:00:00`);
+    add(lesson, attempt.correct, start ? new Date(start).toISOString() : undefined);
   }
 
   // The rule: mistakes × their share of the answers, and half of that for each 30 days since the last mistake. Four

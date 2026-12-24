@@ -1,6 +1,6 @@
 import { PLAN, SESSIONS, topicLessons, topicOf, weekOf } from '../content';
 import type { SessionContent } from '../content';
-import { currentSession, isSessionDone, sessionDoneToday } from './plan';
+import { currentSession, dayDone, isSessionDone } from './plan';
 import { sessionDraft } from './session';
 import { addDays, today, type AppState } from './storage';
 import { weakPoints, type WeakPoint } from './weakPoints';
@@ -31,11 +31,14 @@ const WEEK_LESSONS: Record<number, number[]> = {
 /** A finished lesson is recommended again only for this many days after a new mistake. */
 const REPEAT_DAYS = 7;
 
-/** The name of a point inside a sentence: "Present perfect" is "the present perfect". A name with a question goes in quotes. */
+/** These names are a title, or start with the words that the lesson is about: "how come, what for…", "have and get…". */
+const NEEDS_QUOTES = /\?|^(?:A|Choose|To be|Used to|Will|In|Must|Should|Have|Wish|How)\b|\babout\b/;
+
+/** The name of a point inside a sentence: "Present perfect" is "the present perfect". A name that is hard to read there goes in quotes. */
 function inSentence(name: string): string {
-  if (name.includes('?')) return `“${name}”`;
+  if (NEEDS_QUOTES.test(name)) return `“${name}”`;
   const text = name.split(': ')[0].replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
-  return /^(present|past|passive|future (continuous|perfect)|zero|first|second|third)\b/.test(text) ? `the ${text}` : text;
+  return /^(present|past|passive|future (continuous|perfect)|zero|first|second|third|order of)\b(?!.*questions$)/.test(text) ? `the ${text}` : text;
 }
 
 const mistakesReason = ({ mistakes, name }: WeakPoint) =>
@@ -66,7 +69,7 @@ export function recommendedLesson(state: AppState, points: WeakPoint[] = weakPoi
   if (point) return recommend(SESSIONS[point.lesson], mistakesReason(point));
 
   // After the session of the day, "More for today" already offers more work. Only a mistake is a reason for a second panel.
-  if (sessionDoneToday(state)) return undefined;
+  if (dayDone(state)) return undefined;
 
   const isOpen = (s: SessionContent) => !isSessionDone(state.records[s.n]);
   const week = weekOf(session);

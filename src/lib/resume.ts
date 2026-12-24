@@ -25,7 +25,15 @@ export function resumePoint(active: ActiveSession): { label: string; cue: string
       return { label: `Reading · question ${question} of ${lesson.questions.length}`, cue: 'Answer, or check your saved answer.' };
     }
     case 'words': return { label: `Vocabulary · word ${Math.min(index('wordPosition') + 1, lesson.vocab.length)} of ${lesson.vocab.length}`, cue: 'Remember what each word from the reading means. Then check.' };
-    case 'placement':
+    case 'placement': {
+      const questions = lesson.questions.filter((q) => q.kind === 'mc');
+      const answers = scratch[`${step}:answers`] as Record<string, unknown> | undefined;
+      // After the last question the screen shows the results.
+      if (index('idx') >= questions.length && questions.every(({ id }) => answers?.[id] !== undefined)) {
+        return { label: `${block.title} · results`, cue: 'Check your result and continue.' };
+      }
+      return { label: `${block.title} · exercise ${Math.min(index('idx') + 1, questions.length)}`, cue: isNew ? block.help : 'Continue the exercise you left open.' };
+    }
     case 'focus':
     case 'mixed': return { label: `${block.title} · exercise ${index('idx') + 1}`, cue: isNew ? block.help : 'Continue the exercise you left open.' };
     case 'write': return { label: 'Writing', cue: isNew ? block.help : 'Keep writing, or check your draft.' };
