@@ -280,7 +280,7 @@ export function WordOrderView({ sentence, es, result, onCheck, saved }: {
         {es && <p className="order-meaning" lang="es">{es}</p>}
         <div className="word-answer tile-line">{result.value}</div>
         <AnswerFeedback tone={result.accuracy === 1 ? 'correct' : 'close'} announce={false}>
-          {result.accuracy === 1 ? 'Correct order.' : `Correct order now. First try: ${percent}% of the words in order.`}
+          {result.accuracy === 1 ? 'Correct order.' : `This is the right order. First try: ${percent}% of the words in order.`}
         </AnswerFeedback>
       </div>
     );
@@ -293,6 +293,11 @@ export function WordOrderView({ sentence, es, result, onCheck, saved }: {
       <WordTiles words={words} seed={sentence} order={order} onChange={setOrder}
         onWrong={(attempt) => { if (firstTry === null) setFirstTry(orderAccuracy(words, attempt)); }}
         onSolved={(answer) => onCheck(answer, firstTry ?? 1)} />
+      {firstTry !== null && (
+        <div className="row">
+          <button type="button" className="btn ghost" onClick={() => onCheck(words.join(' '), firstTry)}>Show the answer</button>
+        </div>
+      )}
     </div>
   );
 }

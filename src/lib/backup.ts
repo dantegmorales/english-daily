@@ -56,6 +56,7 @@ const scratchFields: Record<string, Check> = {
   res: map(exerciseResult), mixedAnswers: map(exerciseResult),
   round: integer(0, 3), retellCues: string, rating, fixes: string,
   speakingPrompt: count, speakingDrafts: map(string), text: string, model: boolean, checked: boolean,
+  reflectGood: string, reflectImprove: string, reflectPlan: string, introName: string, introPlan: string,
   wordPosition: count, wordReveal: map(boolean), wordGuesses: map(string), wordChoices: map(string), wordOrder: array(count), wordOrderFirst: nullable(range(0, 1)),
   readingPosition: count, readingStage: string, readingRecall: boolean, readingRecallText: string,
   readingMainIdea: string, readingMainIdeaAttempt: nullable(oneOf('written', 'aloud', 'skipped')),

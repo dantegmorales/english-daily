@@ -560,9 +560,9 @@ export function Reflect({ n, step, practice, done }: BlockProps) {
   const w = weekOf(n);
   const existing = useStore((st) => st.reflections[w]);
   const intention = useStore((st) => st.settings.intention);
-  const [good, setGood] = useState(existing?.good ?? '');
-  const [improve, setImprove] = useState(existing?.improve ?? '');
-  const [plan, setPlan] = useState(existing?.intention ?? intention);
+  const [good, setGood] = useScratch(step, 'reflectGood', existing?.good ?? '');
+  const [improve, setImprove] = useScratch(step, 'reflectImprove', existing?.improve ?? '');
+  const [plan, setPlan] = useScratch(step, 'reflectPlan', existing?.intention ?? intention);
   const save = () => {
     if (practice) {
       done();

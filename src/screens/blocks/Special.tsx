@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { slide, fadeUp, stagger, press } from '../../lib/motion';
 import type { BlockProps } from './types';
@@ -30,10 +30,10 @@ function Next({ onNext, label = 'Next block', disabled }: { onNext: () => void; 
 }
 
 /* ======================= Intro (Session 1) ======================= */
-export function Intro({ practice, done }: BlockProps) {
+export function Intro({ step, practice, done }: BlockProps) {
   const settings = useStore((s) => s.settings);
-  const [name, setName] = useState(settings.name);
-  const [intention, setIntention] = useState(settings.intention);
+  const [name, setName] = useScratch(step, 'introName', settings.name);
+  const [intention, setIntention] = useScratch(step, 'introPlan', settings.intention);
   const save = () => {
     if (!practice) setState((s) => ({ ...s, settings: { ...s.settings, name: name.trim() || s.settings.name, intention: intention.trim() || s.settings.intention } }));
     done();
