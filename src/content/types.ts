@@ -83,6 +83,44 @@ export interface CodeSample {
   code: string;
 }
 
+export type Pose = 'stand' | 'walk' | 'run' | 'work' | 'cook' | 'read' | 'phone' | 'sleep' | 'wait' | 'think' | 'talk' | 'happy' | 'sad';
+export type FlowIcon = 'person' | 'people' | 'thing' | 'unknown';
+
+/** Something on the line Past | Now | Future. The places go from 0 (far past) to 50 (now) and 100 (far future). */
+export interface TimeMark {
+  text: string; // a sentence, with *the grammar* between asterisks
+  at?: number; // a single event
+  from?: number; // an action that lasts, from here
+  to?: number; // to here
+  repeat?: boolean; // separate dots: a habit
+  open?: boolean; // the bar ends in an arrow: it goes on
+  unreal?: boolean; // imagined: it did not happen
+  pose?: Pose; // the person on the line
+  label?: string; // a few words under the mark
+}
+export interface OrderWord {
+  text: string;
+  role: 'subject' | 'helper' | 'verb' | 'object' | 'question' | 'other';
+  key?: string; // the same key in two rows is the same word: an arrow joins them
+}
+export interface FlowStep {
+  from: string;
+  icon?: FlowIcon;
+  action: string;
+  to: string;
+  toIcon?: FlowIcon;
+  text: string;
+  focus?: 'from' | 'to'; // the part that the sentence starts with
+}
+
+/** A drawing of a grammar explanation. The app draws it from this data (components/GrammarVisual.tsx). */
+export type Visual =
+  | { kind: 'timeline'; title: string; marks: TimeMark[] }
+  | { kind: 'order'; title: string; rows: { name: string; words: OrderWord[] }[] }
+  | { kind: 'flow'; title: string; steps: FlowStep[] }
+  | { kind: 'scale'; title: string; low: string; high: string; items: { word: string; value: number; text: string }[] }
+  | { kind: 'scene'; title: string; items: { picture: string; text: string }[] };
+
 /** What Language focus explains. Each week has one, and so has each lesson about the verb tenses. */
 export interface GrammarNote {
   grammar: string;
@@ -93,6 +131,7 @@ export interface GrammarNote {
   signals?: string; // words that often go with the tense: "yesterday, last week, in 2024"
   table?: { head: string[]; rows: string[][] }; // the forms or the uses, when they are not a tense
   pairs?: { es: string; en: string }[]; // how to say in English what the learner says in Spanish
+  visuals?: Visual[]; // drawings (visuals.ts)
 }
 
 /** A sentence to put in order. The Spanish says what it means. */

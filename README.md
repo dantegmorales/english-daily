@@ -214,6 +214,8 @@ WATCH: The typical mistake
 
 A lesson has 3 `Q`, 1 `OPEN`, 1 `READ-CHECK`, 6 `V`, 4 `ERR` and 4 `GAP` (6 `ERR` and 8 `GAP` in the verb tenses). A short text has 4 `Q`, 1 `WORDS` and 1 `WRITE`. The links are in `src/content/links.ts`. The validator checks their form, but it does not open them, so try them from time to time.
 
+**Drawings.** Each grammar explanation (the weeks, the verb tenses and the grammar and question lessons) starts with one or two drawings. Their data is in `src/content/visuals.ts`, and the app draws them: `timeline` (a person on the line of time), `order` (words that change places), `flow` (who does what), `scale` (how much, how sure) and `scene` (small pictures, in `src/components/Scene.tsx`). A test checks that every explanation has its drawing.
+
 Grammar lessons are S301 to S399, in `grammar.ts` and `questions.ts`. The header has one more part, the name in Spanish: `## S306 | Past simple and used to | library | grammar/basic | pasado simple y hábitos del pasado`. `*Asterisks*` show the words of the structure in color. These lessons have their own lines:
 
 ```

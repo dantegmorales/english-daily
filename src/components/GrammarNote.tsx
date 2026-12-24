@@ -1,15 +1,15 @@
 import type { GrammarNote } from '../content/types';
+import { GrammarVisual } from './GrammarVisual';
+import { Marked } from './Marked';
 
-/** A text with *the words of the grammar* between asterisks. */
-export function Marked({ text }: { text: string }) {
-  return <>{text.split('*').map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))}</>;
-}
+export { Marked };
 
 /** The explanation of a point of grammar: what it is for, its forms, examples, how it is in Spanish, and the typical mistake. */
 export function GrammarExplanation({ note }: { note: GrammarNote }) {
-  const { tip, forms, table, signals, examples, pairs, watchOut } = note;
+  const { tip, forms, table, signals, examples, pairs, watchOut, visuals } = note;
   return (
     <div className="stack grammar-note">
+      {visuals?.map((visual) => <GrammarVisual key={visual.title} visual={visual} />)}
       <p><Marked text={tip} /></p>
       {forms && (
         <div className="table-scroll">
