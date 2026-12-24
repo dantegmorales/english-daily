@@ -35,7 +35,7 @@ Every session has two parts:
 
 The minutes are a guide, not a limit. Take the time you need; the timer only shows how long each block usually takes.
 
-When you finish Part 1, the app saves your work and Today shows **Start Part 2 · Call**. You can do Part 2 the same day or later. If you cannot do the call, you can start Part 1 of the next session (**At your desk? Start Part 1**). Only one call can wait: do it before the next Part 1.
+When you finish Part 1, the app saves your work and Today shows **Start Part 2 · Call**. You can do Part 2 the same day or later. If you cannot do the call, you can start Part 1 of the next session (**At your desk? Start Part 1**). Only one call can wait: do it before the next Part 1. To leave a part that you started, use **Discard** in Today: it deletes only the answers of that part.
 
 **Lessons and the AI lesson (about 55 min)**
 
@@ -64,6 +64,8 @@ When you finish Part 1, the app saves your work and Today shows **Start Part 2 �
 When an activity needs a text or an example, the block shows **Reference material**. Session 2 includes **Taskly README.md** in *Read*, *Retell* and *Write*.
 
 **Read** shows the text one paragraph at a time, with a short memory question in the middle. At the end, write the main idea in one sentence. Then go back to the text and compare. **Mixed practice** mixes review exercises with situations like asking about a requirement, telling someone about a delay and choosing the right verb tense.
+
+**Answers.** American and British spelling are both right (organize, organise). A small typing mistake is “Almost”, but another English word is wrong (ship is not skip). After a wrong try in Word order, **Show the answer** shows the sentence, and your score is the one of the first try.
 
 **Streak.** A day counts when you finish a session part (Part 1 or Part 2), an extra lesson or a Library session for the first time, or a break with answered exercises. Both parts of a session on the same day count once. You can rest on Sunday and keep your streak on Monday. With old backups, the app counts breaks that reached their planned time and saved answers.
 
@@ -107,7 +109,7 @@ They are optional and **do not move your 78-session plan**.
 - **Color themes**: in **Settings → Colors**, choose English Daily, Claude, Codex, Dracula, Tokyo Night, Catppuccin, Nord, Gruvbox, Rosé Pine, One, Solarized or GitHub. Each theme has dark colors and light colors, and the Theme buttons (System, Dark, Light) choose between them. **Your colors** lets you choose the page, the cards, the text, the buttons and the colors of the blocks, one set for dark and one for light. If a text would be hard to read on your colors, the app changes that color a little and tells you. The theme is saved with your settings and it is part of the backup.
 - **Quick check** (in every writing task): finds typical mistakes of Spanish speakers at once, without AI and without the internet, and counts your words and the words of the lesson that you used. It does not know every mistake. For a score and a full correction, use ChatGPT or Claude.
 - **Breaks**: 3, 5 or 10-minute breaks with things you already studied: due cards and mixed exercises (the ones you missed come first). The 5 and 10-minute breaks add a sentence to put in order, and the 10-minute break also adds words to use in a sentence. Use them between work tasks or in free time. If you reload the page, the break continues where you left it, in the same tab and for up to 60 minutes. The minutes show as extra time in Progress.
-- **Interview prep**: 50 real interview questions (behavioral, React, NestJS, PostgreSQL, system design, closing), your STAR stories and speaking practice with a 2-minute timer. Paste a real job post and copy the prompt so ChatGPT prepares you for that job. Good for weekends.
+- **Interview prep**: 50 real interview questions (behavioral, React, NestJS, PostgreSQL, system design, closing), your STAR stories and speaking practice with a 2-minute timer. The app keeps the text of a story while you write it, before you save. Paste a real job post and copy the prompt so ChatGPT prepares you for that job. Good for weekends.
 - **Phrases**: 150 useful phrases in 10 groups (daily standup, meetings, disagreeing, explaining trade-offs, asking for clarification, interviews, buying time, small talk, email). Today shows a phrase of the day, and the phrases you add come back as cards in Recall.
 - **Pronunciation**: tech words that many people say wrong, minimal pairs (ship/sheep), tips for sounds that are hard for Spanish speakers, and shadowing. Chrome writes down what you say and marks what it did not understand. It needs **microphone permission** (when you open the app as a local file, Chrome may ask every time) and it may download an English speech model once.
 - **Journal**: one paragraph a day in English about how you felt and how your day was, with your mood from 1 to 5. Do it in the evening, after the session or before bed. Feedback from ChatGPT is optional.
@@ -278,6 +280,8 @@ src/
     breaks.ts          ← builds breaks from finished sessions
     breakDraft.ts      ← keeps the break in progress, so a reload does not lose it
     lexicon.ts         ← words of the course, to tell a typo from a wrong form
+    recall.ts          ← checks the answer of a review card
+    migrate.ts         ← brings the data and the backups of older versions up to date
     library.ts         ← what to do next in a topic, the lesson that Today offers as the session of the day, and the short texts that Today offers
     writingCheck.ts    ← the quick check of a text: typical mistakes, without AI
     themes.ts          ← the color themes, and the colors that the app makes from your own
